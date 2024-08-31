@@ -2,7 +2,6 @@ import 'package:bricksnmix/Screens/sellers_homepage.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 class UserRoleButtons extends StatelessWidget {
   const UserRoleButtons({super.key});

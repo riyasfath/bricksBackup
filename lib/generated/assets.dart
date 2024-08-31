@@ -58,5 +58,11 @@ class Assets {
   static const String minusSign = 'assets/minus.png';
   static const String plusSign = 'assets/plus.png';
   static const String demoProfileImg = 'assets/profile.png';
+  static const String searchSettingsIcon = 'assets/homecategory/settings.png';
+  static const String sampleImg = 'assets/sampleImg.png';
+  static const roundImg = 'assets/roundImg.png';
+  static const editIcon = 'assets/editIcon.png';
+  static const dotBox = 'assets/dotBox.png';
+  static const deleteIcon = 'assets/deleteIcon.png';
 
 }
