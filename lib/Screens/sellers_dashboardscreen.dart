@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Screens/Seller/order_details.dart';
 import 'package:bricksnmix/Screens/Seller/product_page.dart';
+import 'package:bricksnmix/Screens/Seller/stock_page.dart';
 import 'package:bricksnmix/Screens/order_summary.dart';
 import 'package:bricksnmix/Screens/sale_report_seller.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
@@ -217,6 +218,11 @@ class _SellersDashboardscreenState extends State<SellersDashboardscreen> {
             Navigator.push(
               context,
               MaterialPageRoute(builder: (context) => const OrderDetails()),
+            );
+          } else if (title.compareTo("Stocks") == 0) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const StockPage()),
             );
           }
         },

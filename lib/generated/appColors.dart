@@ -13,6 +13,7 @@ class Appcolors {
   static const darkMagenta = Color(0x59566245);
   static const pureWhite = Colors.white;
   static const navyBlue = Color(0xFF233FA3);
+  static const stockColor = Color.fromARGB(255, 228, 229, 230);
   // #233FA3
   
 }
