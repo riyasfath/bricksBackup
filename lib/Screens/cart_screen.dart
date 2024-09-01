@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Screens/order_summary.dart';
+import 'package:bricksnmix/Screens/single_cart_item.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -208,7 +209,9 @@ class _CartScreenState extends State<CartScreen> {
                         ),
                       ),
                     ),
-                    onTap: () {},
+                    onTap: () {
+                      Get.to(() => const SingleCartItem());
+                    },
                   );
                 },
               ),

@@ -254,8 +254,6 @@ class ProductPage extends StatelessWidget {
             InkWell(
               onTap: () {
                 Get.to(() => const AddProduct());
-
-                // Get.offAll(() => const AddProduct());
               },
               child: Container(
                 height: height * 0.12,

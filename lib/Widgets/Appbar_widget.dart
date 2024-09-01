@@ -71,7 +71,7 @@ class _AppbarWidgettState extends State<AppbarWidgett> {
             width: width * 0.03,
           ),
           InkWell(
-            onTap: () => Get.offAll(() => CartScreen()),
+            onTap: () => Get.to(() => const CartScreen()),
             child: const Icon(
               Icons.shopping_cart,
               color: Appcolors.black,

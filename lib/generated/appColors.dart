@@ -14,6 +14,8 @@ class Appcolors {
   static const pureWhite = Colors.white;
   static const navyBlue = Color(0xFF233FA3);
   static const stockColor = Color.fromARGB(255, 228, 229, 230);
+  static const cobaltBlue = Color.fromARGB(85, 230, 97, 119);
+
   // #233FA3
   
 }
