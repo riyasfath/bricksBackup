@@ -14,8 +14,8 @@ class HomeController extends GetxController {
 
   @override
   void onInit() {
-    getBanners();
-    getTrendingBrands();
+    // getBanners();
+    // getTrendingBrands();
     super.onInit();
   }
 

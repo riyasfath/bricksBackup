@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Widgets/Base_App_Bar.dart';
+import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:dotted_border/dotted_border.dart';
@@ -26,7 +27,7 @@ class ProductPage extends StatelessWidget {
           left: 16,
           right: 16,
           top: 8,
-          bottom: 8,
+          bottom: 20,
         ),
         child: Column(
           children: [
@@ -100,138 +101,148 @@ class ProductPage extends StatelessWidget {
             SizedBox(
               height: height * 0.03,
             ),
-            Container(
-              height: height * 0.31,
-              width: width * width,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(
-                  width: 1,
-                  color: Appcolors.grey,
+            Expanded(
+              child: ListView.separated(
+                separatorBuilder: (context, index) => Container(
+                  height: 20.0, 
+                  color: Colors.transparent, 
                 ),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.only(
-                  left: 15,
-                  right: 15,
-                ),
-                child: Column(
-                  children: [
-                    SizedBox(
-                      height: height * 0.13,
-                      width: width * width,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Image.asset(
-                            Assets.sampleImg,
-                            width: width * 0.2,
-                            height: height * 0.1,
-                          ),
-                          const Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                "Cement Bags",
-                                style: TextStyle(
-                                  fontSize: 17,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              Text(
-                                "Category: Masonry",
-                                style: TextStyle(fontSize: 15),
-                              )
-                            ],
-                          ),
-                          Image.asset(
-                            Assets.deleteIcon,
-                            width: width * 0.23,
-                            height: height * 0.1,
-                          ),
-                        ],
+                itemCount: 1,
+                itemBuilder: (context, index) {
+                  return Container(
+                    height: height * 0.31,
+                    width: width * width,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                        width: 1,
+                        color: Appcolors.grey,
                       ),
                     ),
-                    Container(
-                      color: Appcolors.headerLineColor,
-                      height: 1,
-                      width: double.infinity,
-                    ),
-                    SizedBox(
-                      height: height * 0.085,
-                      width: width * width,
-                      child: Row(
-                        // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    child: Padding(
+                      padding: const EdgeInsets.only(
+                        left: 15,
+                        right: 15,
+                      ),
+                      child: Column(
                         children: [
-                          const Text(
-                            "Add more image",
-                            style: TextStyle(
-                              fontSize: 17,
-                              fontWeight: FontWeight.bold,
+                          SizedBox(
+                            height: height * 0.13,
+                            width: width * width,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Image.asset(
+                                  Assets.sampleImg,
+                                  width: width * 0.2,
+                                  height: height * 0.1,
+                                ),
+                                const Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "Cement Bags",
+                                      style: TextStyle(
+                                        fontSize: 17,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    Text(
+                                      "Category: Masonry",
+                                      style: TextStyle(fontSize: 15),
+                                    )
+                                  ],
+                                ),
+                                Image.asset(
+                                  Assets.deleteIcon,
+                                  width: width * 0.23,
+                                  height: height * 0.1,
+                                ),
+                              ],
                             ),
                           ),
-                          SizedBox(
-                            width: width * 0.30,
+                          Container(
+                            color: Appcolors.headerLineColor,
+                            height: 1,
+                            width: double.infinity,
                           ),
                           SizedBox(
-                            width: width * 0.10,
-                            height: height * 0.05,
-                            child: DottedBorder(
-                              color: Appcolors.black,
-                              strokeWidth: 1,
-                              borderType: BorderType.RRect,
-                              radius: const Radius.circular(8),
-                              child: const Center(
-                                child: Text(
-                                  "+",
+                            height: height * 0.085,
+                            width: width * width,
+                            child: Row(
+                              children: [
+                                const Text(
+                                  "Add more image",
                                   style: TextStyle(
-                                    fontSize: 28,
-                                    color: Appcolors.black,
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.bold,
                                   ),
                                 ),
-                              ),
+                                SizedBox(
+                                  width: width * 0.30,
+                                ),
+                                SizedBox(
+                                  width: width * 0.10,
+                                  height: height * 0.05,
+                                  child: DottedBorder(
+                                    color: Appcolors.black,
+                                    strokeWidth: 1,
+                                    borderType: BorderType.RRect,
+                                    radius: const Radius.circular(8),
+                                    child: const Center(
+                                      child: Text(
+                                        "+",
+                                        style: TextStyle(
+                                          fontSize: 28,
+                                          color: Appcolors.black,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                )
+                              ],
                             ),
-                          )
+                          ),
+                          Container(
+                            color: Appcolors.headerLineColor,
+                            height: 1,
+                            width: double.infinity,
+                          ),
+                          SizedBox(
+                            height: height * 0.085,
+                            width: width * width,
+                            // color: Colors.red,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                const Text(
+                                  "Edit product details",
+                                  style: TextStyle(
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                Align(
+                                  alignment: Alignment.bottomRight,
+                                  child: Image.asset(
+                                    Assets.editIcon,
+                                    width: width * 0.23,
+                                    height: height * 0.1,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                         ],
                       ),
                     ),
-                    Container(
-                      color: Appcolors.headerLineColor,
-                      height: 1,
-                      width: double.infinity,
-                    ),
-                    SizedBox(
-                      height: height * 0.085,
-                      width: width * width,
-                      // color: Colors.red,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          const Text(
-                            "Edit product details",
-                            style: TextStyle(
-                              fontSize: 17,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          Align(
-                            alignment: Alignment.bottomRight,
-                            child: Image.asset(
-                              Assets.editIcon,
-                              width: width * 0.23,
-                              height: height * 0.1,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+                  );
+                },
               ),
             ),
             SizedBox(
-              height: height * 0.040,
+              height: height * 0.010,
             ),
             Container(
               height: height * 0.12,
@@ -261,21 +272,19 @@ class ProductPage extends StatelessWidget {
                       height: height * 0.06,
                       width: width * 0.14,
                       decoration: BoxDecoration(
-                        color:
-                            Colors.white,
+                        color: Colors.white,
                         border: Border.all(
-                          color: Appcolors.forestGreen, 
-                          width: 2, 
+                          color: Appcolors.forestGreen,
+                          width: 2,
                         ),
-                        shape: BoxShape
-                            .circle,
+                        shape: BoxShape.circle,
                       ),
                       child: const Center(
                         child: Text(
                           '+',
                           style: TextStyle(
-                            fontSize: 22, 
-                            color: Appcolors.forestGreen, 
+                            fontSize: 22,
+                            color: Appcolors.forestGreen,
                           ),
                         ),
                       ),
