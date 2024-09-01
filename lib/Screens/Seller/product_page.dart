@@ -1,9 +1,10 @@
-import 'package:bricksnmix/Widgets/Base_App_Bar.dart';
-import 'package:bricksnmix/designs/ResponsiveInfo.dart';
+import 'package:bricksnmix/Screens/Seller/add_product.dart';
+import 'package:bricksnmix/Screens/sellers_dashboardscreen.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class ProductPage extends StatelessWidget {
   const ProductPage({super.key});
@@ -13,14 +14,20 @@ class ProductPage extends StatelessWidget {
     var screeenSize = MediaQuery.of(context).size;
     var width = screeenSize.width;
     var height = screeenSize.height;
+
     return Scaffold(
-      appBar: BaseAppBar(
-        appBar: AppBar(),
+      appBar: AppBar(
         title: const Text(
-          "Products",
+          "Product",
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
-        centerResult: false,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () {
+            Get.offAll(() => const SellersDashboardscreen());
+          },
+        ),
+        centerTitle: false,
       ),
       body: Padding(
         padding: const EdgeInsets.only(
@@ -104,8 +111,8 @@ class ProductPage extends StatelessWidget {
             Expanded(
               child: ListView.separated(
                 separatorBuilder: (context, index) => Container(
-                  height: 20.0, 
-                  color: Colors.transparent, 
+                  height: 20.0,
+                  color: Colors.transparent,
                 ),
                 itemCount: 1,
                 itemBuilder: (context, index) {
@@ -156,7 +163,7 @@ class ProductPage extends StatelessWidget {
                                 ),
                                 Image.asset(
                                   Assets.deleteIcon,
-                                  width: width * 0.23,
+                                  width: width * 0.20,
                                   height: height * 0.1,
                                 ),
                               ],
@@ -244,53 +251,61 @@ class ProductPage extends StatelessWidget {
             SizedBox(
               height: height * 0.010,
             ),
-            Container(
-              height: height * 0.12,
-              width: width * width,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(15),
-                border: Border.all(
-                  width: 1,
-                  color: Appcolors.grey,
+            InkWell(
+              onTap: () {
+                Get.to(() => const AddProduct());
+
+                // Get.offAll(() => const AddProduct());
+              },
+              child: Container(
+                height: height * 0.12,
+                width: width * width,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(15),
+                  border: Border.all(
+                    width: 1,
+                    color: Appcolors.grey,
+                  ),
                 ),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  const Text(
-                    "Add product",
-                    style: TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  SizedBox(
-                    width: height * 0.05,
-                  ),
-                  ClipOval(
-                    child: Container(
-                      height: height * 0.06,
-                      width: width * 0.14,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        border: Border.all(
-                          color: Appcolors.forestGreen,
-                          width: 2,
-                        ),
-                        shape: BoxShape.circle,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    const Text(
+                      "Add product",
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.bold,
                       ),
-                      child: const Center(
-                        child: Text(
-                          '+',
-                          style: TextStyle(
-                            fontSize: 22,
+                    ),
+                    SizedBox(
+                      width: height * 0.05,
+                    ),
+                    ClipOval(
+                      child: Container(
+                        height: height * 0.06,
+                        width: width * 0.14,
+                        decoration: BoxDecoration(
+                          color: Appcolors.pureWhite,
+                          border: Border.all(
                             color: Appcolors.forestGreen,
+                            width: 2,
+                          ),
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Center(
+                          child: Text(
+                            '+',
+                            style: TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.bold,
+                              color: Appcolors.forestGreen,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  )
-                ],
+                    )
+                  ],
+                ),
               ),
             )
           ],

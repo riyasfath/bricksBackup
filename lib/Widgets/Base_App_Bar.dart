@@ -24,7 +24,6 @@ class BaseAppBar extends StatelessWidget implements PreferredSizeWidget {
         },
       ),
       centerTitle: centerResult,
-      // You can also add other properties here if needed
     );
   }
 
