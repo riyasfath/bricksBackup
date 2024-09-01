@@ -64,5 +64,7 @@ class Assets {
   static const editIcon = 'assets/editIcon.png';
   static const dotBox = 'assets/dotBox.png';
   static const deleteIcon = 'assets/deleteIcon.png';
+  static const String orderDummyImg = 'assets/order_dummy_img.png';
+  static const String rightArrowImg = 'assets/right_arrow_img.png';
 
 }

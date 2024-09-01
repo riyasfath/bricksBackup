@@ -1,4 +1,6 @@
+import 'package:bricksnmix/Screens/Seller/order_details.dart';
 import 'package:bricksnmix/Screens/Seller/product_page.dart';
+import 'package:bricksnmix/Screens/order_summary.dart';
 import 'package:bricksnmix/Screens/sale_report_seller.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -202,11 +204,20 @@ class _SellersDashboardscreenState extends State<SellersDashboardscreen> {
       child: InkWell(
         onTap: () {
           if (title.compareTo("Sales") == 0) {
-            Navigator.push(context,
-                MaterialPageRoute(builder: (context) => SaleReportSeller()));
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => SaleReportSeller()),
+            );
           } else if (title.compareTo("Products") == 0) {
-            Navigator.push(context,
-                MaterialPageRoute(builder: (context) => const ProductPage()));
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const ProductPage()),
+            );
+          } else if (title.compareTo("Orders") == 0) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const OrderDetails()),
+            );
           }
         },
         child: Center(
