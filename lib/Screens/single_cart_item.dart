@@ -56,6 +56,7 @@ class SingleCartItem extends StatelessWidget {
           bottom: 30,
         ),
         child: Column(
+          // mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Expanded(
               child: SingleChildScrollView(
@@ -188,6 +189,76 @@ class SingleCartItem extends StatelessWidget {
                         ),
                       ),
                     ),
+                    SizedBox(
+                      height: height * 0.02,
+                    ),
+                    const Row(
+                      children: [
+                        Text(
+                          "Quantity",
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(
+                      height: height * 0.02,
+                    ),
+                    Row(
+                      children: [
+                        Container(
+                          height: 38,
+                          width: 90,
+                          decoration: BoxDecoration(
+                            color: Appcolors.darkMagenta,
+                            borderRadius: BorderRadius.circular(5),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              InkWell(
+                                onTap: () {
+                                  cartController.decreaseCount();
+                                },
+                                child: Image.asset(
+                                  Assets.minusSign,
+                                  width: 15,
+                                  height: 15,
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 16.0),
+                                child: Obx(
+                                  () {
+                                    return Text(
+                                      cartController.cartCount
+                                          .toString(),
+                                      style: const TextStyle(
+                                        fontSize: 20,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ),
+                              InkWell(
+                                onTap: () {
+                                  cartController.increaseCount();
+                                },
+                                child: Image.asset(
+                                  Assets.plusSign,
+                                  width: 15,
+                                  height: 15,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
                   ],
                 ),
               ),
@@ -212,7 +283,7 @@ class SingleCartItem extends StatelessWidget {
             ),
             child: const Center(
               child: Text(
-                "PUBLISH",
+                "Buy Now",
                 style: TextStyle(
                   color: Appcolors.pureWhite,
                   fontSize: 15,
