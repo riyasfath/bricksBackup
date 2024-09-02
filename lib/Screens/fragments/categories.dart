@@ -55,6 +55,37 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
       body: Column(
         children: [
           const SizedBox(height: 10),
+          Padding(
+            padding: const EdgeInsets.all(15.0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                Container(
+                  width: 320,
+                  child: TextFormField(
+                    decoration: InputDecoration(
+                      hintText: 'Search',
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8.0),
+                        borderSide: BorderSide.none,
+                      ),
+                      filled: true,
+                      fillColor: Color(0xffF5F5F5),
+                      suffixIcon: Icon(Icons.search),
+                    ),
+                  ),
+                ),
+                SizedBox(width: 10,),
+                Container(
+                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(10),color: Color(0xffF5F5F5),),
+                  width: 50,
+                  height: 50,
+
+                  child: Icon(Icons.sort),
+                )
+              ],
+            ),
+          ),
           SizedBox(
             height: ResponsiveInfo.isMobile(context) ? 100 : 130,
             child: PageView(

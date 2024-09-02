@@ -24,7 +24,7 @@ class ProductPage extends StatelessWidget {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
-            Get.offAll(() => const SellersDashboardscreen());
+            Get.offAll(() =>  SellersDashboardscreen());
           },
         ),
         centerTitle: false,

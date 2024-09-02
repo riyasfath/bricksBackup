@@ -23,7 +23,7 @@ class ProductDetailsPage extends StatelessWidget {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.favorite),
+            icon: const Icon(Icons.favorite,color: Colors.red,),
             onPressed: () {},
           ),
         ],
@@ -296,15 +296,15 @@ class ProductDetailsPage extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: ElevatedButton(
+                  child: OutlinedButton(
                     onPressed: () {},
                     style: ElevatedButton.styleFrom(
-                      // backgroundColor: Colors.orange,
-                      foregroundColor: Colors.white,
+                      side: BorderSide(color: Color(0xff05BF02,),width: 2),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))
                     ),
                     child: const Text(
                       'Add to Cart',
-                      style: TextStyle(color: Colors.orange),
+                      style: TextStyle(color: Color(0xff05BF02),fontSize: 20),
                     ),
                   ),
                 ),
@@ -313,10 +313,11 @@ class ProductDetailsPage extends StatelessWidget {
                   child: ElevatedButton(
                     onPressed: () {},
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.red,
-                      foregroundColor: Colors.white,
+                      backgroundColor: Color(0xff05BF02),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))
+
                     ),
-                    child: const Text('Buy Now'),
+                    child: const Text('Buy Now',style: TextStyle(color: Colors.white,fontSize: 20),),
                   ),
                 ),
               ],

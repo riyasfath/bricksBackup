@@ -74,8 +74,11 @@ class OrderInfo extends StatelessWidget {
                    },
                  ),
                  ElevatedButton(
-                   style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+                   style: ElevatedButton.styleFrom(backgroundColor: Color(0xff05BF02),
+                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),
+                   
                    child: Text('Cancel',style: TextStyle(color: Colors.white),),
+                   
                    onPressed: () {
                      // Handle cancel button press
                    },

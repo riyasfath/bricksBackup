@@ -59,7 +59,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     icon: ColorFiltered(
                       colorFilter: ColorFilter.mode(
                         (_selectedIndex == 0)
-                            ? const Color(0xffff6624)
+                            ? const Color(0xff05BF02)
                             : Colors.black26,
                         BlendMode.srcIn,
                       ),
@@ -75,7 +75,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     icon: ColorFiltered(
                       colorFilter: ColorFilter.mode(
                         (_selectedIndex == 1)
-                            ? const Color(0xffff6624)
+                            ? const Color(0xff05BF02)
                             : Colors.black26,
                         BlendMode.srcIn,
                       ),
@@ -91,7 +91,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     icon: ColorFiltered(
                       colorFilter: ColorFilter.mode(
                         (_selectedIndex == 2)
-                            ? const Color(0xffff6624)
+                            ? const Color(0xff05BF02)
                             : Colors.black26,
                         BlendMode.srcIn,
                       ),
@@ -107,7 +107,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     icon: ColorFiltered(
                       colorFilter: ColorFilter.mode(
                         (_selectedIndex == 3)
-                            ? const Color(0xffff6624)
+                            ? const Color(0xff05BF02)
                             : Colors.black26,
                         BlendMode.srcIn,
                       ),
@@ -121,10 +121,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   )
                 ],
                 selectedLabelStyle:
-                    const TextStyle(decoration: TextDecoration.none),
+                const TextStyle(decoration: TextDecoration.none),
                 type: BottomNavigationBarType.fixed,
                 currentIndex: _selectedIndex,
-                selectedItemColor: const Color(0xffff6624),
+                selectedItemColor: const Color(0xff05BF02),
                 iconSize: ResponsiveInfo.isMobile(context) ? 30 : 40,
                 backgroundColor: Colors.white,
                 onTap: _onItemTapped,

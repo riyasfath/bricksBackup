@@ -80,7 +80,7 @@ class _ShoppingPageState extends State<ShoppingPage> {
                       borderSide: BorderSide.none,
                     ),
                     filled: true,
-                    fillColor: Colors.white,
+                    fillColor: Color(0xffF5F5F5),
                     suffixIcon: Icon(Icons.search),
                   ),
                 ),
@@ -102,11 +102,14 @@ class _ShoppingPageState extends State<ShoppingPage> {
             child: Padding(
               padding: const EdgeInsets.all(8.0),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   _buildFilterButton(0, 'Top Rated'),
+                  SizedBox(width: 10,),
                   _buildFilterButton(1, 'Offers'),
+                  SizedBox(width: 10,),
                   _buildFilterButton(2, 'Price: Low'),
+                  SizedBox(width: 10,),
                   _buildFilterButton(3, 'Price: High'),
                 ],
               ),
@@ -149,19 +152,23 @@ class _ShoppingPageState extends State<ShoppingPage> {
   }
 
   Widget _buildFilterButton(int index, String text) {
+    final isSelected = _selectedFilterIndex == index;
+
     return ElevatedButton(
       onPressed: () => _onFilterButtonTapped(index),
       style: ElevatedButton.styleFrom(
-        foregroundColor: Colors.black,
+        foregroundColor: isSelected ? Color(0xff05BF02) : Colors.black,
         backgroundColor: Colors.white,
         side: BorderSide(
-          color: _selectedFilterIndex == index
-              ? Colors.orange
-              : Colors.transparent,
+          color: isSelected ? Color(0xff05BF02) : Colors.transparent,
           width: 2,
-        ), // Text color
+        ),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+        ),
       ),
       child: Text(text),
     );
   }
+
 }
