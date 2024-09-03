@@ -177,20 +177,20 @@ class _LoginState extends State<Login> {
                                     backgroundColor: Appcolors.forestGreen,
                                     foregroundColor: Appcolors.white,
                                   ),
-                                  onPressed: () =>
-                                      Get.offAll(() => const HomeScreen()),
-                                  // onPressed: loginController.loading.isTrue
-                                  //     ? null
-                                  //     : () async {
-                                  //         if (anFormKey.currentState!
-                                  //             .validate()) {
-                                  //           await loginController.userSignIn(
-                                  //             usernameController.text,
-                                  //             passwordController.text,
-                                  //             context,
-                                  //           );
-                                  //         }
-                                  //       },
+                                  // onPressed: () =>
+                                  //     // Get.offAll(() => const HomeScreen()),
+                                  onPressed: loginController.loading.isTrue
+                                      ? null
+                                      : () async {
+                                          if (anFormKey.currentState!
+                                              .validate()) {
+                                            loginController.postLogin(
+                                              usernameController.text,
+                                              passwordController.text,
+                                              context,
+                                            );
+                                          }
+                                        },
                                   child: loginController.loading.isTrue
                                       ? const CircularProgressIndicator()
                                       : const Text(

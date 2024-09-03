@@ -1,53 +1,42 @@
-// import 'package:bricksnmix/Screens/Home.dart';
-// import 'package:bricksnmix/generated/appColors.dart';
-// import 'package:bricksnmix/services/auth_storage.dart';
-// import 'package:dio/dio.dart';
-// import 'package:get/get.dart';
+import 'package:bricksnmix/generated/appColors.dart';
+import 'package:bricksnmix/services/auth_storage.dart';
+import 'package:dio/dio.dart';
+import 'package:get/get.dart';
 
-// class UserService {
-//   final dio = Dio();
-//   final String baseUrl = 'http://195.35.20.1:8080/';
+class UserService {
+  static const String baseUrl = 'http://195.35.20.1:8080/';
 
-//   Future<String> userSignIn(pUsername, pPassword, context) async {
-//     try {
-//       final response = await dio.post('$baseUrl/auth/jwt/create/', data: {
-//         'username': pUsername,
-//         'password': pPassword,
-//       });
+  static Future<String?> userSignIn(
+    String pUsername,
+    String pPassword,
+    context,
+  ) async {
+    final dio = Dio();
+    try {
+      var data = {
+        'username': pUsername,
+        'password': pPassword,
+      };
 
-//       if (response.statusCode == 200) {
+      final response = await dio.post(
+        '$baseUrl/auth/jwt/create/',
+        data: data,
+      );
 
-//         return response;
-//         final String accessToken = response.data['access'];
+      if (response.statusCode == 200) {
+        final String accessToken = response.data['access'];
 
-//         return accessToken;
+        await storeToken(accessToken);
 
-        
-//       } else {
-//         Get.snackbar(
-//           'Error',
-//           'Login failed',
-//           backgroundColor: Appcolors.red,
-//           colorText: Appcolors.white,
-//         );
-//       }
-//     } on DioException catch (e) {
-//       if (e.response?.statusCode == 401) {
-//         Get.snackbar(
-//           'Error',
-//           'Login failed',
-//           backgroundColor: Appcolors.red,
-//           colorText: Appcolors.white,
-//         );
-//       }
-//     } catch (e) {
-//       Get.snackbar(
-//         'Error',
-//         'Login failed',
-//         backgroundColor: Appcolors.red,
-//         colorText: Appcolors.white,
-//       );
-//       print(e);
-//     }
-//   }
-// }
+        return accessToken;
+      } else {
+        return null;
+      }
+    } on DioException {
+      return null;
+    } catch (e) {
+      return null;
+    }
+    // return null;
+  }
+}
