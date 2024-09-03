@@ -1,0 +1,30 @@
+import 'package:bricksnmix/domain/productModel.dart';
+import 'package:dio/dio.dart';
+
+class HomeServices {
+  static const String baseUrl = 'https://5ed1-111-92-118-11.ngrok-free.app/';
+
+  static Future<List<ProductModel>> getAllProducts() async {
+    final dio = Dio();
+    final response = await dio.get('$baseUrl/accounts/getProductDetails/');
+
+    if (response.statusCode == 200) {
+      Map<String, dynamic> jsonData = response.data;
+      List<dynamic> trendingBrandsJson = jsonData["Data"];
+
+      if (jsonData["Status"] == "1") {
+        trendingBrandsJson = jsonData["Data"];
+
+        List<ProductModel> productsList = trendingBrandsJson
+            .map((json) => ProductModel.fromJson(json))
+            .toList();
+
+        return productsList;
+      } else {
+        throw Exception('Error: ${jsonData["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load products');
+    }
+  }
+}
