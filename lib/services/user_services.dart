@@ -1,7 +1,5 @@
-import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:dio/dio.dart';
-import 'package:get/get.dart';
 
 class UserService {
   static const String baseUrl = 'http://195.35.20.1:8080/';
@@ -37,6 +35,53 @@ class UserService {
     } catch (e) {
       return null;
     }
-    // return null;
+  }
+
+  static Future<String?> userSignup(
+    String pUsername,
+    String pEmail,
+    String pPassword,
+  ) async {
+    final dio = Dio();
+    try {
+      var data = {
+        'username': pUsername,
+        'email': pEmail,
+        'password': pPassword,
+      };
+
+      final response = await dio.post(
+        '$baseUrl/auth/users/',
+        data: data,
+      );
+
+      if (response.statusCode == 201) {
+        return null;
+      } else {
+        return _formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return _formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
+
+  static String _formatErrorMessages(Map<String, dynamic>? errors) {
+    if (errors == null) return 'An unknown error occurred';
+
+    StringBuffer errorMessage = StringBuffer();
+
+    errors.forEach((field, messages) {
+      if (messages is List) {
+        for (var message in messages) {
+          errorMessage.writeln(message);
+        }
+      } else {
+        errorMessage.writeln(messages);
+      }
+    });
+
+    return errorMessage.toString().trim();
   }
 }

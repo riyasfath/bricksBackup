@@ -1,50 +1,43 @@
 import 'dart:math';
 import 'dart:developer';
 import 'package:bricksnmix/Screens/login.dart';
+import 'package:bricksnmix/generated/appColors.dart';
+import 'package:bricksnmix/services/user_services.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class CreateAccountController extends GetxController {
   final dio = Dio();
-  RxBool loading = false.obs;
+  RxBool isLoading = false.obs;
   RxBool loginResult = false.obs;
 
-  Future<void> userSignup(pUsername, pEmail, pPassword) async {
+  void postSignup(pUsername, pEmail, pPassword) async {
     try {
-      print("================= inside signup function ==================");
-      loading(true);
-      final response = await dio.post(
-        'http://195.35.20.1:8080/auth/users/',
-        data: {
-          'username': pUsername,
-          'email': pEmail,
-          'password': pPassword,
-        },
-      );
+      isLoading(true);
+      String? errorMessage =
+          await UserService.userSignup(pUsername, pEmail, pPassword);
 
-      print("============================= Api completed =================");
-
-      if (response.statusCode == 201) {
-        print("============================= inside success =================");
-        debugPrint('signup successfully completed');
-        loginResult(true);
+      if (errorMessage == null) {
         Get.offAll(() => const Login());
       } else {
-        print("============================= inside fail =================");
-        debugPrint('signup failed');
         loginResult(false);
         Get.snackbar(
           'Error',
-          'Signup failed',
-          backgroundColor: Colors.red,
-          colorText: Colors.white,
+          errorMessage,
+          backgroundColor: Appcolors.red,
+          colorText: Appcolors.white,
         );
       }
     } catch (e) {
-      print(e);
+      loginResult(false);
+      Get.snackbar(
+        'Error',
+        'Signup Failed',
+        backgroundColor: Appcolors.red,
+        colorText: Appcolors.white,
+      );
     } finally {
-      loading(false);
+      isLoading(false);
     }
   }
 }
