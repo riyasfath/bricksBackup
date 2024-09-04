@@ -16,6 +16,8 @@ class Appcolors {
   static const navyBlue = Color(0xFF233FA3);
   static const stockColor = Color.fromARGB(255, 228, 229, 230);
   static const cobaltBlue = Color.fromARGB(85, 230, 97, 119);
+  static const darkGreen = Color(0xFF106939);
+  // #106939
 
   // #233FA3
   
