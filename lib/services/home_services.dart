@@ -2,7 +2,7 @@ import 'package:bricksnmix/domain/productModel.dart';
 import 'package:dio/dio.dart';
 
 class HomeServices {
-  static const String baseUrl = 'https://5ed1-111-92-118-11.ngrok-free.app/';
+  static const String baseUrl = 'https://e44e-111-92-118-52.ngrok-free.app/';
 
   static Future<List<ProductModel>> getAllProducts() async {
     final dio = Dio();

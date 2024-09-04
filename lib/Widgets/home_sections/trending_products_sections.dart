@@ -12,7 +12,7 @@ class TrendingProductsSections extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const String baseUrl = 'https://5ed1-111-92-118-11.ngrok-free.app/';
+    const String baseUrl = 'https://e44e-111-92-118-52.ngrok-free.app/';
     Trendingproductscontroller trendingproductscontroller =
         Get.put(Trendingproductscontroller());
     return Container(
@@ -238,8 +238,7 @@ class TrendingProductsSections extends StatelessWidget {
                                                     children: [
                                                       Text(
                                                         controller
-                                                                .productList[
-                                                                    i]
+                                                                .productList[i]
                                                                 .price
                                                                 .isNotEmpty
                                                             ? "\$ ${controller.productList[i].price}"
@@ -285,7 +284,7 @@ class TrendingProductsSections extends StatelessWidget {
                                     context,
                                     MaterialPageRoute(
                                       builder: (context) =>
-                                          const ProductDetailsPage(),
+                                          ProductDetailsPage(),
                                     ),
                                   );
                                 },

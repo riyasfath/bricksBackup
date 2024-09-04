@@ -2,7 +2,7 @@ import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:dio/dio.dart';
 
 class UserService {
-  static const String baseUrl = 'https://5ed1-111-92-118-11.ngrok-free.app/';
+  static const String baseUrl = 'https://e44e-111-92-118-52.ngrok-free.app/';
 
   static Future<String?> userSignIn(
     String pUsername,
