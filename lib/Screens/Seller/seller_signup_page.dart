@@ -1,0 +1,300 @@
+import 'package:bricksnmix/Controller/CreateAccountController.dart';
+import 'package:bricksnmix/Custom_Widget/GoogleCustomwidget.dart';
+import 'package:bricksnmix/Screens/Seller/seller_login_page.dart';
+import 'package:bricksnmix/Screens/login.dart';
+import 'package:bricksnmix/generated/appColors.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+class SellerSignupPage extends StatefulWidget {
+  const SellerSignupPage({super.key});
+
+  @override
+  State<SellerSignupPage> createState() => _SellerSignupPageState();
+}
+
+class _SellerSignupPageState extends State<SellerSignupPage> {
+  bool is_checked = false;
+  bool passwordVisible = true;
+  bool confirmPasswordVisible = true;
+  late final TextEditingController usernameController;
+  late final TextEditingController emailController;
+  late final TextEditingController passwordController;
+  late final TextEditingController confirmPasswordController;
+  final GlobalKey<FormState> anFormKey = GlobalKey<FormState>();
+
+  @override
+  void dispose() {
+    usernameController.dispose();
+    emailController.dispose();
+    passwordController.dispose();
+    confirmPasswordController.dispose();
+
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    passwordVisible = true;
+    confirmPasswordVisible = true;
+    usernameController = TextEditingController();
+    emailController = TextEditingController();
+    passwordController = TextEditingController();
+    confirmPasswordController = TextEditingController();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    CreateAccountController signupController =
+        Get.put(CreateAccountController());
+
+    final anFormKey = GlobalKey<FormState>();
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: Padding(
+        padding: const EdgeInsets.only(left: 14, right: 14, top: 8, bottom: 8),
+        child: SingleChildScrollView(
+          child: Form(
+            key: anFormKey,
+            child: Column(
+              children: [
+                const SizedBox(
+                    // height: 100,
+                    ),
+                const Padding(
+                  padding: EdgeInsets.only(right: 90.0, top: 70),
+                  child: Text(
+                    "Seller Registration",
+                    style: TextStyle(fontSize: 25, fontWeight: FontWeight.w900),
+                  ),
+                ),
+                const SizedBox(
+                  height: 15,
+                ),
+                const Row(
+                  children: [
+                    Text("Name"),
+                  ],
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                TextFormField(
+                  obscureText: false,
+                  controller: usernameController,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'required';
+                    }
+                    return null;
+                  },
+                  decoration: const InputDecoration(
+                    contentPadding:
+                        EdgeInsets.symmetric(vertical: 16.0, horizontal: 10.0),
+                    border: InputBorder.none,
+                    filled: true,
+                    fillColor: Color.fromARGB(255, 235, 234, 234),
+                    hintText: "Enter The Username",
+                    hintStyle: TextStyle(fontSize: 13),
+                  ),
+                ),
+                const SizedBox(
+                  height: 15,
+                ),
+                const Row(
+                  children: [
+                    Text("Email"),
+                  ],
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                TextFormField(
+                  obscureText: false,
+                  controller: emailController,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'required';
+                    }
+                    return null;
+                  },
+                  decoration: const InputDecoration(
+                    contentPadding:
+                        EdgeInsets.symmetric(vertical: 16.0, horizontal: 10.0),
+                    border: InputBorder.none,
+                    filled: true,
+                    fillColor: Color.fromARGB(255, 235, 234, 234),
+                    hintText: "Enter The Email",
+                    hintStyle: TextStyle(fontSize: 13),
+                  ),
+                ),
+                const SizedBox(
+                  height: 15,
+                ),
+                const Row(
+                  children: [
+                    Text("Password"),
+                  ],
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                TextFormField(
+                  obscureText: passwordVisible,
+                  controller: passwordController,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'required';
+                    }
+
+                    if (value.length < 8) {
+                      return 'minimum 8 digits required';
+                    }
+
+                    if (RegExp(r'^[0-9]+$').hasMatch(value)) {
+                      return 'password cannot contain only numeric values';
+                    }
+                    if (!RegExp(r'[!@#$%^&*(),.?":{}|<>]').hasMatch(value)) {
+                      return 'Password must contain at least one special character';
+                    }
+
+                    return null;
+                  },
+                  decoration: InputDecoration(
+                    contentPadding: const EdgeInsets.symmetric(
+                        vertical: 16.0, horizontal: 10.0),
+                    border: InputBorder.none,
+                    filled: true,
+                    fillColor: Appcolors.white,
+                    hintText: "Enter The Password",
+                    hintStyle: const TextStyle(fontSize: 13),
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        passwordVisible
+                            ? Icons.visibility
+                            : Icons.visibility_off,
+                      ),
+                      onPressed: () {
+                        setState(() {
+                          passwordVisible = !passwordVisible;
+                        });
+                      },
+                    ),
+                  ),
+                ),
+                const SizedBox(
+                  height: 15,
+                ),
+                const Row(
+                  children: [
+                    Text("Confirm Password"),
+                  ],
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                TextFormField(
+                  obscureText: confirmPasswordVisible,
+                  controller: confirmPasswordController,
+                  onChanged: (value) {
+                    confirmPasswordController.text = value;
+                  },
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'required';
+                    }
+                    if (value != passwordController.text) {
+                      return 'Confirm password not matching';
+                    }
+
+                    return null;
+                  },
+                  decoration: InputDecoration(
+                    contentPadding:
+                        EdgeInsets.symmetric(vertical: 16.0, horizontal: 10.0),
+                    border: InputBorder.none,
+                    filled: true,
+                    fillColor: Appcolors.white,
+                    hintText: "Enter The Confirm Password",
+                    hintStyle: TextStyle(fontSize: 13),
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        confirmPasswordVisible
+                            ? Icons.visibility
+                            : Icons.visibility_off,
+                      ),
+                      onPressed: () {
+                        setState(() {
+                          confirmPasswordVisible = !confirmPasswordVisible;
+                        });
+                      },
+                    ),
+                  ),
+                ),
+                Row(
+                  children: [
+                    Checkbox(
+                      value: is_checked,
+                      onChanged: (val) {
+                        setState(() {
+                          is_checked = val!;
+                        });
+                      },
+                    ),
+                    const Text(" I understand the "),
+                    const Text(
+                      "terms & policy",
+                      style: TextStyle(color: Appcolors.forestGreen),
+                    )
+                  ],
+                ),
+                Obx(
+                  () {
+                    return SizedBox(
+                      width: 300,
+                      height: 50,
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: is_checked
+                              ? Appcolors.forestGreen
+                              : Appcolors.buttonDisableColor,
+                          foregroundColor: Colors.white,
+                        ),
+                        onPressed: () =>
+                            Get.offAll(() => const SellerLoginPage()),
+                        // onPressed: signupController.isLoading.isTrue
+                        //     ? null
+                        //     : () async {
+                        //         if (is_checked) {
+                        //           if (anFormKey.currentState!.validate()) {
+                        //             signupController.postSignup(
+                        //               usernameController.text,
+                        //               emailController.text,
+                        //               passwordController.text,
+                        //             );
+                        //           }
+                        //         }
+                        //       },
+                        child: signupController.isLoading.isTrue
+                            ? const CircularProgressIndicator()
+                            : const Text(
+                                'SIGN UP',
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  color: Appcolors.white,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

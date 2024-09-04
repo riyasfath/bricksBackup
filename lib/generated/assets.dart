@@ -68,5 +68,6 @@ class Assets {
   static const String rightArrowImg = 'assets/right_arrow_img.png';
   static const String updateStockImg = 'assets/update_stock_img.png';
   static const String singleProductDummy = 'assets/single_product_cart_dummy.png';
+  static const String logo = 'assets/logo.png';
 
 }

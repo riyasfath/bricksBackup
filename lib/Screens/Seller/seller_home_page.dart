@@ -121,8 +121,9 @@ class _SellersHomepageState extends State<SellersHomepage> {
                                 Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                      builder: (context) =>
-                                          SellersDashboardscreen()),
+                                    builder: (context) =>
+                                        const SellersDashboardscreen(),
+                                  ),
                                 );
                               },
                               style: ElevatedButton.styleFrom(
