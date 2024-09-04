@@ -64,7 +64,7 @@ class _SellersDashboardscreenState extends State<SellersDashboardscreen> {
 
             Expanded(child: CircleAvatar(
               radius: 30,
-              backgroundImage: AssetImage('assets/logo.png'),
+              // backgroundImage: AssetImage('assets/logo.png'),
             ),flex: 1,),
             Expanded(child:  Column(
               crossAxisAlignment: CrossAxisAlignment.start,

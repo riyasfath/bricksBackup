@@ -2,7 +2,6 @@ import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
 class ProductDetailsPage extends StatelessWidget {
@@ -23,7 +22,10 @@ class ProductDetailsPage extends StatelessWidget {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.favorite,color: Colors.red,),
+            icon: const Icon(
+              Icons.favorite,
+              color: Colors.red,
+            ),
             onPressed: () {},
           ),
         ],
@@ -192,7 +194,6 @@ class ProductDetailsPage extends StatelessWidget {
                                     height: 15,
                                   ),
                                 ),
-
                                 Padding(
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 16.0),
@@ -209,7 +210,6 @@ class ProductDetailsPage extends StatelessWidget {
                                     },
                                   ),
                                 ),
-                                
                                 InkWell(
                                   onTap: () {
                                     productDetailsController.increaseCount();
@@ -299,12 +299,16 @@ class ProductDetailsPage extends StatelessWidget {
                   child: OutlinedButton(
                     onPressed: () {},
                     style: ElevatedButton.styleFrom(
-                      side: BorderSide(color: Color(0xff05BF02,),width: 2),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))
-                    ),
+                        side: BorderSide(
+                            color: Color(
+                              0xff05BF02,
+                            ),
+                            width: 2),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10))),
                     child: const Text(
                       'Add to Cart',
-                      style: TextStyle(color: Color(0xff05BF02),fontSize: 20),
+                      style: TextStyle(color: Color(0xff05BF02), fontSize: 20),
                     ),
                   ),
                 ),
@@ -313,11 +317,13 @@ class ProductDetailsPage extends StatelessWidget {
                   child: ElevatedButton(
                     onPressed: () {},
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Color(0xff05BF02),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))
-
+                        backgroundColor: Color(0xff05BF02),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10))),
+                    child: const Text(
+                      'Buy Now',
+                      style: TextStyle(color: Colors.white, fontSize: 20),
                     ),
-                    child: const Text('Buy Now',style: TextStyle(color: Colors.white,fontSize: 20),),
                   ),
                 ),
               ],

@@ -1,4 +1,4 @@
-import 'package:bricksnmix/Screens/sellers_homepage.dart';
+import 'package:bricksnmix/Screens/Seller/seller_home_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -19,7 +19,7 @@ class UserRoleButtons extends StatelessWidget {
         ),
         InkWell(
           onTap: () {
-            Get.offAll(() => SellersHomepage());
+            Get.offAll(() => const SellersHomepage());
           },
           child: Container(
             height: height * 0.055,

@@ -1,6 +1,8 @@
 import 'package:bricksnmix/domain/bannerModel.dart';
+import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/domain/trendingBrandModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
+import 'package:bricksnmix/services/home_services.dart';
 import 'package:dio/dio.dart';
 import 'package:get/get.dart';
 
@@ -11,6 +13,8 @@ class HomeController extends GetxController {
   RxBool loginResult = false.obs;
   List<TrendingBrandModel> trendingBrand = [];
   List<BannerModel> bannerProduct = [];
+  RxBool isLoading = false.obs;
+  var productList = <ProductModel>[].obs;
 
   @override
   void onInit() {

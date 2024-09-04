@@ -1,6 +1,7 @@
 import 'package:bricksnmix/Controller/CreateAccountController.dart';
 import 'package:bricksnmix/Custom_Widget/GoogleCustomwidget.dart';
 import 'package:bricksnmix/Screens/login.dart';
+import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -13,6 +14,8 @@ class CreateAccount extends StatefulWidget {
 
 class _CreateAccountState extends State<CreateAccount> {
   bool is_checked = false;
+  bool passwordVisible = true;
+  bool confirmPasswordVisible = true;
   late final TextEditingController usernameController;
   late final TextEditingController emailController;
   late final TextEditingController passwordController;
@@ -32,6 +35,8 @@ class _CreateAccountState extends State<CreateAccount> {
   @override
   void initState() {
     super.initState();
+    passwordVisible = true;
+    confirmPasswordVisible = true;
     usernameController = TextEditingController();
     emailController = TextEditingController();
     passwordController = TextEditingController();
@@ -137,22 +142,46 @@ class _CreateAccountState extends State<CreateAccount> {
                   height: 10,
                 ),
                 TextFormField(
-                  obscureText: true,
+                  obscureText: passwordVisible,
                   controller: passwordController,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return 'required';
                     }
+
+                    if (value.length < 8) {
+                      return 'minimum 8 digits required';
+                    }
+
+                    if (RegExp(r'^[0-9]+$').hasMatch(value)) {
+                      return 'password cannot contain only numeric values';
+                    }
+                    if (!RegExp(r'[!@#$%^&*(),.?":{}|<>]').hasMatch(value)) {
+                      return 'Password must contain at least one special character';
+                    }
+
                     return null;
                   },
-                  decoration: const InputDecoration(
-                    contentPadding:
-                        EdgeInsets.symmetric(vertical: 16.0, horizontal: 10.0),
+                  decoration: InputDecoration(
+                    contentPadding: const EdgeInsets.symmetric(
+                        vertical: 16.0, horizontal: 10.0),
                     border: InputBorder.none,
                     filled: true,
-                    fillColor: Color.fromARGB(255, 235, 234, 234),
+                    fillColor: Appcolors.white,
                     hintText: "Enter The Password",
-                    hintStyle: TextStyle(fontSize: 13),
+                    hintStyle: const TextStyle(fontSize: 13),
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        passwordVisible
+                            ? Icons.visibility
+                            : Icons.visibility_off,
+                      ),
+                      onPressed: () {
+                        setState(() {
+                          passwordVisible = !passwordVisible;
+                        });
+                      },
+                    ),
                   ),
                 ),
                 const SizedBox(
@@ -167,72 +196,99 @@ class _CreateAccountState extends State<CreateAccount> {
                   height: 10,
                 ),
                 TextFormField(
-                  obscureText: false,
+                  obscureText: confirmPasswordVisible,
                   controller: confirmPasswordController,
+                  onChanged: (value) {
+                    confirmPasswordController.text = value;
+                  },
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return 'required';
                     }
+                    if (value != passwordController.text) {
+                      return 'Confirm password not matching';
+                    }
+
                     return null;
                   },
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     contentPadding:
                         EdgeInsets.symmetric(vertical: 16.0, horizontal: 10.0),
                     border: InputBorder.none,
                     filled: true,
-                    fillColor: Color.fromARGB(255, 235, 234, 234),
+                    fillColor: Appcolors.white,
                     hintText: "Enter The Confirm Password",
                     hintStyle: TextStyle(fontSize: 13),
-                  ),
-                ),
-
-                Padding(
-                  padding: const EdgeInsets.only(left: 20.0),
-                  child: Row(
-                    children: [
-                      Checkbox(
-                        value: is_checked,
-                        onChanged: (val) {
-                          setState(() {
-                            is_checked = val!;
-                          });
-                        },
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        confirmPasswordVisible
+                            ? Icons.visibility
+                            : Icons.visibility_off,
                       ),
-                      const Text(" I understand the "),
-                      const Text(
-                        "terms&policy",
-                        style: TextStyle(color: Colors.orange),
-                      )
-                    ],
+                      onPressed: () {
+                        setState(() {
+                          confirmPasswordVisible = !confirmPasswordVisible;
+                        });
+                      },
+                    ),
                   ),
                 ),
 
-                SizedBox(
-                  width: 300,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor:
-                          const Color.fromARGB(255, 235, 94, 39), // background
-                      foregroundColor: Colors.white, // foreground
+                Row(
+                  children: [
+                    Checkbox(
+                      value: is_checked,
+                      onChanged: (val) {
+                        setState(() {
+                          is_checked = val!;
+                        });
+                      },
                     ),
-                    onPressed: () {
-                      if (anFormKey.currentState!.validate()) {
-                        print("-------------------------------------------");
-                        signupController.userSignup(
-                          usernameController.text,
-                          emailController.text,
-                          passwordController.text,
-                        );
-                      }
-                    },
-                    child: signupController.loading.isTrue
-                        ? const CircularProgressIndicator()
-                        : const Text(
-                            'SIGN IN',
-                            style: TextStyle(fontSize: 14),
-                          ),
-                  ),
+                    const Text(" I understand the "),
+                    const Text(
+                      "terms & policy",
+                      style: TextStyle(color: Appcolors.forestGreen),
+                    )
+                  ],
                 ),
+
+                Obx(() {
+                  return SizedBox(
+                    width: 300,
+                    height: 50, // Set a fixed height for the button
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: is_checked
+                            ? Appcolors.forestGreen
+                            : Appcolors.buttonDisableColor,
+                        foregroundColor: Colors.white,
+                      ),
+                      onPressed: signupController.isLoading.isTrue
+                          ? null
+                          : () async {
+                              if (is_checked) {
+                                if (anFormKey.currentState!.validate()) {
+                                  signupController.postSignup(
+                                    usernameController.text,
+                                    emailController.text,
+                                    passwordController.text,
+                                  );
+                                }
+                              }
+                            },
+                      child: signupController.isLoading.isTrue
+                          ? const CircularProgressIndicator()
+                          : const Text(
+                              'SIGN UP',
+                              style: TextStyle(
+                                fontSize: 15,
+                                color: Appcolors.white,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                    ),
+                  );
+                }),
 
                 const Text("or sign up with"),
                 const SizedBox(
