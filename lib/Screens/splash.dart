@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bricksnmix/Screens/Account_Screen.dart';
+import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/Screens/getStartedPage.dart';
 import 'package:bricksnmix/Screens/login.dart';
 import 'package:flutter/material.dart';
@@ -21,7 +22,7 @@ class _SplashState extends State<Splash> {
       () => Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (context) => const GetStartedPage(),
+          builder: (context) => const HomeScreen(),
         ),
       ),
     );
