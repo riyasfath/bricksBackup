@@ -1,8 +1,9 @@
+import 'package:bricksnmix/domain/userModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:dio/dio.dart';
 
 class UserService {
-  static const String baseUrl = 'https://e166-111-92-96-30.ngrok-free.app/';
+  static const String baseUrl = 'https://0376-111-92-96-30.ngrok-free.app/';
 
   static Future<String?> userSignIn(
     String pUsername,
@@ -83,5 +84,48 @@ class UserService {
     });
 
     return errorMessage.toString().trim();
+  }
+
+  static Future<List<UserModel>> getUserProfile() async {
+    final dio = Dio();
+
+    final token = await getToken();
+
+    if (token == null) {
+      print('No token found');
+      return [];
+    }
+
+    final options = Options(
+      headers: {
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    final response = await dio.get(
+      '$baseUrl/accounts/getTrendingBrands/',
+      options: options,
+    );
+
+    if (response.statusCode == 200) {
+
+      Map<String, dynamic> jsonData = response.data;
+      List<dynamic> userProfileJson = jsonData["Data"];
+
+      if (jsonData["Status"] == "1") {
+        userProfileJson = jsonData["Data"];
+        List<UserModel> userList = userProfileJson
+            .map((json) => UserModel.fromJson(json))
+            .toList();
+
+        return userList;
+      } else {
+        throw Exception('Error: ${jsonData["message"]}');
+      }
+
+      
+    } else {
+      throw Exception('Failed to load User Profile');
+    }
   }
 }
