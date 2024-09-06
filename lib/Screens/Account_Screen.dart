@@ -68,7 +68,7 @@ class _CreateAccountState extends State<CreateAccount> {
                 ),
                 const Row(
                   children: [
-                    Text("Name"),
+                    Text("Name",style: TextStyle(color: Color(0xff6F6F6F)),),
                   ],
                 ),
                 const SizedBox(
@@ -99,7 +99,7 @@ class _CreateAccountState extends State<CreateAccount> {
 
                 const Row(
                   children: [
-                    Text("Email"),
+                    Text("Email",style: TextStyle(color: Color(0xff6F6F6F)),),
                   ],
                 ),
                 const SizedBox(
@@ -130,7 +130,7 @@ class _CreateAccountState extends State<CreateAccount> {
 
                 const Row(
                   children: [
-                    Text("Password"),
+                    Text("Password",style: TextStyle(color: Color(0xff6F6F6F)),),
                   ],
                 ),
                 const SizedBox(
@@ -160,7 +160,7 @@ class _CreateAccountState extends State<CreateAccount> {
                 ),
                 const Row(
                   children: [
-                    Text("Confirm Password"),
+                    Text("Confirm Password",style: TextStyle(color: Color(0xff6F6F6F)),),
                   ],
                 ),
                 const SizedBox(
@@ -195,13 +195,16 @@ class _CreateAccountState extends State<CreateAccount> {
                         onChanged: (val) {
                           setState(() {
                             is_checked = val!;
+
                           });
                         },
+                        side: BorderSide(color: Color(0xff05BF02)),
+
                       ),
                       const Text(" I understand the "),
                       const Text(
                         "terms&policy",
-                        style: TextStyle(color: Colors.orange),
+                        style: TextStyle(color: Color(0xff05BF02)),
                       )
                     ],
                   ),
@@ -212,8 +215,9 @@ class _CreateAccountState extends State<CreateAccount> {
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       backgroundColor:
-                          const Color.fromARGB(255, 235, 94, 39), // background
-                      foregroundColor: Colors.white, // foreground
+                          Color(0xff05BF02),// background
+                      foregroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))// foreground
                     ),
                     onPressed: () {
                       if (anFormKey.currentState!.validate()) {
@@ -228,13 +232,13 @@ class _CreateAccountState extends State<CreateAccount> {
                     child: signupController.loading.isTrue
                         ? const CircularProgressIndicator()
                         : const Text(
-                            'SIGN IN',
+                            'SIGN UP',
                             style: TextStyle(fontSize: 14),
                           ),
                   ),
                 ),
 
-                const Text("or sign up with"),
+                const Text("or sign up with",style: TextStyle(color: Color(0xff888888)),),
                 const SizedBox(
                   height: 10,
                 ),
@@ -271,14 +275,14 @@ class _CreateAccountState extends State<CreateAccount> {
                     const SizedBox(
                       width: 80,
                     ),
-                    const Text("Have an account?"),
+                    const Text("Have an account?",style: TextStyle(color: Color(0xff888888)),),
                     TextButton(
                       onPressed: () {
                         Get.offAll(() => const Login());
                       },
                       child: const Text(
                         "SIGN IN ",
-                        style: TextStyle(color: Colors.orange),
+                        style: TextStyle(color: Color(0xff05BF02)),
                       ),
                     ),
                   ],

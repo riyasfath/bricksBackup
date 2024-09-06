@@ -88,7 +88,7 @@ class _LoginState extends State<Login> {
                         ),
                       ),
                       const SizedBox(height: 20),
-                      const Text("Username"),
+                      const Text("Email",style: TextStyle(color: Color(0xff6F6F6F)),),
                       const SizedBox(height: 10),
                       TextFormField(
                         obscureText: false,
@@ -108,14 +108,14 @@ class _LoginState extends State<Login> {
                           filled: true,
                           fillColor: Appcolors.white,
                           hintText: "Enter The Username",
-                          hintStyle: TextStyle(fontSize: 13),
+                          hintStyle: TextStyle(fontSize: 13,color: Color(0xff888888)),
                         ),
                       ),
                       const SizedBox(height: 10),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text("Password"),
+                          const Text("Password",style: TextStyle(color: Color(0xff6F6F6F)),),
                           InkWell(
                             onTap: () {
                               print("button pressed");
@@ -146,12 +146,13 @@ class _LoginState extends State<Login> {
                           filled: true,
                           fillColor: Appcolors.white,
                           hintText: "Enter The Password",
-                          hintStyle: const TextStyle(fontSize: 13),
+                          hintStyle: const TextStyle(fontSize: 13,color: Color(0xff888888)),
                           suffixIcon: IconButton(
                             icon: Icon(
                               passwordVisible
                                   ? Icons.visibility
                                   : Icons.visibility_off,
+                              
                             ),
                             onPressed: () {
                               setState(() {
@@ -176,6 +177,7 @@ class _LoginState extends State<Login> {
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: Appcolors.forestGreen,
                                     foregroundColor: Appcolors.white,
+                                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))
                                   ),
                                   onPressed: () =>
                                       Get.offAll(() => const HomeScreen()),
@@ -216,6 +218,7 @@ class _LoginState extends State<Login> {
                           "or sign in with",
                           style: TextStyle(
                             fontSize: 12,
+                            color: Color(0xff888888)
                           ),
                         ),
                       ),
@@ -265,6 +268,7 @@ class _LoginState extends State<Login> {
                             style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w400,
+                              color: Color(0xff888888)
                             ),
                           ),
                           TextButton(
