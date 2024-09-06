@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Controller/HomeController.dart';
+import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Screens/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
@@ -12,9 +13,13 @@ class TrendingProductsSections extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const String baseUrl = 'https://e44e-111-92-118-52.ngrok-free.app/';
+    const String baseUrl = 'https://e166-111-92-96-30.ngrok-free.app/';
+
     Trendingproductscontroller trendingproductscontroller =
         Get.put(Trendingproductscontroller());
+    ProductDetailsController productDetailsController =
+        Get.put(ProductDetailsController());
+
     return Container(
       width: double.infinity,
       height: MediaQuery.of(context).size.width / 1.40,
@@ -119,16 +124,50 @@ class TrendingProductsSections extends StatelessWidget {
                                             child: Stack(
                                               children: [
                                                 Center(
-                                                  child: Container(
+                                                  child: SizedBox(
                                                     height: 90,
                                                     width: 90,
-                                                    decoration: BoxDecoration(
-                                                      image: DecorationImage(
-                                                        fit: BoxFit.fill,
-                                                        image: NetworkImage(
-                                                          '${baseUrl}${controller.productList[i].image}', // Combine base URL with image path
-                                                        ),
-                                                      ),
+                                                    child: Image.network(
+                                                      Uri.parse(baseUrl)
+                                                          .resolve(controller
+                                                              .productList[i]
+                                                              .image)
+                                                          .toString(),
+                                                      fit: BoxFit.fill,
+                                                      loadingBuilder: (BuildContext
+                                                              context,
+                                                          Widget child,
+                                                          ImageChunkEvent?
+                                                              loadingProgress) {
+                                                        if (loadingProgress ==
+                                                            null) return child;
+                                                        return Center(
+                                                          child:
+                                                              CircularProgressIndicator(
+                                                            value: loadingProgress
+                                                                        .expectedTotalBytes !=
+                                                                    null
+                                                                ? loadingProgress
+                                                                        .cumulativeBytesLoaded /
+                                                                    (loadingProgress
+                                                                            .expectedTotalBytes ??
+                                                                        1)
+                                                                : null,
+                                                          ),
+                                                        );
+                                                      },
+                                                      errorBuilder:
+                                                          (BuildContext context,
+                                                              Object error,
+                                                              StackTrace?
+                                                                  stackTrace) {
+                                                        // Logs the error to the console for debugging purposes
+                                                        print(
+                                                            'Error loading image: $error');
+                                                        // Display a placeholder image if the image cannot be loaded
+                                                        return Image.asset(
+                                                            'assets/images/placeholder.png'); // Ensure this asset exists
+                                                      },
                                                     ),
                                                   ),
                                                 ),
@@ -280,11 +319,13 @@ class TrendingProductsSections extends StatelessWidget {
                                   ),
                                 ),
                                 onTap: () {
+                                  productDetailsController.getSingleProduct(
+                                      controller.productList[i].id);
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
                                       builder: (context) =>
-                                          ProductDetailsPage(),
+                                          const ProductDetailsPage(),
                                     ),
                                   );
                                 },
