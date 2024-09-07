@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Screens/Home.dart';
+import 'package:bricksnmix/Screens/Seller/seller_home_page.dart';
 import 'package:bricksnmix/services/user_services.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -12,25 +13,30 @@ class LoginController extends GetxController {
   var errorMessage = ''.obs;
   String username = '';
   RxBool loading = false.obs;
-  
 
   void postLogin(pUsername, pPassword, context) async {
     try {
+      
       loading(true);
-      var resUsername =
-          await UserService.userSignIn(pUsername, pPassword, context);
+      var res = await UserService.userSignIn(pUsername, pPassword, context);
 
-      if (resUsername != null && resUsername.isNotEmpty) {
-        username = resUsername;
+
+      if (res != null && res.username.isNotEmpty) {
+        username = res.username;
       } else {
         username = 'hellowwwww';
       }
 
       print(username);
 
-      if (resUsername != null) {
-        Get.offAll(() => const HomeScreen());
+      if (res != null) {
+        if (res.userType == 'seller') {
+          Get.offAll(() => const SellersHomepage());
+        } else {
+          Get.offAll(() => const HomeScreen());
+        }
       } else {
+      print("--------------------vannu--------------");
         loginResult(false);
         Get.snackbar(
           'Error',

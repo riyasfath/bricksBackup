@@ -1,3 +1,4 @@
+import 'package:bricksnmix/domain/loginModel.dart';
 import 'package:bricksnmix/domain/userModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:dio/dio.dart';
@@ -5,7 +6,7 @@ import 'package:dio/dio.dart';
 class UserService {
   static const String baseUrl = 'https://2d79-111-92-96-30.ngrok-free.app/';
 
-  static Future<String?> userSignIn(
+  static Future<UserSignInResponse?> userSignIn(
     String pUsername,
     String pPassword,
     context,
@@ -17,18 +18,21 @@ class UserService {
         'password': pPassword,
       };
 
+
       final response = await dio.post(
         '$baseUrl//accounts/api/v2/login/',
         data: data,
       );
 
       if (response.statusCode == 200) {
+      print("--------------------vannu--------------");
         final String accessToken = response.data['access'];
         final String username = response.data['user_name'];
+        final String userType = response.data['user_type'];
 
         await storeToken(accessToken);
 
-        return username;
+        return UserSignInResponse(username: username, accessToken: accessToken, userType: userType);
       } else {
         return null;
       }
