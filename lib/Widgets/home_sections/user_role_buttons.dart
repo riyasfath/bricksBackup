@@ -21,7 +21,8 @@ class UserRoleButtons extends StatelessWidget {
         ),
         InkWell(
           onTap: () {
-            Get.offAll(() => const SellerLoginPage());
+            Get.to(() => const SellerLoginPage());
+            // Get.offAll(() => const SellerLoginPage());
           },
           child: Container(
             height: height * 0.055,
@@ -48,7 +49,7 @@ class UserRoleButtons extends StatelessWidget {
         ),
         InkWell(
           onTap: () {
-            Get.offAll(() => const Login());
+            Get.to(() => const Login());
           },
           child: Container(
             height: height * 0.055,

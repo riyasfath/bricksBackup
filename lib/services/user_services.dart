@@ -25,7 +25,7 @@ class UserService {
       );
 
       if (response.statusCode == 200) {
-      print("--------------------vannu--------------");
+      
         final String accessToken = response.data['access'];
         final String username = response.data['user_name'];
         final String userType = response.data['user_type'];
