@@ -24,10 +24,11 @@ class UserService {
 
       if (response.statusCode == 200) {
         final String accessToken = response.data['access'];
+        final String username = response.data['user_name'];
 
         await storeToken(accessToken);
 
-        return accessToken;
+        return username;
       } else {
         return null;
       }
@@ -38,10 +39,11 @@ class UserService {
     }
   }
 
-  static Future<String?> userSignup(
+  static Future<String?> customerSignup(
     String pUsername,
     String pEmail,
     String pPassword,
+    String pConfirmPassword,
   ) async {
     final dio = Dio();
     try {
@@ -49,10 +51,43 @@ class UserService {
         'username': pUsername,
         'email': pEmail,
         'password': pPassword,
+        'confirm_password': pConfirmPassword,
       };
 
       final response = await dio.post(
-        '$baseUrl/auth/users/',
+        '$baseUrl/accounts/customer-signup/',
+        data: data,
+      );
+
+      if (response.statusCode == 201) {
+        return null;
+      } else {
+        return _formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return _formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
+
+  static Future<String?> sellerSignup(
+    String pUsername,
+    String pEmail,
+    String pPassword,
+    String pConfirmPassword,
+  ) async {
+    final dio = Dio();
+    try {
+      var data = {
+        'username': pUsername,
+        'email': pEmail,
+        'password': pPassword,
+        'confirm_password': pConfirmPassword,
+      };
+
+      final response = await dio.post(
+        '$baseUrl/accounts/seller-signup/',
         data: data,
       );
 
@@ -165,7 +200,7 @@ class UserService {
       );
 
       if (response.statusCode == 200) {
-        getUserProfile();
+        return null;
       } else {
         return _formatErrorMessages(response.data);
       }

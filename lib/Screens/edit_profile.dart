@@ -3,7 +3,6 @@ import 'package:bricksnmix/Screens/login.dart';
 import 'package:bricksnmix/Widgets/Base_App_Bar.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
 
 class EditProfile extends StatefulWidget {
@@ -266,6 +265,7 @@ class _EditProfileState extends State<EditProfile> {
                             width: double.infinity,
                             child: ElevatedButton(
                               onPressed: () {
+                                FocusScope.of(context).unfocus();
                                 profileController.editProfile(
                                   phoneController?.text ?? '',
                                   addressController?.text ?? '',

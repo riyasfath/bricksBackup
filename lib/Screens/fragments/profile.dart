@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Bindings/profile_binding.dart';
+import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Screens/Account_Screen.dart';
 import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/Screens/edit_profile.dart';
@@ -41,6 +42,7 @@ class _ProfileState extends State<Profile> {
 
   @override
   Widget build(BuildContext context) {
+    Get.put(LoginController());
     return Scaffold(
       appBar: BaseAppBar(
         appBar: AppBar(),
@@ -64,23 +66,30 @@ class _ProfileState extends State<Profile> {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                RichText(
-                  text: TextSpan(
-                    text: "Hey!",
-                    style: TextStyle(
-                      color: Appcolors.black,
-                      fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
-                    ),
-                    children: <TextSpan>[
-                      TextSpan(
-                        text: '\nAdam johns',
+                Obx(
+                  () {
+                    final LoginController controller =
+                        Get.find<LoginController>();
+                    print(controller.loginResult);
+                    return RichText(
+                      text: TextSpan(
+                        text: "Hey!",
                         style: TextStyle(
-                          color: Appcolors.red,
-                          fontSize: ResponsiveInfo.isMobile(context) ? 20 : 20,
+                          color: Appcolors.black,
+                          fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
                         ),
+                        children: <TextSpan>[
+                          TextSpan(
+                            text: '\n${controller.username}',
+                            style: const TextStyle(
+                              color: Appcolors.red,
+                              fontSize: 30,
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
+                    );
+                  },
                 ),
                 Padding(
                   padding: EdgeInsets.fromLTRB(

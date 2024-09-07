@@ -11,11 +11,15 @@ class CreateAccountController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool loginResult = false.obs;
 
-  void postSignup(pUsername, pEmail, pPassword) async {
+  void postSignup(pUsername, pEmail, pPassword, pConfirmPassword) async {
     try {
       isLoading(true);
-      String? errorMessage =
-          await UserService.userSignup(pUsername, pEmail, pPassword);
+      String? errorMessage = await UserService.customerSignup(
+        pUsername,
+        pEmail,
+        pPassword,
+        pConfirmPassword,
+      );
 
       if (errorMessage == null) {
         Get.offAll(() => const Login());

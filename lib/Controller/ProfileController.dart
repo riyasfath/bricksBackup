@@ -1,4 +1,5 @@
 import 'package:bricksnmix/domain/userModel.dart';
+import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/services/user_services.dart';
 import 'package:dio/dio.dart';
@@ -63,8 +64,24 @@ class ProfileController extends GetxController {
         pState,
         pCountry,
       );
+
+      if (result == null) {
+        onInit();
+      } else {
+        Get.snackbar(
+          'Error',
+          'failed to update',
+          backgroundColor: Appcolors.red,
+          colorText: Appcolors.white,
+        );
+      }
     } catch (e) {
-      print(e);
+      Get.snackbar(
+        'Error',
+        'failed to update',
+        backgroundColor: Appcolors.red,
+        colorText: Appcolors.white,
+      );
     } finally {
       editLoading(false);
     }

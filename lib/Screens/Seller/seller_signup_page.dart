@@ -1,7 +1,4 @@
-import 'package:bricksnmix/Controller/CreateAccountController.dart';
-import 'package:bricksnmix/Custom_Widget/GoogleCustomwidget.dart';
-import 'package:bricksnmix/Screens/Seller/seller_login_page.dart';
-import 'package:bricksnmix/Screens/login.dart';
+import 'package:bricksnmix/Controller/seller/sellerSignupController.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -46,8 +43,8 @@ class _SellerSignupPageState extends State<SellerSignupPage> {
 
   @override
   Widget build(BuildContext context) {
-    CreateAccountController signupController =
-        Get.put(CreateAccountController());
+    SellerSignupController sellerSignupController =
+        Get.put(SellerSignupController());
 
     final anFormKey = GlobalKey<FormState>();
     return Scaffold(
@@ -261,22 +258,21 @@ class _SellerSignupPageState extends State<SellerSignupPage> {
                               : Appcolors.buttonDisableColor,
                           foregroundColor: Colors.white,
                         ),
-                        onPressed: () =>
-                            Get.offAll(() => const SellerLoginPage()),
-                        // onPressed: signupController.isLoading.isTrue
-                        //     ? null
-                        //     : () async {
-                        //         if (is_checked) {
-                        //           if (anFormKey.currentState!.validate()) {
-                        //             signupController.postSignup(
-                        //               usernameController.text,
-                        //               emailController.text,
-                        //               passwordController.text,
-                        //             );
-                        //           }
-                        //         }
-                        //       },
-                        child: signupController.isLoading.isTrue
+                        onPressed: sellerSignupController.isLoading.isTrue
+                            ? null
+                            : () async {
+                                if (is_checked) {
+                                  if (anFormKey.currentState!.validate()) {
+                                    sellerSignupController.postSignup(
+                                      usernameController.text,
+                                      emailController.text,
+                                      passwordController.text,
+                                      confirmPasswordController.text,
+                                    );
+                                  }
+                                }
+                              },
+                        child: sellerSignupController.isLoading.isTrue
                             ? const CircularProgressIndicator()
                             : const Text(
                                 'SIGN UP',

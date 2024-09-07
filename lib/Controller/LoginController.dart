@@ -10,14 +10,25 @@ class LoginController extends GetxController {
   RxBool obscure = false.obs;
   RxBool loginResult = false.obs;
   var errorMessage = ''.obs;
+  String username = '';
   RxBool loading = false.obs;
+  
 
   void postLogin(pUsername, pPassword, context) async {
     try {
       loading(true);
-      var token = await UserService.userSignIn(pUsername, pPassword, context);
+      var resUsername =
+          await UserService.userSignIn(pUsername, pPassword, context);
 
-      if (token != null) {
+      if (resUsername != null && resUsername.isNotEmpty) {
+        username = resUsername;
+      } else {
+        username = 'hellowwwww';
+      }
+
+      print(username);
+
+      if (resUsername != null) {
         Get.offAll(() => const HomeScreen());
       } else {
         loginResult(false);
