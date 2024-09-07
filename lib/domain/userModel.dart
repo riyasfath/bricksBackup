@@ -8,6 +8,10 @@ class UserModel {
   String email;
   String phone;
   String slug;
+  String city;
+  String pincode;
+  String state;
+  String country;
 
   UserModel({
     required this.displayName,
@@ -17,6 +21,10 @@ class UserModel {
     required this.email,
     required this.phone,
     required this.slug,
+    required this.city,
+    required this.pincode,
+    required this.state,
+    required this.country,
   });
 
   factory UserModel.fromRawJson(String str) =>
@@ -32,7 +40,11 @@ class UserModel {
         address: json["address"] ?? '',
         email: json["email"] ?? '',
         phone: json["phone"] ?? '',
-        slug: json["slug"] ?? 'default_slug',
+        slug: json["slug"] ?? '',
+        city: json["city"] ?? '',
+        pincode: json["post_code"] ?? '',
+        state: json["state"] ?? '',
+        country: json["country"] ?? '',
       );
 
   Map<String, dynamic> toJson() => {
@@ -43,5 +55,9 @@ class UserModel {
         "email": email,
         "phone": phone,
         "slug": slug,
+        "city": city,
+        "post_code": pincode,
+        "state": state,
+        "country": country,
       };
 }

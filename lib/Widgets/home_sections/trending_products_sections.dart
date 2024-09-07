@@ -13,7 +13,7 @@ class TrendingProductsSections extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const String baseUrl = 'https://0376-111-92-96-30.ngrok-free.app/';
+    const String baseUrl = 'https://2d79-111-92-96-30.ngrok-free.app/';
 
     Trendingproductscontroller trendingproductscontroller =
         Get.put(Trendingproductscontroller());

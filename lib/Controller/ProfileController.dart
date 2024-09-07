@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 
 class ProfileController extends GetxController {
   RxBool isLoading = false.obs;
+  RxBool editLoading = false.obs;
   var userList = <UserModel>[].obs;
 
   @override
@@ -28,12 +29,44 @@ class ProfileController extends GetxController {
 
       if (user.isNotEmpty) {
         userList.value = user;
-        print("${userList[0].slug}, details");
       }
     } catch (e) {
       print(e);
     } finally {
       isLoading(false);
+    }
+  }
+
+  void editProfile(
+    pPhoneNumber,
+    pAddress,
+    pPincode,
+    pCity,
+    pState,
+    pCountry,
+  ) async {
+    final token = await getToken();
+
+    if (token == null) {
+      print('No token found');
+      return;
+    }
+
+    try {
+      editLoading(true);
+
+      var result = await UserService.editUserProfile(
+        pPhoneNumber,
+        pAddress,
+        pPincode,
+        pCity,
+        pState,
+        pCountry,
+      );
+    } catch (e) {
+      print(e);
+    } finally {
+      editLoading(false);
     }
   }
 }

@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Bindings/profile_binding.dart';
 import 'package:bricksnmix/Screens/Account_Screen.dart';
+import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/Screens/edit_profile.dart';
 import 'package:bricksnmix/Widgets/Base_App_Bar.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -228,12 +229,14 @@ class _ProfileState extends State<Profile> {
                       ),
                       onTap: () async {
                         if (index == 0) {
-                          Get.to(const EditProfile(),
-                              binding: ProfileBinding());
+                          Get.to(
+                            () => const EditProfile(),
+                            binding: ProfileBinding(),
+                          );
                         } else if (index == 4) {
                           await deleteToken();
 
-                          Get.offAll(() => const CreateAccount());
+                          Get.offAll(() => const HomeScreen());
                         }
                       },
                     );

@@ -2,7 +2,7 @@ import 'package:bricksnmix/domain/productModel.dart';
 import 'package:dio/dio.dart';
 
 class HomeServices {
-  static const String baseUrl = 'https://0376-111-92-96-30.ngrok-free.app/';
+  static const String baseUrl = 'https://2d79-111-92-96-30.ngrok-free.app/';
 
   static Future<List<ProductModel>> getAllProducts() async {
     final dio = Dio();
@@ -29,7 +29,6 @@ class HomeServices {
   }
 
   static Future<List<ProductModel>> getSingleProduct(int productId) async {
-    
     final dio = Dio();
     final response =
         await dio.get('$baseUrl/accounts/getProductDetails/$productId');
@@ -45,6 +44,9 @@ class HomeServices {
             .map((json) => ProductModel.fromJson(json))
             .toList();
 
+        print("----------- product list -----------------");
+
+        print(productsList[0].name);
 
         return productsList;
       } else {

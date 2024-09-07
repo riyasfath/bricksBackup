@@ -3,7 +3,7 @@ import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:dio/dio.dart';
 
 class UserService {
-  static const String baseUrl = 'https://0376-111-92-96-30.ngrok-free.app/';
+  static const String baseUrl = 'https://2d79-111-92-96-30.ngrok-free.app/';
 
   static Future<String?> userSignIn(
     String pUsername,
@@ -18,7 +18,7 @@ class UserService {
       };
 
       final response = await dio.post(
-        '$baseUrl/auth/jwt/create/',
+        '$baseUrl//accounts/api/v2/login/',
         data: data,
       );
 
@@ -98,34 +98,81 @@ class UserService {
 
     final options = Options(
       headers: {
-        'Authorization': 'Bearer $token',
+        'Authorization': 'Token $token',
       },
     );
 
     final response = await dio.get(
-      '$baseUrl/accounts/getTrendingBrands/',
+      '$baseUrl/accounts/v2/profile-update/',
       options: options,
     );
 
     if (response.statusCode == 200) {
-
       Map<String, dynamic> jsonData = response.data;
       List<dynamic> userProfileJson = jsonData["Data"];
 
       if (jsonData["Status"] == "1") {
         userProfileJson = jsonData["Data"];
-        List<UserModel> userList = userProfileJson
-            .map((json) => UserModel.fromJson(json))
-            .toList();
+        List<UserModel> userList =
+            userProfileJson.map((json) => UserModel.fromJson(json)).toList();
 
         return userList;
       } else {
         throw Exception('Error: ${jsonData["message"]}');
       }
-
-      
     } else {
       throw Exception('Failed to load User Profile');
+    }
+  }
+
+  static Future<String?> editUserProfile(
+    String pPhoneNumber,
+    String pAddress,
+    String pPincode,
+    String pCity,
+    String pState,
+    String pCountry,
+  ) async {
+    final dio = Dio();
+
+    try {
+      final token = await getToken();
+
+      if (token == null) {
+        print('No token found');
+        return null;
+      }
+
+      final options = Options(
+        headers: {
+          'Authorization': 'Token $token',
+        },
+      );
+
+      var data = {
+        'phone': pPhoneNumber,
+        'address': pAddress,
+        'city': pCity,
+        'post_code': pPincode,
+        'country': pCountry,
+        'state': pState,
+      };
+
+      final response = await dio.patch(
+        '$baseUrl/accounts/v2/profile-update/',
+        options: options,
+        data: data,
+      );
+
+      if (response.statusCode == 200) {
+        getUserProfile();
+      } else {
+        return _formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return _formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
     }
   }
 }
