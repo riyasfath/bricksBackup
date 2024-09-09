@@ -1,7 +1,10 @@
+import 'dart:io';
+
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
 
@@ -10,7 +13,8 @@ class ProductDetailsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const String baseUrl = 'https://2d79-111-92-96-30.ngrok-free.app/';
+    // const String baseUrl = 'http://195.35.20.1:8000';
+    String SERVER_URL = dotenv.env['SERVER_URL']!;
     ProductDetailsController productDetailsController =
         Get.put(ProductDetailsController());
 
@@ -67,44 +71,35 @@ class ProductDetailsPage extends StatelessWidget {
                                           child: SizedBox(
                                             height: 200,
                                             width: 200,
-                                            child: Image.network(
-                                              Uri.parse(baseUrl)
-                                                  .resolve(controller
-                                                      .productList[0].image)
-                                                  .toString(),
-                                              fit: BoxFit.fill,
-                                              loadingBuilder:
-                                                  (BuildContext context,
-                                                      Widget child,
-                                                      ImageChunkEvent?
-                                                          loadingProgress) {
-                                                if (loadingProgress == null)
-                                                  return child;
-                                                return Center(
-                                                  child:
-                                                      CircularProgressIndicator(
-                                                    value: loadingProgress
-                                                                .expectedTotalBytes !=
-                                                            null
-                                                        ? loadingProgress
-                                                                .cumulativeBytesLoaded /
-                                                            (loadingProgress
-                                                                    .expectedTotalBytes ??
-                                                                1)
-                                                        : null,
+                                            child: controller.productList[0]
+                                                            .image !=
+                                                        null &&
+                                                    Uri.tryParse(controller
+                                                                .productList[0]
+                                                                .image!)
+                                                            ?.isAbsolute ==
+                                                        false
+                                                ? Image.file(
+                                                    File(controller
+                                                        .productList[0].image!),
+                                                    fit: BoxFit.cover,
+                                                    errorBuilder: (context,
+                                                            error,
+                                                            stackTrace) =>
+                                                        Image.asset(
+                                                            Assets.noImageAvailable),
+                                                  )
+                                                : Image.network(
+                                                    controller.productList[0]
+                                                            .image ??
+                                                        Assets.noImageAvailable,
+                                                    fit: BoxFit.cover,
+                                                    errorBuilder: (context,
+                                                            error,
+                                                            stackTrace) =>
+                                                        Image.asset(
+                                                            Assets.noImageAvailable),
                                                   ),
-                                                );
-                                              },
-                                              errorBuilder:
-                                                  (BuildContext context,
-                                                      Object error,
-                                                      StackTrace? stackTrace) {
-                                                print(
-                                                    'Error loading image: $error');
-                                                return Image.asset(
-                                                    'assets/images/placeholder.png');
-                                              },
-                                            ),
                                           ),
                                         ),
                                         const SizedBox(height: 16),

@@ -1,11 +1,15 @@
+import 'dart:io';
+
 import 'package:bricksnmix/Controller/HomeController.dart';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Screens/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
+import 'package:bricksnmix/generated/assets.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
 
 class TrendingProductsSections extends StatelessWidget {
@@ -13,7 +17,8 @@ class TrendingProductsSections extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const String baseUrl = 'https://2d79-111-92-96-30.ngrok-free.app/';
+    // const String baseUrl = 'http://195.35.20.1:8000';
+    String SERVER_URL = dotenv.env['SERVER_URL']!;
 
     Trendingproductscontroller trendingproductscontroller =
         Get.put(Trendingproductscontroller());
@@ -127,48 +132,41 @@ class TrendingProductsSections extends StatelessWidget {
                                                   child: SizedBox(
                                                     height: 90,
                                                     width: 90,
-                                                    child: Image.network(
-                                                      Uri.parse(baseUrl)
-                                                          .resolve(controller
-                                                              .productList[i]
-                                                              .image)
-                                                          .toString(),
-                                                      fit: BoxFit.fill,
-                                                      loadingBuilder: (BuildContext
-                                                              context,
-                                                          Widget child,
-                                                          ImageChunkEvent?
-                                                              loadingProgress) {
-                                                        if (loadingProgress ==
-                                                            null) return child;
-                                                        return Center(
-                                                          child:
-                                                              CircularProgressIndicator(
-                                                            value: loadingProgress
-                                                                        .expectedTotalBytes !=
-                                                                    null
-                                                                ? loadingProgress
-                                                                        .cumulativeBytesLoaded /
-                                                                    (loadingProgress
-                                                                            .expectedTotalBytes ??
-                                                                        1)
-                                                                : null,
+                                                    child: controller
+                                                                    .productList[
+                                                                        i]
+                                                                    .image !=
+                                                                null &&
+                                                            Uri.tryParse(controller
+                                                                        .productList[
+                                                                            i]
+                                                                        .image!)
+                                                                    ?.isAbsolute ==
+                                                                false
+                                                        ? Image.file(
+                                                            File(controller
+                                                                .productList[i]
+                                                                .image!),
+                                                            fit: BoxFit.cover,
+                                                            errorBuilder: (context,
+                                                                    error,
+                                                                    stackTrace) =>
+                                                                Image.asset(
+                                                                    Assets.noImageAvailable),
+                                                          )
+                                                        : Image.network(
+                                                            controller
+                                                                    .productList[
+                                                                        i]
+                                                                    .image ??
+                                                                Assets.noImageAvailable,
+                                                            fit: BoxFit.cover,
+                                                            errorBuilder: (context,
+                                                                    error,
+                                                                    stackTrace) =>
+                                                                Image.asset(
+                                                                    Assets.noImageAvailable),
                                                           ),
-                                                        );
-                                                      },
-                                                      errorBuilder:
-                                                          (BuildContext context,
-                                                              Object error,
-                                                              StackTrace?
-                                                                  stackTrace) {
-                                                        // Logs the error to the console for debugging purposes
-                                                        print(
-                                                            'Error loading image: $error');
-                                                        // Display a placeholder image if the image cannot be loaded
-                                                        return Image.asset(
-                                                            'assets/images/placeholder.png'); // Ensure this asset exists
-                                                      },
-                                                    ),
                                                   ),
                                                 ),
                                                 Align(
@@ -259,20 +257,20 @@ class TrendingProductsSections extends StatelessWidget {
                                                     ),
                                                     textAlign: TextAlign.center,
                                                   ),
-                                                  Text(
-                                                    "200 x 100 x 150",
-                                                    maxLines: 2,
-                                                    style: TextStyle(
-                                                      fontSize: ResponsiveInfo
-                                                              .isMobile(context)
-                                                          ? 11
-                                                          : 13,
-                                                      fontWeight:
-                                                          FontWeight.bold,
-                                                      color: Colors.black26,
-                                                    ),
-                                                    textAlign: TextAlign.center,
-                                                  ),
+                                                  // Text(
+                                                  //   "200 x 100 x 150",
+                                                  //   maxLines: 2,
+                                                  //   style: TextStyle(
+                                                  //     fontSize: ResponsiveInfo
+                                                  //             .isMobile(context)
+                                                  //         ? 11
+                                                  //         : 13,
+                                                  //     fontWeight:
+                                                  //         FontWeight.bold,
+                                                  //     color: Colors.black26,
+                                                  //   ),
+                                                  //   textAlign: TextAlign.center,
+                                                  // ),
                                                   Row(
                                                     children: [
                                                       Text(

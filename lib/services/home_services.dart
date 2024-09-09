@@ -1,27 +1,31 @@
+import 'dart:convert';
+
 import 'package:bricksnmix/domain/productModel.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class HomeServices {
-  static const String baseUrl = 'https://2d79-111-92-96-30.ngrok-free.app/';
+  static String SERVER_URL = dotenv.env['SERVER_URL']!;
 
   static Future<List<ProductModel>> getTrendingProducts() async {
     final dio = Dio();
-    final response = await dio.get('$baseUrl/accounts/trending-products/');
+    final response = await dio.get('$SERVER_URL/accounts/trending-products/');
 
     if (response.statusCode == 200) {
-      Map<String, dynamic> jsonData = response.data;
-      List<dynamic> trendingBrandsJson = jsonData["Data"];
+      final jsonResponse = response.data;
+      // Map<String, dynamic> jsonData = response.data;
+      // List<dynamic> trendingBrandsJson = jsonData["Data"];
 
-      if (jsonData["Status"] == "1") {
-        trendingBrandsJson = jsonData["Data"];
+      if (jsonResponse["Status"] == "1") {
+        // trendingBrandsJson = jsonData["Data"];
 
-        List<ProductModel> productsList = trendingBrandsJson
+        List<ProductModel> productsList = (jsonResponse["Data"] as List)
             .map((json) => ProductModel.fromJson(json))
             .toList();
 
         return productsList;
       } else {
-        throw Exception('Error: ${jsonData["message"]}');
+        throw Exception('Error: ${jsonResponse["message"]}');
       }
     } else {
       throw Exception('Failed to load products');
@@ -31,7 +35,7 @@ class HomeServices {
   static Future<List<ProductModel>> getSingleProduct(int productId) async {
     final dio = Dio();
     final response =
-        await dio.get('$baseUrl/accounts/getProductDetails/$productId');
+        await dio.get('$SERVER_URL/accounts/getProductDetails/$productId');
 
     if (response.statusCode == 200) {
       Map<String, dynamic> jsonData = response.data;
@@ -55,22 +59,27 @@ class HomeServices {
 
   static Future<List<ProductModel>> getFastMovingProducts() async {
     final dio = Dio();
-    final response = await dio.get('$baseUrl/accounts/fast-moving-products/');
+    final response =
+        await dio.get('$SERVER_URL/accounts/fast-moving-products/');
 
     if (response.statusCode == 200) {
-      Map<String, dynamic> jsonData = response.data;
-      List<dynamic> fastMovingProductJson = jsonData["Data"];
+      // print(response.data);
+      // Map<String, dynamic> jsonData = response.data;
+      final jsonResponse = response.data;
 
-      if (jsonData["Status"] == "1") {
-        fastMovingProductJson = jsonData["Data"];
+      // List<dynamic> fastMovingProductJson = jsonData["Data"];
 
-        List<ProductModel> fastMovingProductList = fastMovingProductJson
-            .map((json) => ProductModel.fromJson(json))
-            .toList();
+      if (jsonResponse["Status"] == "1") {
+        // fastMovingProductJson = jsonData["Data"];
+
+        List<ProductModel> fastMovingProductList =
+            (jsonResponse["Data"] as List)
+                .map((json) => ProductModel.fromJson(json))
+                .toList();
 
         return fastMovingProductList;
       } else {
-        throw Exception('Error: ${jsonData["message"]}');
+        throw Exception('Error: ${jsonResponse["message"]}');
       }
     } else {
       throw Exception('Failed to load products');

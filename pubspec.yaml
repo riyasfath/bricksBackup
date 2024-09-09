@@ -75,6 +75,8 @@ flutter:
    -  assets/
    -  assets/icons/
    -  assets/homecategory/
+   -  assets/.env
+   -  assets/images/
   #  -  assets/fonts/
   #   - images/a_dot_ham.jpeg
 

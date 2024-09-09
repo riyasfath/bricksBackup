@@ -8,7 +8,7 @@ class ProductModel {
   String price;
   String offerPercent;
   String actualPrice;
-  String image;
+  String? image;
   // String description;
   String productRating;
   // int stock;
@@ -33,14 +33,14 @@ class ProductModel {
   String toRawJson() => json.encode(toJson());
 
   factory ProductModel.fromJson(Map<String, dynamic> json) => ProductModel(
-        id: json["id"] ?? '',
+        id: json["id"] ?? 0,
         // vendor: json["vendor"],
         // category: json["category"],
         name: json["name"] ?? '',
         price: json["price"] ?? '',
         offerPercent: json["offer_percent"] ?? '',
         actualPrice: json["actual_price"] ?? '',
-        image: json["image"] ?? '',
+        image: json["image"],
         // description: json["description"],
         productRating: json["product_rating"] ?? '',
         // stock: json["stock"],

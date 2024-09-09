@@ -2,9 +2,11 @@ import 'package:bricksnmix/domain/loginModel.dart';
 import 'package:bricksnmix/domain/userModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class UserService {
-  static const String baseUrl = 'https://2d79-111-92-96-30.ngrok-free.app/';
+  // static const String baseUrl = 'http://195.35.20.1:8000';
+  static String SERVER_URL = dotenv.env['SERVER_URL']!;
 
   static Future<UserSignInResponse?> userSignIn(
     String pUsername,
@@ -20,7 +22,7 @@ class UserService {
 
 
       final response = await dio.post(
-        '$baseUrl//accounts/api/v2/login/',
+        '$SERVER_URL//accounts/api/v2/login/',
         data: data,
       );
 
@@ -59,7 +61,7 @@ class UserService {
       };
 
       final response = await dio.post(
-        '$baseUrl/accounts/customer-signup/',
+        '$SERVER_URL/accounts/customer-signup/',
         data: data,
       );
 
@@ -91,7 +93,7 @@ class UserService {
       };
 
       final response = await dio.post(
-        '$baseUrl/accounts/seller-signup/',
+        '$SERVER_URL/accounts/seller-signup/',
         data: data,
       );
 
@@ -142,7 +144,7 @@ class UserService {
     );
 
     final response = await dio.get(
-      '$baseUrl/accounts/v2/profile-update/',
+      '$SERVER_URL/accounts/v2/profile-update/',
       options: options,
     );
 
@@ -198,7 +200,7 @@ class UserService {
       };
 
       final response = await dio.patch(
-        '$baseUrl/accounts/v2/profile-update/',
+        '$SERVER_URL/accounts/v2/profile-update/',
         options: options,
         data: data,
       );
