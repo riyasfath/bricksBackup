@@ -21,6 +21,7 @@ class ProductDetailsController extends GetxController {
   }
 
   void getSingleProduct(prodId) async {
+    print(prodId);
     try {
       isLoading(true);
       List<ProductModel> products = await HomeServices.getSingleProduct(prodId);

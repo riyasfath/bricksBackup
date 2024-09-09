@@ -38,19 +38,21 @@ class HomeServices {
         await dio.get('$SERVER_URL/accounts/getProductDetails/$productId');
 
     if (response.statusCode == 200) {
-      Map<String, dynamic> jsonData = response.data;
-      List<dynamic> singleProductJson = jsonData["Data"];
+      // Map<String, dynamic> jsonData = response.data;
+      // List<dynamic> singleProductJson = jsonData["Data"];
 
-      if (jsonData["Status"] == "1") {
-        singleProductJson = jsonData["Data"];
+      final jsonResponse = response.data;
 
-        List<ProductModel> productsList = singleProductJson
+      if (jsonResponse["Status"] == "1") {
+        // singleProductJson = jsonData["Data"];
+
+        List<ProductModel> productsList = (jsonResponse["Data"] as List)
             .map((json) => ProductModel.fromJson(json))
             .toList();
 
         return productsList;
       } else {
-        throw Exception('Error: ${jsonData["message"]}');
+        throw Exception('Error: ${jsonResponse["message"]}');
       }
     } else {
       throw Exception('Failed to load products');
@@ -78,6 +80,27 @@ class HomeServices {
                 .toList();
 
         return fastMovingProductList;
+      } else {
+        throw Exception('Error: ${jsonResponse["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load products');
+    }
+  }
+
+  static Future<List<ProductModel>> getOfferProducts() async {
+    final dio = Dio();
+    final response = await dio.get('$SERVER_URL/accounts/getOfferProducts/');
+
+    if (response.statusCode == 200) {
+      final jsonResponse = response.data;
+
+      if (jsonResponse["Status"] == "1") {
+        List<ProductModel> specialOfferProducts = (jsonResponse["Data"] as List)
+            .map((json) => ProductModel.fromJson(json))
+            .toList();
+
+        return specialOfferProducts;
       } else {
         throw Exception('Error: ${jsonResponse["message"]}');
       }

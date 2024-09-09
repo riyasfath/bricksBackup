@@ -108,7 +108,7 @@ class ProductDetailsPage extends StatelessWidget {
                                             Text(
                                               controller.productList[0].name,
                                               style: const TextStyle(
-                                                fontSize: 24,
+                                                fontSize: 22,
                                                 fontWeight: FontWeight.bold,
                                               ),
                                             ),
