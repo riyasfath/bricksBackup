@@ -272,6 +272,7 @@ class _CreateAccountState extends State<CreateAccount> {
                                     usernameController.text,
                                     emailController.text,
                                     passwordController.text,
+                                    confirmPasswordController.text,
                                   );
                                 }
                               }

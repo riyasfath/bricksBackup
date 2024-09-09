@@ -10,7 +10,7 @@ class ProductDetailsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const String baseUrl = 'https://e166-111-92-96-30.ngrok-free.app/';
+    const String baseUrl = 'https://2d79-111-92-96-30.ngrok-free.app/';
     ProductDetailsController productDetailsController =
         Get.put(ProductDetailsController());
 

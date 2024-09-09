@@ -179,8 +179,7 @@ class _LoginState extends State<Login> {
                                     foregroundColor: Appcolors.white,
                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))
                                   ),
-                                  // onPressed: () =>
-                                  //     // Get.offAll(() => const HomeScreen()),
+                                  
                                   onPressed: loginController.loading.isTrue
                                       ? null
                                       : () async {

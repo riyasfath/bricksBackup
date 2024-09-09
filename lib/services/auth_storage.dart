@@ -9,11 +9,10 @@ Future<void> storeToken(String token) async {
   );
 }
 
-  Future<String?> getToken() async {
-    return await storage.read(key: 'jwt_token');
-  }
+Future<String?> getToken() async {
+  return await storage.read(key: 'jwt_token');
+}
 
-  Future<void> deleteToken() async {
-    await storage.delete(key: 'Jwt_token');
-  }
-
+Future<void> deleteToken() async {
+  await storage.delete(key: 'jwt_token');
+}

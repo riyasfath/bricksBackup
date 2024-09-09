@@ -1,20 +1,10 @@
 import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/services/home_services.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class Trendingproductscontroller extends GetxController {
-  final ScrollController scrollController = ScrollController();
+class FastmovingItemsController extends GetxController {
   RxBool isLoading = false.obs;
   var productList = <ProductModel>[].obs;
-
-  void scrollToRight() {
-    scrollController.animateTo(
-      scrollController.position.maxScrollExtent,
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeInOut,
-    );
-  }
 
   @override
   void onInit() {
@@ -25,10 +15,11 @@ class Trendingproductscontroller extends GetxController {
   void getAllProducts() async {
     try {
       isLoading(true);
-      List<ProductModel> products = await HomeServices.getAllProducts();
+      List<ProductModel> products = await HomeServices.getFastMovingProducts();
 
       if (products != null && products.isNotEmpty) {
         productList.value = products;
+
       }
     } catch (e) {
       print(e);

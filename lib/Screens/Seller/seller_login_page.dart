@@ -176,20 +176,20 @@ class _SellerLoginPageState extends State<SellerLoginPage> {
                                     backgroundColor: Appcolors.forestGreen,
                                     foregroundColor: Appcolors.white,
                                   ),
-                                  onPressed: () => Get.offAll(
-                                      () => const SellersDashboardscreen()),
-                                  // onPressed: loginController.loading.isTrue
-                                  //     ? null
-                                  //     : () async {
-                                  //         if (anFormKey.currentState!
-                                  //             .validate()) {
-                                  //           loginController.postLogin(
-                                  //             usernameController.text,
-                                  //             passwordController.text,
-                                  //             context,
-                                  //           );
-                                  //         }
-                                  //       },
+                                  // onPressed: () => Get.offAll(
+                                  //     () => const SellersDashboardscreen()),
+                                  onPressed: loginController.loading.isTrue
+                                      ? null
+                                      : () async {
+                                          if (anFormKey.currentState!
+                                              .validate()) {
+                                            loginController.postLogin(
+                                              usernameController.text,
+                                              passwordController.text,
+                                              context,
+                                            );
+                                          }
+                                        },
                                   child: loginController.loading.isTrue
                                       ? const CircularProgressIndicator()
                                       : const Text(

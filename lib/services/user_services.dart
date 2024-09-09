@@ -1,10 +1,12 @@
+import 'package:bricksnmix/domain/loginModel.dart';
+import 'package:bricksnmix/domain/userModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:dio/dio.dart';
 
 class UserService {
-  static const String baseUrl = 'https://e166-111-92-96-30.ngrok-free.app/';
+  static const String baseUrl = 'https://2d79-111-92-96-30.ngrok-free.app/';
 
-  static Future<String?> userSignIn(
+  static Future<UserSignInResponse?> userSignIn(
     String pUsername,
     String pPassword,
     context,
@@ -16,17 +18,21 @@ class UserService {
         'password': pPassword,
       };
 
+
       final response = await dio.post(
-        '$baseUrl/auth/jwt/create/',
+        '$baseUrl//accounts/api/v2/login/',
         data: data,
       );
 
       if (response.statusCode == 200) {
+      
         final String accessToken = response.data['access'];
+        final String username = response.data['user_name'];
+        final String userType = response.data['user_type'];
 
         await storeToken(accessToken);
 
-        return accessToken;
+        return UserSignInResponse(username: username, accessToken: accessToken, userType: userType);
       } else {
         return null;
       }
@@ -37,10 +43,11 @@ class UserService {
     }
   }
 
-  static Future<String?> userSignup(
+  static Future<String?> customerSignup(
     String pUsername,
     String pEmail,
     String pPassword,
+    String pConfirmPassword,
   ) async {
     final dio = Dio();
     try {
@@ -48,10 +55,43 @@ class UserService {
         'username': pUsername,
         'email': pEmail,
         'password': pPassword,
+        'confirm_password': pConfirmPassword,
       };
 
       final response = await dio.post(
-        '$baseUrl/auth/users/',
+        '$baseUrl/accounts/customer-signup/',
+        data: data,
+      );
+
+      if (response.statusCode == 201) {
+        return null;
+      } else {
+        return _formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return _formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
+
+  static Future<String?> sellerSignup(
+    String pUsername,
+    String pEmail,
+    String pPassword,
+    String pConfirmPassword,
+  ) async {
+    final dio = Dio();
+    try {
+      var data = {
+        'username': pUsername,
+        'email': pEmail,
+        'password': pPassword,
+        'confirm_password': pConfirmPassword,
+      };
+
+      final response = await dio.post(
+        '$baseUrl/accounts/seller-signup/',
         data: data,
       );
 
@@ -83,5 +123,95 @@ class UserService {
     });
 
     return errorMessage.toString().trim();
+  }
+
+  static Future<List<UserModel>> getUserProfile() async {
+    final dio = Dio();
+
+    final token = await getToken();
+
+    if (token == null) {
+      print('No token found');
+      return [];
+    }
+
+    final options = Options(
+      headers: {
+        'Authorization': 'Token $token',
+      },
+    );
+
+    final response = await dio.get(
+      '$baseUrl/accounts/v2/profile-update/',
+      options: options,
+    );
+
+    if (response.statusCode == 200) {
+      Map<String, dynamic> jsonData = response.data;
+      List<dynamic> userProfileJson = jsonData["Data"];
+
+      if (jsonData["Status"] == "1") {
+        userProfileJson = jsonData["Data"];
+        List<UserModel> userList =
+            userProfileJson.map((json) => UserModel.fromJson(json)).toList();
+
+        return userList;
+      } else {
+        throw Exception('Error: ${jsonData["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load User Profile');
+    }
+  }
+
+  static Future<String?> editUserProfile(
+    String pPhoneNumber,
+    String pAddress,
+    String pPincode,
+    String pCity,
+    String pState,
+    String pCountry,
+  ) async {
+    final dio = Dio();
+
+    try {
+      final token = await getToken();
+
+      if (token == null) {
+        print('No token found');
+        return null;
+      }
+
+      final options = Options(
+        headers: {
+          'Authorization': 'Token $token',
+        },
+      );
+
+      var data = {
+        'phone': pPhoneNumber,
+        'address': pAddress,
+        'city': pCity,
+        'post_code': pPincode,
+        'country': pCountry,
+        'state': pState,
+      };
+
+      final response = await dio.patch(
+        '$baseUrl/accounts/v2/profile-update/',
+        options: options,
+        data: data,
+      );
+
+      if (response.statusCode == 200) {
+        return null;
+      } else {
+        return _formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return _formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
   }
 }

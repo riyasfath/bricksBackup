@@ -1,6 +1,6 @@
 import 'package:bricksnmix/Controller/HomeController.dart';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
-import 'package:bricksnmix/Controller/TrendingProductsController.dart';
+import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Screens/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -13,7 +13,7 @@ class TrendingProductsSections extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const String baseUrl = 'https://e166-111-92-96-30.ngrok-free.app/';
+    const String baseUrl = 'https://2d79-111-92-96-30.ngrok-free.app/';
 
     Trendingproductscontroller trendingproductscontroller =
         Get.put(Trendingproductscontroller());
