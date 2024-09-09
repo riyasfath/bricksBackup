@@ -273,10 +273,10 @@ class _OrdersState extends State<Orders> {
                                   padding: EdgeInsets.all(
                                       ResponsiveInfo.isMobile(context) ? 3 : 5),
                                   decoration: BoxDecoration(
-                                      color: Colors.red,
-                                      border: Border.all(
-                                        color: Colors.red,
-                                      ),
+                                      color: Color(0xff05BF02),
+                                      // border: Border.all(
+                                      //   color: Colors.red,
+                                      // ),
                                       borderRadius: const BorderRadius.all(
                                           Radius.circular(5))),
                                   child: Text(
