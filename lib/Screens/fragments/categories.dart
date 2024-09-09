@@ -56,7 +56,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
         children: [
           const SizedBox(height: 10),
           Padding(
-            padding: const EdgeInsets.all(15.0),
+            padding: const EdgeInsets.all(10.0),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
@@ -78,8 +78,8 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                 SizedBox(width: 10,),
                 Container(
                   decoration: BoxDecoration(borderRadius: BorderRadius.circular(10),color: Color(0xffF5F5F5),),
-                  width: 50,
-                  height: 50,
+                  width: 40,
+                  height: 40,
 
                   child: Icon(Icons.sort),
                 )
