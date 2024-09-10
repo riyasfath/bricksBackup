@@ -23,15 +23,12 @@ class TodaySpecialOfferController extends GetxController {
   }
 
   void getAllProducts() async {
-    print(
-        "------------------------- api call started -------------------------");
     try {
       isLoading(true);
       List<ProductModel> products = await HomeServices.getOfferProducts();
 
       if (products != null && products.isNotEmpty) {
         productList.value = products;
-
       }
     } catch (e) {
       print(e);

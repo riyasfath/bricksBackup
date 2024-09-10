@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:bricksnmix/domain/bannerModel.dart';
 import 'package:bricksnmix/domain/productModel.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -101,6 +102,27 @@ class HomeServices {
             .toList();
 
         return specialOfferProducts;
+      } else {
+        throw Exception('Error: ${jsonResponse["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load products');
+    }
+  }
+
+  static Future<List<BannerModel>> getBanner() async {
+    final dio = Dio();
+    final response = await dio.get('$SERVER_URL/accounts/banners/');
+
+    if (response.statusCode == 200) {
+      final jsonResponse = response.data;
+
+      if (jsonResponse["Status"] == "1") {
+        List<BannerModel> bannerData = (jsonResponse["Data"] as List)
+            .map((json) => BannerModel.fromJson(json))
+            .toList();
+
+        return bannerData;
       } else {
         throw Exception('Error: ${jsonResponse["message"]}');
       }
