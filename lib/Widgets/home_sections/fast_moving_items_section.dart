@@ -192,14 +192,14 @@ class FastingMovingItemsSection extends StatelessWidget {
                                                         child: Center(
                                                           child: Text(
                                                             controller
-                                                                    .productList[
-                                                                        index]
-                                                                    .offerPercent
-                                                                    .isNotEmpty
+                                                                        .productList[
+                                                                            index]
+                                                                        .offerPercent != null
                                                                 ? controller
                                                                     .productList[
                                                                         index]
                                                                     .offerPercent
+                                                                    .toString()
                                                                 : '0',
                                                             textAlign: TextAlign
                                                                 .center,
@@ -279,8 +279,8 @@ class FastingMovingItemsSection extends StatelessWidget {
                                                             controller
                                                                     .productList[
                                                                         index]
-                                                                    .price
-                                                                    .isNotEmpty
+                                                                    .price != null
+                                                                    
                                                                 ? "\$ ${controller.productList[index].price}"
                                                                 : "0",
                                                             maxLines: 2,

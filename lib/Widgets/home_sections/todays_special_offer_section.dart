@@ -201,14 +201,15 @@ class TodaysSpecialOfferSection extends StatelessWidget {
                                                         ),
                                                         child: Text(
                                                           controller
-                                                                  .productList[
-                                                                      i]
-                                                                  .offerPercent
-                                                                  .isNotEmpty
+                                                                      .productList[
+                                                                          i]
+                                                                      .offerPercent !=
+                                                                  null
                                                               ? controller
                                                                   .productList[
                                                                       i]
                                                                   .offerPercent
+                                                                  .toString()
                                                               : '0',
                                                           textAlign:
                                                               TextAlign.center,
@@ -265,11 +266,9 @@ class TodaysSpecialOfferSection extends StatelessWidget {
                                                         Expanded(
                                                           flex: 1,
                                                           child: Text(
-                                                            controller
-                                                                    .productList[
-                                                                        i]
-                                                                    .price
-                                                                    .isNotEmpty
+                                                            controller.productList[i]
+                                                                        .price !=
+                                                                    null
                                                                 ? "\$ ${controller.productList[i].price}"
                                                                 : "0",
                                                             maxLines: 2,
@@ -313,7 +312,7 @@ class TodaysSpecialOfferSection extends StatelessWidget {
                                   ),
                                   onTap: () {
                                     productDetailsController.getSingleProduct(
-                                        controller.productList[i].id);
+                                        controller.productList[i].productId);
                                     Navigator.push(
                                       context,
                                       MaterialPageRoute(

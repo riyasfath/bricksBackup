@@ -151,21 +151,22 @@ class TrendingProductsSections extends StatelessWidget {
                                                             errorBuilder: (context,
                                                                     error,
                                                                     stackTrace) =>
-                                                                Image.asset(
-                                                                    Assets.noImageAvailable),
+                                                                Image.asset(Assets
+                                                                    .noImageAvailable),
                                                           )
                                                         : Image.network(
                                                             controller
                                                                     .productList[
                                                                         i]
                                                                     .image ??
-                                                                Assets.noImageAvailable,
+                                                                Assets
+                                                                    .noImageAvailable,
                                                             fit: BoxFit.cover,
                                                             errorBuilder: (context,
                                                                     error,
                                                                     stackTrace) =>
-                                                                Image.asset(
-                                                                    Assets.noImageAvailable),
+                                                                Image.asset(Assets
+                                                                    .noImageAvailable),
                                                           ),
                                                   ),
                                                 ),
@@ -203,12 +204,14 @@ class TrendingProductsSections extends StatelessWidget {
                                                       ),
                                                       child: Text(
                                                         controller
-                                                                .productList[i]
-                                                                .offerPercent
-                                                                .isNotEmpty
+                                                                    .productList[
+                                                                        i]
+                                                                    .offerPercent !=
+                                                                null
                                                             ? controller
                                                                 .productList[i]
                                                                 .offerPercent
+                                                                .toString()
                                                             : '0',
                                                         textAlign:
                                                             TextAlign.center,
@@ -274,10 +277,9 @@ class TrendingProductsSections extends StatelessWidget {
                                                   Row(
                                                     children: [
                                                       Text(
-                                                        controller
-                                                                .productList[i]
-                                                                .price
-                                                                .isNotEmpty
+                                                        controller.productList[i]
+                                                                    .price !=
+                                                                null
                                                             ? "\$ ${controller.productList[i].price}"
                                                             : "0",
                                                         maxLines: 2,
