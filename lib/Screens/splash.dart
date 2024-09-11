@@ -6,6 +6,12 @@ import 'package:bricksnmix/Screens/getStartedPage.dart';
 import 'package:bricksnmix/Screens/login.dart';
 import 'package:flutter/material.dart';
 
+void main() {
+  runApp(MaterialApp(
+    home: Splash(),
+  ));
+}
+
 class Splash extends StatefulWidget {
   const Splash({super.key});
 

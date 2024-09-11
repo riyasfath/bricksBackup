@@ -20,21 +20,20 @@ class UserService {
         'password': pPassword,
       };
 
-
       final response = await dio.post(
         '$SERVER_URL//accounts/api/v2/login/',
         data: data,
       );
 
       if (response.statusCode == 200) {
-      
         final String accessToken = response.data['access'];
         final String username = response.data['user_name'];
         final String userType = response.data['user_type'];
 
         await storeToken(accessToken);
 
-        return UserSignInResponse(username: username, accessToken: accessToken, userType: userType);
+        return UserSignInResponse(
+            username: username, accessToken: accessToken, userType: userType);
       } else {
         return null;
       }
@@ -203,6 +202,40 @@ class UserService {
         '$SERVER_URL/accounts/v2/profile-update/',
         options: options,
         data: data,
+      );
+
+      if (response.statusCode == 200) {
+        return null;
+      } else {
+        return _formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return _formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
+
+  static Future<String?> logout() async {
+    final dio = Dio();
+
+    try {
+      final token = await getToken();
+
+      if (token == null) {
+        print('No token found');
+        return null;
+      }
+
+      final options = Options(
+        headers: {
+          'Authorization': 'Token $token',
+        },
+      );
+
+      final response = await dio.post(
+        '$SERVER_URL/accounts/api/v2/logout/',
+        options: options,
       );
 
       if (response.statusCode == 200) {

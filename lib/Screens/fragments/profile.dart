@@ -1,15 +1,20 @@
 import 'package:bricksnmix/Bindings/profile_binding.dart';
 import 'package:bricksnmix/Controller/LoginController.dart';
-import 'package:bricksnmix/Screens/Account_Screen.dart';
-import 'package:bricksnmix/Screens/Home.dart';
+import 'package:bricksnmix/Logout/Logout_Controller.dart';
+import 'package:bricksnmix/Logout/Logout_showDialogue.dart';
 import 'package:bricksnmix/Screens/edit_profile.dart';
 import 'package:bricksnmix/Widgets/Base_App_Bar.dart';
 import 'package:bricksnmix/generated/appColors.dart';
-import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../designs/ResponsiveInfo.dart';
+
+void main() {
+  runApp(MaterialApp(
+    debugShowCheckedModeBanner: false,
+    home: Profile(),
+  ));
+}
 
 class Profile extends StatefulWidget {
   const Profile({super.key});
@@ -38,11 +43,12 @@ class _ProfileState extends State<Profile> {
   @override
   void initState() {
     super.initState();
+    Get.put(LoginController());
+    Get.put(LogoutController());
   }
 
   @override
   Widget build(BuildContext context) {
-    Get.put(LoginController());
     return Scaffold(
       appBar: BaseAppBar(
         appBar: AppBar(),
@@ -243,9 +249,8 @@ class _ProfileState extends State<Profile> {
                             binding: ProfileBinding(),
                           );
                         } else if (index == 4) {
-                          await deleteToken();
-
-                          Get.offAll(() => const HomeScreen());
+                          showLogoutDialog(
+                              context); // Use updated dialog method
                         }
                       },
                     );
