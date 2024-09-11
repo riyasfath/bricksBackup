@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Controller/HomeController.dart';
 import 'package:bricksnmix/Controller/home_controller/BannerController.dart';
+import 'package:bricksnmix/Controller/home_controller/TrendingBrandController.dart';
 import 'package:bricksnmix/Widgets/Appbar_widget.dart';
 import 'package:bricksnmix/Widgets/home_sections/category_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/fast_moving_items_section.dart';
@@ -76,17 +77,19 @@ class _DashboardState extends State<Dashboard> {
                   ),
                   CategorySection(),
                   GetBuilder(
-                    init: HomeController(),
+                    init: TrendingBrandController(),
                     builder: (controller) {
                       return Obx(
-                        () => controller.loading.isTrue
+                        () => controller.isLoading.isTrue
                             ? Center(
                                 child: LoadingAnimationWidget.staggeredDotsWave(
                                   color: const Color.fromARGB(229, 1, 49, 131),
                                   size: 35,
                                 ),
                               )
-                            : const TrendingBrandSection(),
+                            : TrendingBrandSection(
+                                productList: controller.productList,
+                              ),
                       );
                     },
                   ),

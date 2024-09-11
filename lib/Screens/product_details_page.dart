@@ -68,40 +68,35 @@ class ProductDetailsPage extends StatelessWidget {
                                           CrossAxisAlignment.start,
                                       children: [
                                         Center(
-                                          child: SizedBox(
-                                            height: 200,
-                                            width: 200,
-                                            child: controller.productList[0]
-                                                            .image !=
-                                                        null &&
-                                                    Uri.tryParse(controller
-                                                                .productList[0]
-                                                                .image!)
-                                                            ?.isAbsolute ==
-                                                        false
-                                                ? Image.file(
-                                                    File(controller
-                                                        .productList[0].image!),
-                                                    fit: BoxFit.cover,
-                                                    errorBuilder: (context,
-                                                            error,
-                                                            stackTrace) =>
-                                                        Image.asset(
-                                                            Assets.noImageAvailable),
-                                                  )
-                                                : Image.network(
-                                                    controller.productList[0]
-                                                            .image ??
-                                                        Assets.noImageAvailable,
-                                                    fit: BoxFit.cover,
-                                                    errorBuilder: (context,
-                                                            error,
-                                                            stackTrace) =>
-                                                        Image.asset(
-                                                            Assets.noImageAvailable),
+                                                    child: SizedBox(
+                                                      height: 200,
+                                                      width: 200,
+                                                      child: controller
+                                                                      .productList[
+                                                                          0]
+                                                                      .image !=
+                                                                  null &&
+                                                              Uri.tryParse(controller
+                                                                          .productList[
+                                                                              0]
+                                                                          .image!)
+                                                                      ?.isAbsolute ==
+                                                                  false
+                                                          ? Image.network(
+                                                              '$SERVER_URL${controller.productList[0].image}',
+                                                              fit: BoxFit.cover,
+                                                              errorBuilder: (context,
+                                                                      error,
+                                                                      stackTrace) =>
+                                                                  Image.asset(Assets
+                                                                      .noImageAvailable),
+                                                            )
+                                                          : Image.asset(
+                                                              Assets
+                                                                  .noImageAvailable,
+                                                            ),
+                                                    ),
                                                   ),
-                                          ),
-                                        ),
                                         const SizedBox(height: 16),
                                         Row(
                                           children: [
@@ -380,7 +375,7 @@ class ProductDetailsPage extends StatelessWidget {
                         ],
                       ),
               );
-            }),
+            },),
       ),
     );
   }
