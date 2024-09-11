@@ -1,11 +1,10 @@
 import 'package:bricksnmix/Bindings/profile_binding.dart';
 import 'package:bricksnmix/Controller/LoginController.dart';
-import 'package:bricksnmix/Screens/Account_Screen.dart';
-import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/Screens/edit_profile.dart';
+import 'package:bricksnmix/Screens/login.dart';
 import 'package:bricksnmix/Widgets/Base_App_Bar.dart';
+import 'package:bricksnmix/Widgets/logout_popup.dart';
 import 'package:bricksnmix/generated/appColors.dart';
-import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -24,7 +23,7 @@ class _ProfileState extends State<Profile> {
     'assets/icons/faq.png',
     'assets/icons/clanguage.png',
     'assets/icons/settings.png',
-    'assets/icons/logout.png'
+    // 'assets/icons/logout.png'
   ];
 
   List<String> arrmenus = [
@@ -32,7 +31,7 @@ class _ProfileState extends State<Profile> {
     'FAQ & Questions',
     'Language',
     'Settings',
-    'Logout'
+    // 'Logout'
   ];
 
   @override
@@ -242,15 +241,46 @@ class _ProfileState extends State<Profile> {
                             () => const EditProfile(),
                             binding: ProfileBinding(),
                           );
-                        } else if (index == 4) {
-                          await deleteToken();
-
-                          Get.offAll(() => const HomeScreen());
                         }
+                        // else if (index == 4) {
+                        //   showLogoutDialog(
+                        //     context,
+                        //   ); // Use updated dialog method
+                        // }
                       },
                     );
                   },
                 ),
+                Obx(
+                  () {
+                    final LoginController controller =
+                        Get.find<LoginController>();
+                    return ListTile(
+                      leading: Icon(
+                        controller.isLoggedIn.value
+                            ? Icons.logout
+                            : Icons.login,
+                        color: Appcolors.black,
+                      ),
+                      title: Text(
+                        controller.isLoggedIn.value ? 'Logout' : 'Login',
+                        style: TextStyle(
+                          fontSize: ResponsiveInfo.isMobile(context) ? 15 : 17,
+                          color: Colors.black,
+                        ),
+                      ),
+                      onTap: () {
+                        if (controller.isLoggedIn.value) {
+                          showLogoutDialog(
+                            context,
+                          );
+                        } else {
+                          Get.to(() => const Login());
+                        }
+                      },
+                    );
+                  },
+                )
               ],
             ),
           ),

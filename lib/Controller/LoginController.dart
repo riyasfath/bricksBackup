@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/Screens/Seller/seller_home_page.dart';
+import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/services/user_services.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -13,13 +14,14 @@ class LoginController extends GetxController {
   var errorMessage = ''.obs;
   String username = '';
   RxBool loading = false.obs;
+  RxBool isLoggedIn = false.obs;
+  RxBool isLoading = false.obs;
 
   void postLogin(pUsername, pPassword, context) async {
     try {
-      
       loading(true);
-      var res = await UserService.userSignIn(pUsername, pPassword, context);
 
+      var res = await UserService.userSignIn(pUsername, pPassword, context);
 
       if (res != null && res.username.isNotEmpty) {
         username = res.username;
@@ -27,17 +29,15 @@ class LoginController extends GetxController {
         username = 'hellowwwww';
       }
 
-      print(username);
-
       if (res != null) {
+        isLoggedIn(true);
         if (res.userType == 'seller') {
           Get.offAll(() => const SellersHomepage());
         } else {
           Get.offAll(() => const HomeScreen());
         }
       } else {
-      print("--------------------vannu--------------");
-        loginResult(false);
+        isLoggedIn(false);
         Get.snackbar(
           'Error',
           'Login failed',
@@ -46,7 +46,7 @@ class LoginController extends GetxController {
         );
       }
     } catch (e) {
-      loginResult(false);
+      isLoggedIn(false);
       Get.snackbar(
         'Error',
         'Login failed',
@@ -56,5 +56,35 @@ class LoginController extends GetxController {
     } finally {
       loading(false);
     }
+  }
+
+  Future<void> logout() async {
+    isLoading(true);
+    errorMessage.value = '';
+
+    final result = await UserService.logout();
+
+    if (result == null) {
+      isLoggedIn(false);
+      Get.snackbar(
+        'Success',
+        'You have been logged out successfully',
+        backgroundColor: Appcolors.forestGreen,
+        colorText: Appcolors.pureWhite,
+      );
+      // Navigate to login screen or other appropriate action
+      Get.offAll(() => const HomeScreen());
+    } else {
+      errorMessage.value = result;
+      Get.snackbar(
+        'Error',
+        result,
+        // snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Appcolors.red,
+        colorText: Appcolors.white,
+      );
+    }
+
+    isLoading.value = false;
   }
 }
