@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:bricksnmix/domain/bannerModel.dart';
 import 'package:bricksnmix/domain/productModel.dart';
+import 'package:bricksnmix/domain/trendingBrandModel.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
@@ -123,6 +124,27 @@ class HomeServices {
             .toList();
 
         return bannerData;
+      } else {
+        throw Exception('Error: ${jsonResponse["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load products');
+    }
+  }
+
+  static Future<List<TrendingBrandModel>> getBrands() async {
+    final dio = Dio();
+    final response = await dio.get('$SERVER_URL/accounts/getTrendingBrands/');
+
+    if (response.statusCode == 200) {
+      final jsonResponse = response.data;
+
+      if (jsonResponse["Status"] == "1") {
+        List<TrendingBrandModel> brandData = (jsonResponse["Data"] as List)
+            .map((json) => TrendingBrandModel.fromJson(json))
+            .toList();
+
+        return brandData;
       } else {
         throw Exception('Error: ${jsonResponse["message"]}');
       }

@@ -17,7 +17,6 @@ class TrendingProductsSections extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // const String baseUrl = 'http://195.35.20.1:8000';
     String SERVER_URL = dotenv.env['SERVER_URL']!;
 
     Trendingproductscontroller trendingproductscontroller =
@@ -143,10 +142,8 @@ class TrendingProductsSections extends StatelessWidget {
                                                                         .image!)
                                                                     ?.isAbsolute ==
                                                                 false
-                                                        ? Image.file(
-                                                            File(controller
-                                                                .productList[i]
-                                                                .image!),
+                                                        ? Image.network(
+                                                            '$SERVER_URL${controller.productList[i].image}',
                                                             fit: BoxFit.cover,
                                                             errorBuilder: (context,
                                                                     error,
@@ -154,19 +151,9 @@ class TrendingProductsSections extends StatelessWidget {
                                                                 Image.asset(Assets
                                                                     .noImageAvailable),
                                                           )
-                                                        : Image.network(
-                                                            controller
-                                                                    .productList[
-                                                                        i]
-                                                                    .image ??
-                                                                Assets
-                                                                    .noImageAvailable,
-                                                            fit: BoxFit.cover,
-                                                            errorBuilder: (context,
-                                                                    error,
-                                                                    stackTrace) =>
-                                                                Image.asset(Assets
-                                                                    .noImageAvailable),
+                                                        : Image.asset(
+                                                            Assets
+                                                                .noImageAvailable,
                                                           ),
                                                   ),
                                                 ),
