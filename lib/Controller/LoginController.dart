@@ -28,6 +28,8 @@ class LoginController extends GetxController {
       } else {
         username = 'hellowwwww';
       }
+        print("---------------------login success ----------");
+        print(res);
 
       if (res != null) {
         isLoggedIn(true);

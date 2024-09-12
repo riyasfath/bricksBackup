@@ -8,7 +8,6 @@ import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get/get.dart';
-
 import '../../designs/ResponsiveInfo.dart';
 
 class Profile extends StatefulWidget {
@@ -262,7 +261,6 @@ class _ProfileState extends State<Profile> {
                     );
                   },
                 ),
-
                 ListTile(
                   leading: Icon(
                     isLoggedIn ? Icons.logout : Icons.login,
@@ -285,7 +283,6 @@ class _ProfileState extends State<Profile> {
                     }
                   },
                 ),
-                
               ],
             ),
           ),

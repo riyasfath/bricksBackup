@@ -26,23 +26,19 @@ class UserService {
         data: data,
       );
 
-      print(response.data);
+      print(response.statusCode);
 
       if (response.statusCode == 200) {
         final data = response.data['Data'];
+
         final String accessToken = data['access'];
         final String username = data['user_name'];
         final String userType = data['user_type'];
 
-        print(accessToken);
-
         await storeToken(accessToken);
 
         return UserSignInResponse(
-          username: username,
-          accessToken: accessToken,
-          userType: userType,
-        );
+            username: username, accessToken: accessToken, userType: userType);
       } else {
         return null;
       }
