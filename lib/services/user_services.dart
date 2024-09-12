@@ -226,6 +226,7 @@ class UserService {
     }
   }
 
+
   static Future<String?> logout() async {
     final dio = Dio();
     try {
@@ -259,3 +260,4 @@ class UserService {
     }
   }
 }
+

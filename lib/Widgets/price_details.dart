@@ -1,6 +1,8 @@
 import 'package:bricksnmix/Widgets/price_detail_item.dart';
 import 'package:flutter/material.dart';
-
+// void main(){
+//   runApp(MaterialApp(home: PriceDetails(),));
+// }
 class PriceDetails extends StatelessWidget {
    PriceDetails();
 

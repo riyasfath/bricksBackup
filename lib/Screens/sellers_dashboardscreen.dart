@@ -244,6 +244,13 @@ class _SellersDashboardscreenState extends State<SellersDashboardscreen> {
               MaterialPageRoute(builder: (context) => const StockPage()),
             );
           }
+
+          // if (title.compareTo("Stocks") == 0) {
+          //   Navigator.push(
+          //     context,
+          //     MaterialPageRoute(builder: (context) => const StockPage()),
+          //   );
+          // }
         },
         child: Center(
           child: Column(

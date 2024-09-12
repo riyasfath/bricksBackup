@@ -6,8 +6,8 @@ import 'package:bricksnmix/Widgets/Base_App_Bar.dart';
 import 'package:bricksnmix/Widgets/logout_popup.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get/get.dart';
-
 import '../../designs/ResponsiveInfo.dart';
 
 class Profile extends StatefulWidget {
@@ -25,6 +25,8 @@ class _ProfileState extends State<Profile> {
     'assets/icons/settings.png',
     // 'assets/icons/logout.png'
   ];
+  final FlutterSecureStorage storage = const FlutterSecureStorage();
+  bool isLoggedIn = false;
 
   List<String> arrmenus = [
     'Edit Profile',
@@ -37,11 +39,19 @@ class _ProfileState extends State<Profile> {
   @override
   void initState() {
     super.initState();
+    checkLoginStatus();
+  }
+
+  Future<void> checkLoginStatus() async {
+    String? token = await storage.read(key: 'jwt_token');
+    setState(() {
+      isLoggedIn = token != null;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    Get.put(LoginController());
+    Get.lazyPut(() => LoginController());
     return Scaffold(
       appBar: BaseAppBar(
         appBar: AppBar(),
@@ -251,36 +261,28 @@ class _ProfileState extends State<Profile> {
                     );
                   },
                 ),
-                Obx(
-                  () {
-                    final LoginController controller =
-                        Get.find<LoginController>();
-                    return ListTile(
-                      leading: Icon(
-                        controller.isLoggedIn.value
-                            ? Icons.logout
-                            : Icons.login,
-                        color: Appcolors.black,
-                      ),
-                      title: Text(
-                        controller.isLoggedIn.value ? 'Logout' : 'Login',
-                        style: TextStyle(
-                          fontSize: ResponsiveInfo.isMobile(context) ? 15 : 17,
-                          color: Colors.black,
-                        ),
-                      ),
-                      onTap: () {
-                        if (controller.isLoggedIn.value) {
-                          showLogoutDialog(
-                            context,
-                          );
-                        } else {
-                          Get.to(() => const Login());
-                        }
-                      },
-                    );
+                ListTile(
+                  leading: Icon(
+                    isLoggedIn ? Icons.logout : Icons.login,
+                    color: Appcolors.black,
+                  ),
+                  title: Text(
+                    isLoggedIn ? 'Logout' : 'Login',
+                    style: TextStyle(
+                      fontSize: ResponsiveInfo.isMobile(context) ? 15 : 17,
+                      color: Colors.black,
+                    ),
+                  ),
+                  onTap: () {
+                    if (isLoggedIn) {
+                      showLogoutDialog(
+                        context,
+                      );
+                    } else {
+                      Get.to(() => const Login());
+                    }
                   },
-                )
+                ),
               ],
             ),
           ),

@@ -16,7 +16,7 @@ class ProfileController extends GetxController {
     super.onInit();
   }
 
-  void getUserProfile() async {
+    void getUserProfile() async {
     final token = await getToken();
 
     if (token == null) {
@@ -38,7 +38,9 @@ class ProfileController extends GetxController {
     }
   }
 
-  void editProfile(
+
+
+    void editProfile(
     pPhoneNumber,
     pAddress,
     pPincode,
@@ -86,4 +88,6 @@ class ProfileController extends GetxController {
       editLoading(false);
     }
   }
+
+
 }

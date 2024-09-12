@@ -6,6 +6,14 @@ import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'package:bricksnmix/Controller/LoginController.dart';
+import 'package:bricksnmix/Controller/ProfileController.dart';
+import 'package:bricksnmix/Screens/login.dart';
+import 'package:bricksnmix/Widgets/Base_App_Bar.dart';
+import 'package:bricksnmix/generated/appColors.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
 class EditProfile extends StatefulWidget {
   const EditProfile({super.key});
 
@@ -87,254 +95,222 @@ class _EditProfileState extends State<EditProfile> {
                           child: CircularProgressIndicator(),
                         ),
                       );
-                    } else if (loginController.isLoggedIn.value) {
-                      if (profileController.userList.isNotEmpty) {
-                        final user = profileController.userList[0];
+                    } else if (profileController.userList.isNotEmpty) {
+                      final user = profileController.userList[0];
 
-                        phoneController?.text = user.phone;
-                        addressController?.text = user.address;
-                        cityController?.text = user.city;
-                        pincodeController?.text = user.pincode;
-                        stateController?.text = user.state;
-                        countryController?.text = user.country;
+                      phoneController?.text = user.phone;
+                      addressController?.text = user.address;
+                      cityController?.text = user.city;
+                      pincodeController?.text = user.pincode;
+                      stateController?.text = user.state;
+                      countryController?.text = user.country;
 
-                        return Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              "Complete Your Profile",
-                              style: TextStyle(
-                                color: Appcolors.black,
-                                fontSize: 24,
-                                fontWeight: FontWeight.w600,
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            "Complete Your Profile",
+                            style: TextStyle(
+                              color: Appcolors.black,
+                              fontSize: 24,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          const Text(
+                            "Let's know you better. This will help us connect you with the right customers.",
+                            style: TextStyle(fontSize: 14),
+                          ),
+                          const SizedBox(height: 10),
+                          const Text(
+                            "Phone Number",
+                            style: TextStyle(
+                              color: Appcolors.textGrey,
+                              fontSize: 16,
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(15),
+                              color: Appcolors.textfieldColor,
+                            ),
+                            child: TextFormField(
+                              controller: phoneController,
+                              decoration: const InputDecoration(
+                                border: InputBorder.none,
+                                hintText: 'Phone Number',
+                                hintStyle: TextStyle(fontSize: 13),
+                                contentPadding:
+                                    EdgeInsets.symmetric(horizontal: 10),
                               ),
                             ),
-                            const SizedBox(height: 10),
-                            const Text(
-                              "Let's know you better. This will help us connect you with the right customers.",
-                              style: TextStyle(fontSize: 14),
+                          ),
+                          const SizedBox(height: 5),
+                          const Text(
+                            "Address",
+                            style: TextStyle(
+                              color: Appcolors.textGrey,
+                              fontSize: 16,
                             ),
-                            const SizedBox(height: 10),
-                            const Text(
-                              "Phone Number",
-                              style: TextStyle(
-                                color: Appcolors.textGrey,
-                                fontSize: 16,
+                          ),
+                          const SizedBox(height: 10),
+                          Container(
+                            height: 150,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(15),
+                              color: Appcolors.textfieldColor,
+                            ),
+                            child: TextFormField(
+                              controller: addressController,
+                              decoration: const InputDecoration(
+                                border: InputBorder.none,
+                                hintText: 'Address',
+                                hintStyle: TextStyle(fontSize: 13),
+                                contentPadding:
+                                    EdgeInsets.symmetric(horizontal: 10),
                               ),
                             ),
-                            const SizedBox(height: 10),
-                            Container(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(15),
-                                color: Appcolors.textfieldColor,
+                          ),
+                          const SizedBox(height: 5),
+                          const Text(
+                            "Pincode",
+                            style: TextStyle(
+                              color: Appcolors.textGrey,
+                              fontSize: 16,
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(15),
+                              color: Appcolors.textfieldColor,
+                            ),
+                            child: TextFormField(
+                              controller: pincodeController,
+                              decoration: const InputDecoration(
+                                border: InputBorder.none,
+                                hintText: 'Pincode',
+                                hintStyle: TextStyle(fontSize: 13),
+                                contentPadding:
+                                    EdgeInsets.symmetric(horizontal: 10),
                               ),
-                              child: TextFormField(
-                                controller: phoneController,
-                                decoration: const InputDecoration(
-                                  border: InputBorder.none,
-                                  hintText: 'Phone Number',
-                                  hintStyle: TextStyle(fontSize: 13),
-                                  contentPadding:
-                                      EdgeInsets.symmetric(horizontal: 10),
+                            ),
+                          ),
+                          const SizedBox(height: 5),
+                          const Text(
+                            "City",
+                            style: TextStyle(
+                              color: Appcolors.textGrey,
+                              fontSize: 16,
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(15),
+                              color: Appcolors.textfieldColor,
+                            ),
+                            child: TextFormField(
+                              controller: cityController,
+                              decoration: const InputDecoration(
+                                border: InputBorder.none,
+                                hintText: 'City',
+                                hintStyle: TextStyle(fontSize: 13),
+                                contentPadding:
+                                    EdgeInsets.symmetric(horizontal: 10),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 5),
+                          const Text(
+                            "State",
+                            style: TextStyle(
+                              color: Appcolors.textGrey,
+                              fontSize: 16,
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(15),
+                              color: Appcolors.textfieldColor,
+                            ),
+                            child: TextFormField(
+                              controller: stateController,
+                              decoration: const InputDecoration(
+                                border: InputBorder.none,
+                                hintText: 'State',
+                                hintStyle: TextStyle(fontSize: 13),
+                                contentPadding:
+                                    EdgeInsets.symmetric(horizontal: 10),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 5),
+                          const Text(
+                            "Country",
+                            style: TextStyle(
+                              color: Appcolors.textGrey,
+                              fontSize: 16,
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(15),
+                              color: Appcolors.textfieldColor,
+                            ),
+                            child: TextFormField(
+                              controller: countryController,
+                              decoration: const InputDecoration(
+                                border: InputBorder.none,
+                                hintText: 'Country',
+                                hintStyle: TextStyle(fontSize: 13),
+                                contentPadding:
+                                    EdgeInsets.symmetric(horizontal: 10),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 25),
+                          SizedBox(
+                            width: double.infinity,
+                            child: ElevatedButton(
+                              onPressed: () {
+                                // FocusScope.of(context).unfocus();
+                                profileController.editProfile(
+                                  phoneController?.text ?? '',
+                                  addressController?.text ?? '',
+                                  pincodeController?.text ?? '',
+                                  cityController?.text ?? '',
+                                  stateController?.text ?? '',
+                                  countryController?.text ?? '',
+                                );
+                              },
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Appcolors.forestGreen,
+                                foregroundColor: Appcolors.white,
+                                elevation: 5,
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 30, vertical: 15),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(20),
                                 ),
                               ),
-                            ),
-                            const SizedBox(height: 5),
-                            const Text(
-                              "Address",
-                              style: TextStyle(
-                                color: Appcolors.textGrey,
-                                fontSize: 16,
-                              ),
-                            ),
-                            const SizedBox(height: 10),
-                            Container(
-                              height: 150,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(15),
-                                color: Appcolors.textfieldColor,
-                              ),
-                              child: TextFormField(
-                                controller: addressController,
-                                decoration: const InputDecoration(
-                                  border: InputBorder.none,
-                                  hintText: 'Address',
-                                  hintStyle: TextStyle(fontSize: 13),
-                                  contentPadding:
-                                      EdgeInsets.symmetric(horizontal: 10),
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 5),
-                            const Text(
-                              "Pincode",
-                              style: TextStyle(
-                                color: Appcolors.textGrey,
-                                fontSize: 16,
-                              ),
-                            ),
-                            const SizedBox(height: 10),
-                            Container(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(15),
-                                color: Appcolors.textfieldColor,
-                              ),
-                              child: TextFormField(
-                                controller: pincodeController,
-                                decoration: const InputDecoration(
-                                  border: InputBorder.none,
-                                  hintText: 'Pincode',
-                                  hintStyle: TextStyle(fontSize: 13),
-                                  contentPadding:
-                                      EdgeInsets.symmetric(horizontal: 10),
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 5),
-                            const Text(
-                              "City",
-                              style: TextStyle(
-                                color: Appcolors.textGrey,
-                                fontSize: 16,
-                              ),
-                            ),
-                            const SizedBox(height: 10),
-                            Container(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(15),
-                                color: Appcolors.textfieldColor,
-                              ),
-                              child: TextFormField(
-                                controller: cityController,
-                                decoration: const InputDecoration(
-                                  border: InputBorder.none,
-                                  hintText: 'City',
-                                  hintStyle: TextStyle(fontSize: 13),
-                                  contentPadding:
-                                      EdgeInsets.symmetric(horizontal: 10),
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 5),
-                            const Text(
-                              "State",
-                              style: TextStyle(
-                                color: Appcolors.textGrey,
-                                fontSize: 16,
-                              ),
-                            ),
-                            const SizedBox(height: 10),
-                            Container(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(15),
-                                color: Appcolors.textfieldColor,
-                              ),
-                              child: TextFormField(
-                                controller: stateController,
-                                decoration: const InputDecoration(
-                                  border: InputBorder.none,
-                                  hintText: 'State',
-                                  hintStyle: TextStyle(fontSize: 13),
-                                  contentPadding:
-                                      EdgeInsets.symmetric(horizontal: 10),
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 5),
-                            const Text(
-                              "Country",
-                              style: TextStyle(
-                                color: Appcolors.textGrey,
-                                fontSize: 16,
-                              ),
-                            ),
-                            const SizedBox(height: 10),
-                            Container(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(15),
-                                color: Appcolors.textfieldColor,
-                              ),
-                              child: TextFormField(
-                                controller: countryController,
-                                decoration: const InputDecoration(
-                                  border: InputBorder.none,
-                                  hintText: 'Country',
-                                  hintStyle: TextStyle(fontSize: 13),
-                                  contentPadding:
-                                      EdgeInsets.symmetric(horizontal: 10),
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 25),
-                            SizedBox(
-                              width: double.infinity,
-                              child: ElevatedButton(
-                                onPressed: () {
-                                  FocusScope.of(context).unfocus();
-                                  profileController.editProfile(
-                                    phoneController?.text ?? '',
-                                    addressController?.text ?? '',
-                                    pincodeController?.text ?? '',
-                                    cityController?.text ?? '',
-                                    stateController?.text ?? '',
-                                    countryController?.text ?? '',
-                                  );
-                                },
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: Appcolors.forestGreen,
-                                  foregroundColor: Appcolors.white,
-                                  elevation: 5,
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 30, vertical: 15),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(20),
-                                  ),
-                                ),
-                                child: profileController.editLoading.isTrue
-                                    ? const CircularProgressIndicator()
-                                    : const Text(
-                                        'Update',
-                                        style: TextStyle(
-                                          fontSize: 20,
-                                          color: Appcolors.pureWhite,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                              ),
-                            ),
-                          ],
-                        );
-                      } else {
-                        return Center(
-                          child: Text.rich(
-                            TextSpan(
-                              children: [
-                                WidgetSpan(
-                                  child: InkWell(
-                                    onTap: () {
-                                      Get.to(() => const Login());
-                                    },
-                                    child: const Text(
-                                      'Click here.. ',
+                              child: profileController.editLoading.isTrue
+                                  ? const CircularProgressIndicator()
+                                  : const Text(
+                                      'Update',
                                       style: TextStyle(
-                                        color: Appcolors.navyBlue,
+                                        fontSize: 20,
+                                        color: Appcolors.pureWhite,
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),
-                                  ),
-                                ),
-                                const TextSpan(
-                                  text: 'to Login!',
-                                  style: TextStyle(
-                                    color: Appcolors.black,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ],
                             ),
                           ),
-                        );
-                      }
+                        ],
+                      );
                     } else {
                       return Center(
                         child: Text.rich(
@@ -366,6 +342,39 @@ class _EditProfileState extends State<EditProfile> {
                         ),
                       );
                     }
+
+                    // else {
+                    //   print("---------------- else is working ----------");
+                    //   return Center(
+                    //     child: Text.rich(
+                    //       TextSpan(
+                    //         children: [
+                    //           WidgetSpan(
+                    //             child: InkWell(
+                    //               onTap: () {
+                    //                 Get.to(() => const Login());
+                    //               },
+                    //               child: const Text(
+                    //                 'Click here.. ',
+                    //                 style: TextStyle(
+                    //                   color: Appcolors.navyBlue,
+                    //                   fontWeight: FontWeight.bold,
+                    //                 ),
+                    //               ),
+                    //             ),
+                    //           ),
+                    //           const TextSpan(
+                    //             text: 'to Login!',
+                    //             style: TextStyle(
+                    //               color: Appcolors.black,
+                    //               fontWeight: FontWeight.bold,
+                    //             ),
+                    //           ),
+                    //         ],
+                    //       ),
+                    //     ),
+                    //   );
+                    // }
                   },
                 ),
               ),
