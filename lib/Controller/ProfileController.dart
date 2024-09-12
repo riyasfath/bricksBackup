@@ -16,7 +16,7 @@ class ProfileController extends GetxController {
     super.onInit();
   }
 
-  void getUserProfile() async {
+    void getUserProfile() async {
     final token = await getToken();
 
     if (token == null) {
@@ -38,7 +38,9 @@ class ProfileController extends GetxController {
     }
   }
 
-  void editProfile(
+
+
+    void editProfile(
     pPhoneNumber,
     pAddress,
     pPincode,
@@ -65,17 +67,8 @@ class ProfileController extends GetxController {
         pCountry,
       );
 
-      if (result != null) {
-        // Call getUserProfile() to fetch the updated data
-        getUserProfile();
-
-        // Show a success message to the user
-        Get.snackbar(
-          'Success',
-          'Profile updated successfully',
-          backgroundColor: Appcolors.forestGreen,
-          colorText: Appcolors.white,
-        );
+      if (result == null) {
+        onInit();
       } else {
         Get.snackbar(
           'Error',
@@ -95,4 +88,6 @@ class ProfileController extends GetxController {
       editLoading(false);
     }
   }
+
+
 }

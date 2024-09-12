@@ -1,8 +1,11 @@
+import 'package:bricksnmix/Screens/Seller/add_product.dart';
+import 'package:bricksnmix/Screens/Seller/update_stock.dart';
 import 'package:bricksnmix/Widgets/Base_App_Bar.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class StockPage extends StatefulWidget {
   const StockPage({super.key});
@@ -157,31 +160,36 @@ class _StockPageState extends State<StockPage> {
             SizedBox(
               height: height * 0.025,
             ),
-            Container(
-              height: height * 0.08,
-              width: width * width,
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: Appcolors.grey,
+            InkWell(
+              onTap: () {
+                Get.to(() => UpdateStockScreen());
+              },
+              child: Container(
+                height: height * 0.08,
+                width: width * width,
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: Appcolors.grey,
+                  ),
+                  borderRadius: const BorderRadius.all(Radius.circular(10)),
                 ),
-                borderRadius: const BorderRadius.all(Radius.circular(10)),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  const Text(
-                    "Update Stocks",
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    const Text(
+                      "Update Stocks",
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
-                  ),
-                  Image.asset(
-                    Assets.updateStockImg,
-                    width: width * 0.07,
-                    height: height * 0.08,
-                  ),
-                ],
+                    Image.asset(
+                      Assets.updateStockImg,
+                      width: width * 0.07,
+                      height: height * 0.08,
+                    ),
+                  ],
+                ),
               ),
             ),
             SizedBox(

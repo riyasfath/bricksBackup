@@ -6,6 +6,14 @@ import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'package:bricksnmix/Controller/LoginController.dart';
+import 'package:bricksnmix/Controller/ProfileController.dart';
+import 'package:bricksnmix/Screens/login.dart';
+import 'package:bricksnmix/Widgets/Base_App_Bar.dart';
+import 'package:bricksnmix/generated/appColors.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
 class EditProfile extends StatefulWidget {
   const EditProfile({super.key});
 

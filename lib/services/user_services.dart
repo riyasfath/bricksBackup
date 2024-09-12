@@ -14,7 +14,8 @@ class UserService {
     context,
   ) async {
     final dio = Dio();
-
+    print(pUsername);
+    print(pPassword);
     try {
       var data = {
         'username': pUsername,
@@ -26,19 +27,23 @@ class UserService {
         data: data,
       );
 
-      print(response.statusCode);
+      print(response.data);
 
       if (response.statusCode == 200) {
         final data = response.data['Data'];
-
         final String accessToken = data['access'];
         final String username = data['user_name'];
         final String userType = data['user_type'];
 
+        print(accessToken);
+
         await storeToken(accessToken);
 
         return UserSignInResponse(
-            username: username, accessToken: accessToken, userType: userType);
+          username: username,
+          accessToken: accessToken,
+          userType: userType,
+        );
       } else {
         return null;
       }
@@ -170,7 +175,7 @@ class UserService {
     }
   }
 
-  static Future<Map<String, dynamic>?> editUserProfile(
+  static Future<String?> editUserProfile(
     String pPhoneNumber,
     String pAddress,
     String pPincode,
@@ -210,20 +215,17 @@ class UserService {
       );
 
       if (response.statusCode == 200) {
-        return response.data;
-      } else {
         return null;
+      } else {
+        return _formatErrorMessages(response.data);
       }
     } on DioException catch (e) {
-      print("Dio exception: ${e.message}");
-
-      return null;
+      return _formatErrorMessages(e.response?.data);
     } catch (e) {
-      print("Unexpected error: $e");
-
-      return null;
+      return 'An unexpected error occurred';
     }
   }
+
 
   static Future<String?> logout() async {
     final dio = Dio();
@@ -247,7 +249,6 @@ class UserService {
       );
 
       if (response.statusCode == 200) {
-        await deleteToken();
         return null;
       } else {
         return _formatErrorMessages(response.data);
@@ -259,3 +260,4 @@ class UserService {
     }
   }
 }
+
