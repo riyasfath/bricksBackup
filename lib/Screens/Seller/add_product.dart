@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:bricksnmix/Screens/Seller/product_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
@@ -22,6 +21,8 @@ class _AddProductState extends State<AddProduct> {
   TextEditingController? categoryController;
   TextEditingController? subCategoryController;
   TextEditingController? noOfUnitsController;
+  TextEditingController? minimumquantityController;
+  TextEditingController? deliverychargeController;
 
   Future<void> pickImage() async {
     final List<XFile>? selectedImages = await picker.pickMultiImage();
@@ -47,6 +48,8 @@ class _AddProductState extends State<AddProduct> {
     categoryController = TextEditingController();
     subCategoryController = TextEditingController();
     noOfUnitsController = TextEditingController();
+    minimumquantityController = TextEditingController();
+    deliverychargeController = TextEditingController();
   }
 
   @override
@@ -57,6 +60,8 @@ class _AddProductState extends State<AddProduct> {
     categoryController?.dispose();
     subCategoryController?.dispose();
     noOfUnitsController?.dispose();
+    minimumquantityController?.dispose();
+    deliverychargeController?.dispose();
     super.dispose();
   }
 
@@ -279,7 +284,6 @@ class _AddProductState extends State<AddProduct> {
                       ),
                     ),
 
-
                     Row(
                       children: [
                         Expanded(
@@ -349,6 +353,63 @@ class _AddProductState extends State<AddProduct> {
                           ),
                         ),
                       ],
+                    ),
+
+                    SizedBox(
+                      height: height * 0.01,
+                    ),
+                    const Text(
+                      "Minimum Quantity",
+                      style: TextStyle(
+                        color: Appcolors.textGrey,
+                        fontSize: 16,
+                      ),
+                    ),
+                    SizedBox(
+                      height: height * 0.01,
+                    ),
+                    Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: Appcolors.textfieldColor,
+                      ),
+                      child: TextFormField(
+                        controller: minimumquantityController,
+                        decoration: const InputDecoration(
+                          border: InputBorder.none,
+                          hintText: 'Minimum Quantity',
+                          hintStyle: TextStyle(fontSize: 13),
+                          contentPadding: EdgeInsets.symmetric(horizontal: 10),
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      height: height * 0.01,
+                    ),
+                    const Text(
+                      "Delivery Charge",
+                      style: TextStyle(
+                        color: Appcolors.textGrey,
+                        fontSize: 16,
+                      ),
+                    ),
+                    SizedBox(
+                      height: height * 0.01,
+                    ),
+                    Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: Appcolors.textfieldColor,
+                      ),
+                      child: TextFormField(
+                        controller: deliverychargeController,
+                        decoration: const InputDecoration(
+                          border: InputBorder.none,
+                          hintText: 'Delivery Charge',
+                          hintStyle: TextStyle(fontSize: 13),
+                          contentPadding: EdgeInsets.symmetric(horizontal: 10),
+                        ),
+                      ),
                     ),
 
                     SizedBox(

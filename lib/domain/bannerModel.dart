@@ -1,9 +1,9 @@
 import 'dart:convert';
 
 class BannerModel {
-  String id;
+  int id;
   String brandName;
-  String image;
+  String? image;
 
   BannerModel({
     required this.id,
@@ -19,8 +19,8 @@ class BannerModel {
 
   factory BannerModel.fromJson(Map<String, dynamic> json) =>
       BannerModel(
-        id: json["id"],
-        brandName: json["brandName"],
+        id: json["id"] ?? 0,
+        brandName: json["brandName"] ?? '',
         image: json["image"],
       );
 

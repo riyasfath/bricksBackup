@@ -1,9 +1,11 @@
 import 'package:bricksnmix/Controller/HomeController.dart';
+import 'package:bricksnmix/Controller/home_controller/BannerController.dart';
+import 'package:bricksnmix/Controller/home_controller/TrendingBrandController.dart';
 import 'package:bricksnmix/Widgets/Appbar_widget.dart';
 import 'package:bricksnmix/Widgets/home_sections/category_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/fast_moving_items_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/nearest_suppliers.dart';
-import 'package:bricksnmix/Widgets/home_sections/slideBar_section.dart';
+import 'package:bricksnmix/Widgets/home_sections/banner_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/todays_bulk_details_sections.dart';
 import 'package:bricksnmix/Widgets/home_sections/todays_special_offer_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/trending_brand_section.dart';
@@ -30,6 +32,7 @@ class _DashboardState extends State<Dashboard> {
   @override
   Widget build(BuildContext context) {
     HomeController homeController = Get.put(HomeController());
+    final BannerController bannerController = Get.put(BannerController());
     var screeenSize = MediaQuery.of(context).size;
     var width = screeenSize.width;
     var height = screeenSize.height;
@@ -54,16 +57,18 @@ class _DashboardState extends State<Dashboard> {
                   ),
                   const NearestSuppliers(),
                   GetBuilder(
-                    init: HomeController(),
+                    init: BannerController(),
                     builder: (controller) {
                       return Obx(
-                        () => controller.loading.isTrue
+                        () => controller.isLoading.isTrue
                             ? const Center(
                                 child: CircularProgressIndicator(
                                   color: Color.fromARGB(229, 1, 49, 131),
                                 ),
                               )
-                            : const SlidebarSection(),
+                            : BannerSection(
+                                productList: controller.productList,
+                              ),
                       );
                     },
                   ),
@@ -72,17 +77,19 @@ class _DashboardState extends State<Dashboard> {
                   ),
                   CategorySection(),
                   GetBuilder(
-                    init: HomeController(),
+                    init: TrendingBrandController(),
                     builder: (controller) {
                       return Obx(
-                        () => controller.loading.isTrue
+                        () => controller.isLoading.isTrue
                             ? Center(
                                 child: LoadingAnimationWidget.staggeredDotsWave(
                                   color: const Color.fromARGB(229, 1, 49, 131),
                                   size: 35,
                                 ),
                               )
-                            : const TrendingBrandSection(),
+                            : TrendingBrandSection(
+                                productList: controller.productList,
+                              ),
                       );
                     },
                   ),

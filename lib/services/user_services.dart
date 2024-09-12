@@ -14,6 +14,8 @@ class UserService {
     context,
   ) async {
     final dio = Dio();
+    print(pUsername);
+    print(pPassword);
     try {
       var data = {
         'username': pUsername,
@@ -21,19 +23,27 @@ class UserService {
       };
 
       final response = await dio.post(
-        '$SERVER_URL//accounts/api/v2/login/',
+        '$SERVER_URL/accounts/api/v2/login/',
         data: data,
       );
 
+      print(response.data);
+
       if (response.statusCode == 200) {
-        final String accessToken = response.data['access'];
-        final String username = response.data['user_name'];
-        final String userType = response.data['user_type'];
+        final data = response.data['Data'];
+        final String accessToken = data['access'];
+        final String username = data['user_name'];
+        final String userType = data['user_type'];
+
+        print(accessToken);
 
         await storeToken(accessToken);
 
         return UserSignInResponse(
-            username: username, accessToken: accessToken, userType: userType);
+          username: username,
+          accessToken: accessToken,
+          userType: userType,
+        );
       } else {
         return null;
       }
@@ -218,7 +228,6 @@ class UserService {
 
   static Future<String?> logout() async {
     final dio = Dio();
-
     try {
       final token = await getToken();
 

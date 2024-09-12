@@ -6,6 +6,7 @@ import 'package:bricksnmix/Screens/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
 
 class FastingMovingItemsSection extends StatelessWidget {
@@ -13,6 +14,7 @@ class FastingMovingItemsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    String SERVER_URL = dotenv.env['SERVER_URL']!;
     final FastmovingItemsController fastmovingItemsController =
         Get.put(FastmovingItemsController());
 
@@ -112,11 +114,8 @@ class FastingMovingItemsSection extends StatelessWidget {
                                                                           .image!)
                                                                       ?.isAbsolute ==
                                                                   false
-                                                          ? Image.file(
-                                                              File(controller
-                                                                  .productList[
-                                                                      index]
-                                                                  .image!),
+                                                          ? Image.network(
+                                                              '$SERVER_URL${controller.productList[index].image}',
                                                               fit: BoxFit.cover,
                                                               errorBuilder: (context,
                                                                       error,
@@ -124,19 +123,9 @@ class FastingMovingItemsSection extends StatelessWidget {
                                                                   Image.asset(Assets
                                                                       .noImageAvailable),
                                                             )
-                                                          : Image.network(
-                                                              controller
-                                                                      .productList[
-                                                                          index]
-                                                                      .image ??
-                                                                  Assets
-                                                                      .noImageAvailable,
-                                                              fit: BoxFit.cover,
-                                                              errorBuilder: (context,
-                                                                      error,
-                                                                      stackTrace) =>
-                                                                  Image.asset(Assets
-                                                                      .noImageAvailable),
+                                                          : Image.asset(
+                                                              Assets
+                                                                  .noImageAvailable,
                                                             ),
                                                     ),
                                                   ),
@@ -192,14 +181,15 @@ class FastingMovingItemsSection extends StatelessWidget {
                                                         child: Center(
                                                           child: Text(
                                                             controller
-                                                                    .productList[
-                                                                        index]
-                                                                    .offerPercent
-                                                                    .isNotEmpty
+                                                                        .productList[
+                                                                            index]
+                                                                        .offerPercent !=
+                                                                    null
                                                                 ? controller
                                                                     .productList[
                                                                         index]
                                                                     .offerPercent
+                                                                    .toString()
                                                                 : '0',
                                                             textAlign: TextAlign
                                                                 .center,
@@ -277,10 +267,10 @@ class FastingMovingItemsSection extends StatelessWidget {
                                                           // color: Colors.black,
                                                           child: Text(
                                                             controller
-                                                                    .productList[
-                                                                        index]
-                                                                    .price
-                                                                    .isNotEmpty
+                                                                        .productList[
+                                                                            index]
+                                                                        .price !=
+                                                                    null
                                                                 ? "\$ ${controller.productList[index].price}"
                                                                 : "0",
                                                             maxLines: 2,

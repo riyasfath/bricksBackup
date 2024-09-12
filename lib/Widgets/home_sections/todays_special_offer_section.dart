@@ -7,6 +7,7 @@ import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
 
 class TodaysSpecialOfferSection extends StatelessWidget {
@@ -14,6 +15,7 @@ class TodaysSpecialOfferSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    String SERVER_URL = dotenv.env['SERVER_URL']!;
     TodaySpecialOfferController todaySpecialOfferController =
         Get.put(TodaySpecialOfferController());
 
@@ -135,11 +137,8 @@ class TodaysSpecialOfferSection extends StatelessWidget {
                                                                           .image!)
                                                                       ?.isAbsolute ==
                                                                   false
-                                                          ? Image.file(
-                                                              File(controller
-                                                                  .productList[
-                                                                      i]
-                                                                  .image!),
+                                                          ? Image.network(
+                                                              '$SERVER_URL${controller.productList[i].image}',
                                                               fit: BoxFit.cover,
                                                               errorBuilder: (context,
                                                                       error,
@@ -147,19 +146,9 @@ class TodaysSpecialOfferSection extends StatelessWidget {
                                                                   Image.asset(Assets
                                                                       .noImageAvailable),
                                                             )
-                                                          : Image.network(
-                                                              controller
-                                                                      .productList[
-                                                                          i]
-                                                                      .image ??
-                                                                  Assets
-                                                                      .noImageAvailable,
-                                                              fit: BoxFit.cover,
-                                                              errorBuilder: (context,
-                                                                      error,
-                                                                      stackTrace) =>
-                                                                  Image.asset(Assets
-                                                                      .noImageAvailable),
+                                                          : Image.asset(
+                                                              Assets
+                                                                  .noImageAvailable,
                                                             ),
                                                     ),
                                                   ),
@@ -201,14 +190,15 @@ class TodaysSpecialOfferSection extends StatelessWidget {
                                                         ),
                                                         child: Text(
                                                           controller
-                                                                  .productList[
-                                                                      i]
-                                                                  .offerPercent
-                                                                  .isNotEmpty
+                                                                      .productList[
+                                                                          i]
+                                                                      .offerPercent !=
+                                                                  null
                                                               ? controller
                                                                   .productList[
                                                                       i]
                                                                   .offerPercent
+                                                                  .toString()
                                                               : '0',
                                                           textAlign:
                                                               TextAlign.center,
@@ -265,11 +255,9 @@ class TodaysSpecialOfferSection extends StatelessWidget {
                                                         Expanded(
                                                           flex: 1,
                                                           child: Text(
-                                                            controller
-                                                                    .productList[
-                                                                        i]
-                                                                    .price
-                                                                    .isNotEmpty
+                                                            controller.productList[i]
+                                                                        .price !=
+                                                                    null
                                                                 ? "\$ ${controller.productList[i].price}"
                                                                 : "0",
                                                             maxLines: 2,
