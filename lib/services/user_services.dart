@@ -14,8 +14,7 @@ class UserService {
     context,
   ) async {
     final dio = Dio();
-    print(pUsername);
-    print(pPassword);
+
     try {
       var data = {
         'username': pUsername,
@@ -175,7 +174,7 @@ class UserService {
     }
   }
 
-  static Future<String?> editUserProfile(
+  static Future<Map<String, dynamic>?> editUserProfile(
     String pPhoneNumber,
     String pAddress,
     String pPincode,
@@ -215,14 +214,18 @@ class UserService {
       );
 
       if (response.statusCode == 200) {
-        return null;
+        return response.data;
       } else {
-        return _formatErrorMessages(response.data);
+        return null;
       }
     } on DioException catch (e) {
-      return _formatErrorMessages(e.response?.data);
+      print("Dio exception: ${e.message}");
+
+      return null;
     } catch (e) {
-      return 'An unexpected error occurred';
+      print("Unexpected error: $e");
+
+      return null;
     }
   }
 
@@ -248,6 +251,7 @@ class UserService {
       );
 
       if (response.statusCode == 200) {
+        await deleteToken();
         return null;
       } else {
         return _formatErrorMessages(response.data);

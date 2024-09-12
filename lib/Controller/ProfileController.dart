@@ -65,8 +65,17 @@ class ProfileController extends GetxController {
         pCountry,
       );
 
-      if (result == null) {
-        onInit();
+      if (result != null) {
+        // Call getUserProfile() to fetch the updated data
+        getUserProfile();
+
+        // Show a success message to the user
+        Get.snackbar(
+          'Success',
+          'Profile updated successfully',
+          backgroundColor: Appcolors.forestGreen,
+          colorText: Appcolors.white,
+        );
       } else {
         Get.snackbar(
           'Error',
