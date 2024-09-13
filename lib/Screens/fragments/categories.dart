@@ -1,6 +1,9 @@
 import 'package:bricksnmix/Screens/shopping_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
+import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
+
+import '../../generated/assets.dart';
 
 class CategoriesScreen extends StatefulWidget {
   const CategoriesScreen({super.key});
@@ -70,14 +73,15 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                         borderSide: BorderSide.none,
                       ),
                       filled: true,
-                      fillColor: Color(0xffF5F5F5),
+                      // fillColor: Color(0xffF5F5F5),
+                      fillColor: Appcolors.filltextfield,
                       suffixIcon: Icon(Icons.search),
                     ),
                   ),
                 ),
                 SizedBox(width: 10,),
                 Container(
-                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(10),color: Color(0xffF5F5F5),),
+                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(10),color: Appcolors.filltextfield,),
                   width: 40,
                   height: 40,
 
@@ -113,7 +117,7 @@ class AdvertisementCard extends StatelessWidget {
           horizontal: ResponsiveInfo.isMobile(context) ? 18 : 20),
       padding: EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 10 : 12),
       decoration: BoxDecoration(
-        color: Colors.pinkAccent.shade100,
+        color: Appcolors.pinkcontainer,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Row(
@@ -125,25 +129,25 @@ class AdvertisementCard extends StatelessWidget {
               Text(
                 'TMT Steel Bars',
                 style: TextStyle(
-                    color: Colors.black,
+                    color: Appcolors.black,
                     fontSize: ResponsiveInfo.isMobile(context) ? 16 : 19),
               ),
               Text(
                 'Fe 550 Grade',
                 style: TextStyle(
-                    color: Colors.grey.shade700,
+                    color: Appcolors.textGrey,
                     fontSize: ResponsiveInfo.isMobile(context) ? 12 : 14),
               ),
               Text(
                 'Starting from',
                 style: TextStyle(
-                    color: Colors.pinkAccent,
+                    color: Appcolors.pinktext,
                     fontSize: ResponsiveInfo.isMobile(context) ? 12 : 13),
               ),
               Text(
                 '\$6.70',
                 style: TextStyle(
-                    color: Colors.black,
+                    color: Appcolors.black,
                     fontSize: ResponsiveInfo.isMobile(context) ? 16 : 19,
                     fontWeight: FontWeight.w800),
               ),
@@ -151,10 +155,11 @@ class AdvertisementCard extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           Image.asset(
-            'assets/homecategory/metalimage.png',
+            Assets.homecategoryMetalimage,
             height: ResponsiveInfo.isMobile(context) ? 60 : 80,
             width: ResponsiveInfo.isMobile(context) ? 100 : 130,
           ),
+
         ],
       ),
     );
@@ -172,8 +177,8 @@ class TabBarSection extends StatelessWidget {
         child: Column(
           children: [
             const TabBar(
-              labelColor: Color(0xff03A3FC),
-              unselectedLabelColor: Colors.grey,
+              labelColor: Appcolors.tabbarblue,
+              unselectedLabelColor: Appcolors.grey,
               tabs: [
                 Tab(
                   text: 'Masonry',
@@ -219,8 +224,8 @@ class CategoryList extends StatelessWidget {
           child: Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: Colors.grey),
-            ),
+              border: Border.all(color: Appcolors.grey,
+            ),),
             child: ListTile(
               title: Text(categories[index]),
               trailing: const Icon(Icons.arrow_forward_ios),

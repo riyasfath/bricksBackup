@@ -5,6 +5,8 @@ import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../generated/assets.dart';
+
 // class GetStartedPage extends StatefulWidget {
 //   const GetStartedPage({super.key});
 
@@ -33,7 +35,7 @@ class GetStartedPage extends StatelessWidget {
                     EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 20 : 25),
                 child: Center(
                   child: Image.asset(
-                    'assets/welcom.png',
+                    Assets.assetsWelcom,
                     width: double.infinity,
                     height: MediaQuery.of(context).size.width / 1.7,
                   ),
@@ -56,7 +58,7 @@ class GetStartedPage extends StatelessWidget {
                         BlendMode.srcIn,
                       ),
                       child: Image.asset(
-                        "assets/orangebg.png",
+                          Assets.assetsOrangebg,
                         width: double.infinity,
                         height: double.infinity,
                         fit: BoxFit.fill,
@@ -85,7 +87,7 @@ class GetStartedPage extends StatelessWidget {
                           style: TextStyle(
                               fontSize:
                                   ResponsiveInfo.isMobile(context) ? 30 : 36,
-                              color: Colors.white,
+                              color: Appcolors.pureWhite,
                               fontWeight: FontWeight.bold),
                         ),
                         Text(
@@ -93,7 +95,7 @@ class GetStartedPage extends StatelessWidget {
                           style: TextStyle(
                             fontSize:
                                 ResponsiveInfo.isMobile(context) ? 14 : 15,
-                            color: Colors.white,
+                            color: Appcolors.pureWhite,
                             fontWeight: FontWeight.normal,
                           ),
                         ),
@@ -148,7 +150,7 @@ class GetStartedPage extends StatelessWidget {
                             "BUILDNMIX",
                             style: TextStyle(
                               fontSize: 12,
-                              color: Colors.white,
+                              color: Appcolors.pureWhite,
                               fontWeight: FontWeight.bold,
                             ),
                           ),

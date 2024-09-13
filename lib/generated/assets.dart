@@ -70,5 +70,10 @@ class Assets {
   static const String singleProductDummy = 'assets/single_product_cart_dummy.png';
   static const String logo = 'assets/logo.png';
   static const String noImageAvailable = 'assets/images/no_img.png';
+  static const String googlelogo = 'assets/google....-removebg-preview.png';
+  static const String facebooklogo = 'assets/facebook.....-removebg-preview.png';
+  static const String twitterlogo = 'assets/twitter...-removebg-preview.png';
+
+
 
 }

@@ -89,14 +89,14 @@ class SingleCartItem extends StatelessWidget {
                           ),
                           child: const Text(
                             'Most sold',
-                            style: TextStyle(color: Colors.white),
+                            style: TextStyle(color: Appcolors.pureWhite),
                           ),
                         ),
                       ],
                     ),
                     const Row(
                       children: [
-                        const Icon(Icons.star, color: Colors.yellow),
+                        const Icon(Icons.star, color: Appcolors.yellow),
                         const SizedBox(width: 4),
                         const Text(
                           '4.9',

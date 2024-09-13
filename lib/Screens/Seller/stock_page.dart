@@ -231,7 +231,7 @@ class _StockPageState extends State<StockPage> {
                               Text(
                                 "+7%",
                                 style: TextStyle(
-                                    color: Color(0xff05BF02),
+                                    color: Appcolors.forestGreen,
                                     fontSize: 20,
                                     fontWeight: FontWeight.w500),
                               )
@@ -244,7 +244,7 @@ class _StockPageState extends State<StockPage> {
                             height: 200,
                             padding: const EdgeInsets.all(8.0),
                             decoration: BoxDecoration(
-                              color: Colors.grey[200],
+                              color: Appcolors.grey.shade200,
                               borderRadius: BorderRadius.circular(16),
                             ),
                             child: LineChart(
@@ -283,7 +283,7 @@ class _StockPageState extends State<StockPage> {
                                       FlSpot(6, 4),
                                     ],
                                     isCurved: true,
-                                    color: Colors.orange,
+                                    color: Appcolors.orange,
                                     barWidth: 4,
                                     belowBarData: BarAreaData(show: false),
                                     dotData: FlDotData(show: false),
@@ -297,23 +297,23 @@ class _StockPageState extends State<StockPage> {
                             children: [
                               Text(
                                 " \$ 3000",
-                                style: TextStyle(color: Colors.grey.shade600),
+                                style: TextStyle(color: Appcolors.grey.shade600),
                               ),
                               Text(
                                 " \$ 2500",
-                                style: TextStyle(color: Colors.grey.shade600),
+                                style: TextStyle(color: Appcolors.grey.shade600),
                               ),
                               Text(
                                 " \$ 2000",
-                                style: TextStyle(color: Colors.grey.shade600),
+                                style: TextStyle(color: Appcolors.grey.shade600),
                               ),
                               Text(
                                 " \$ 1500",
-                                style: TextStyle(color: Colors.grey.shade600),
+                                style: TextStyle(color: Appcolors.grey.shade600),
                               ),
                               Text(
                                 " \$ 2000",
-                                style: TextStyle(color: Colors.grey.shade600),
+                                style: TextStyle(color: Appcolors.grey.shade600),
                               ),
                             ],
                           )

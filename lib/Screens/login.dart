@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../Custom_Widget/GoogleCustomwidget.dart';
+import '../generated/assets.dart';
 
 class Login extends StatefulWidget {
   const Login({super.key});
@@ -88,7 +89,7 @@ class _LoginState extends State<Login> {
                         ),
                       ),
                       const SizedBox(height: 20),
-                      const Text("Email",style: TextStyle(color: Color(0xff6F6F6F)),),
+                      const Text("Email",style: TextStyle(color:Appcolors.textcolor),),
                       const SizedBox(height: 10),
                       TextFormField(
                         obscureText: false,
@@ -108,14 +109,14 @@ class _LoginState extends State<Login> {
                           filled: true,
                           fillColor: Appcolors.white,
                           hintText: "Enter The Username",
-                          hintStyle: TextStyle(fontSize: 13,color: Color(0xff888888)),
+                          hintStyle: TextStyle(fontSize: 13,color: Appcolors.textcolor),
                         ),
                       ),
                       const SizedBox(height: 10),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text("Password",style: TextStyle(color: Color(0xff6F6F6F)),),
+                          const Text("Password",style: TextStyle(color: Appcolors.textcolor),),
                           InkWell(
                             onTap: () {
                               print("button pressed");
@@ -146,7 +147,7 @@ class _LoginState extends State<Login> {
                           filled: true,
                           fillColor: Appcolors.white,
                           hintText: "Enter The Password",
-                          hintStyle: const TextStyle(fontSize: 13,color: Color(0xff888888)),
+                          hintStyle: const TextStyle(fontSize: 13,color: Appcolors.textcolor),
                           suffixIcon: IconButton(
                             icon: Icon(
                               passwordVisible
@@ -217,7 +218,7 @@ class _LoginState extends State<Login> {
                           "or sign in with",
                           style: TextStyle(
                             fontSize: 12,
-                            color: Color(0xff888888)
+                            color: Appcolors.textcolor,
                           ),
                         ),
                       ),
@@ -232,7 +233,7 @@ class _LoginState extends State<Login> {
                             },
                             child: Googlecustomwidgett(
                               Image: Image.asset(
-                                'assets/google....-removebg-preview.png',
+                                Assets.googlelogo,
                                 width: 37,
                               ),
                             ),
@@ -241,7 +242,7 @@ class _LoginState extends State<Login> {
                             onTap: () {},
                             child: Googlecustomwidgett(
                               Image: Image.asset(
-                                'assets/facebook.....-removebg-preview.png',
+                                Assets.facebooklogo,
                                 width: 37,
                               ),
                             ),
@@ -250,7 +251,7 @@ class _LoginState extends State<Login> {
                             onTap: () {},
                             child: Googlecustomwidgett(
                               Image: Image.asset(
-                                'assets/twitter...-removebg-preview.png',
+                                Assets.twitterlogo,
                                 width: 37,
                               ),
                             ),
@@ -267,7 +268,7 @@ class _LoginState extends State<Login> {
                             style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w400,
-                              color: Color(0xff888888)
+                              color: Appcolors.textcolor,
                             ),
                           ),
                           TextButton(

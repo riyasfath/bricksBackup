@@ -15,6 +15,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import '../../designs/ResponsiveInfo.dart';
+import '../../generated/appColors.dart';
+import '../../generated/assets.dart';
 
 class Dashboard extends StatefulWidget {
   const Dashboard({super.key});
@@ -61,9 +63,9 @@ class _DashboardState extends State<Dashboard> {
                     builder: (controller) {
                       return Obx(
                         () => controller.isLoading.isTrue
-                            ? const Center(
+                            ?  Center(
                                 child: CircularProgressIndicator(
-                                  color: Color.fromARGB(229, 1, 49, 131),
+                                  color: Appcolors.circularprogressindicator,
                                 ),
                               )
                             : BannerSection(
@@ -83,7 +85,7 @@ class _DashboardState extends State<Dashboard> {
                         () => controller.isLoading.isTrue
                             ? Center(
                                 child: LoadingAnimationWidget.staggeredDotsWave(
-                                  color: const Color.fromARGB(229, 1, 49, 131),
+                                  color:  Appcolors.circularprogressindicator,
                                   size: 35,
                                 ),
                               )
@@ -96,19 +98,19 @@ class _DashboardState extends State<Dashboard> {
                   const TrendingProductsSections(),
                   TodaysBulkDetailsSections(),
                   Image.asset(
-                    "assets/homecategory/hirenow.png",
+                    Assets.homecategoryHirenow,
                     width: double.infinity,
                     height: MediaQuery.of(context).size.width / 1.75,
                   ),
                   const TodaysSpecialOfferSection(),
                   Image.asset(
-                    "assets/homecategory/rewardpoints.png",
+                    Assets.homecategoryRewardpoints,
                     width: double.infinity,
                     height: MediaQuery.of(context).size.width / 1.75,
                   ),
                   const FastingMovingItemsSection(),
                   Image.asset(
-                    "assets/homecategory/lastposter.png",
+                    Assets.homecategoryLastposter,
                     width: double.infinity,
                     height: MediaQuery.of(context).size.width / 1.75,
                   ),

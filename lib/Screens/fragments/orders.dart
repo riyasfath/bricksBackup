@@ -3,6 +3,8 @@ import 'package:bricksnmix/Widgets/Base_App_Bar.dart';
 import 'package:flutter/material.dart';
 
 import '../../designs/ResponsiveInfo.dart';
+import '../../generated/appColors.dart';
+import '../../generated/assets.dart';
 
 class Orders extends StatefulWidget {
   const Orders({super.key});
@@ -41,10 +43,10 @@ class _OrdersState extends State<Orders> {
                   child: Container(
                     decoration: BoxDecoration(
                       border: Border.all(
-                        color: Colors.black26,
+                        color: Appcolors.black26,
                       ),
                       borderRadius: const BorderRadius.all(Radius.circular(10)),
-                      color: Colors.white,
+                      color: Appcolors.pureWhite,
                     ),
                     width: double.infinity,
                     height: ResponsiveInfo.isMobile(context) ? 50 : 60,
@@ -55,7 +57,7 @@ class _OrdersState extends State<Orders> {
                         suffixIcon: Icon(
                           Icons.search,
                           size: ResponsiveInfo.isMobile(context) ? 17 : 22,
-                          color: Colors.black26,
+                          color: Appcolors.black26,
                         ),
                         border: InputBorder.none,
                         hintText: '\t Search..',
@@ -72,18 +74,18 @@ class _OrdersState extends State<Orders> {
                         child: Container(
                           decoration: BoxDecoration(
                             border: Border.all(
-                              color: Colors.black26,
+                              color: Appcolors.black26,
                             ),
                             borderRadius:
                                 const BorderRadius.all(Radius.circular(10)),
-                            color: Colors.white,
+                            color: Appcolors.pureWhite,
                           ),
                           width: ResponsiveInfo.isMobile(context) ? 50 : 60,
                           height: ResponsiveInfo.isMobile(context) ? 50 : 60,
                           padding: EdgeInsets.all(
                               ResponsiveInfo.isMobile(context) ? 5 : 10),
                           child: Image.asset(
-                            "assets/homecategory/settings.png",
+                            Assets.homecategorySettings,
                             width: ResponsiveInfo.isMobile(context) ? 25 : 35,
                             height: ResponsiveInfo.isMobile(context) ? 25 : 35,
                           ),
@@ -111,11 +113,11 @@ class _OrdersState extends State<Orders> {
                           height: MediaQuery.of(context).size.width / 1.3,
                           decoration: BoxDecoration(
                             border: Border.all(
-                              color: Colors.black26,
+                              color: Appcolors.black26,
                             ),
                             borderRadius:
                                 const BorderRadius.all(Radius.circular(10)),
-                            color: Colors.white,
+                            color: Appcolors.pureWhite,
                           ),
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -124,9 +126,9 @@ class _OrdersState extends State<Orders> {
                               ListTile(
                                 leading: ColorFiltered(
                                   colorFilter: const ColorFilter.mode(
-                                      Color(0xff03A3FC), BlendMode.srcIn),
+                                      Appcolors.tabbarblue, BlendMode.srcIn),
                                   child: Image.asset(
-                                    "assets/icons/box.png",
+                                    Assets.iconsBox,
                                     width: ResponsiveInfo.isMobile(context)
                                         ? 30
                                         : 40,
@@ -148,7 +150,7 @@ class _OrdersState extends State<Orders> {
                                       fontSize: ResponsiveInfo.isMobile(context)
                                           ? 15
                                           : 17,
-                                      color: Colors.black),
+                                      color: Appcolors.black),
                                 ),
                                 subtitle: Text(
                                   "11th April 2024",
@@ -156,7 +158,7 @@ class _OrdersState extends State<Orders> {
                                       fontSize: ResponsiveInfo.isMobile(context)
                                           ? 12
                                           : 14,
-                                      color: Colors.black26),
+                                      color: Appcolors.black26),
                                 ),
                               ),
                               Padding(
@@ -170,7 +172,7 @@ class _OrdersState extends State<Orders> {
                                   height: ResponsiveInfo.isMobile(context)
                                       ? 0.7
                                       : 1,
-                                  color: Colors.black26,
+                                    color: Appcolors.black26,
                                 ),
                               ),
                               Row(
@@ -178,7 +180,7 @@ class _OrdersState extends State<Orders> {
                                   Expanded(
                                     flex: 1,
                                     child: Image.asset(
-                                      'assets/homecategory/cementbag.png',
+                                      Assets.homecategoryCementbag,
                                       width: ResponsiveInfo.isMobile(context)
                                           ? 100
                                           : 120,
@@ -238,7 +240,7 @@ class _OrdersState extends State<Orders> {
                                                   ? 11
                                                   : 13,
                                               fontWeight: FontWeight.bold,
-                                              color: Colors.black26),
+                                              color: Appcolors.black26),
                                           textAlign: TextAlign.center,
                                         ),
                                       ],
@@ -257,7 +259,7 @@ class _OrdersState extends State<Orders> {
                                   height: ResponsiveInfo.isMobile(context)
                                       ? 0.7
                                       : 1,
-                                  color: Colors.black26,
+                                  color: Appcolors.black26,
                                 ),
                               ),
                               Padding(
@@ -273,7 +275,7 @@ class _OrdersState extends State<Orders> {
                                   padding: EdgeInsets.all(
                                       ResponsiveInfo.isMobile(context) ? 3 : 5),
                                   decoration: BoxDecoration(
-                                      color: Color(0xff05BF02),
+                                      color: Appcolors.forestGreen,
                                       // border: Border.all(
                                       //   color: Colors.red,
                                       // ),
@@ -287,7 +289,7 @@ class _OrdersState extends State<Orders> {
                                             ResponsiveInfo.isMobile(context)
                                                 ? 13
                                                 : 15,
-                                        color: Colors.white),
+                                        color: Appcolors.pureWhite),
                                   ),
                                 ),
                               )

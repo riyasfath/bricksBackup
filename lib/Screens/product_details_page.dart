@@ -121,7 +121,7 @@ class ProductDetailsPage extends StatelessWidget {
                                               child: const Text(
                                                 'Most sold',
                                                 style: TextStyle(
-                                                    color: Colors.white),
+                                                    color: Appcolors.pureWhite),
                                               ),
                                             ),
                                           ],
@@ -146,7 +146,7 @@ class ProductDetailsPage extends StatelessWidget {
                                               itemBuilder: (context, _) =>
                                                   const Icon(
                                                 Icons.star,
-                                                color: Colors.amber,
+                                                color: Appcolors.amber,
                                                 size: 2,
                                               ),
                                               onRatingUpdate: (rating) {
@@ -339,9 +339,7 @@ class ProductDetailsPage extends StatelessWidget {
                                   onPressed: () {},
                                   style: ElevatedButton.styleFrom(
                                       side: const BorderSide(
-                                        color: Color(
-                                          0xff05BF02,
-                                        ),
+                                        color: Appcolors.forestGreen,
                                         width: 2,
                                       ),
                                       shape: RoundedRectangleBorder(
@@ -350,7 +348,7 @@ class ProductDetailsPage extends StatelessWidget {
                                   child: const Text(
                                     'Add to Cart',
                                     style: TextStyle(
-                                        color: Color(0xff05BF02), fontSize: 20),
+                                        color: Appcolors.forestGreen, fontSize: 20),
                                   ),
                                 ),
                               ),
@@ -359,14 +357,14 @@ class ProductDetailsPage extends StatelessWidget {
                                 child: ElevatedButton(
                                   onPressed: () {},
                                   style: ElevatedButton.styleFrom(
-                                      backgroundColor: Color(0xff05BF02),
+                                      backgroundColor: Appcolors.forestGreen,
                                       shape: RoundedRectangleBorder(
                                           borderRadius:
                                               BorderRadius.circular(10))),
                                   child: const Text(
                                     'Buy Now',
                                     style: TextStyle(
-                                        color: Colors.white, fontSize: 20),
+                                        color: Appcolors.pureWhite, fontSize: 20),
                                   ),
                                 ),
                               ),

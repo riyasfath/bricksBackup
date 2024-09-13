@@ -6,6 +6,9 @@ import 'package:bricksnmix/Screens/getStartedPage.dart';
 import 'package:bricksnmix/Screens/login.dart';
 import 'package:flutter/material.dart';
 
+import '../generated/appColors.dart';
+import '../generated/assets.dart';
+
 class Splash extends StatefulWidget {
   const Splash({super.key});
 
@@ -31,12 +34,12 @@ class _SplashState extends State<Splash> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color.fromARGB(255, 3, 110, 57),
+      backgroundColor: Appcolors.backgroundsplash,
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Image.asset('assets/bricksnmixlogo-removebg-preview.png'),
+          Image.asset(Assets.assetsBricksnmixlogoRemovebgPreview),
         ],
       ),
     );

@@ -5,6 +5,8 @@ import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../generated/assets.dart';
+
 class CreateAccount extends StatefulWidget {
   const CreateAccount({super.key});
 
@@ -50,7 +52,7 @@ class _CreateAccountState extends State<CreateAccount> {
 
     final anFormKey = GlobalKey<FormState>();
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Appcolors.pureWhite,
       body: Padding(
         padding: const EdgeInsets.only(left: 14, right: 14, top: 8, bottom: 8),
         child: SingleChildScrollView(
@@ -73,7 +75,7 @@ class _CreateAccountState extends State<CreateAccount> {
                 ),
                 const Row(
                   children: [
-                    Text("Name",style: TextStyle(color: Color(0xff6F6F6F)),),
+                    Text("Name",style: TextStyle(color: Appcolors.textcolor),),
                   ],
                 ),
                 const SizedBox(
@@ -93,7 +95,7 @@ class _CreateAccountState extends State<CreateAccount> {
                         EdgeInsets.symmetric(vertical: 16.0, horizontal: 10.0),
                     border: InputBorder.none,
                     filled: true,
-                    fillColor: Color.fromARGB(255, 235, 234, 234),
+                    fillColor: Appcolors.white,
                     hintText: "Enter The Username",
                     hintStyle: TextStyle(fontSize: 13),
                   ),
@@ -104,7 +106,7 @@ class _CreateAccountState extends State<CreateAccount> {
 
                 const Row(
                   children: [
-                    Text("Email",style: TextStyle(color: Color(0xff6F6F6F)),),
+                    Text("Email",style: TextStyle(color: Appcolors.textcolor),),
                   ],
                 ),
                 const SizedBox(
@@ -124,7 +126,7 @@ class _CreateAccountState extends State<CreateAccount> {
                         EdgeInsets.symmetric(vertical: 16.0, horizontal: 10.0),
                     border: InputBorder.none,
                     filled: true,
-                    fillColor: Color.fromARGB(255, 235, 234, 234),
+                    fillColor: Appcolors.white,
                     hintText: "Enter The Email",
                     hintStyle: TextStyle(fontSize: 13),
                   ),
@@ -135,7 +137,7 @@ class _CreateAccountState extends State<CreateAccount> {
 
                 const Row(
                   children: [
-                    Text("Password",style: TextStyle(color: Color(0xff6F6F6F)),),
+                    Text("Password",style: TextStyle(color: Appcolors.textcolor),),
                   ],
                 ),
                 const SizedBox(
@@ -189,7 +191,7 @@ class _CreateAccountState extends State<CreateAccount> {
                 ),
                 const Row(
                   children: [
-                    Text("Confirm Password",style: TextStyle(color: Color(0xff6F6F6F)),),
+                    Text("Confirm Password",style: TextStyle(color: Appcolors.textcolor),),
                   ],
                 ),
                 const SizedBox(
@@ -305,19 +307,19 @@ class _CreateAccountState extends State<CreateAccount> {
                     ),
                     Googlecustomwidgett(
                       Image: Image.asset(
-                        'assets/google....-removebg-preview.png',
+                        Assets.googlelogo,
                         width: 37,
                       ),
                     ),
                     Googlecustomwidgett(
                       Image: Image.asset(
-                        'assets/facebook.....-removebg-preview.png',
+                        Assets.facebooklogo,
                         width: 37,
                       ),
                     ),
                     Googlecustomwidgett(
                       Image: Image.asset(
-                        'assets/twitter...-removebg-preview.png',
+                        Assets.twitterlogo,
                         width: 37,
                       ),
                     )
@@ -328,14 +330,14 @@ class _CreateAccountState extends State<CreateAccount> {
                     const SizedBox(
                       width: 80,
                     ),
-                    const Text("Have an account?",style: TextStyle(color: Color(0xff888888)),),
+                    const Text("Have an account?",style: TextStyle(color: Appcolors.textcolor),),
                     TextButton(
                       onPressed: () {
                         Get.offAll(() => const Login());
                       },
                       child: const Text(
                         "SIGN IN ",
-                        style: TextStyle(color: Color(0xff05BF02)),
+                        style: TextStyle(color: Appcolors.forestGreen),
                       ),
                     ),
                   ],

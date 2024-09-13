@@ -154,11 +154,11 @@ class _ProfileState extends State<Profile> {
                           child: Container(
                             decoration: BoxDecoration(
                               border: Border.all(
-                                color: Colors.black54,
+                                color: Appcolors.black54,
                               ),
                               borderRadius:
                                   const BorderRadius.all(Radius.circular(10)),
-                              color: Colors.transparent,
+                              color: Appcolors.transparent,
                             ),
                             width: double.infinity,
                             height: ResponsiveInfo.isMobile(context) ? 50 : 60,
@@ -168,7 +168,7 @@ class _ProfileState extends State<Profile> {
                                   flex: 1,
                                   child: Icon(
                                     Icons.help_sharp,
-                                    color: Colors.blueAccent,
+                                    color: Appcolors.blueaccent,
                                     size: ResponsiveInfo.isMobile(context)
                                         ? 18
                                         : 24,
@@ -182,7 +182,7 @@ class _ProfileState extends State<Profile> {
                                       fontSize: ResponsiveInfo.isMobile(context)
                                           ? 14
                                           : 17,
-                                      color: Colors.blueAccent,
+                                      color: Appcolors.blueaccent,
                                     ),
                                   ),
                                 ),
@@ -211,7 +211,7 @@ class _ProfileState extends State<Profile> {
                     "Account Settings",
                     style: TextStyle(
                         fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
-                        color: Colors.black87,
+                        color: Appcolors.black87,
                         fontWeight: FontWeight.bold),
                   ),
                 ),
@@ -232,7 +232,7 @@ class _ProfileState extends State<Profile> {
                           style: TextStyle(
                             fontSize:
                                 ResponsiveInfo.isMobile(context) ? 15 : 17,
-                            color: Colors.black,
+                            color: Appcolors.black
                           ),
                         ),
                       ),

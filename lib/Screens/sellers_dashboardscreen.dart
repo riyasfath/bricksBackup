@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:get/get.dart';
 
+import '../generated/assets.dart';
+
 class SellersDashboardscreen extends StatefulWidget {
   const SellersDashboardscreen({super.key});
 
@@ -32,8 +34,8 @@ class _SellersDashboardscreenState extends State<SellersDashboardscreen> {
                   child: ElevatedButton(
                     onPressed: () {},
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.grey[200],
-                      foregroundColor: Colors.black,
+                      backgroundColor: Appcolors.grey.shade200,
+                      foregroundColor: Appcolors.black,
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10)),
                     ),
@@ -95,7 +97,7 @@ class _SellersDashboardscreenState extends State<SellersDashboardscreen> {
                     'Pioneer Constructions',
                     style: TextStyle(
                       fontSize: 16,
-                      color: Colors.green,
+                      color: Appcolors.forestGreen,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -131,7 +133,7 @@ class _SellersDashboardscreenState extends State<SellersDashboardscreen> {
           height: 200,
           padding: const EdgeInsets.all(8.0),
           decoration: BoxDecoration(
-            color: Colors.grey[200],
+            color: Appcolors.grey.shade200,
             borderRadius: BorderRadius.circular(16),
           ),
           child: LineChart(
@@ -169,7 +171,7 @@ class _SellersDashboardscreenState extends State<SellersDashboardscreen> {
                     const FlSpot(6, 4),
                   ],
                   isCurved: true,
-                  color: Colors.orange,
+                  color: Appcolors.orange,
                   barWidth: 4,
                   belowBarData: BarAreaData(show: false),
                   dotData: const FlDotData(show: false),
@@ -205,14 +207,13 @@ class _SellersDashboardscreenState extends State<SellersDashboardscreen> {
             mainAxisSpacing: 10,
             childAspectRatio: 1.65,
             children: [
-              _buildShortcutCard('Sales', "assets/salesgraph.png",
-                  Color(0xff9FDDFF), Color(0xff3881A9)),
-              _buildShortcutCard('Products', "assets/goods.png",
-                  Color(0xffDCFFA2), Color(0xff6D8743)),
-              _buildShortcutCard('Orders', "assets/box.png", Color(0xffFFB5D9),
-                  Color(0xffE44C96)),
-              _buildShortcutCard('Stocks', "assets/stock.png",
-                  Color(0xffFFFCB5), Color(0xff9E9A25)),
+              _buildShortcutCard('Sales', Assets.assetsSalesgraph,
+                  Appcolors.salecolor, Appcolors.saletextcolor),
+              _buildShortcutCard('Products', Assets.assetsGoods,Appcolors.productcolor, Appcolors.producttextcolor),
+              _buildShortcutCard('Orders', Assets.assetsBox, Appcolors.ordercolor,
+                  Appcolors.ordertextcolor),
+              _buildShortcutCard('Stocks', Assets.assetsStock,
+                  Appcolors.stockcolor2, Appcolors.stocktextcolor),
             ],
           ),
         ),
@@ -293,7 +294,7 @@ class _SellersDashboardscreenState extends State<SellersDashboardscreen> {
                         Align(
                           alignment: FractionalOffset.topRight,
                           child: Image.asset(
-                            "assets/homecategory/arrow.png",
+                            Assets.homecategoryArrow,
                             width: ResponsiveInfo.isMobile(context) ? 20 : 25,
                             height: ResponsiveInfo.isMobile(context) ? 20 : 25,
                           ),
@@ -343,8 +344,8 @@ class _SellersDashboardscreenState extends State<SellersDashboardscreen> {
   Widget _buildOrderItem(String productName, int quantity, String location) {
     return Card(
       child: ListTile(
-        leading: Image.asset('assets/homecategory/cementbag.png',
-            width: 50, height: 50), // Add your product image here
+        leading: Image.asset(Assets.homecategoryCementbag,
+            width: 50, height: 50),
         title: Text(productName),
         subtitle: Text('Quantity: $quantity\nOrder from: $location'),
       ),

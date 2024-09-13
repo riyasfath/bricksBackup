@@ -314,13 +314,13 @@ class _AddProductState extends State<AddProduct> {
                                           padding: const EdgeInsets.all(3),
                                           decoration: BoxDecoration(
                                             color:
-                                                Colors.black.withOpacity(0.5),
+                                                Appcolors.black.withOpacity(0.5),
                                             shape: BoxShape.circle,
                                           ),
                                           child: const Icon(
                                             Icons.close,
                                             size: 18,
-                                            color: Colors.white,
+                                            color: Appcolors.pureWhite,
                                           ),
                                         ),
                                       ),
@@ -338,13 +338,13 @@ class _AddProductState extends State<AddProduct> {
                             width: 100,
                             height: 100,
                             decoration: BoxDecoration(
-                              color: Colors.grey[300],
+                              color: Appcolors.grey.shade300,
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Icon(
                               Icons.add,
                               size: 50,
-                              color: Colors.grey[700],
+                              color: Appcolors.grey.shade700,
                             ),
                           ),
                         ),
