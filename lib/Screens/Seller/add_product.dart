@@ -1,4 +1,5 @@
-import 'package:bricksnmix/Category_SubcategoryController/cat_subcateController.dart';
+import 'package:bricksnmix/Controller/seller/categoryController.dart';
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -13,6 +14,8 @@ class AddProduct extends StatefulWidget {
 }
 
 class _AddProductState extends State<AddProduct> {
+  bool isExpanded = false;
+  String selectedValue = "Select a value";
   final ImagePicker picker = ImagePicker();
   List<XFile?> imageFileList = [];
   TextEditingController? productController;
@@ -38,6 +41,24 @@ class _AddProductState extends State<AddProduct> {
     deliverychargeController = TextEditingController();
 
     categoriesController.fetchCategories();
+  }
+
+  void toggleContainer() {
+    setState(() {
+      isExpanded = !isExpanded;
+    });
+
+    // If expanding, make the API call
+    if (isExpanded) {
+      categoriesController.fetchCategories();
+    }
+  }
+
+  void selectValue(String value) {
+    setState(() {
+      selectedValue = value;
+      isExpanded = false; // Close the dropdown after selecting a value
+    });
   }
 
   @override
@@ -186,35 +207,87 @@ class _AddProductState extends State<AddProduct> {
                       ),
                     ),
                     SizedBox(height: height * 0.01),
-                    Obx(() {
-                      return Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          color: Appcolors.textfieldColor,
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        GestureDetector(
+                          onTap: toggleContainer,
+                          child: Container(
+                            height: 50,
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
+                            decoration: const BoxDecoration(
+                              color: Appcolors.textfieldColor,
+                              borderRadius: BorderRadius.only(
+                                topLeft: Radius.circular(8),
+                                topRight: Radius.circular(8),
+                              ),
+                              // border: Border.all(color: Colors.grey),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(selectedValue),
+                                Icon(
+                                  isExpanded
+                                      ? Icons.arrow_drop_up
+                                      : Icons.arrow_drop_down,
+                                ),
+                              ],
+                            ),
+                          ),
                         ),
-                        child: DropdownButton<String>(
-                          value: categoriesController
-                                  .selectedCategory.value.isNotEmpty
-                              ? categoriesController.selectedCategory.value
-                              : null,
-                          hint: const Text('Select Category'),
-                          items: categoriesController.categories
-                              .map((category) => DropdownMenuItem<String>(
-                                    value: category,
-                                    child: Text(category),
-                                  ))
-                              .toList(),
-                          onChanged: (value) {
-                            categoriesController.selectedCategory.value =
-                                value!;
-                            subcategoriesController.fetchSubcategories(
-                                value); // Fetch subcategories based on selected category
-                          },
-                          isExpanded: true,
-                          underline: SizedBox(),
-                        ),
-                      );
-                    }),
+                        if (isExpanded)
+                          Container(
+                            decoration: const BoxDecoration(
+                              color: Appcolors.textfieldColor,
+                              borderRadius: BorderRadius.only(
+                                bottomLeft: Radius.circular(8),
+                                bottomRight: Radius.circular(8),
+                              ),
+                              // border: Border.all(color: Colors.grey),
+                            ),
+                            child: Obx(
+                              () {
+                                final CategoriesController controller =
+                                    Get.put(CategoriesController());
+                                if (controller.isLoading.value) {
+                                  return const Center(
+                                    child: CircularProgressIndicator(),
+                                  );
+                                }
+
+                                if (controller.categoryList.isEmpty) {
+                                  return const Center(
+                                    child: Text('No categories found'),
+                                  );
+                                }
+
+                                return ConstrainedBox(
+                                  constraints: BoxConstraints(
+                                    maxHeight:
+                                        controller.categoryList.length > 5
+                                            ? 200
+                                            : double.infinity,
+                                  ),
+                                  child: ListView.builder(
+                                    padding: const EdgeInsets.all(8),
+                                    shrinkWrap: true,
+                                    itemCount: controller.categoryList.length,
+                                    itemBuilder: (context, index) {
+                                      return ListTile(
+                                        title: Text(controller
+                                            .categoryList[index].name),
+                                        onTap: () => selectValue(controller
+                                            .categoryList[index].name),
+                                      );
+                                    },
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                      ],
+                    ),
                     SizedBox(height: height * 0.01),
                     const Text(
                       "Sub Category",
