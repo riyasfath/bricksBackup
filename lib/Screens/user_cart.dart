@@ -181,7 +181,12 @@ class UserCart extends StatelessWidget {
               flex: 1,
               child: ElevatedButton(
                 onPressed: () {
-                  print("Proceed to Checkout button pressed");
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => OrderSummary(),
+                    ),
+                  );
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.green,
