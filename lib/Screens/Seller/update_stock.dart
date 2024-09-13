@@ -193,7 +193,8 @@ class _UpdateStockScreenState extends State<UpdateStockScreen> {
                                       }).toList(),
                                       onChanged: (String? newValue) {
                                         setState(() {
-                                          selectedStockStatuses[index] = newValue!;
+                                          selectedStockStatuses[index] =
+                                              newValue!;
                                         });
                                       },
                                       underline:
