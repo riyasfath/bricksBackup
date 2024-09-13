@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 class ProductModel {
-  int productId;
+  // int productId;
   int id;
   // int vendor;
   // int category;
@@ -15,7 +15,7 @@ class ProductModel {
   // int stock;
 
   ProductModel({
-    required this.productId,
+    // required this.productId,
     required this.id,
     // required this.vendor,
     // required this.category,
@@ -35,7 +35,7 @@ class ProductModel {
   String toRawJson() => json.encode(toJson());
 
   factory ProductModel.fromJson(Map<String, dynamic> json) => ProductModel(
-        productId: json["product_id"] ?? 0,
+        // productId: json["product_id"] ?? 0,
         id: json["id"] ?? 0,
         // vendor: json["vendor"],
         // category: json["category"],
@@ -50,7 +50,7 @@ class ProductModel {
       );
 
   Map<String, dynamic> toJson() => {
-        "productId": productId,
+        // "productId": productId,
         "id": id,
         // "vendor": vendor,
         // "category": category,

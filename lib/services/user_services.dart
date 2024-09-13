@@ -226,7 +226,6 @@ class UserService {
     }
   }
 
-
   static Future<String?> logout() async {
     final dio = Dio();
     try {
@@ -259,5 +258,25 @@ class UserService {
       return 'An unexpected error occurred';
     }
   }
-}
 
+  static Future<List<String>> getCategories() async {
+    try {
+      final response = await Dio().get('$SERVER_URL/accounts/get-categories/');
+      return List<String>.from(response.data);
+    } catch (e) {
+      print(e);
+      return [];
+    }
+  }
+
+  static Future<List<String>> getSubcategories(String category) async {
+    try {
+      final response = await Dio().get('$SERVER_URL/accounts/subcategories/',
+          queryParameters: {'category': category});
+      return List<String>.from(response.data);
+    } catch (e) {
+      print(e);
+      return [];
+    }
+  }
+}

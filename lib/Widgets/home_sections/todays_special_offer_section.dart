@@ -301,7 +301,7 @@ class TodaysSpecialOfferSection extends StatelessWidget {
                                   ),
                                   onTap: () {
                                     productDetailsController.getSingleProduct(
-                                        controller.productList[i].productId);
+                                        controller.productList[i].id);
                                     Navigator.push(
                                       context,
                                       MaterialPageRoute(
