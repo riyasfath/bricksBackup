@@ -259,16 +259,6 @@ class UserService {
     }
   }
 
-  static Future<List<String>> getCategories() async {
-    try {
-      final response = await Dio().get('$SERVER_URL/accounts/get-categories/');
-      return List<String>.from(response.data);
-    } catch (e) {
-      print(e);
-      return [];
-    }
-  }
-
   static Future<List<String>> getSubcategories(String category) async {
     try {
       final response = await Dio().get('$SERVER_URL/accounts/subcategories/',

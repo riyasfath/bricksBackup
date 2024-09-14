@@ -17,6 +17,7 @@ class Appcolors {
   static const stockColor = Color.fromARGB(255, 228, 229, 230);
   static const cobaltBlue = Color.fromARGB(85, 230, 97, 119);
   static const darkGreen = Color(0xFF106939);
+  static const cartColor = Color.fromARGB(255, 243, 242, 242);
   // #106939
 
   // #233FA3

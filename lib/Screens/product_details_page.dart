@@ -44,6 +44,7 @@ class ProductDetailsPage extends StatelessWidget {
       ),
       body: Padding(
         padding: const EdgeInsets.only(
+          // top: 15,
           left: 15,
           right: 15,
           bottom: 30,
@@ -244,65 +245,64 @@ class ProductDetailsPage extends StatelessWidget {
                                           ),
                                         ),
                                         const SizedBox(height: 16),
-                                        const Text(
-                                          'Quantity',
-                                          style: TextStyle(
-                                            fontSize: 18,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                        const SizedBox(height: 8),
-                                        Container(
-                                          height: 38,
-                                          width: 90,
-                                          decoration: BoxDecoration(
-                                            color: Appcolors.darkMagenta,
-                                            borderRadius:
-                                                BorderRadius.circular(5),
-                                          ),
-                                          child: Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceEvenly,
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.center,
-                                            children: [
-                                              InkWell(
-                                                onTap: () {
-                                                  controller.decreaseCount();
-                                                },
-                                                child: Image.asset(
-                                                  Assets.minusSign,
-                                                  width: 15,
-                                                  height: 15,
-                                                ),
-                                              ),
-                                              Padding(
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                        horizontal: 16.0),
-                                                child: Text(
-                                                  controller.cartCount
-                                                      .toString(),
-                                                  style: const TextStyle(
-                                                    fontSize: 20,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
-                                                ),
-                                              ),
-                                              InkWell(
-                                                onTap: () {
-                                                  controller.increaseCount();
-                                                },
-                                                child: Image.asset(
-                                                  Assets.plusSign,
-                                                  width: 15,
-                                                  height: 15,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        const SizedBox(height: 16),
+                                        // const Text(
+                                        //   'Quantity',
+                                        //   style: TextStyle(
+                                        //     fontSize: 18,
+                                        //     fontWeight: FontWeight.bold,
+                                        //   ),
+                                        // ),
+                                        // const SizedBox(height: 8),
+                                        // Container(
+                                        //   height: 38,
+                                        //   width: 90,
+                                        //   decoration: BoxDecoration(
+                                        //     color: Appcolors.darkMagenta,
+                                        //     borderRadius:
+                                        //         BorderRadius.circular(5),
+                                        //   ),
+                                        //   child: Row(
+                                        //     mainAxisAlignment:
+                                        //         MainAxisAlignment.spaceEvenly,
+                                        //     crossAxisAlignment:
+                                        //         CrossAxisAlignment.center,
+                                        //     children: [
+                                        //       InkWell(
+                                        //         onTap: () {
+                                        //           controller.decreaseCount();
+                                        //         },
+                                        //         child: Image.asset(
+                                        //           Assets.minusSign,
+                                        //           width: 15,
+                                        //           height: 15,
+                                        //         ),
+                                        //       ),
+                                        //       Padding(
+                                        //         padding:
+                                        //             const EdgeInsets.symmetric(
+                                        //                 horizontal: 16.0),
+                                        //         child: Text(
+                                        //           controller.cartCount
+                                        //               .toString(),
+                                        //           style: const TextStyle(
+                                        //             fontSize: 20,
+                                        //             fontWeight: FontWeight.bold,
+                                        //           ),
+                                        //         ),
+                                        //       ),
+                                        //       InkWell(
+                                        //         onTap: () {
+                                        //           controller.increaseCount();
+                                        //         },
+                                        //         child: Image.asset(
+                                        //           Assets.plusSign,
+                                        //           width: 15,
+                                        //           height: 15,
+                                        //         ),
+                                        //       ),
+                                        //     ],
+                                        //   ),
+                                        // ),
                                         const Text(
                                           'Reviews (374)',
                                           style: TextStyle(
