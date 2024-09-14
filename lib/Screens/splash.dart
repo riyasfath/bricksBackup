@@ -9,7 +9,7 @@ import '../generated/appColors.dart';
 import '../generated/assets.dart';
 
 void main() {
-  runApp(MaterialApp(
+  runApp(const MaterialApp(
     home: Splash(),
   ));
 }
