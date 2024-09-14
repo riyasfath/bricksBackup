@@ -1,3 +1,4 @@
+import 'package:bricksnmix/domain/SubCategoryModel.dart';
 import 'package:bricksnmix/domain/categoryModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:dio/dio.dart';
@@ -45,5 +46,42 @@ class SellerServices {
     }
 
     // return List<String>.from(response.data);
+  }
+
+  // Get Subcategories service
+  static Future<List<Subcategorymodel>> getSubcategories(int categoryId) async {
+    final dio = Dio();
+    final token = await getToken();
+
+    if (token == null) {
+      print('No token found');
+      return [];
+    }
+
+    final options = Options(
+      headers: {
+        'Authorization': 'Token $token',
+      },
+    );
+    final response = await dio.get(
+      '$SERVER_URL/accounts/subcategories/$categoryId/',
+      options: options,
+    );
+
+    if (response.statusCode == 200) {
+      Map<String, dynamic> jsonData = response.data;
+      List<dynamic> subcategoryJson = jsonData["Data"];
+
+      if (jsonData["Status"] == "1") {
+        List<Subcategorymodel> subcategoryList = subcategoryJson
+            .map((json) => Subcategorymodel.fromJson(json))
+            .toList();
+        return subcategoryList;
+      } else {
+        throw Exception('Error: ${jsonData["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load Subcategory List');
+    }
   }
 }

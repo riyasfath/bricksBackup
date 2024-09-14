@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 class CategoriesController extends GetxController {
   var categories = <String>[].obs;
   // var selectedCategory = ''.obs;
-  var selectedCategory = Rx<CategoryModel?>(null); 
+  var selectedCategory = Rx<CategoryModel?>(null);
   var errorMessage = ''.obs;
   var categoryList = <CategoryModel>[].obs;
   RxBool isLoading = false.obs;
@@ -33,25 +33,9 @@ class CategoriesController extends GetxController {
       isLoading(false);
     }
   }
-}
 
-class SubcategoriesController extends GetxController {
-  var subcategories = <String>[].obs;
-  var selectedSubcategory = ''.obs;
-  var errorMessage = ''.obs;
-
-  void fetchSubcategories(String category) async {
-    try {
-      var result = await UserService.getSubcategories(category);
-      if (result != null) {
-        subcategories.assignAll(result);
-        errorMessage.value = ''; // Clear any previous errors
-      } else {
-        errorMessage.value = 'Failed to load subcategories';
-      }
-    } catch (e) {
-      errorMessage.value = 'An unexpected error occurred';
-      print(e);
-    }
+  // Method to set the selected category
+  void setSelectedCategory(CategoryModel category) {
+    selectedCategory.value = category;
   }
 }
