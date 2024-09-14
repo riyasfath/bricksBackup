@@ -1,9 +1,9 @@
-import 'package:bricksnmix/Category_SubcategoryController/cat_subcateController.dart';
+import 'dart:io';
+import 'package:bricksnmix/Screens/Seller/product_page.dart';
+import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:bricksnmix/generated/appColors.dart';
 import 'package:image_picker/image_picker.dart';
-import 'dart:io';
 
 class AddProduct extends StatefulWidget {
   const AddProduct({super.key});
@@ -18,38 +18,11 @@ class _AddProductState extends State<AddProduct> {
   TextEditingController? productController;
   TextEditingController? descriptionController;
   TextEditingController? priceController;
+  TextEditingController? categoryController;
+  TextEditingController? subCategoryController;
   TextEditingController? noOfUnitsController;
   TextEditingController? minimumquantityController;
   TextEditingController? deliverychargeController;
-
-  final CategoriesController categoriesController =
-      Get.put(CategoriesController());
-  final SubcategoriesController subcategoriesController =
-      Get.put(SubcategoriesController());
-
-  @override
-  void initState() {
-    super.initState();
-    productController = TextEditingController();
-    descriptionController = TextEditingController();
-    priceController = TextEditingController();
-    noOfUnitsController = TextEditingController();
-    minimumquantityController = TextEditingController();
-    deliverychargeController = TextEditingController();
-
-    categoriesController.fetchCategories();
-  }
-
-  @override
-  void dispose() {
-    productController?.dispose();
-    descriptionController?.dispose();
-    priceController?.dispose();
-    noOfUnitsController?.dispose();
-    minimumquantityController?.dispose();
-    deliverychargeController?.dispose();
-    super.dispose();
-  }
 
   Future<void> pickImage() async {
     final List<XFile>? selectedImages = await picker.pickMultiImage();
@@ -67,8 +40,35 @@ class _AddProductState extends State<AddProduct> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    productController = TextEditingController();
+    descriptionController = TextEditingController();
+    priceController = TextEditingController();
+    categoryController = TextEditingController();
+    subCategoryController = TextEditingController();
+    noOfUnitsController = TextEditingController();
+    minimumquantityController = TextEditingController();
+    deliverychargeController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    productController?.dispose();
+    descriptionController?.dispose();
+    priceController?.dispose();
+    categoryController?.dispose();
+    subCategoryController?.dispose();
+    noOfUnitsController?.dispose();
+    minimumquantityController?.dispose();
+    deliverychargeController?.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     var screeenSize = MediaQuery.of(context).size;
+    // var width = screeenSize.width;
     var height = screeenSize.height;
 
     return Scaffold(
@@ -81,6 +81,7 @@ class _AddProductState extends State<AddProduct> {
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
             Get.back();
+            // Get.offAll(() => const ProductPage());
           },
         ),
         centerTitle: false,
@@ -112,33 +113,10 @@ class _AddProductState extends State<AddProduct> {
                         fontSize: 16,
                       ),
                     ),
-                    SizedBox(height: height * 0.01),
-                    Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        color: Appcolors.textfieldColor,
-                      ),
-                      child: TextFormField(
-                        controller: productController,
-                        decoration: const InputDecoration(
-                          border: InputBorder.none,
-                          hintText: 'Product name',
-                          hintStyle: TextStyle(fontSize: 13),
-                          contentPadding: EdgeInsets.symmetric(horizontal: 10),
-                        ),
-                      ),
+                    SizedBox(
+                      height: height * 0.01,
                     ),
-                    SizedBox(height: height * 0.01),
-                    const Text(
-                      "Description",
-                      style: TextStyle(
-                        color: Appcolors.textGrey,
-                        fontSize: 16,
-                      ),
-                    ),
-                    SizedBox(height: height * 0.01),
                     Container(
-                      height: height * 0.15,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(10),
                         color: Appcolors.textfieldColor,
@@ -147,21 +125,54 @@ class _AddProductState extends State<AddProduct> {
                         controller: descriptionController,
                         decoration: const InputDecoration(
                           border: InputBorder.none,
+                          hintText: 'Product name',
+                          hintStyle: TextStyle(fontSize: 13),
+                          contentPadding: EdgeInsets.symmetric(horizontal: 10),
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      height: height * 0.01,
+                    ),
+                    const Text(
+                      "Description",
+                      style: TextStyle(
+                        color: Appcolors.textGrey,
+                        fontSize: 16,
+                      ),
+                    ),
+                    SizedBox(
+                      height: height * 0.01,
+                    ),
+                    Container(
+                      height: height * 0.15,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: Appcolors.textfieldColor,
+                      ),
+                      child: TextFormField(
+                        controller: productController,
+                        decoration: const InputDecoration(
+                          border: InputBorder.none,
                           hintText: 'Product Description',
                           hintStyle: TextStyle(fontSize: 13),
                           contentPadding: EdgeInsets.symmetric(horizontal: 10),
                         ),
                       ),
                     ),
-                    SizedBox(height: height * 0.01),
+                    SizedBox(
+                      height: height * 0.01,
+                    ),
                     const Text(
-                      "Price",
+                      "Prize",
                       style: TextStyle(
                         color: Appcolors.textGrey,
                         fontSize: 16,
                       ),
                     ),
-                    SizedBox(height: height * 0.01),
+                    SizedBox(
+                      height: height * 0.01,
+                    ),
                     Container(
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(10),
@@ -171,13 +182,15 @@ class _AddProductState extends State<AddProduct> {
                         controller: priceController,
                         decoration: const InputDecoration(
                           border: InputBorder.none,
-                          hintText: 'Product Price',
+                          hintText: 'Product Prize',
                           hintStyle: TextStyle(fontSize: 13),
                           contentPadding: EdgeInsets.symmetric(horizontal: 10),
                         ),
                       ),
                     ),
-                    SizedBox(height: height * 0.01),
+                    SizedBox(
+                      height: height * 0.01,
+                    ),
                     const Text(
                       "Category",
                       style: TextStyle(
@@ -185,37 +198,29 @@ class _AddProductState extends State<AddProduct> {
                         fontSize: 16,
                       ),
                     ),
-                    SizedBox(height: height * 0.01),
-                    Obx(() {
-                      return Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          color: Appcolors.textfieldColor,
+                    SizedBox(
+                      height: height * 0.01,
+                    ),
+                    Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: Appcolors.textfieldColor,
+                      ),
+                      child: TextFormField(
+                        controller: categoryController,
+                        decoration: const InputDecoration(
+                          border: InputBorder.none,
+                          hintText: 'Product Category',
+                          hintStyle: TextStyle(fontSize: 13),
+                          contentPadding: EdgeInsets.symmetric(horizontal: 10),
+                          suffixIcon:
+                              Icon(Icons.arrow_drop_down, color: Colors.black),
                         ),
-                        child: DropdownButton<String>(
-                          value: categoriesController
-                                  .selectedCategory.value.isNotEmpty
-                              ? categoriesController.selectedCategory.value
-                              : null,
-                          hint: const Text('Select Category'),
-                          items: categoriesController.categories
-                              .map((category) => DropdownMenuItem<String>(
-                                    value: category,
-                                    child: Text(category),
-                                  ))
-                              .toList(),
-                          onChanged: (value) {
-                            categoriesController.selectedCategory.value =
-                                value!;
-                            subcategoriesController.fetchSubcategories(
-                                value); // Fetch subcategories based on selected category
-                          },
-                          isExpanded: true,
-                          underline: SizedBox(),
-                        ),
-                      );
-                    }),
-                    SizedBox(height: height * 0.01),
+                      ),
+                    ),
+                    SizedBox(
+                      height: height * 0.01,
+                    ),
                     const Text(
                       "Sub Category",
                       style: TextStyle(
@@ -223,36 +228,28 @@ class _AddProductState extends State<AddProduct> {
                         fontSize: 16,
                       ),
                     ),
-                    SizedBox(height: height * 0.01),
-                    Obx(() {
-                      return Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          color: Appcolors.textfieldColor,
+                    SizedBox(
+                      height: height * 0.01,
+                    ),
+                    Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: Appcolors.textfieldColor,
+                      ),
+                      child: TextFormField(
+                        controller: subCategoryController,
+                        decoration: const InputDecoration(
+                          border: InputBorder.none,
+                          hintText: 'Product Sub Category',
+                          hintStyle: TextStyle(fontSize: 13),
+                          contentPadding: EdgeInsets.symmetric(horizontal: 10),
                         ),
-                        child: DropdownButton<String>(
-                          value: subcategoriesController
-                                  .selectedSubcategory.value.isNotEmpty
-                              ? subcategoriesController
-                                  .selectedSubcategory.value
-                              : null,
-                          hint: const Text('Select Subcategory'),
-                          items: subcategoriesController.subcategories
-                              .map((subcategory) => DropdownMenuItem<String>(
-                                    value: subcategory,
-                                    child: Text(subcategory),
-                                  ))
-                              .toList(),
-                          onChanged: (value) {
-                            subcategoriesController.selectedSubcategory.value =
-                                value!;
-                          },
-                          isExpanded: true,
-                          underline: SizedBox(),
-                        ),
-                      );
-                    }),
-                    SizedBox(height: height * 0.01),
+                      ),
+                    ),
+
+                    SizedBox(
+                      height: height * 0.01,
+                    ),
                     const Text(
                       "No. of Units",
                       style: TextStyle(
@@ -260,7 +257,9 @@ class _AddProductState extends State<AddProduct> {
                         fontSize: 16,
                       ),
                     ),
-                    SizedBox(height: height * 0.01),
+                    SizedBox(
+                      height: height * 0.01,
+                    ),
                     Container(
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(10),
@@ -276,7 +275,12 @@ class _AddProductState extends State<AddProduct> {
                         ),
                       ),
                     ),
-                    SizedBox(height: height * 0.01),
+                    SizedBox(
+                      height: height * 0.01,
+                    ),
+                    SizedBox(
+                      height: height * 0.01,
+                    ),
                     const Text(
                       "Minimum Quantity",
                       style: TextStyle(
@@ -284,7 +288,9 @@ class _AddProductState extends State<AddProduct> {
                         fontSize: 16,
                       ),
                     ),
-                    SizedBox(height: height * 0.01),
+                    SizedBox(
+                      height: height * 0.01,
+                    ),
                     Container(
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(10),
@@ -300,7 +306,13 @@ class _AddProductState extends State<AddProduct> {
                         ),
                       ),
                     ),
-                    SizedBox(height: height * 0.01),
+                    SizedBox(
+                      height: height * 0.01,
+                    ),
+
+                    SizedBox(
+                      height: height * 0.01,
+                    ),
                     const Text(
                       "Delivery Charge",
                       style: TextStyle(
@@ -308,7 +320,9 @@ class _AddProductState extends State<AddProduct> {
                         fontSize: 16,
                       ),
                     ),
-                    SizedBox(height: height * 0.01),
+                    SizedBox(
+                      height: height * 0.01,
+                    ),
                     Container(
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(10),
@@ -324,7 +338,9 @@ class _AddProductState extends State<AddProduct> {
                         ),
                       ),
                     ),
-                    SizedBox(height: height * 0.01),
+                    SizedBox(
+                      height: height * 0.01,
+                    ),
                     const Text(
                       "Add Images",
                       style: TextStyle(
@@ -332,6 +348,7 @@ class _AddProductState extends State<AddProduct> {
                         fontSize: 16,
                       ),
                     ),
+
                     Row(
                       children: [
                         Expanded(
@@ -402,7 +419,11 @@ class _AddProductState extends State<AddProduct> {
                         ),
                       ],
                     ),
-                    SizedBox(height: height * 0.01),
+
+                    SizedBox(
+                      height: height * 0.01,
+                    ),
+
                     InkWell(
                       onTap: () {},
                       child: Container(
@@ -424,6 +445,8 @@ class _AddProductState extends State<AddProduct> {
                         ),
                       ),
                     ),
+
+                    // ------------------------------------ end ---------------------------------------------
                   ],
                 ),
               ),
