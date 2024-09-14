@@ -2,6 +2,8 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
 import '../designs/ResponsiveInfo.dart';
+import '../generated/appColors.dart';
+import '../generated/assets.dart';
 
 class SaleReportSeller extends StatefulWidget {
    SaleReportSeller() ;
@@ -16,7 +18,7 @@ class _SaleReportSellerState extends State<SaleReportSeller> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.white,
-        title: Text("Sales Resport",style: TextStyle(color: Colors.black,fontSize: ResponsiveInfo.isMobile(context)?18:20),),
+        title: Text("Sales Resport",style: TextStyle(color:Appcolors.black,fontSize: ResponsiveInfo.isMobile(context)?18:20),),
       ),
 
       body: SafeArea(
@@ -54,7 +56,7 @@ class _SaleReportSellerState extends State<SaleReportSeller> {
 
             Expanded(child: CircleAvatar(
               radius: 30,
-              backgroundImage: AssetImage('images/profile.png'), // Add your profile image here
+              backgroundImage: AssetImage(Assets.assetsProfile), // Add your profile image here
             ),flex: 1,),
             Expanded(child:  Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -65,8 +67,8 @@ class _SaleReportSellerState extends State<SaleReportSeller> {
                 ),
                 Text(
                   'Pioneer Constructions',
-                  style: TextStyle(fontSize: 16, color: Colors.green),
-                ),
+                  style: TextStyle(fontSize: 16,color:  Appcolors.forestGreen,
+                ),),
                 SizedBox(height: 8),
 
               ],
@@ -96,7 +98,7 @@ class _SaleReportSellerState extends State<SaleReportSeller> {
           height: 200,
           padding: const EdgeInsets.all(8.0),
           decoration: BoxDecoration(
-            color: Colors.grey[200],
+            color: Appcolors.grey.shade200,
             borderRadius: BorderRadius.circular(16),
           ),
           child: LineChart(
@@ -133,7 +135,7 @@ class _SaleReportSellerState extends State<SaleReportSeller> {
                     FlSpot(6, 4),
                   ],
                   isCurved: true,
-                  color: Colors.orange,
+                  color: Appcolors.orange,
                   barWidth: 4,
                   belowBarData: BarAreaData(show: false),
                   dotData: FlDotData(show: false),
@@ -159,10 +161,10 @@ class _SaleReportSellerState extends State<SaleReportSeller> {
           crossAxisSpacing: 16,
           mainAxisSpacing: 10,
           children: [
-            _buildShortcutCard('Sales', Icons.bar_chart, Colors.lightBlue),
-            _buildShortcutCard('Products', Icons.shopping_bag, Colors.lightGreen),
-            _buildShortcutCard('Orders', Icons.shopping_cart, Colors.pinkAccent),
-            _buildShortcutCard('Stocks', Icons.inventory, Colors.yellowAccent),
+            _buildShortcutCard('Sales', Icons.bar_chart, Appcolors.lightblue),
+            _buildShortcutCard('Products', Icons.shopping_bag, Appcolors.lightgreen),
+            _buildShortcutCard('Orders', Icons.shopping_cart, Appcolors.pinktext),
+            _buildShortcutCard('Stocks', Icons.inventory, Appcolors.yellowaccent),
           ],
         ),
       ],
@@ -179,11 +181,11 @@ class _SaleReportSellerState extends State<SaleReportSeller> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 50, color: Colors.white),
+              Icon(icon, size: 50, color: Appcolors.pureWhite),
               const SizedBox(height: 10),
               Text(
                 title,
-                style: const TextStyle(fontSize: 18, color: Colors.white),
+                style: const TextStyle(fontSize: 18, color: Appcolors.pureWhite),
               ),
             ],
           ),
@@ -214,7 +216,7 @@ class _SaleReportSellerState extends State<SaleReportSeller> {
                     children: [
                       Align(
                         alignment: FractionalOffset.topRight,
-                        child: Image.asset("assets/homecategory/arrow.png",width: ResponsiveInfo.isMobile(context)?20:25,height: ResponsiveInfo.isMobile(context)?20:25,),
+                        child: Image.asset(Assets.homecategoryArrow,width: ResponsiveInfo.isMobile(context)?20:25,height: ResponsiveInfo.isMobile(context)?20:25,),
                       )
                     ],
                   ),flex: 1,)
@@ -238,9 +240,9 @@ class _SaleReportSellerState extends State<SaleReportSeller> {
 
             child:ClipOval(
               child: Material(
-                color: Color(0xff106939), // Button color
+                color: Appcolors.darkGreen, // Button color
                 child: InkWell(
-                  splashColor: Colors.green, // Splash color
+                  splashColor: Appcolors.forestGreen, // Splash color
                   onTap: () {},
                   child: SizedBox(width: ResponsiveInfo.isMobile(context)?66:77, height: ResponsiveInfo.isMobile(context)?66:77, child: Icon(Icons.add,color: Colors.white,size: ResponsiveInfo.isMobile(context)?26:40,)),
                 ),
@@ -261,7 +263,7 @@ class _SaleReportSellerState extends State<SaleReportSeller> {
   Widget _buildOrderItem(String productName, int quantity, String location) {
     return Card(
       child: ListTile(
-        leading: Image.asset('assets/homecategory/cementbag.png', width: 50, height: 50), // Add your product image here
+        leading: Image.asset(Assets.homecategoryCementbag, width: 50, height: 50), // Add your product image here
         title: Text(productName),
         subtitle: Text('Quantity: $quantity\nOrder from: $location'),
       ),

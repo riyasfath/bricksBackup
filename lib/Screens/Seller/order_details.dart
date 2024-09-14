@@ -104,7 +104,7 @@ class OrderDetails extends StatelessWidget {
                     child: ListView.separated(
                       separatorBuilder: (context, index) => Container(
                         height: 20.0,
-                        color: Colors.transparent,
+                        color: Appcolors.transparent,
                       ),
                       itemCount: 3,
                       itemBuilder: (context, index) {

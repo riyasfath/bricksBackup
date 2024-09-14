@@ -8,6 +8,8 @@ import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../generated/assets.dart';
+
 class SellerLoginPage extends StatefulWidget {
   const SellerLoginPage({super.key});
 
@@ -229,7 +231,7 @@ class _SellerLoginPageState extends State<SellerLoginPage> {
                             },
                             child: Googlecustomwidgett(
                               Image: Image.asset(
-                                'assets/google....-removebg-preview.png',
+                                Assets.googlelogo,
                                 width: 37,
                               ),
                             ),
@@ -238,7 +240,7 @@ class _SellerLoginPageState extends State<SellerLoginPage> {
                             onTap: () {},
                             child: Googlecustomwidgett(
                               Image: Image.asset(
-                                'assets/facebook.....-removebg-preview.png',
+Assets.facebooklogo,
                                 width: 37,
                               ),
                             ),
@@ -247,7 +249,7 @@ class _SellerLoginPageState extends State<SellerLoginPage> {
                             onTap: () {},
                             child: Googlecustomwidgett(
                               Image: Image.asset(
-                                'assets/twitter...-removebg-preview.png',
+Assets.twitterlogo,
                                 width: 37,
                               ),
                             ),

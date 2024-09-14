@@ -7,9 +7,12 @@ import 'package:bricksnmix/Screens/fragments/profile.dart';
 
 import 'package:bricksnmix/Screens/splash.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
+import 'package:bricksnmix/generated/appColors.dart';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
+import '../generated/assets.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -53,18 +56,18 @@ class _HomeScreenState extends State<HomeScreen> {
               width: double.infinity,
               height: ResponsiveInfo.isMobile(context) ? 60 : 75,
               child: BottomNavigationBar(
-                unselectedItemColor: Colors.black26,
+                unselectedItemColor: Appcolors.black26,
                 items: <BottomNavigationBarItem>[
                   BottomNavigationBarItem(
                     icon: ColorFiltered(
                       colorFilter: ColorFilter.mode(
                         (_selectedIndex == 0)
-                            ? const Color(0xff05BF02)
-                            : Colors.black26,
+                            ?  Appcolors.forestGreen
+                            : Appcolors.black26,
                         BlendMode.srcIn,
                       ),
                       child: Image.asset(
-                        "assets/icons/home.png",
+                        Assets.iconsHome,
                         width: ResponsiveInfo.isMobile(context) ? 30 : 40,
                         height: ResponsiveInfo.isMobile(context) ? 30 : 40,
                       ),
@@ -75,12 +78,12 @@ class _HomeScreenState extends State<HomeScreen> {
                     icon: ColorFiltered(
                       colorFilter: ColorFilter.mode(
                         (_selectedIndex == 1)
-                            ? const Color(0xff05BF02)
-                            : Colors.black26,
+                            ?  Appcolors.forestGreen
+                            : Appcolors.black26,
                         BlendMode.srcIn,
                       ),
                       child: Image.asset(
-                        "assets/icons/category.png",
+                        Assets.iconsCategory,
                         width: ResponsiveInfo.isMobile(context) ? 30 : 40,
                         height: ResponsiveInfo.isMobile(context) ? 30 : 40,
                       ),
@@ -91,12 +94,12 @@ class _HomeScreenState extends State<HomeScreen> {
                     icon: ColorFiltered(
                       colorFilter: ColorFilter.mode(
                         (_selectedIndex == 2)
-                            ? const Color(0xff05BF02)
-                            : Colors.black26,
+                            ? Appcolors.forestGreen
+                            : Appcolors.black26,
                         BlendMode.srcIn,
                       ),
                       child: Image.asset(
-                        "assets/icons/box.png",
+                        Assets.iconsBox,
                         width: ResponsiveInfo.isMobile(context) ? 30 : 40,
                         height: ResponsiveInfo.isMobile(context) ? 30 : 40,
                       ),
@@ -107,12 +110,12 @@ class _HomeScreenState extends State<HomeScreen> {
                     icon: ColorFiltered(
                       colorFilter: ColorFilter.mode(
                         (_selectedIndex == 3)
-                            ? const Color(0xff05BF02)
-                            : Colors.black26,
+                            ? Appcolors.forestGreen
+                            : Appcolors.black26,
                         BlendMode.srcIn,
                       ),
                       child: Image.asset(
-                        "assets/icons/profile.png",
+                        Assets.iconsProfile,
                         width: ResponsiveInfo.isMobile(context) ? 30 : 40,
                         height: ResponsiveInfo.isMobile(context) ? 30 : 40,
                       ),
@@ -124,9 +127,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 const TextStyle(decoration: TextDecoration.none),
                 type: BottomNavigationBarType.fixed,
                 currentIndex: _selectedIndex,
-                selectedItemColor: const Color(0xff05BF02),
+                selectedItemColor:  Appcolors.forestGreen,
                 iconSize: ResponsiveInfo.isMobile(context) ? 30 : 40,
-                backgroundColor: Colors.white,
+                backgroundColor: Appcolors.pureWhite,
                 onTap: _onItemTapped,
                 elevation: 5,
               ),

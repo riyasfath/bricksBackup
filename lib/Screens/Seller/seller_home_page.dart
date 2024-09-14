@@ -2,6 +2,9 @@ import 'package:bricksnmix/Screens/sellers_dashboardscreen.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:flutter/material.dart';
 
+import '../../generated/appColors.dart';
+import '../../generated/assets.dart';
+
 class SellersHomepage extends StatefulWidget {
   const SellersHomepage({super.key});
 
@@ -28,7 +31,7 @@ class _SellersHomepageState extends State<SellersHomepage> {
                       Expanded(
                         flex: 1,
                         child: Image.asset(
-                            "assets/homecategory/findcustomers.png"),
+                            Assets.homecategoryFindcustomers),
                       ),
                       Expanded(
                         flex: 1,
@@ -36,7 +39,7 @@ class _SellersHomepageState extends State<SellersHomepage> {
                           height: ResponsiveInfo.isMobile(context) ? 200 : 230,
                           width: ResponsiveInfo.isMobile(context) ? 150 : 180,
                           decoration: const BoxDecoration(
-                            color: Color(0xff05BF02),
+                            color: Appcolors.forestGreen,
                             borderRadius: BorderRadiusDirectional.only(
                                 topStart: Radius.circular(100),
                                 bottomStart: Radius.circular(100)),
@@ -52,7 +55,7 @@ class _SellersHomepageState extends State<SellersHomepage> {
                                       ? 18
                                       : 22,
                                   fontWeight: FontWeight.bold,
-                                  color: Colors.white,
+                                  color: Appcolors.pureWhite,
                                 ),
                                 textAlign: TextAlign.center,
                               ),
@@ -74,7 +77,7 @@ class _SellersHomepageState extends State<SellersHomepage> {
                           height: ResponsiveInfo.isMobile(context) ? 200 : 230,
                           width: ResponsiveInfo.isMobile(context) ? 150 : 180,
                           decoration: const BoxDecoration(
-                            color: Color(0xff05BF02),
+                            color: Appcolors.forestGreen,
                             borderRadius: BorderRadiusDirectional.only(
                                 topEnd: Radius.circular(100),
                                 bottomEnd: Radius.circular(100)),
@@ -90,7 +93,7 @@ class _SellersHomepageState extends State<SellersHomepage> {
                                       ? 18
                                       : 22,
                                   fontWeight: FontWeight.bold,
-                                  color: Colors.white,
+                                  color: Appcolors.pureWhite,
                                 ),
                                 textAlign: TextAlign.center,
                               ),
@@ -100,7 +103,7 @@ class _SellersHomepageState extends State<SellersHomepage> {
                       ),
                       Expanded(
                         flex: 1,
-                        child: Image.asset("assets/homecategory/find2.png"),
+                        child: Image.asset(Assets.homecategoryFind2),
                       ),
                     ],
                   ),
@@ -128,14 +131,14 @@ class _SellersHomepageState extends State<SellersHomepage> {
                               },
                               style: ElevatedButton.styleFrom(
                                   backgroundColor:
-                                      const Color(0xff05BF02), // Button color
+                                  Appcolors.forestGreen, // Button color
                                   padding: EdgeInsets.symmetric(vertical: 20.0),
                                   textStyle: TextStyle(fontSize: 18),
                                   shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(10))),
                               child: const Text(
                                 'Get Started',
-                                style: TextStyle(color: Colors.white),
+                                style: TextStyle(color: Appcolors.pureWhite),
                               ),
                             ),
                           ),

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../designs/ResponsiveInfo.dart';
+import '../generated/appColors.dart';
+import '../generated/assets.dart';
 
 class OrderSummary extends StatefulWidget {
    OrderSummary() ;
@@ -57,10 +59,10 @@ class _OrderSummaryState extends State<OrderSummary> {
                           height: ResponsiveInfo.isMobile(context)?130:170,
                           decoration: BoxDecoration(
                             border: Border.all(
-                              color: Colors.black26,
+                              color: Appcolors.black26,
                             ),
                             borderRadius: BorderRadius.all(Radius.circular(10)),
-                            color: Colors.white,
+                              color: Appcolors.pureWhite,
                           ),
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -69,7 +71,7 @@ class _OrderSummaryState extends State<OrderSummary> {
 
                               Row(
                                 children: [
-                                  Expanded(child: Image.asset('assets/homecategory/cementbag.png',width: ResponsiveInfo.isMobile(context)?100:120,
+                                  Expanded(child: Image.asset(Assets.homecategoryCementbag,width: ResponsiveInfo.isMobile(context)?100:120,
                                     height: ResponsiveInfo.isMobile(context)?100:120,fit: BoxFit.fill,)   ,flex: 1,),
                                   Expanded(child: Column(
                                     mainAxisAlignment: MainAxisAlignment.start,
@@ -161,7 +163,7 @@ class _OrderSummaryState extends State<OrderSummary> {
 
                           Align(
                             alignment: FractionalOffset.topRight,
-                            child: Icon(Icons.more_horiz,color: Colors.black,size: ResponsiveInfo.isMobile(context)?30:35,),
+                            child: Icon(Icons.more_horiz,color: Appcolors.black,size: ResponsiveInfo.isMobile(context)?30:35,),
                           )
 
                         ],
@@ -175,7 +177,7 @@ class _OrderSummaryState extends State<OrderSummary> {
                 ),
 
                 Padding(padding: EdgeInsets.fromLTRB(ResponsiveInfo.isMobile(context)?20:30,ResponsiveInfo.isMobile(context)?5:8,ResponsiveInfo.isMobile(context)?20:30,ResponsiveInfo.isMobile(context)?5:8),
-                    child:  Text("Expected Delivery Date : 14th April 2024",style: TextStyle(color: Colors.black,fontSize: ResponsiveInfo.isMobile(context)?15:18,fontWeight: FontWeight.w500),maxLines: 1,)),
+                    child:  Text("Expected Delivery Date : 14th April 2024",style: TextStyle(color: Appcolors.black,fontSize: ResponsiveInfo.isMobile(context)?15:18,fontWeight: FontWeight.w500),maxLines: 1,)),
 
                 Padding(padding: EdgeInsets.fromLTRB(ResponsiveInfo.isMobile(context)?20:30,0,ResponsiveInfo.isMobile(context)?20:30,0),
                   child:ListView.builder(
@@ -190,18 +192,18 @@ class _OrderSummaryState extends State<OrderSummary> {
 
                                 decoration: BoxDecoration(
                                   border: Border.all(
-                                    color: Colors.black26,
+                                    color: Appcolors.black26,
                                   ),
                                   borderRadius: BorderRadius.all(Radius.circular(10)),
-                                  color: Colors.transparent,
+                                    color: Appcolors.transparent,
                                 ),
                                 child:
 
 
                                 ListTile(
-                                    leading:  Icon(Icons.radio_button_checked,color: Color(0xff11B13E),size: ResponsiveInfo.isMobile(context)?25:30,),
+                                    leading:  Icon(Icons.radio_button_checked,color: Appcolors.checkboxcolor,size: ResponsiveInfo.isMobile(context)?25:30,),
 
-                                    title: Text("Adam Johns\nHouse Name, Place, District, State\n682352",style: TextStyle(color: Color(0xff231F20),fontSize: ResponsiveInfo.isMobile(context)?14:17,),maxLines: 3,))
+                                    title: Text("Adam Johns\nHouse Name, Place, District, State\n682352",style: TextStyle(color: Appcolors.textcolor2,fontSize: ResponsiveInfo.isMobile(context)?14:17,),maxLines: 3,))
 
 
                             ));
@@ -216,10 +218,10 @@ class _OrderSummaryState extends State<OrderSummary> {
 
                       decoration: BoxDecoration(
                         border: Border.all(
-                          color: Colors.black26,
+                          color: Appcolors.black26,
                         ),
                         borderRadius: BorderRadius.all(Radius.circular(10)),
-                        color: Colors.transparent,
+                        color:  Appcolors.transparent,
                       ),
 
                       child: Column(
@@ -228,10 +230,10 @@ class _OrderSummaryState extends State<OrderSummary> {
                         children: [
 
                           Padding(padding: EdgeInsets.fromLTRB(ResponsiveInfo.isMobile(context)?20:30,ResponsiveInfo.isMobile(context)?5:8,ResponsiveInfo.isMobile(context)?20:30,ResponsiveInfo.isMobile(context)?5:8),
-                              child:  Text("Price Details",style: TextStyle(color: Colors.black,fontSize: ResponsiveInfo.isMobile(context)?12:14,fontWeight: FontWeight.bold),maxLines: 1,)),
+                              child:  Text("Price Details",style: TextStyle(color: Appcolors.black,fontSize: ResponsiveInfo.isMobile(context)?12:14,fontWeight: FontWeight.bold),maxLines: 1,)),
 
                           Padding(padding: EdgeInsets.all(ResponsiveInfo.isMobile(context)?8:10),
-                            child: Container(width: double.infinity,height: 1,color: Color(0xffCDCBCB),),
+                            child: Container(width: double.infinity,height: 1,color: Appcolors.containercolor,),
 
                           ),
 
@@ -239,11 +241,11 @@ class _OrderSummaryState extends State<OrderSummary> {
                               child:  Row(
 
                                 children: [
-                                  Expanded(child: Text("Original Price",style: TextStyle(color: Color(0xff606060),fontSize: ResponsiveInfo.isMobile(context)?12:14,fontWeight: FontWeight.bold),maxLines: 1,),flex: 1,),
+                                  Expanded(child: Text("Original Price",style: TextStyle(color: Appcolors.textcolor3,fontSize: ResponsiveInfo.isMobile(context)?12:14,fontWeight: FontWeight.bold),maxLines: 1,),flex: 1,),
                                   Expanded(child: Stack(
                                     children: [
                                       Align(alignment: FractionalOffset.topRight,
-                                        child: Text("\$ 3.20",style: TextStyle(color: Color(0xff606060),fontSize: ResponsiveInfo.isMobile(context)?12:14,fontWeight: FontWeight.bold),maxLines: 1,),
+                                        child: Text("\$ 3.20",style: TextStyle(color: Appcolors.textcolor3,fontSize: ResponsiveInfo.isMobile(context)?12:14,fontWeight: FontWeight.bold),maxLines: 1,),
 
                                       )
                                     ],
@@ -261,11 +263,11 @@ class _OrderSummaryState extends State<OrderSummary> {
                               child:  Row(
 
                                 children: [
-                                  Expanded(child: Text("Offer Price",style: TextStyle(color: Color(0xff606060),fontSize: ResponsiveInfo.isMobile(context)?12:14,fontWeight: FontWeight.bold),maxLines: 1,),flex: 1,),
+                                  Expanded(child: Text("Offer Price",style: TextStyle(color: Appcolors.textcolor3,fontSize: ResponsiveInfo.isMobile(context)?12:14,fontWeight: FontWeight.bold),maxLines: 1,),flex: 1,),
                                   Expanded(child: Stack(
                                     children: [
                                       Align(alignment: FractionalOffset.topRight,
-                                        child: Text("\$ 3.20",style: TextStyle(color: Color(0xff606060),fontSize: ResponsiveInfo.isMobile(context)?12:14,fontWeight: FontWeight.bold),maxLines: 1,),
+                                        child: Text("\$ 3.20",style: TextStyle(color: Appcolors.textcolor3,fontSize: ResponsiveInfo.isMobile(context)?12:14,fontWeight: FontWeight.bold),maxLines: 1,),
 
                                       )
                                     ],
@@ -283,11 +285,11 @@ class _OrderSummaryState extends State<OrderSummary> {
                               child:  Row(
 
                                 children: [
-                                  Expanded(child: Text("Quantity",style: TextStyle(color: Color(0xff606060),fontSize: ResponsiveInfo.isMobile(context)?12:14,fontWeight: FontWeight.bold),maxLines: 1,),flex: 1,),
+                                  Expanded(child: Text("Quantity",style: TextStyle(color: Appcolors.textcolor3,fontSize: ResponsiveInfo.isMobile(context)?12:14,fontWeight: FontWeight.bold),maxLines: 1,),flex: 1,),
                                   Expanded(child: Stack(
                                     children: [
                                       Align(alignment: FractionalOffset.topRight,
-                                        child: Text("1",style: TextStyle(color: Color(0xff606060),fontSize: ResponsiveInfo.isMobile(context)?12:14,fontWeight: FontWeight.bold),maxLines: 1,),
+                                        child: Text("1",style: TextStyle(color: Appcolors.textcolor3,fontSize: ResponsiveInfo.isMobile(context)?12:14,fontWeight: FontWeight.bold),maxLines: 1,),
 
                                       )
                                     ],
@@ -305,11 +307,11 @@ class _OrderSummaryState extends State<OrderSummary> {
                               child:  Row(
 
                                 children: [
-                                  Expanded(child: Text("Delivery Charge",style: TextStyle(color: Color(0xff606060),fontSize: ResponsiveInfo.isMobile(context)?12:14,fontWeight: FontWeight.bold),maxLines: 1,),flex: 1,),
+                                  Expanded(child: Text("Delivery Charge",style: TextStyle(color:Appcolors.textcolor3,fontSize: ResponsiveInfo.isMobile(context)?12:14,fontWeight: FontWeight.bold),maxLines: 1,),flex: 1,),
                                   Expanded(child: Stack(
                                     children: [
                                       Align(alignment: FractionalOffset.topRight,
-                                        child: Text("Free",style: TextStyle(color: Colors.black,fontSize: ResponsiveInfo.isMobile(context)?12:14,fontWeight: FontWeight.bold),maxLines: 1,),
+                                        child: Text("Free",style: TextStyle(color: Appcolors.black,fontSize: ResponsiveInfo.isMobile(context)?12:14,fontWeight: FontWeight.bold),maxLines: 1,),
 
                                       )
                                     ],
@@ -323,7 +325,7 @@ class _OrderSummaryState extends State<OrderSummary> {
 
                           ),
                           Padding(padding: EdgeInsets.all(ResponsiveInfo.isMobile(context)?8:10),
-                            child: Container(width: double.infinity,height: 1,color: Color(0xffCDCBCB),),
+                            child: Container(width: double.infinity,height: 1,color: Appcolors.containercolor,),
 
                           ),
 
@@ -331,11 +333,11 @@ class _OrderSummaryState extends State<OrderSummary> {
                               child:  Row(
 
                                 children: [
-                                  Expanded(child: Text("SUB TOTAL",style: TextStyle(color: Colors.black,fontSize: ResponsiveInfo.isMobile(context)?12:14,fontWeight: FontWeight.bold),maxLines: 1,),flex: 1,),
+                                  Expanded(child: Text("SUB TOTAL",style: TextStyle(color: Appcolors.black,fontSize: ResponsiveInfo.isMobile(context)?12:14,fontWeight: FontWeight.bold),maxLines: 1,),flex: 1,),
                                   Expanded(child: Stack(
                                     children: [
                                       Align(alignment: FractionalOffset.topRight,
-                                        child: Text("\$ 4.50",style: TextStyle(color: Colors.black,fontSize: ResponsiveInfo.isMobile(context)?12:14,fontWeight: FontWeight.bold),maxLines: 1,),
+                                        child: Text("\$ 4.50",style: TextStyle(color: Appcolors.black,fontSize: ResponsiveInfo.isMobile(context)?12:14,fontWeight: FontWeight.bold),maxLines: 1,),
 
                                       )
                                     ],
@@ -380,17 +382,17 @@ class _OrderSummaryState extends State<OrderSummary> {
                         decoration: BoxDecoration(
 
                           border: Border.all(
-                            color: Color(0xffFF6624),
+                            color: Appcolors.containercolor2,
                           ),
                           borderRadius: BorderRadius.all(Radius.circular(10)),
-                          color: Color(0xffFF6624),
+                          color:  Appcolors.containercolor2,
                         ),
                         child:  Stack(
 
                           children: [
                             Align(
                               alignment: FractionalOffset.center,
-                              child: Text("Place Order",style: TextStyle(fontSize: ResponsiveInfo.isMobile(context)?14:17,color: Colors.white),),
+                              child: Text("Place Order",style: TextStyle(fontSize: ResponsiveInfo.isMobile(context)?14:17,color:  Appcolors.pureWhite),),
                             )
                           ],
                         )

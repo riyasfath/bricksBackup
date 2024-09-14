@@ -112,7 +112,7 @@ class ProductPage extends StatelessWidget {
               child: ListView.separated(
                 separatorBuilder: (context, index) => Container(
                   height: 20.0,
-                  color: Colors.transparent,
+                  color: Appcolors.transparent,
                 ),
                 itemCount: 1,
                 itemBuilder: (context, index) {

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../Widgets/product_card.dart';
 import '../domain/Product.dart';
+import '../generated/appColors.dart';
+import '../generated/assets.dart';
 
 class ShoppingPage extends StatefulWidget {
   ShoppingPage();
@@ -15,7 +17,7 @@ class _ShoppingPageState extends State<ShoppingPage> {
     Product(
       name: 'Cement Bags',
       price: 2.50,
-      image: 'assets/homecategory/cementbag.png',
+      image: Assets.homecategoryCementbag,
       rating: 4.5,
       reviews: 120,
       isWishlisted: false,
@@ -23,7 +25,7 @@ class _ShoppingPageState extends State<ShoppingPage> {
     Product(
       name: 'Cement Bags',
       price: 2.50,
-      image: 'assets/homecategory/cementbag.png',
+      image: Assets.homecategoryCementbag,
       rating: 4.5,
       reviews: 120,
       isWishlisted: false,
@@ -31,7 +33,7 @@ class _ShoppingPageState extends State<ShoppingPage> {
     Product(
       name: 'Cement Bags',
       price: 2.80,
-      image: 'assets/homecategory/cementbag.png',
+      image: Assets.homecategoryCementbag,
       rating: 4.0,
       reviews: 100,
       isWishlisted: false,
@@ -70,7 +72,7 @@ class _ShoppingPageState extends State<ShoppingPage> {
               child: Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(15),
-                  color: Colors.cyan,
+                  color: Appcolors.cyan,
                 ),
                 child: TextFormField(
                   decoration: InputDecoration(
@@ -80,7 +82,7 @@ class _ShoppingPageState extends State<ShoppingPage> {
                       borderSide: BorderSide.none,
                     ),
                     filled: true,
-                    fillColor: Color(0xffF5F5F5),
+                    fillColor: Appcolors.filltextfield,
                     suffixIcon: Icon(Icons.search),
                   ),
                 ),
@@ -157,10 +159,10 @@ class _ShoppingPageState extends State<ShoppingPage> {
     return ElevatedButton(
       onPressed: () => _onFilterButtonTapped(index),
       style: ElevatedButton.styleFrom(
-        foregroundColor: isSelected ? Color(0xff05BF02) : Colors.black,
-        backgroundColor: Colors.white,
+        foregroundColor: isSelected ? Appcolors.forestGreen : Appcolors.black,
+        backgroundColor: Appcolors.pureWhite,
         side: BorderSide(
-          color: isSelected ? Color(0xff05BF02) : Colors.transparent,
+          color: isSelected ? Appcolors.forestGreen : Appcolors.transparent,
           width: 2,
         ),
         shape: RoundedRectangleBorder(

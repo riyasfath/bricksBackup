@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../designs/ResponsiveInfo.dart';
+import '../generated/appColors.dart';
+import '../generated/assets.dart';
 
 class CartScreen extends StatefulWidget {
   const CartScreen({super.key});
@@ -48,11 +50,11 @@ class _CartScreenState extends State<CartScreen> {
                         height: ResponsiveInfo.isMobile(context) ? 170 : 210,
                         decoration: BoxDecoration(
                           border: Border.all(
-                            color: Colors.black26,
+                            color: Appcolors.black26,
                           ),
                           borderRadius:
                               const BorderRadius.all(Radius.circular(10)),
-                          color: Colors.white,
+                          color: Appcolors.pureWhite,
                         ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -63,7 +65,7 @@ class _CartScreenState extends State<CartScreen> {
                                 Expanded(
                                   flex: 1,
                                   child: Image.asset(
-                                    'assets/homecategory/cementbag.png',
+                                    Assets.homecategoryCementbag,
                                     width: ResponsiveInfo.isMobile(context)
                                         ? 100
                                         : 120,
@@ -106,7 +108,7 @@ class _CartScreenState extends State<CartScreen> {
                                           decoration: BoxDecoration(
                                             borderRadius:
                                                 BorderRadius.circular(5),
-                                            color: Colors.green,
+                                            color: Appcolors.forestGreen,
                                           ),
                                           child: Row(
                                             children: [
@@ -116,7 +118,7 @@ class _CartScreenState extends State<CartScreen> {
                                                   onTap: () {},
                                                   child: const Icon(
                                                     Icons.remove,
-                                                    color: Colors.white,
+                                                    color: Appcolors.pureWhite,
                                                     size: 16,
                                                   ),
                                                 ),
@@ -135,7 +137,7 @@ class _CartScreenState extends State<CartScreen> {
                                                     borderRadius:
                                                         BorderRadius.circular(
                                                             3),
-                                                    color: Colors.white,
+                                                    color: Appcolors.pureWhite,
                                                   ),
                                                   child: const Stack(
                                                     children: [
@@ -146,7 +148,7 @@ class _CartScreenState extends State<CartScreen> {
                                                         child: Text(
                                                           '3',
                                                           style: TextStyle(
-                                                            color: Colors.black,
+                                                            color: Appcolors.black,
                                                             fontSize: 16,
                                                           ),
                                                         ),
@@ -161,7 +163,7 @@ class _CartScreenState extends State<CartScreen> {
                                                   onTap: () {},
                                                   child: const Icon(
                                                     Icons.add,
-                                                    color: Colors.white,
+                                                    color: Appcolors.pureWhite,
                                                     size: 16,
                                                   ),
                                                 ),
@@ -234,7 +236,7 @@ class _CartScreenState extends State<CartScreen> {
                           style: TextStyle(
                               fontSize:
                                   ResponsiveInfo.isMobile(context) ? 14 : 17,
-                              color: Colors.black87),
+                              color: Appcolors.black87),
                         )),
                   ),
                   Expanded(
@@ -254,11 +256,11 @@ class _CartScreenState extends State<CartScreen> {
                           height: ResponsiveInfo.isMobile(context) ? 50 : 60,
                           decoration: BoxDecoration(
                             border: Border.all(
-                              color: Colors.red,
+                              color: Appcolors.red,
                             ),
                             borderRadius:
                                 const BorderRadius.all(Radius.circular(10)),
-                            color: Colors.red,
+                            color: Appcolors.red,
                           ),
                           child: Stack(
                             children: [
@@ -270,7 +272,7 @@ class _CartScreenState extends State<CartScreen> {
                                     fontSize: ResponsiveInfo.isMobile(context)
                                         ? 14
                                         : 17,
-                                    color: Colors.white,
+                                    color: Appcolors.pureWhite,
                                   ),
                                 ),
                               ),

@@ -48,7 +48,7 @@ class _SellerSignupPageState extends State<SellerSignupPage> {
 
     final anFormKey = GlobalKey<FormState>();
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Appcolors.pureWhite,
       body: Padding(
         padding: const EdgeInsets.only(left: 14, right: 14, top: 8, bottom: 8),
         child: SingleChildScrollView(
@@ -91,7 +91,7 @@ class _SellerSignupPageState extends State<SellerSignupPage> {
                         EdgeInsets.symmetric(vertical: 16.0, horizontal: 10.0),
                     border: InputBorder.none,
                     filled: true,
-                    fillColor: Color.fromARGB(255, 235, 234, 234),
+                    fillColor: Appcolors.white,
                     hintText: "Enter The Username",
                     hintStyle: TextStyle(fontSize: 13),
                   ),
@@ -121,7 +121,7 @@ class _SellerSignupPageState extends State<SellerSignupPage> {
                         EdgeInsets.symmetric(vertical: 16.0, horizontal: 10.0),
                     border: InputBorder.none,
                     filled: true,
-                    fillColor: Color.fromARGB(255, 235, 234, 234),
+                    fillColor: Appcolors.white,
                     hintText: "Enter The Email",
                     hintStyle: TextStyle(fontSize: 13),
                   ),

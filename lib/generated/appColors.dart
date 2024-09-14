@@ -2,6 +2,28 @@ import 'package:flutter/material.dart';
 
 class Appcolors {
   static const red = Colors.red;
+  static const orange = Colors.orange;
+  static const lightblue = Colors.lightBlue;
+  static const lightgreen = Colors.lightGreen;
+  static const yellowaccent = Colors.yellowAccent;
+
+  static const salecolor = Color(0xff9FDDFF);
+  static const saletextcolor = Color(0xff3881A9);
+  static const productcolor = Color(0xffDCFFA2);
+  static const producttextcolor = Color(0xff6D8743);
+  static const ordercolor = Color(0xffFFB5D9);
+  static const ordertextcolor = Color(0xffE44C96);
+  static const stockcolor2 = Color(0xffFFFCB5);
+  static const stocktextcolor = Color(0xff9E9A25);
+
+
+
+
+
+
+  static const yellow = Colors.yellow;
+
+  static const amber = Colors.amber;
   static const forestGreen = Color(0xFF05BF02);
   static const buttonDisableColor = Color.fromARGB(255, 197, 246, 197);
   static const black = Colors.black;
@@ -16,9 +38,41 @@ class Appcolors {
   static const navyBlue = Color(0xFF233FA3);
   static const stockColor = Color.fromARGB(255, 228, 229, 230);
   static const cobaltBlue = Color.fromARGB(85, 230, 97, 119);
+  static const backgroundsplash = Color.fromARGB(255, 3, 110, 57);
   static const darkGreen = Color(0xFF106939);
   static const cartColor = Color.fromARGB(255, 243, 242, 242);
   // #106939
+  static const filltextfield = Color(0xffF5F5F5);
+  static const pinkcontainer = Color(0xffFFB5D9);
+  static const textcolor = Color(0xff6F6F6F);
+  static const cyan = Colors.cyan;
+
+  static const pinktext = Colors.pinkAccent;
+  static const tabbarblue = Color(0xff03A3FC);
+  static const circularprogressindicator = Color.fromARGB(229, 1, 49, 131);
+  static const black26 = Colors.black26;
+  static const black38 = Colors.black38;
+  static const black54 = Colors.black54;
+  static const transparent = Colors.transparent;
+  static const blueaccent = Colors.blueAccent;
+  static const black87 = Colors.black87;
+  static const checkboxcolor = Color(0xff11B13E);
+  static const textcolor2 = Color(0xff231F20);
+  static const containercolor = Color(0xffCDCBCB);
+  static const textcolor3 = Color(0xff606060);
+  static const containercolor2 = Color(0xffFF6624);
+
+
+
+
+
+
+
+
+
+
+
+// #106939
 
   // #233FA3
   
