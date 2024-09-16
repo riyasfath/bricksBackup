@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Controller/seller/sellerproductconroller.dart';
 import 'package:bricksnmix/Screens/Seller/add_product.dart';
 import 'package:bricksnmix/Screens/sellers_dashboardscreen.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -11,6 +12,9 @@ class ProductPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final SellerProductController productController =
+        Get.put(SellerProductController());
+
     var screeenSize = MediaQuery.of(context).size;
     var width = screeenSize.width;
     var height = screeenSize.height;
@@ -24,7 +28,7 @@ class ProductPage extends StatelessWidget {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
-            Get.offAll(() =>  SellersDashboardscreen());
+            Get.offAll(() => SellersDashboardscreen());
           },
         ),
         centerTitle: false,
@@ -75,109 +79,126 @@ class ProductPage extends StatelessWidget {
                   ),
                 ),
                 SizedBox(
-                  width: width * 0.035,
+                  width: width * 0.02,
                 ),
-                Stack(
-                  children: [
-                    Align(
-                      alignment: FractionalOffset.center,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            color: Appcolors.black,
-                          ),
-                          borderRadius:
-                              const BorderRadius.all(Radius.circular(10)),
-                          color: Appcolors.pureWhite,
-                        ),
-                        width: width * 0.13,
-                        height: height * 0.06,
-                        // padding: EdgeInsets.all(
-                        //     ResponsiveInfo.isMobile(context) ? 5 : 10),
-                        child: Image.asset(
-                          Assets.searchSettingsIcon,
-                          width: width * 0.05,
-                          height: height * 0.05,
-                        ),
-                      ),
-                    )
-                  ],
+                Container(
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      color: Appcolors.black,
+                    ),
+                    borderRadius: const BorderRadius.all(Radius.circular(10)),
+                    color: Appcolors.pureWhite,
+                  ),
+                  width: width * 0.12,
+                  height: height * 0.06,
+                  child: Image.asset(
+                    Assets.searchSettingsIcon,
+                    width: width * 0.05,
+                    height: height * 0.05,
+                  ),
                 ),
               ],
             ),
             SizedBox(
               height: height * 0.03,
             ),
+            // Product List
             Expanded(
-              child: ListView.separated(
-                separatorBuilder: (context, index) => Container(
-                  height: 20.0,
-                  color: Appcolors.transparent,
-                ),
-                itemCount: 1,
-                itemBuilder: (context, index) {
-                  return Container(
-                    height: height * 0.31,
-                    width: width * width,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(
-                        width: 1,
-                        color: Appcolors.grey,
+              child: Obx(() {
+                if (productController.isLoading.value) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+
+                if (productController.products.isEmpty) {
+                  return const Center(child: Text('Empty Product'));
+                }
+
+                // Display the product list
+                return ListView.separated(
+                  separatorBuilder: (context, index) =>
+                      const SizedBox(height: 20.0),
+                  itemCount: productController.products.length,
+                  itemBuilder: (context, index) {
+                    final product = productController.products[index];
+                    return Container(
+                      height: height * 0.31,
+                      width: width,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(width: 1, color: Appcolors.grey),
                       ),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.only(
-                        left: 15,
-                        right: 15,
-                      ),
-                      child: Column(
-                        children: [
-                          SizedBox(
-                            height: height * 0.13,
-                            width: width * width,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Image.asset(
-                                  Assets.sampleImg,
-                                  width: width * 0.2,
-                                  height: height * 0.1,
-                                ),
-                                const Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      "Cement Bags",
-                                      style: TextStyle(
-                                        fontSize: 17,
-                                        fontWeight: FontWeight.bold,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 15),
+                        child: Column(
+                          children: [
+                            SizedBox(
+                              height: height * 0.10,
+                              child: Row(
+                                children: [
+                                  Flexible(
+                                    flex: 2,
+                                    child: product.image != null
+                                        ? Image.network(
+                                            product.image!,
+                                            fit: BoxFit.cover,
+                                            height: height * 0.15,
+                                          )
+                                        : Image.asset(
+                                            Assets.sampleImg,
+                                            fit: BoxFit.cover,
+                                            height: height * 0.15,
+                                          ),
+                                  ),
+                                  SizedBox(width: width * 0.02),
+                                  Flexible(
+                                    flex: 5,
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 8.0),
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            product.name,
+                                            style: const TextStyle(
+                                              fontSize: 17,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                            overflow: TextOverflow.ellipsis,
+                                            maxLines: 2,
+                                          ),
+                                          Text(
+                                            "Stock: ${product.stock}",
+                                            style:
+                                                const TextStyle(fontSize: 15),
+                                          ),
+                                        ],
                                       ),
                                     ),
-                                    Text(
-                                      "Category: Masonry",
-                                      style: TextStyle(fontSize: 15),
-                                    )
-                                  ],
-                                ),
-                                Image.asset(
-                                  Assets.deleteIcon,
-                                  width: width * 0.20,
-                                  height: height * 0.1,
-                                ),
-                              ],
+                                  ),
+                                  SizedBox(width: width * 0.03),
+                                  // Spacer to push the delete icon to the far right
+                                  const Spacer(),
+                                  // Delete Icon aligned to the right
+                                  Align(
+                                    alignment: Alignment.centerRight,
+                                    child: SizedBox(
+                                      width: width * 0.07,
+                                      child: Image.asset(
+                                        Assets.deleteIcon,
+                                        fit: BoxFit.cover,
+                                        height: height * 0.05,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                          Container(
-                            color: Appcolors.headerLineColor,
-                            height: 1,
-                            width: double.infinity,
-                          ),
-                          SizedBox(
-                            height: height * 0.085,
-                            width: width * width,
-                            child: Row(
+                            Divider(color: Appcolors.headerLineColor),
+                            Row(
                               children: [
                                 const Text(
                                   "Add more image",
@@ -186,41 +207,28 @@ class ProductPage extends StatelessWidget {
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
-                                SizedBox(
-                                  width: width * 0.30,
-                                ),
-                                SizedBox(
-                                  width: width * 0.10,
-                                  height: height * 0.05,
-                                  child: DottedBorder(
-                                    color: Appcolors.black,
-                                    strokeWidth: 1,
-                                    borderType: BorderType.RRect,
-                                    radius: const Radius.circular(8),
-                                    child: const Center(
-                                      child: Text(
-                                        "+",
-                                        style: TextStyle(
-                                          fontSize: 28,
-                                          color: Appcolors.black,
-                                        ),
+                                const Spacer(),
+                                DottedBorder(
+                                  color: Appcolors.black,
+                                  strokeWidth: 1,
+                                  borderType: BorderType.RRect,
+                                  radius: const Radius.circular(8),
+                                  child: const Padding(
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: 10, vertical: 5),
+                                    child: Text(
+                                      "+",
+                                      style: TextStyle(
+                                        fontSize: 28,
+                                        color: Appcolors.black,
                                       ),
                                     ),
                                   ),
                                 )
                               ],
                             ),
-                          ),
-                          Container(
-                            color: Appcolors.headerLineColor,
-                            height: 1,
-                            width: double.infinity,
-                          ),
-                          SizedBox(
-                            height: height * 0.085,
-                            width: width * width,
-                            // color: Colors.red,
-                            child: Row(
+                            Divider(color: Appcolors.headerLineColor),
+                            Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 const Text(
@@ -230,40 +238,37 @@ class ProductPage extends StatelessWidget {
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
+                                // Edit Icon aligned to the right
                                 Align(
-                                  alignment: Alignment.bottomRight,
+                                  alignment: Alignment.centerRight,
                                   child: Image.asset(
                                     Assets.editIcon,
-                                    width: width * 0.23,
+                                    width: width * 0.18,
                                     height: height * 0.1,
                                   ),
                                 ),
                               ],
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-                  );
-                },
-              ),
+                    );
+                  },
+                );
+              }),
             ),
-            SizedBox(
-              height: height * 0.010,
-            ),
+            SizedBox(height: height * 0.01),
+
             InkWell(
               onTap: () {
                 Get.to(() => const AddProduct());
               },
               child: Container(
                 height: height * 0.12,
-                width: width * width,
+                width: width,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(15),
-                  border: Border.all(
-                    width: 1,
-                    color: Appcolors.grey,
-                  ),
+                  border: Border.all(width: 1, color: Appcolors.grey),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -274,9 +279,6 @@ class ProductPage extends StatelessWidget {
                         fontSize: 17,
                         fontWeight: FontWeight.bold,
                       ),
-                    ),
-                    SizedBox(
-                      width: height * 0.05,
                     ),
                     ClipOval(
                       child: Container(
@@ -305,7 +307,7 @@ class ProductPage extends StatelessWidget {
                   ],
                 ),
               ),
-            )
+            ),
           ],
         ),
       ),
