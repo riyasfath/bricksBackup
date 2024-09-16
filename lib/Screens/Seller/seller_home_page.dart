@@ -30,8 +30,7 @@ class _SellersHomepageState extends State<SellersHomepage> {
                     children: [
                       Expanded(
                         flex: 1,
-                        child: Image.asset(
-                            Assets.homecategoryFindcustomers),
+                        child: Image.asset(Assets.homecategoryFindcustomers),
                       ),
                       Expanded(
                         flex: 1,
@@ -131,7 +130,7 @@ class _SellersHomepageState extends State<SellersHomepage> {
                               },
                               style: ElevatedButton.styleFrom(
                                   backgroundColor:
-                                  Appcolors.forestGreen, // Button color
+                                      Appcolors.forestGreen, // Button color
                                   padding: EdgeInsets.symmetric(vertical: 20.0),
                                   textStyle: TextStyle(fontSize: 18),
                                   shape: RoundedRectangleBorder(

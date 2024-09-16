@@ -1,5 +1,6 @@
 import 'package:bricksnmix/domain/SubCategoryModel.dart';
 import 'package:bricksnmix/domain/categoryModel.dart';
+import 'package:bricksnmix/domain/sellerProductModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -82,6 +83,43 @@ class SellerServices {
       }
     } else {
       throw Exception('Failed to load Subcategory List');
+    }
+  }
+
+  // Fetch Products Service
+  static Future<List<SellerProductModel>> getProducts() async {
+    final dio = Dio();
+    final token = await getToken();
+
+    if (token == null) {
+      print('No token found');
+      return [];
+    }
+
+    final options = Options(
+      headers: {
+        'Authorization': 'Token $token',
+      },
+    );
+    final response = await dio.get(
+      '$SERVER_URL/accounts/product/',
+      options: options,
+    );
+
+    if (response.statusCode == 200) {
+      Map<String, dynamic> jsonData = response.data;
+      List<dynamic> productJson = jsonData["Data"];
+
+      if (jsonData["Status"] == "1") {
+        List<SellerProductModel> productList = productJson
+            .map((json) => SellerProductModel.fromJson(json))
+            .toList();
+        return productList;
+      } else {
+        throw Exception('Error: ${jsonData["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load Product List');
     }
   }
 }
