@@ -1,11 +1,5 @@
 import 'dart:convert';
 
-SellerProductModel sellerProductModelFromJson(String str) =>
-    SellerProductModel.fromJson(json.decode(str));
-
-String sellerProductModelToJson(SellerProductModel data) =>
-    json.encode(data.toJson());
-
 class SellerProductModel {
   int id;
   String name;
