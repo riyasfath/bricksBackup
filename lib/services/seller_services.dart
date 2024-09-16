@@ -23,7 +23,7 @@ class SellerServices {
       },
     );
     final response = await dio.get(
-      '$SERVER_URL/accounts/get-categories/',
+      '$SERVER_URL/accounts/categories/',
       options: options,
     );
 
@@ -44,12 +44,10 @@ class SellerServices {
     } else {
       throw Exception('Failed to load Category List');
     }
-
-    // return List<String>.from(response.data);
   }
 
   // Get Subcategories service
-  static Future<List<Subcategorymodel>> getSubcategories(int categoryId) async {
+  static Future<List<SubCategoryModel>> getSubcategories(int categoryId) async {
     final dio = Dio();
     final token = await getToken();
 
@@ -63,20 +61,30 @@ class SellerServices {
         'Authorization': 'Token $token',
       },
     );
+
     final response = await dio.get(
-      '$SERVER_URL/accounts/subcategories/$categoryId/',
+      '$SERVER_URL/accounts/categories/$categoryId/',
       options: options,
     );
 
     if (response.statusCode == 200) {
       Map<String, dynamic> jsonData = response.data;
-      List<dynamic> subcategoryJson = jsonData["Data"];
+
+      // The `Data` field is a list within the API response
+      List<dynamic> categoryJson = jsonData["Data"];
 
       if (jsonData["Status"] == "1") {
-        List<Subcategorymodel> subcategoryList = subcategoryJson
-            .map((json) => Subcategorymodel.fromJson(json))
-            .toList();
-        return subcategoryList;
+        // Parse the category list
+        List<CategoryModel> categoryList =
+            categoryJson.map((json) => CategoryModel.fromJson(json)).toList();
+
+        // Extract subcategories from all categories
+        List<SubCategoryModel> allSubcategories = [];
+        for (CategoryModel category in categoryList) {
+          allSubcategories.addAll(category.subcategories);
+        }
+
+        return allSubcategories; // Return the subcategories
       } else {
         throw Exception('Error: ${jsonData["message"]}');
       }

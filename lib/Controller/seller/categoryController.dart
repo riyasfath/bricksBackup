@@ -20,7 +20,6 @@ class CategoriesController extends GetxController {
   void fetchCategories() async {
     try {
       isLoading(true);
-      print("---------------- categories api called --------");
       List<CategoryModel> categories = await SellerServices.getCategories();
 
       if (categories != null && categories.isNotEmpty) {

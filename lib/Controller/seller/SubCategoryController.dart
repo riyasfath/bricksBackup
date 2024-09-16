@@ -1,23 +1,26 @@
 import 'package:bricksnmix/domain/SubCategoryModel.dart';
+import 'package:bricksnmix/domain/categoryModel.dart';
 import 'package:bricksnmix/services/seller_services.dart';
 import 'package:get/get.dart';
 
 class SubcategoriesController extends GetxController {
-  var subcategories = <String>[].obs;
-  //var selectedSubcategory = Rx<Subcategorymodel?>(null);
   var errorMessage = ''.obs;
-  var subcategoryList = <Subcategorymodel>[].obs;
+  var subcategoryList = <SubCategoryModel>[].obs; // Holds subcategories
   RxBool isLoading = false.obs;
 
   void fetchSubcategories(int categoryId) async {
     try {
+      subcategoryList.clear();
       isLoading(true);
-      print("---------------- subcategories api called --------");
-      List<Subcategorymodel> subcategories =
+
+      // Fetch subcategories from the service
+      List<SubCategoryModel> subcategories =
           await SellerServices.getSubcategories(categoryId);
 
-      if (subcategories != null && subcategories.isNotEmpty) {
+      if (subcategories.isNotEmpty) {
         subcategoryList.value = subcategories;
+      } else {
+        errorMessage.value = 'No subcategories found';
       }
     } catch (e) {
       errorMessage.value = 'An unexpected error occurred';
