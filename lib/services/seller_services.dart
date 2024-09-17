@@ -131,7 +131,6 @@ class SellerServices {
     }
   }
 
-
   static Future<List<SellerProductModel>> getSellerProduct() async {
     final dio = Dio();
 
@@ -169,7 +168,67 @@ class SellerServices {
     } else {
       throw Exception('Failed to load Category List');
     }
+  }
 
-    // return List<String>.from(response.data);
+  static Future<String?> updateProductStock(
+    int pProdId,
+    int pStockQty,
+    bool pStockStatus,
+  ) async {
+    final dio = Dio();
+
+    print("pStockStatus ==> $pStockStatus");
+
+    try {
+      final token = await getToken();
+
+      if (token == null) {
+        print('No token found');
+        return null;
+      }
+
+      final options = Options(
+        headers: {
+          'Authorization': 'Token $token',
+        },
+      );
+
+      var data = {
+        'stock': pStockQty,
+        'stock_status': pStockStatus,
+      };
+
+      final response = await dio.patch(
+        '$SERVER_URL/accounts/product/$pProdId/',
+        options: options,
+        data: data,
+      );
+
+      if (response.statusCode == 200) {
+        return null;
+      } else {
+        return _formatErrorMessages(response.data);
+      }
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
+
+  static String _formatErrorMessages(Map<String, dynamic>? errors) {
+    if (errors == null) return 'An unknown error occurred';
+
+    StringBuffer errorMessage = StringBuffer();
+
+    errors.forEach((field, messages) {
+      if (messages is List) {
+        for (var message in messages) {
+          errorMessage.writeln(message);
+        }
+      } else {
+        errorMessage.writeln(messages);
+      }
+    });
+
+    return errorMessage.toString().trim();
   }
 }

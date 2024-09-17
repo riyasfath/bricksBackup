@@ -15,12 +15,8 @@ class HomeServices {
 
     if (response.statusCode == 200) {
       final jsonResponse = response.data;
-      // Map<String, dynamic> jsonData = response.data;
-      // List<dynamic> trendingBrandsJson = jsonData["Data"];
 
       if (jsonResponse["Status"] == "1") {
-        // trendingBrandsJson = jsonData["Data"];
-
         List<ProductModel> productsList = (jsonResponse["Data"] as List)
             .map((json) => ProductModel.fromJson(json))
             .toList();
@@ -40,14 +36,9 @@ class HomeServices {
         await dio.get('$SERVER_URL/accounts/getProductDetails/$productId');
 
     if (response.statusCode == 200) {
-      // Map<String, dynamic> jsonData = response.data;
-      // List<dynamic> singleProductJson = jsonData["Data"];
-
       final jsonResponse = response.data;
 
       if (jsonResponse["Status"] == "1") {
-        // singleProductJson = jsonData["Data"];
-
         List<ProductModel> productsList = (jsonResponse["Data"] as List)
             .map((json) => ProductModel.fromJson(json))
             .toList();
@@ -67,15 +58,9 @@ class HomeServices {
         await dio.get('$SERVER_URL/accounts/fast-moving-products/');
 
     if (response.statusCode == 200) {
-      // print(response.data);
-      // Map<String, dynamic> jsonData = response.data;
       final jsonResponse = response.data;
 
-      // List<dynamic> fastMovingProductJson = jsonData["Data"];
-
       if (jsonResponse["Status"] == "1") {
-        // fastMovingProductJson = jsonData["Data"];
-
         List<ProductModel> fastMovingProductList =
             (jsonResponse["Data"] as List)
                 .map((json) => ProductModel.fromJson(json))

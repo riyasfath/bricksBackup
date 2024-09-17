@@ -5,14 +5,16 @@ class SellerProductModel {
   String name;
   String? image;
   int stock;
-  String? detail;
+  String detail;
+  bool stockStatus;
 
   SellerProductModel({
     required this.id,
     required this.name,
     required this.image,
     required this.stock,
-    this.detail,
+    required this.detail,
+    required this.stockStatus,
   });
 
   factory SellerProductModel.fromRawJson(String str) =>
@@ -26,7 +28,8 @@ class SellerProductModel {
         name: json["name"] ?? '',
         image: json["image"],
         stock: json["stock"] ?? 0,
-        detail: json["detail"],
+        detail: json["detail"] ?? '',
+        stockStatus: json["stock_status"] ?? false,
       );
 
   Map<String, dynamic> toJson() => {
@@ -35,5 +38,6 @@ class SellerProductModel {
         "image": image,
         "stock": stock,
         "detail": detail,
+        "stock_status": stockStatus,
       };
 }
