@@ -130,4 +130,46 @@ class SellerServices {
       throw Exception('Failed to load Product List');
     }
   }
+
+
+  static Future<List<SellerProductModel>> getSellerProduct() async {
+    final dio = Dio();
+
+    final token = await getToken();
+
+    if (token == null) {
+      print('No token found');
+      return [];
+    }
+
+    final options = Options(
+      headers: {
+        'Authorization': 'Token $token',
+      },
+    );
+    final response = await dio.get(
+      '$SERVER_URL/accounts/product/',
+      options: options,
+    );
+
+    if (response.statusCode == 200) {
+      Map<String, dynamic> jsonData = response.data;
+      List<dynamic> stockJson = jsonData["Data"];
+
+      if (jsonData["Status"] == "1") {
+        stockJson = jsonData["Data"];
+
+        List<SellerProductModel> stockList =
+            stockJson.map((json) => SellerProductModel.fromJson(json)).toList();
+
+        return stockList;
+      } else {
+        throw Exception('Error: ${jsonData["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load Category List');
+    }
+
+    // return List<String>.from(response.data);
+  }
 }
