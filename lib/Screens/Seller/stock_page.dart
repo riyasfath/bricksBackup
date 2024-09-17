@@ -162,7 +162,7 @@ class _StockPageState extends State<StockPage> {
             ),
             InkWell(
               onTap: () {
-                Get.to(() => UpdateStockScreen());
+                Get.to(() => const UpdateStockScreen());
               },
               child: Container(
                 height: height * 0.08,
