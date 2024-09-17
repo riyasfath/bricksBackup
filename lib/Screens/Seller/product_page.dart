@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
 
+import '../../services/seller_services.dart';
+
 class ProductPage extends StatelessWidget {
   const ProductPage({super.key});
 
@@ -15,7 +17,7 @@ class ProductPage extends StatelessWidget {
   Widget build(BuildContext context) {
     String SERVER_URL = dotenv.env['SERVER_URL']!;
     final SellerProductController productController =
-        Get.put(SellerProductController());
+    Get.put(SellerProductController());
     productController.onInit();
 
     var screeenSize = MediaQuery.of(context).size;
@@ -93,8 +95,7 @@ class ProductPage extends StatelessWidget {
                           border: Border.all(
                             color: Appcolors.black,
                           ),
-                          borderRadius:
-                              const BorderRadius.all(Radius.circular(10)),
+                          borderRadius: const BorderRadius.all(Radius.circular(10)),
                           color: Appcolors.pureWhite,
                         ),
                         width: width * 0.13,
@@ -117,194 +118,256 @@ class ProductPage extends StatelessWidget {
               init: SellerProductController(),
               builder: (controller) {
                 return Obx(
-                  () => controller.isLoading.isTrue
+                      () => controller.isLoading.isTrue
                       ? const Center(
-                          child: CircularProgressIndicator(),
-                        )
+                    child: CircularProgressIndicator(),
+                  )
                       : controller.products.isEmpty
-                          ? Image.asset(
-                              Assets.noDataFoundImg,
-                            )
-                          : Expanded(
-                              child: ListView.separated(
-                                separatorBuilder: (context, index) => Container(
-                                  height: 20.0,
-                                  color: Appcolors.transparent,
-                                ),
-                                itemCount: controller.products.length,
-                                itemBuilder: (context, index) {
-                                  return Container(
-                                    height: height * 0.31,
-                                    width: width * width,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(10),
-                                      border: Border.all(
-                                        width: 1,
-                                        color: Appcolors.grey,
+                      ? Image.asset(
+                    Assets.noDataFoundImg,
+                  )
+                      : Expanded(
+                    child: ListView.separated(
+                      separatorBuilder: (context, index) => Container(
+                        height: 20.0,
+                        color: Appcolors.transparent,
+                      ),
+                      itemCount: controller.products.length,
+                      itemBuilder: (context, index) {
+                        return Container(
+                          height: height * 0.31,
+                          width: width * width,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(
+                              width: 1,
+                              color: Appcolors.grey,
+                            ),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.only(
+                              left: 15,
+                              right: 15,
+                            ),
+                            child: Column(
+                              children: [
+                                SizedBox(
+                                  height: height * 0.13,
+                                  width: width * width,
+                                  child: Row(
+                                    mainAxisAlignment:
+                                    MainAxisAlignment
+                                        .spaceBetween,
+                                    children: [
+                                      Center(
+                                        child: SizedBox(
+                                          height: height * 0.1,
+                                          width: width * 0.14,
+                                          child: controller
+                                              .products[
+                                          index]
+                                              .image !=
+                                              null &&
+                                              Uri.tryParse(
+                                                  controller
+                                                      .products[
+                                                  index]
+                                                      .image!)
+                                                  ?.isAbsolute ==
+                                                  false
+                                              ? Image.network(
+                                            '$SERVER_URL${controller.products[index].image}',
+                                            fit: BoxFit.cover,
+                                            errorBuilder: (context,
+                                                error,
+                                                stackTrace) =>
+                                                Image.asset(Assets
+                                                    .noImageAvailable),
+                                          )
+                                              : Image.asset(
+                                            Assets
+                                                .noImageAvailable,
+                                          ),
+                                        ),
                                       ),
-                                    ),
-                                    child: Padding(
-                                      padding: const EdgeInsets.only(
-                                        left: 15,
-                                        right: 15,
-                                      ),
-                                      child: Column(
+                                      Column(
+                                        mainAxisAlignment:
+                                        MainAxisAlignment.center,
+                                        crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                         children: [
-                                          SizedBox(
-                                            height: height * 0.13,
-                                            width: width * width,
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Center(
-                                                  child: SizedBox(
-                                                    height: height * 0.1,
-                                                    width: width * 0.14,
-                                                    child: controller
-                                                                    .products[
-                                                                        index]
-                                                                    .image !=
-                                                                null &&
-                                                            Uri.tryParse(controller
-                                                                        .products[
-                                                                            index]
-                                                                        .image!)
-                                                                    ?.isAbsolute ==
-                                                                false
-                                                        ? Image.network(
-                                                            '$SERVER_URL${controller.products[index].image}',
-                                                            fit: BoxFit.cover,
-                                                            errorBuilder: (context,
-                                                                    error,
-                                                                    stackTrace) =>
-                                                                Image.asset(Assets
-                                                                    .noImageAvailable),
-                                                          )
-                                                        : Image.asset(
-                                                            Assets
-                                                                .noImageAvailable,
-                                                          ),
-                                                  ),
-                                                ),
-                                                Column(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.center,
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Text(
-                                                      controller
-                                                          .products[index].name,
-                                                      style: const TextStyle(
-                                                        fontSize: 14,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                      ),
-                                                    ),
-                                                    const Text(
-                                                      "Category: Masonry",
-                                                      style: TextStyle(
-                                                        fontSize: 15,
-                                                      ),
-                                                    )
-                                                  ],
-                                                ),
-                                                Image.asset(
-                                                  Assets.deleteIcon,
-                                                  width: width * 0.18,
-                                                  height: height * 0.1,
-                                                ),
-                                              ],
+                                          Text(
+                                            controller.products[index]
+                                                .name,
+                                            style: const TextStyle(
+                                              fontSize: 14,
+                                              fontWeight:
+                                              FontWeight.bold,
                                             ),
                                           ),
-                                          Container(
-                                            color: Appcolors.headerLineColor,
-                                            height: 1,
-                                            width: double.infinity,
-                                          ),
-                                          SizedBox(
-                                            height: height * 0.085,
-                                            width: width * width,
-                                            child: Row(
-                                              children: [
-                                                const Text(
-                                                  "Add more image",
-                                                  style: TextStyle(
-                                                    fontSize: 17,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
-                                                ),
-                                                SizedBox(
-                                                  width: width * 0.30,
-                                                ),
-                                                SizedBox(
-                                                  width: width * 0.10,
-                                                  height: height * 0.05,
-                                                  child: DottedBorder(
-                                                    color: Appcolors.black,
-                                                    strokeWidth: 1,
-                                                    borderType:
-                                                        BorderType.RRect,
-                                                    radius:
-                                                        const Radius.circular(
-                                                            8),
-                                                    child: const Center(
-                                                      child: Text(
-                                                        "+",
-                                                        style: TextStyle(
-                                                          fontSize: 28,
-                                                          color:
-                                                              Appcolors.black,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                )
-                                              ],
+                                          const Text(
+                                            "Category: Masonry",
+                                            style: TextStyle(
+                                              fontSize: 15,
                                             ),
-                                          ),
-                                          Container(
-                                            color: Appcolors.headerLineColor,
-                                            height: 1,
-                                            width: double.infinity,
-                                          ),
-                                          SizedBox(
-                                            height: height * 0.085,
-                                            width: width * width,
-                                            // color: Colors.red,
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                const Text(
-                                                  "Edit product details",
-                                                  style: TextStyle(
-                                                    fontSize: 17,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
-                                                ),
-                                                Align(
-                                                  alignment:
-                                                      Alignment.bottomRight,
-                                                  child: Image.asset(
-                                                    Assets.editIcon,
-                                                    width: width * 0.23,
-                                                    height: height * 0.1,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
+                                          )
                                         ],
                                       ),
-                                    ),
-                                  );
-                                },
-                              ),
+                                      // Delete icon with onTap popup confirmation
+                                      GestureDetector(
+                                        onTap: () {
+                                          showDialog(
+                                            context: context,
+                                            builder: (BuildContext
+                                            context) {
+                                              return AlertDialog(
+                                                title: const Text(
+                                                    "Confirm Delete"),
+                                                content: const Text(
+                                                    "Are you sure you want to delete this item?"),
+                                                actions: [
+                                                  TextButton(
+                                                    onPressed: () {
+                                                      Navigator.of(
+                                                          context)
+                                                          .pop(); // Close the dialog
+                                                    },
+                                                    child:
+                                                    const Text(
+                                                        "Cancel"),
+                                                  ),
+                                                  TextButton(
+                                                    onPressed:
+                                                        () async {
+                                                      // Delete the product immediately from the list
+                                                      controller.products
+                                                          .removeAt(
+                                                          index);
+                                                      controller
+                                                          .update(); // Update the list
+
+                                                      // Now delete from the server
+                                                      try {
+                                                        await SellerServices
+                                                            .deleteProduct(
+                                                            controller
+                                                                .products[
+                                                            index]
+                                                                .id);
+                                                        Navigator.of(
+                                                            context)
+                                                            .pop(); // Close the dialog
+                                                      } catch (e) {
+                                                        // Handle error
+                                                        print(
+                                                            'Error deleting product: $e');
+                                                        Navigator.of(
+                                                            context)
+                                                            .pop(); // Close the dialog in case of error
+                                                      }
+                                                    },
+                                                    child: const Text(
+                                                        "Delete"),
+                                                  ),
+                                                ],
+                                              );
+                                            },
+                                          );
+                                        },
+                                        child: Image.asset(
+                                          Assets.deleteIcon,
+                                          width: width * 0.18,
+                                          height: height * 0.1,
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                ),
+                                Container(
+                                  color: Appcolors.headerLineColor,
+                                  height: 1,
+                                  width: double.infinity,
+                                ),
+                                SizedBox(
+                                  height: height * 0.085,
+                                  width: width * width,
+                                  child: Row(
+                                    children: [
+                                      const Text(
+                                        "Add more image",
+                                        style: TextStyle(
+                                          fontSize: 17,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      SizedBox(
+                                        width: width * 0.30,
+                                      ),
+                                      SizedBox(
+                                        width: width * 0.10,
+                                        height: height * 0.05,
+                                        child: DottedBorder(
+                                          color: Appcolors.black,
+                                          strokeWidth: 1,
+                                          borderType:
+                                          BorderType.RRect,
+                                          radius:
+                                          const Radius.circular(
+                                              8),
+                                          child: const Center(
+                                            child: Text(
+                                              "+",
+                                              style: TextStyle(
+                                                fontSize: 28,
+                                                color: Appcolors.black,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                ),
+                                Container(
+                                  color: Appcolors.headerLineColor,
+                                  height: 1,
+                                  width: double.infinity,
+                                ),
+                                SizedBox(
+                                  height: height * 0.085,
+                                  width: width * width,
+                                  child: Row(
+                                    mainAxisAlignment:
+                                    MainAxisAlignment
+                                        .spaceBetween,
+                                    children: [
+                                      const Text(
+                                        "Edit product details",
+                                        style: TextStyle(
+                                          fontSize: 17,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      Align(
+                                        alignment:
+                                        Alignment.bottomRight,
+                                        child: Image.asset(
+                                          Assets.editIcon,
+                                          width: width * 0.23,
+                                          height: height * 0.1,
+                                        ),
+                                      ),
+
+                                    ],
+                                  ),
+                                ),
+                              ],
                             ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
                 );
               },
             ),
