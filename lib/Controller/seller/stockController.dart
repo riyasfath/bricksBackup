@@ -1,6 +1,7 @@
 import 'package:bricksnmix/domain/sellerProductModel.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
+import 'package:bricksnmix/services/seller_product_services.dart';
 import 'package:bricksnmix/services/seller_services.dart';
 import 'package:get/get.dart';
 
@@ -19,7 +20,7 @@ class StockController extends GetxController {
   void fetchStock() async {
     try {
       isLoading(true);
-      List<SellerProductModel> stock = await SellerServices.getSellerProduct();
+      List<SellerProductModel> stock = await SellerProductServices.getSellerProduct();
 
       if (stock != null && stock.isNotEmpty) {
         stockList.value = stock ?? [];

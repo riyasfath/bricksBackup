@@ -94,82 +94,6 @@ class SellerServices {
     }
   }
 
-  // Fetch Products Service
-  static Future<List<SellerProductModel>> getProducts() async {
-    final dio = Dio();
-    final token = await getToken();
-
-    if (token == null) {
-      print('No token found');
-      return [];
-    }
-
-    final options = Options(
-      headers: {
-        'Authorization': 'Token $token',
-      },
-    );
-    final response = await dio.get(
-      '$SERVER_URL/accounts/product/',
-      options: options,
-    );
-
-    if (response.statusCode == 200) {
-      Map<String, dynamic> jsonData = response.data;
-      List<dynamic> productJson = jsonData["Data"];
-
-      if (jsonData["Status"] == "1") {
-        List<SellerProductModel> productList = productJson
-            .map((json) => SellerProductModel.fromJson(json))
-            .toList();
-        return productList;
-      } else {
-        throw Exception('Error: ${jsonData["message"]}');
-      }
-    } else {
-      throw Exception('Failed to load Product List');
-    }
-  }
-
-  static Future<List<SellerProductModel>> getSellerProduct() async {
-    final dio = Dio();
-
-    final token = await getToken();
-
-    if (token == null) {
-      print('No token found');
-      return [];
-    }
-
-    final options = Options(
-      headers: {
-        'Authorization': 'Token $token',
-      },
-    );
-    final response = await dio.get(
-      '$SERVER_URL/accounts/product/',
-      options: options,
-    );
-
-    if (response.statusCode == 200) {
-      Map<String, dynamic> jsonData = response.data;
-      List<dynamic> stockJson = jsonData["Data"];
-
-      if (jsonData["Status"] == "1") {
-        stockJson = jsonData["Data"];
-
-        List<SellerProductModel> stockList =
-            stockJson.map((json) => SellerProductModel.fromJson(json)).toList();
-
-        return stockList;
-      } else {
-        throw Exception('Error: ${jsonData["message"]}');
-      }
-    } else {
-      throw Exception('Failed to load Category List');
-    }
-  }
-
   static Future<String?> updateProductStock(
     int pProdId,
     int pStockQty,
@@ -231,35 +155,4 @@ class SellerServices {
 
     return errorMessage.toString().trim();
   }
-  static Future<void> deleteProduct(int productId) async {
-    final dio = Dio();
-    final token = await getToken();
-
-    if (token == null) {
-      print('No token found');
-      throw Exception('Authorization token not found');
-    }
-
-    final options = Options(
-      headers: {
-        'Authorization': 'Token $token',
-      },
-    );
-
-    try {
-      final response = await dio.delete(
-        '$SERVER_URL/accounts/product/$productId/',
-        options: options,
-      );
-
-      if (response.statusCode == 204) { // 204 indicates successful deletion
-        print('Product deleted successfully');
-      } else {
-        throw Exception('Failed to delete the product');
-      }
-    } catch (e) {
-      throw Exception('Error: $e');
-    }
-  }
-
 }

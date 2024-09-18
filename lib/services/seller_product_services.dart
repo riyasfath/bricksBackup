@@ -1,0 +1,132 @@
+import 'package:bricksnmix/domain/sellerProductModel.dart';
+import 'package:bricksnmix/services/auth_storage.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+
+class SellerProductServices {
+  static String SERVER_URL = dotenv.env['SERVER_URL']!;
+
+  static Future<List<SellerProductModel>> getProducts() async {
+    final dio = Dio();
+    final token = await getToken();
+
+    if (token == null) {
+      print('No token found');
+      return [];
+    }
+
+    final options = Options(
+      headers: {
+        'Authorization': 'Token $token',
+      },
+    );
+    final response = await dio.get(
+      '$SERVER_URL/accounts/product/',
+      options: options,
+    );
+
+    if (response.statusCode == 200) {
+      Map<String, dynamic> jsonData = response.data;
+      List<dynamic> productJson = jsonData["Data"];
+
+      if (jsonData["Status"] == "1") {
+        List<SellerProductModel> productList = productJson
+            .map((json) => SellerProductModel.fromJson(json))
+            .toList();
+        return productList;
+      } else {
+        throw Exception('Error: ${jsonData["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load Product List');
+    }
+  }
+
+  static Future<List<SellerProductModel>> getSellerProduct() async {
+    final dio = Dio();
+
+    final token = await getToken();
+
+    if (token == null) {
+      print('No token found');
+      return [];
+    }
+
+    final options = Options(
+      headers: {
+        'Authorization': 'Token $token',
+      },
+    );
+    final response = await dio.get(
+      '$SERVER_URL/accounts/product/',
+      options: options,
+    );
+
+    if (response.statusCode == 200) {
+      Map<String, dynamic> jsonData = response.data;
+      List<dynamic> stockJson = jsonData["Data"];
+
+      if (jsonData["Status"] == "1") {
+        stockJson = jsonData["Data"];
+
+        List<SellerProductModel> stockList =
+            stockJson.map((json) => SellerProductModel.fromJson(json)).toList();
+
+        return stockList;
+      } else {
+        throw Exception('Error: ${jsonData["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load Category List');
+    }
+  }
+
+  static Future<String?> deleteProductById(int productId) async {
+    final dio = Dio();
+    final token = await getToken();
+
+    if (token == null) {
+      print('No token found');
+      throw Exception('Authorization token not found');
+    }
+
+    final options = Options(
+      headers: {
+        'Authorization': 'Token $token',
+      },
+    );
+
+    try {
+      final response = await dio.delete(
+        '$SERVER_URL/accounts/product/$productId/',
+        options: options,
+      );
+
+      if (response.statusCode == 200) {
+        return null;
+      } else {
+        return _formatErrorMessages(response.data);
+      }
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
+
+  static String _formatErrorMessages(Map<String, dynamic>? errors) {
+    if (errors == null) return 'An unknown error occurred';
+
+    StringBuffer errorMessage = StringBuffer();
+
+    errors.forEach((field, messages) {
+      if (messages is List) {
+        for (var message in messages) {
+          errorMessage.writeln(message);
+        }
+      } else {
+        errorMessage.writeln(messages);
+      }
+    });
+
+    return errorMessage.toString().trim();
+  }
+}
