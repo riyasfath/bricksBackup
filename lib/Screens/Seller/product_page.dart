@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Controller/seller/sellerProductController.dart';
 import 'package:bricksnmix/Screens/Seller/add_product.dart';
+import 'package:bricksnmix/Screens/Seller/edit_product.dart';
 import 'package:bricksnmix/Screens/sellers_dashboardscreen.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -273,7 +274,6 @@ class ProductPage extends StatelessWidget {
                                           SizedBox(
                                             height: height * 0.085,
                                             width: width * width,
-                                            // color: Colors.red,
                                             child: Row(
                                               mainAxisAlignment:
                                                   MainAxisAlignment
@@ -289,15 +289,22 @@ class ProductPage extends StatelessWidget {
                                                 Align(
                                                   alignment:
                                                       Alignment.bottomRight,
-                                                  child: Image.asset(
-                                                    Assets.editIcon,
-                                                    width: width * 0.23,
-                                                    height: height * 0.1,
+                                                  child: GestureDetector(
+                                                    onTap: () {
+                                                      // Navigate to the EditPage
+                                                      Get.to(
+                                                          () => EditProduct());
+                                                    },
+                                                    child: Image.asset(
+                                                      Assets.editIcon,
+                                                      width: width * 0.23,
+                                                      height: height * 0.1,
+                                                    ),
                                                   ),
                                                 ),
                                               ],
                                             ),
-                                          ),
+                                          )
                                         ],
                                       ),
                                     ),
