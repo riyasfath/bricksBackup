@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Controller/seller/sellerProductController.dart';
+import 'package:bricksnmix/Custom_Widget/popups/product_delete_popup.dart';
 import 'package:bricksnmix/Screens/Seller/add_product.dart';
 import 'package:bricksnmix/Screens/Seller/edit_product.dart';
 import 'package:bricksnmix/Screens/sellers_dashboardscreen.dart';
@@ -212,11 +213,21 @@ class ProductPage extends StatelessWidget {
                                                     )
                                                   ],
                                                 ),
-                                                Image.asset(
-                                                  Assets.deleteIcon,
-                                                  width: width * 0.18,
-                                                  height: height * 0.1,
-                                                ),
+                                                // Delete icon with onTap popup confirmation
+                                                GestureDetector(
+                                                  onTap: () {
+                                                    showDeleteDialog(
+                                                      context,
+                                                      controller
+                                                          .products[index].id,
+                                                    );
+                                                  },
+                                                  child: Image.asset(
+                                                    Assets.deleteIcon,
+                                                    width: width * 0.18,
+                                                    height: height * 0.1,
+                                                  ),
+                                                )
                                               ],
                                             ),
                                           ),
