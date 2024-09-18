@@ -27,6 +27,7 @@ class _AddProductState extends State<AddProduct> {
   List<XFile?> imageFileList = [];
   late final TextEditingController? nameController;
   late final TextEditingController? descriptionController;
+  late final TextEditingController? actualPriceController;
   late final TextEditingController? priceController;
   late final TextEditingController? categoryController;
   late final TextEditingController? subCategoryController;
@@ -42,6 +43,7 @@ class _AddProductState extends State<AddProduct> {
   void dispose() {
     nameController?.dispose();
     descriptionController?.dispose();
+    actualPriceController?.dispose();
     priceController?.dispose();
     noOfUnitsController?.dispose();
     minimumquantityController?.dispose();
@@ -54,6 +56,7 @@ class _AddProductState extends State<AddProduct> {
     super.initState();
     nameController = TextEditingController();
     descriptionController = TextEditingController();
+    actualPriceController = TextEditingController();
     priceController = TextEditingController();
     noOfUnitsController = TextEditingController();
     minimumquantityController = TextEditingController();
@@ -230,6 +233,46 @@ class _AddProductState extends State<AddProduct> {
                         height: 15,
                       ),
                       const Text(
+                        "Actual Price",
+                        style: TextStyle(
+                          color: Appcolors.textGrey,
+                          fontSize: 16,
+                        ),
+                      ),
+                      const SizedBox(
+                        height: 15,
+                      ),
+                      Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10),
+                          color: Appcolors.textfieldColor,
+                        ),
+                        child: TextFormField(
+                          controller: actualPriceController,
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'Actual Price is required';
+                            }
+                            if (double.tryParse(value) == null) {
+                              return 'Enter a valid number';
+                            }
+                            return null;
+                          },
+                          decoration: const InputDecoration(
+                            border: InputBorder.none,
+                            hintText: 'Actual Price',
+                            hintStyle: TextStyle(fontSize: 13),
+                            contentPadding:
+                                EdgeInsets.symmetric(horizontal: 10),
+                          ),
+                        ),
+                      ),
+
+
+                      const SizedBox(
+                        height: 15,
+                      ),
+                      const Text(
                         "Prize",
                         style: TextStyle(
                           color: Appcolors.textGrey,
@@ -342,7 +385,11 @@ class _AddProductState extends State<AddProduct> {
                                       categoriesController.categoryList[index];
                                   return ListTile(
                                     title: Text(category.name),
-                                    onTap: () => selectCategory(category),
+                                    onTap: () {
+                                      selectCategory(category);
+                                      addProductController.selectedCategoryId
+                                          .value = category.id;
+                                    },
                                   );
                                 },
                               ),
@@ -428,7 +475,11 @@ class _AddProductState extends State<AddProduct> {
                                       .subcategoryList[index];
                                   return ListTile(
                                     title: Text(subcategory.name),
-                                    onTap: () => selectSubcategory(subcategory),
+                                    onTap: () {
+                                      selectSubcategory(subcategory);
+                                      addProductController.selectedSubCategoryId
+                                          .value = subcategory.id;
+                                    },
                                   );
                                 },
                               ),
@@ -633,14 +684,46 @@ class _AddProductState extends State<AddProduct> {
                         onTap: () {
                           final valid = formKey.currentState!.validate();
                           if (valid) {
-                            addProductController.addProduct(
-                              nameController?.text,
-                              descriptionController?.text,
-                              priceController?.text,
-                              noOfUnitsController?.text,
-                              minimumquantityController?.text,
-                              deliverychargeController?.text,
-                            );
+                            final subCategoryId = addProductController
+                                    .selectedSubCategoryId.value ??
+                                0;
+                            
+                            String actualPriceString = actualPriceController?.text ?? '0'; 
+                            int actualPrice = int.parse(actualPriceString);
+
+                            String priceString = priceController?.text ?? '0'; 
+                            int price = int.parse(priceString);
+
+                            String noOfUnitsString = noOfUnitsController?.text ?? '0'; 
+                            int noOfUnits = int.parse(noOfUnitsString);
+
+                            String minQtyString = minimumquantityController?.text ?? '0'; 
+                            int minQty = int.parse(minQtyString);
+
+                            String deliveryChargeString = deliverychargeController?.text ?? '0'; 
+                            int deliveryCharge = int.parse(deliveryChargeString);
+
+
+
+                            if (addProductController.selectedCategoryId.value !=
+                                null) {
+                              addProductController.addProduct(
+                                nameController?.text,
+                                descriptionController?.text,
+                                actualPrice,
+                                price,
+                                noOfUnits,
+                                minQty,
+                                deliveryCharge,
+                                addProductController.selectedCategoryId.value,
+                                subCategoryId,
+                              );
+                            } else {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                    content: Text("Please select a category")),
+                              );
+                            }
                           } else {
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(content: Text("Invalid")),

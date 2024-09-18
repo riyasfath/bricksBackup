@@ -117,14 +117,16 @@ class SellerProductServices {
   static Future<String?> addProduct(
     String name,
     String description,
-    String price,
-    String categoryId,
-    String subcategoryId,
-    String noOfUnits,
-    String minimumQuantity,
-    String deliveryCharge,
-    List<File> images,
+    int actualPrice,
+    int price,
+    int categoryId,
+    int subcategoryId,
+    int noOfUnits,
+    int minimumQuantity,
+    int deliveryCharge,
+    // List<File> images,
   ) async {
+    print("----------- api called -------------+++");
     final dio = Dio();
     final token = await getToken();
 
@@ -141,15 +143,16 @@ class SellerProductServices {
     final formData = FormData.fromMap({
       'name': name,
       'description': description,
+      "actual_price": actualPrice,
       'price': price,
-      'category_id': categoryId,
-      'subcategory_id': subcategoryId,
-      'no_of_units': noOfUnits,
-      'minimum_quantity': minimumQuantity,
+      'category': categoryId, 
+      'subcategory': subcategoryId,
+      'stock': noOfUnits,
+      'min_order_quantity': minimumQuantity,
       'delivery_charge': deliveryCharge,
-      'images': images.map((image) {
-        return MultipartFile.fromFileSync(image.path);
-      }).toList(),
+      // 'images': images.map((image) {
+      //   return MultipartFile.fromFileSync(image.path);
+      // }).toList(),
     });
 
     try {
@@ -158,6 +161,10 @@ class SellerProductServices {
         data: formData,
         options: options,
       );
+
+      print("----------response -------------");
+      print(response.statusCode);
+      print(response.data);
 
       if (response.statusCode == 201) {
         return null; // Success
