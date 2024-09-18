@@ -8,7 +8,7 @@ class StockController extends GetxController {
   var errorMessage = ''.obs;
   var stockList = <SellerProductModel>[].obs;
   RxBool isLoading = false.obs;
-  RxBool isUpdating = false.obs;
+  var isUpdatingList = <bool>[].obs;
 
   @override
   void onInit() {
@@ -22,8 +22,8 @@ class StockController extends GetxController {
       List<SellerProductModel> stock = await SellerServices.getSellerProduct();
 
       if (stock != null && stock.isNotEmpty) {
-        stockList.value = stock;
-        print(stockList[5].stockStatus);
+        stockList.value = stock ?? [];
+        isUpdatingList.assignAll(List.filled(stockList.length, false));
       }
     } catch (e) {
       errorMessage.value = 'An unexpected error occurred';
@@ -40,6 +40,11 @@ class StockController extends GetxController {
     int index,
     String selectedStockStatuses,
   ) async {
+    if (index < 0 || index >= stockList.length) {
+      print('Invalid index for updating stock');
+      return;
+    }
+
     bool stockStatus = selectedStockStatuses == 'In Stock' ? true : false;
 
     final token = await getToken();
@@ -50,7 +55,7 @@ class StockController extends GetxController {
     }
 
     try {
-      isUpdating(true);
+      isUpdatingList[index] = true;
 
       var result = await SellerServices.updateProductStock(
         prodId,
@@ -59,9 +64,9 @@ class StockController extends GetxController {
       );
 
       if (result == null) {
-        int index = stockList.indexWhere((item) => item.id == prodId);
-        if (index != -1) {
-          stockList[index].stock = stockQty;
+        int stockIndex = stockList.indexWhere((item) => item.id == prodId);
+        if (stockIndex != -1) {
+          stockList[stockIndex].stock = stockQty;
           // stockList[index].stockStatus = stockStatus;
 
           stockList.refresh();
@@ -90,7 +95,7 @@ class StockController extends GetxController {
       );
     } finally {
       update();
-      isUpdating(false);
+      isUpdatingList[index] = false;
     }
   }
 }

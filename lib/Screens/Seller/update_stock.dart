@@ -246,7 +246,7 @@ class _UpdateStockScreenState extends State<UpdateStockScreen> {
                                       ),
                                       child: DropdownButton<String>(
                                         value: selectedStockStatuses[index],
-                                        items: <String>['In Stock', 'Out of Stock']
+                                        items: <String>['In Stock', 'Out Of Stock']
                                             .map<DropdownMenuItem<String>>(
                                                 (String value) {
                                           return DropdownMenuItem<String>(
@@ -291,7 +291,7 @@ class _UpdateStockScreenState extends State<UpdateStockScreen> {
                                           ),
                                           child: Center(
                                             child: Obx(
-                                              () => controller.isUpdating.isTrue
+                                              () => controller.isUpdatingList[index]
                                                   ? const Center(
                                                       child:
                                                           CircularProgressIndicator(),
