@@ -231,4 +231,35 @@ class SellerServices {
 
     return errorMessage.toString().trim();
   }
+  static Future<void> deleteProduct(int productId) async {
+    final dio = Dio();
+    final token = await getToken();
+
+    if (token == null) {
+      print('No token found');
+      throw Exception('Authorization token not found');
+    }
+
+    final options = Options(
+      headers: {
+        'Authorization': 'Token $token',
+      },
+    );
+
+    try {
+      final response = await dio.delete(
+        '$SERVER_URL/accounts/product/$productId/',
+        options: options,
+      );
+
+      if (response.statusCode == 204) { // 204 indicates successful deletion
+        print('Product deleted successfully');
+      } else {
+        throw Exception('Failed to delete the product');
+      }
+    } catch (e) {
+      throw Exception('Error: $e');
+    }
+  }
+
 }
