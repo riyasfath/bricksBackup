@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:bricksnmix/domain/sellerProductModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:dio/dio.dart';
@@ -107,6 +108,64 @@ class SellerProductServices {
       } else {
         return _formatErrorMessages(response.data);
       }
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
+
+  // Add Product Using Post
+  static Future<String?> addProduct(
+    String name,
+    String description,
+    String price,
+    String categoryId,
+    String subcategoryId,
+    String noOfUnits,
+    String minimumQuantity,
+    String deliveryCharge,
+    List<File> images,
+  ) async {
+    final dio = Dio();
+    final token = await getToken();
+
+    if (token == null) {
+      return 'No token found';
+    }
+
+    final options = Options(
+      headers: {
+        'Authorization': 'Token $token',
+      },
+    );
+
+    final formData = FormData.fromMap({
+      'name': name,
+      'description': description,
+      'price': price,
+      'category_id': categoryId,
+      'subcategory_id': subcategoryId,
+      'no_of_units': noOfUnits,
+      'minimum_quantity': minimumQuantity,
+      'delivery_charge': deliveryCharge,
+      'images': images.map((image) {
+        return MultipartFile.fromFileSync(image.path);
+      }).toList(),
+    });
+
+    try {
+      final response = await dio.post(
+        '$SERVER_URL/accounts/product/',
+        data: formData,
+        options: options,
+      );
+
+      if (response.statusCode == 201) {
+        return null; // Success
+      } else {
+        return _formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return _formatErrorMessages(e.response?.data);
     } catch (e) {
       return 'An unexpected error occurred';
     }

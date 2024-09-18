@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:bricksnmix/domain/SubCategoryModel.dart';
 import 'package:bricksnmix/domain/categoryModel.dart';
 import 'package:bricksnmix/domain/sellerProductModel.dart';
@@ -10,7 +11,6 @@ class SellerServices {
 
   static Future<List<CategoryModel>> getCategories() async {
     final dio = Dio();
-
     final token = await getToken();
 
     if (token == null) {
@@ -33,12 +33,9 @@ class SellerServices {
       List<dynamic> categoryJson = jsonData["Data"];
 
       if (jsonData["Status"] == "1") {
-        categoryJson = jsonData["Data"];
-
-        List<CategoryModel> userList =
+        List<CategoryModel> categoryList =
             categoryJson.map((json) => CategoryModel.fromJson(json)).toList();
-
-        return userList;
+        return categoryList;
       } else {
         throw Exception('Error: ${jsonData["message"]}');
       }
@@ -47,7 +44,7 @@ class SellerServices {
     }
   }
 
-  // Get Subcategories service
+// Get Subcategories service (category ID is , subcategories optional)
   static Future<List<SubCategoryModel>> getSubcategories(int categoryId) async {
     final dio = Dio();
     final token = await getToken();
@@ -70,22 +67,23 @@ class SellerServices {
 
     if (response.statusCode == 200) {
       Map<String, dynamic> jsonData = response.data;
-
-      // The `Data` field is a list within the API response
       List<dynamic> categoryJson = jsonData["Data"];
 
       if (jsonData["Status"] == "1") {
-        // Parse the category list
+        // Parse the category to extract subcategories (if available)
         List<CategoryModel> categoryList =
             categoryJson.map((json) => CategoryModel.fromJson(json)).toList();
 
-        // Extract subcategories from all categories
         List<SubCategoryModel> allSubcategories = [];
         for (CategoryModel category in categoryList) {
-          allSubcategories.addAll(category.subcategories);
+          // Only add subcategories if they exist (subcategory optional)
+          if (category.subcategories != null &&
+              category.subcategories.isNotEmpty) {
+            allSubcategories.addAll(category.subcategories);
+          }
         }
 
-        return allSubcategories; // Return the subcategories
+        return allSubcategories;
       } else {
         throw Exception('Error: ${jsonData["message"]}');
       }

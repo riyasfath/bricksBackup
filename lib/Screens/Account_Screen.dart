@@ -75,7 +75,10 @@ class _CreateAccountState extends State<CreateAccount> {
                 ),
                 const Row(
                   children: [
-                    Text("Name",style: TextStyle(color: Appcolors.textcolor),),
+                    Text(
+                      "Name",
+                      style: TextStyle(color: Appcolors.textcolor),
+                    ),
                   ],
                 ),
                 const SizedBox(
@@ -106,7 +109,10 @@ class _CreateAccountState extends State<CreateAccount> {
 
                 const Row(
                   children: [
-                    Text("Email",style: TextStyle(color: Appcolors.textcolor),),
+                    Text(
+                      "Email",
+                      style: TextStyle(color: Appcolors.textcolor),
+                    ),
                   ],
                 ),
                 const SizedBox(
@@ -137,7 +143,10 @@ class _CreateAccountState extends State<CreateAccount> {
 
                 const Row(
                   children: [
-                    Text("Password",style: TextStyle(color: Appcolors.textcolor),),
+                    Text(
+                      "Password",
+                      style: TextStyle(color: Appcolors.textcolor),
+                    ),
                   ],
                 ),
                 const SizedBox(
@@ -191,7 +200,10 @@ class _CreateAccountState extends State<CreateAccount> {
                 ),
                 const Row(
                   children: [
-                    Text("Confirm Password",style: TextStyle(color: Appcolors.textcolor),),
+                    Text(
+                      "Confirm Password",
+                      style: TextStyle(color: Appcolors.textcolor),
+                    ),
                   ],
                 ),
                 const SizedBox(
@@ -214,13 +226,13 @@ class _CreateAccountState extends State<CreateAccount> {
                     return null;
                   },
                   decoration: InputDecoration(
-                    contentPadding:
-                        EdgeInsets.symmetric(vertical: 16.0, horizontal: 10.0),
+                    contentPadding: const EdgeInsets.symmetric(
+                        vertical: 16.0, horizontal: 10.0),
                     border: InputBorder.none,
                     filled: true,
                     fillColor: Appcolors.white,
                     hintText: "Enter The Confirm Password",
-                    hintStyle: TextStyle(fontSize: 13),
+                    hintStyle: const TextStyle(fontSize: 13),
                     suffixIcon: IconButton(
                       icon: Icon(
                         confirmPasswordVisible
@@ -330,7 +342,10 @@ class _CreateAccountState extends State<CreateAccount> {
                     const SizedBox(
                       width: 80,
                     ),
-                    const Text("Have an account?",style: TextStyle(color: Appcolors.textcolor),),
+                    const Text(
+                      "Have an account?",
+                      style: TextStyle(color: Appcolors.textcolor),
+                    ),
                     TextButton(
                       onPressed: () {
                         Get.offAll(() => const Login());
