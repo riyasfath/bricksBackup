@@ -136,17 +136,14 @@ class SellerServices {
     }
   }
 
-  // Get Seller Products Using GET
   static Future<List<SellerProductModel>> getSellerProduct() async {
     final dio = Dio();
-    final token = await getToken(); // Fetch token
+    final token = await getToken();
 
     if (token == null) {
       print('No token found');
       return [];
     }
-
-    // Options with Authorization header
     final options = Options(
       headers: {
         'Authorization': 'Token $token',
@@ -154,19 +151,15 @@ class SellerServices {
     );
 
     try {
-      // Sending GET request to fetch seller products
       final response = await dio.get(
         '$SERVER_URL/accounts/product/',
         options: options,
       );
-
-      // Handling response
       if (response.statusCode == 200) {
         Map<String, dynamic> jsonData = response.data;
         List<dynamic> stockJson = jsonData["Data"];
 
         if (jsonData["Status"] == "1") {
-          // Mapping JSON data to the SellerProductModel list
           List<SellerProductModel> stockList = stockJson
               .map((json) => SellerProductModel.fromJson(json))
               .toList();
@@ -183,7 +176,6 @@ class SellerServices {
     }
   }
 
-  // Add Product Using Post
   static Future<String?> addProduct(
     String name,
     String description,
@@ -196,20 +188,17 @@ class SellerServices {
     List<File> images,
   ) async {
     final dio = Dio();
-    final token = await getToken(); // Fetch token
+    final token = await getToken();
 
     if (token == null) {
       return 'No token found';
     }
 
-    // Options with Authorization header
     final options = Options(
       headers: {
         'Authorization': 'Token $token',
       },
     );
-
-    // Preparing FormData for the request
     final formData = FormData.fromMap({
       'name': name,
       'description': description,
@@ -225,29 +214,23 @@ class SellerServices {
     });
 
     try {
-      // Sending POST request to create a product
       final response = await dio.post(
         '$SERVER_URL/accounts/product/',
         data: formData,
         options: options,
       );
-
-      // Handling response
       if (response.statusCode == 201) {
-        return null; // Success
+        return null;
       } else {
-        return _formatErrorMessages(response.data); // Handle server errors
+        return _formatErrorMessages(response.data);
       }
     } on DioException catch (e) {
-      // Handling Dio-specific errors
       return _formatErrorMessages(e.response?.data);
     } catch (e) {
-      // Handling unexpected errors
       return 'An unexpected error occurred';
     }
   }
 
-// Helper function to format error messages
   static String _formatErrorMessages(Map<String, dynamic>? errors) {
     if (errors == null) return 'An unknown error occurred';
 

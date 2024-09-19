@@ -90,8 +90,7 @@ class _EditProductState extends State<EditProduct> {
       selectedCategory = category.name;
       categoriesController.setSelectedCategory(category);
       isCategoryExpanded = false;
-      selectedSubcategory = "Select a subcategory"; // Reset subcategory
-      // Fetch subcategories for the selected category
+      selectedSubcategory = "Select a subcategory";
       subcategoriesController.fetchSubcategories(category.id);
     });
   }
@@ -631,7 +630,7 @@ class _EditProductState extends State<EditProduct> {
                         ),
                         child: const Center(
                           child: Text(
-                            "PUBLISH",
+                            "UPDATE",
                             style: TextStyle(
                               color: Appcolors.pureWhite,
                               fontSize: 15,
