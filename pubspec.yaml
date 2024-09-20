@@ -52,6 +52,7 @@ dependencies:
   cached_network_image: ^3.4.1
   flutter_rating_bar: ^4.0.1
   dropdown_button2: ^2.3.9
+  connectivity_plus: ^6.0.5
   # carousel_slider_plus:
 
 dev_dependencies:

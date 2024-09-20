@@ -152,4 +152,38 @@ class SellerServices {
 
     return errorMessage.toString().trim();
   }
+
+// ============= Seller Logout ===============//
+  static Future<String?> sellerlogout() async {
+    final dio = Dio();
+    try {
+      final token = await getToken();
+
+      if (token == null) {
+        print('No token found');
+        return null;
+      }
+
+      final options = Options(
+        headers: {
+          'Authorization': 'Token $token',
+        },
+      );
+
+      final response = await dio.post(
+        '$SERVER_URL/accounts/api/v2/logout/',
+        options: options,
+      );
+
+      if (response.statusCode == 200) {
+        return null;
+      } else {
+        return _formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return _formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
 }

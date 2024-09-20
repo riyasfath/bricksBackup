@@ -1,6 +1,7 @@
 import 'package:bricksnmix/Controller/seller/sellerProductController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/product_delete_popup.dart';
 import 'package:bricksnmix/Screens/Seller/add_product.dart';
+import 'package:bricksnmix/Screens/Seller/edit_product.dart';
 import 'package:bricksnmix/Screens/sellers_dashboardscreen.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -307,13 +308,17 @@ class ProductPage extends StatelessWidget {
                                                           FontWeight.bold,
                                                     ),
                                                   ),
-                                                  Align(
-                                                    alignment:
-                                                        Alignment.bottomRight,
-                                                    child: Image.asset(
-                                                      Assets.editIcon,
-                                                      width: width * 0.23,
-                                                      height: height * 0.1,
+                                                  InkWell(
+                                                    onTap: () => Get.to(() =>
+                                                        const EditProduct()),
+                                                    child: Align(
+                                                      alignment:
+                                                          Alignment.bottomRight,
+                                                      child: Image.asset(
+                                                        Assets.editIcon,
+                                                        width: width * 0.23,
+                                                        height: height * 0.1,
+                                                      ),
                                                     ),
                                                   ),
                                                 ],

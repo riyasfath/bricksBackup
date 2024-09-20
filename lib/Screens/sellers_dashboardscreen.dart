@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/Screens/Seller/product_page.dart';
+import 'package:bricksnmix/Screens/Seller/seller_profile.dart';
 import 'package:bricksnmix/Screens/Seller/stock_page.dart';
 import 'package:bricksnmix/Screens/sale_report_seller.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
@@ -69,7 +70,7 @@ class _SellersDashboardscreenState extends State<SellersDashboardscreen> {
   Widget _buildProfileSection() {
     return Row(
       children: [
-        const Expanded(
+        Expanded(
           flex: 2,
           child: Row(
             children: [
@@ -78,12 +79,21 @@ class _SellersDashboardscreenState extends State<SellersDashboardscreen> {
               //   width: double.infinity,
               //   height: MediaQuery.of(context).size.width / 1.75,
               // ),
-              CircleAvatar(
-                radius: 30,
-                // backgroundImage: Image.asset(Assets.logo),
+              // CircleAvatar(
+              //   radius: 30,
+              //   // backgroundImage: Image.asset(Assets.logo),
+              // ),
+              GestureDetector(
+                onTap: () {
+                  Get.to(() => SellerProfile());
+                },
+                child: CircleAvatar(
+                  radius: 30,
+                  // backgroundImage: Image.asset(Assets.logo),
+                ),
               ),
-              SizedBox(width: 10),
-              Column(
+              const SizedBox(width: 10),
+              const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
@@ -209,9 +219,10 @@ class _SellersDashboardscreenState extends State<SellersDashboardscreen> {
             children: [
               _buildShortcutCard('Sales', Assets.assetsSalesgraph,
                   Appcolors.salecolor, Appcolors.saletextcolor),
-              _buildShortcutCard('Products', Assets.assetsGoods,Appcolors.productcolor, Appcolors.producttextcolor),
-              _buildShortcutCard('Orders', Assets.assetsBox, Appcolors.ordercolor,
-                  Appcolors.ordertextcolor),
+              _buildShortcutCard('Products', Assets.assetsGoods,
+                  Appcolors.productcolor, Appcolors.producttextcolor),
+              _buildShortcutCard('Orders', Assets.assetsBox,
+                  Appcolors.ordercolor, Appcolors.ordertextcolor),
               _buildShortcutCard('Stocks', Assets.assetsStock,
                   Appcolors.stockcolor2, Appcolors.stocktextcolor),
             ],
@@ -351,8 +362,8 @@ class _SellersDashboardscreenState extends State<SellersDashboardscreen> {
   Widget _buildOrderItem(String productName, int quantity, String location) {
     return Card(
       child: ListTile(
-        leading: Image.asset(Assets.homecategoryCementbag,
-            width: 50, height: 50),
+        leading:
+            Image.asset(Assets.homecategoryCementbag, width: 50, height: 50),
         title: Text(productName),
         subtitle: Text('Quantity: $quantity\nOrder from: $location'),
       ),
