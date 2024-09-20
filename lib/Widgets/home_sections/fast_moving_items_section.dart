@@ -101,9 +101,9 @@ class FastingMovingItemsSection extends StatelessWidget {
                                                               .image !=
                                                           null &&
                                                       Uri.tryParse(fastmovingItemsController
-                                                                      .productList[
-                                                                          index]
-                                                                      .image!)
+                                                                  .productList[
+                                                                      index]
+                                                                  .image!)
                                                               ?.isAbsolute ==
                                                           false
                                                   ? Image.network(
@@ -125,8 +125,7 @@ class FastingMovingItemsSection extends StatelessWidget {
                                                 FractionalOffset.topRight,
                                             child: Padding(
                                               padding: EdgeInsets.all(
-                                                ResponsiveInfo.isMobile(
-                                                        context)
+                                                ResponsiveInfo.isMobile(context)
                                                     ? 5
                                                     : 8,
                                               ),
@@ -198,10 +197,11 @@ class FastingMovingItemsSection extends StatelessWidget {
                                                   .productList[index].name,
                                               maxLines: 2,
                                               style: TextStyle(
-                                                fontSize: ResponsiveInfo
-                                                        .isMobile(context)
-                                                    ? 13
-                                                    : 15,
+                                                fontSize:
+                                                    ResponsiveInfo.isMobile(
+                                                            context)
+                                                        ? 13
+                                                        : 15,
                                                 fontWeight: FontWeight.bold,
                                               ),
                                               textAlign: TextAlign.center,
@@ -256,8 +256,10 @@ class FastingMovingItemsSection extends StatelessWidget {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) =>
-                                    const ProductDetailsPage(),
+                                builder: (context) => ProductDetailsPage(
+                                  prodId: fastmovingItemsController
+                                      .productList[index].id,
+                                ),
                               ),
                             );
                           },
@@ -271,4 +273,3 @@ class FastingMovingItemsSection extends StatelessWidget {
     );
   }
 }
-

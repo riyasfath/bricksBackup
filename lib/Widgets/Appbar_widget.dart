@@ -4,7 +4,6 @@ import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 class AppbarWidgett extends StatefulWidget {
   const AppbarWidgett({super.key});

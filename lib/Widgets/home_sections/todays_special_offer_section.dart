@@ -306,7 +306,9 @@ class TodaysSpecialOfferSection extends StatelessWidget {
                                       context,
                                       MaterialPageRoute(
                                         builder: (context) =>
-                                            const ProductDetailsPage(),
+                                            ProductDetailsPage(
+                                          prodId: controller.productList[i].id,
+                                        ),
                                       ),
                                     );
                                   },
