@@ -268,7 +268,6 @@ class _AddProductState extends State<AddProduct> {
                         ),
                       ),
 
-
                       const SizedBox(
                         height: 15,
                       ),
@@ -681,32 +680,39 @@ class _AddProductState extends State<AddProduct> {
                       ),
 
                       InkWell(
-                        onTap: () {
+                        onTap: () async {
                           final valid = formKey.currentState!.validate();
                           if (valid) {
                             final subCategoryId = addProductController
                                     .selectedSubCategoryId.value ??
                                 0;
-                            
-                            String actualPriceString = actualPriceController?.text ?? '0'; 
+
+                            String actualPriceString =
+                                actualPriceController?.text ?? '0';
                             int actualPrice = int.parse(actualPriceString);
 
-                            String priceString = priceController?.text ?? '0'; 
+                            String priceString = priceController?.text ?? '0';
                             int price = int.parse(priceString);
 
-                            String noOfUnitsString = noOfUnitsController?.text ?? '0'; 
+                            String noOfUnitsString =
+                                noOfUnitsController?.text ?? '0';
                             int noOfUnits = int.parse(noOfUnitsString);
 
-                            String minQtyString = minimumquantityController?.text ?? '0'; 
+                            String minQtyString =
+                                minimumquantityController?.text ?? '0';
                             int minQty = int.parse(minQtyString);
 
-                            String deliveryChargeString = deliverychargeController?.text ?? '0'; 
-                            int deliveryCharge = int.parse(deliveryChargeString);
-
-
+                            String deliveryChargeString =
+                                deliverychargeController?.text ?? '0';
+                            int deliveryCharge =
+                                int.parse(deliveryChargeString);
 
                             if (addProductController.selectedCategoryId.value !=
                                 null) {
+                              addProductController.isLoading.value =
+                                  true; // Set loading to true
+
+                              // Call the addProduct function
                               addProductController.addProduct(
                                 nameController?.text,
                                 descriptionController?.text,
@@ -718,6 +724,9 @@ class _AddProductState extends State<AddProduct> {
                                 addProductController.selectedCategoryId.value,
                                 subCategoryId,
                               );
+
+                              addProductController.isLoading.value =
+                                  false; // Set loading to false after completion
                             } else {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(
@@ -730,6 +739,59 @@ class _AddProductState extends State<AddProduct> {
                             );
                           }
                         },
+
+                        // onTap: () {
+                        //   final valid = formKey.currentState!.validate();
+                        //   if (valid) {
+                        //     final subCategoryId = addProductController
+                        //             .selectedSubCategoryId.value ??
+                        //         0;
+
+                        //     String actualPriceString =
+                        //         actualPriceController?.text ?? '0';
+                        //     int actualPrice = int.parse(actualPriceString);
+
+                        //     String priceString = priceController?.text ?? '0';
+                        //     int price = int.parse(priceString);
+
+                        //     String noOfUnitsString =
+                        //         noOfUnitsController?.text ?? '0';
+                        //     int noOfUnits = int.parse(noOfUnitsString);
+
+                        //     String minQtyString =
+                        //         minimumquantityController?.text ?? '0';
+                        //     int minQty = int.parse(minQtyString);
+
+                        //     String deliveryChargeString =
+                        //         deliverychargeController?.text ?? '0';
+                        //     int deliveryCharge =
+                        //         int.parse(deliveryChargeString);
+
+                        //     if (addProductController.selectedCategoryId.value !=
+                        //         null) {
+                        //       addProductController.addProduct(
+                        //         nameController?.text,
+                        //         descriptionController?.text,
+                        //         actualPrice,
+                        //         price,
+                        //         noOfUnits,
+                        //         minQty,
+                        //         deliveryCharge,
+                        //         addProductController.selectedCategoryId.value,
+                        //         subCategoryId,
+                        //       );
+                        //     } else {
+                        //       ScaffoldMessenger.of(context).showSnackBar(
+                        //         const SnackBar(
+                        //             content: Text("Please select a category")),
+                        //       );
+                        //     }
+                        //   } else {
+                        //     ScaffoldMessenger.of(context).showSnackBar(
+                        //       const SnackBar(content: Text("Invalid")),
+                        //     );
+                        //   }
+                        // },
                         child: Container(
                           height: 50,
                           width: double.infinity,
@@ -737,15 +799,28 @@ class _AddProductState extends State<AddProduct> {
                             color: Appcolors.forestGreen,
                             borderRadius: BorderRadius.circular(10),
                           ),
-                          child: const Center(
-                            child: Text(
-                              "PUBLISH",
-                              style: TextStyle(
-                                color: Appcolors.pureWhite,
-                                fontSize: 15,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
+                          child: Obx(
+                            () => addProductController.isLoading.isTrue
+                                ? const Center(
+                                    child: SizedBox(
+                                      height: 20,
+                                      width: 20,
+                                      child: CircularProgressIndicator(
+                                        color: Appcolors.pureWhite,
+                                        strokeWidth: 2,
+                                      ),
+                                    ),
+                                  )
+                                : const Center(
+                                    child: Text(
+                                      "PUBLISH",
+                                      style: TextStyle(
+                                        color: Appcolors.pureWhite,
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ),
                           ),
                         ),
                       ),

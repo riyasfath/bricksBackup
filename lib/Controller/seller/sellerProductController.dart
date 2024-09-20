@@ -15,7 +15,7 @@ class SellerProductController extends GetxController {
     fetchProducts();
   }
 
-  void fetchProducts() async {
+  Future<void> fetchProducts() async {
     try {
       isLoading(true);
       List<SellerProductModel> fetchedProducts =

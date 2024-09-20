@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Controller/seller/sellerProductController.dart';
 import 'package:bricksnmix/Screens/Seller/product_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/services/seller_product_services.dart';
@@ -5,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class AddProductController extends GetxController {
+  final SellerProductController sellerProductController =
+        Get.put(SellerProductController());
   RxBool isLoading = false.obs;
   RxBool addResult = false.obs;
 
@@ -47,10 +50,15 @@ class AddProductController extends GetxController {
           backgroundColor: Appcolors.darkGreen, // Success color
           colorText: Appcolors.white,
         );
-                // Defer the navigation until the current frame is completed
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          Get.offAll(() => const ProductPage());
-        });
+        sellerProductController.fetchProducts();
+
+        Get.offAll(() => const ProductPage());
+        //         // Defer the navigation until the current frame is completed
+        // WidgetsBinding.instance.addPostFrameCallback((_) {
+        //   Get.offAll(() => const ProductPage());
+        // });
+
+
 
       } else {
         addResult(false);
