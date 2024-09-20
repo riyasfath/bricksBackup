@@ -1,9 +1,11 @@
 import 'dart:async';
+import 'package:connectivity_plus/connectivity_plus.dart';
 
 import 'package:bricksnmix/Screens/Account_Screen.dart';
 import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/Screens/getStartedPage.dart';
 import 'package:bricksnmix/Screens/login.dart';
+import 'package:bricksnmix/Widgets/no_internet_screen.dart';
 import 'package:flutter/material.dart';
 import '../generated/appColors.dart';
 import '../generated/assets.dart';
@@ -13,7 +15,6 @@ void main() {
     home: Splash(),
   ));
 }
-
 
 class Splash extends StatefulWidget {
   const Splash({super.key});
@@ -26,15 +27,39 @@ class _SplashState extends State<Splash> {
   @override
   void initState() {
     super.initState();
-    Timer(
-      const Duration(seconds: 3),
-      () => Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(
-          builder: (context) => const HomeScreen(),
+    checkDataConnction();
+    // Timer(
+    //   const Duration(seconds: 3),
+    //   () => Navigator.pushReplacement(
+    //     context,
+    //     MaterialPageRoute(
+    //       builder: (context) => const HomeScreen(),
+    //     ),
+    //   ),
+    // );
+  }
+
+  void checkDataConnction() async {
+    final connectionResult = await Connectivity().checkConnectivity();
+
+    if (connectionResult == ConnectivityResult.none) {
+      Timer(
+        const Duration(seconds: 3),
+        () => Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => const ScreenNoInternet()),
         ),
-      ),
-    );
+      );
+    } else {
+      // Data connection available, proceed
+      Timer(
+        const Duration(seconds: 3),
+        () => Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => const HomeScreen()),
+        ),
+      );
+    }
   }
 
   @override
