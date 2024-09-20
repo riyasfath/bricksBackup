@@ -9,13 +9,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 
-void main() {
-  runApp(MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: SellerProfile(),
-  ));
-}
-
 class SellerProfile extends StatefulWidget {
   @override
   State<SellerProfile> createState() => _SellerProfileState();
