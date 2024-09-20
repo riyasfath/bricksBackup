@@ -43,9 +43,6 @@ class SellerProductController extends GetxController {
     try {
       var result = await SellerProductServices.deleteProductById(productId);
 
-      print("the result after deleting the product");
-      print("result ==> $result");
-
       if (result == null) {
         Get.snackbar(
           'Success',
