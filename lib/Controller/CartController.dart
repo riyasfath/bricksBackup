@@ -1,13 +1,15 @@
+import 'package:bricksnmix/generated/appColors.dart';
+import 'package:bricksnmix/services/cart_services.dart';
 import 'package:get/get.dart';
 
 class CartController extends GetxController {
   RxBool currentStatus = false.obs;
+  RxBool isLoading = false.obs;
   var cartCount = 1.obs;
 
   void changeStatus() {
     currentStatus.value = !currentStatus.value;
   }
-
 
   void increaseCount() {
     cartCount++;
@@ -15,5 +17,38 @@ class CartController extends GetxController {
 
   void decreaseCount() {
     cartCount > 1 ? cartCount-- : null;
+  }
+
+  Future<void> addToCart(prodId) async {
+    try {
+      isLoading(true);
+
+      String? errorMessage = await CartServices.addToCart(prodId);
+
+      if (errorMessage == null) {
+        Get.snackbar(
+          'Success',
+          '1 Product Added to Cart Successfully',
+          backgroundColor: Appcolors.forestGreen,
+          colorText: Appcolors.white,
+        );
+      } else {
+        Get.snackbar(
+          'Error',
+          errorMessage,
+          backgroundColor: Appcolors.red,
+          colorText: Appcolors.white,
+        );
+      }
+    } catch (e) {
+      Get.snackbar(
+        'Error',
+        'Failed To Add Product To The Cart',
+        backgroundColor: Appcolors.red,
+        colorText: Appcolors.white,
+      );
+    } finally {
+      isLoading(false);
+    }
   }
 }

@@ -1,6 +1,10 @@
 import 'dart:io';
 
+import 'package:bricksnmix/Controller/CartController.dart';
+import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
+import 'package:bricksnmix/Controller/ProfileController.dart';
+import 'package:bricksnmix/Screens/login.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
@@ -18,6 +22,9 @@ class ProductDetailsPage extends StatelessWidget {
     String SERVER_URL = dotenv.env['SERVER_URL']!;
     ProductDetailsController productDetailsController =
         Get.put(ProductDetailsController());
+    ProfileController profileController = Get.put(ProfileController());
+    CartController cartController = Get.put(CartController());
+    LoginController loginController = Get.put(LoginController());
 
     return Scaffold(
       appBar: AppBar(
@@ -135,7 +142,6 @@ class ProductDetailsPage extends StatelessWidget {
                                             ),
                                           ],
                                         ),
-
                                         Row(
                                           children: [
                                             RatingBar.builder(
@@ -254,64 +260,6 @@ class ProductDetailsPage extends StatelessWidget {
                                           ),
                                         ),
                                         const SizedBox(height: 16),
-                                        // const Text(
-                                        //   'Quantity',
-                                        //   style: TextStyle(
-                                        //     fontSize: 18,
-                                        //     fontWeight: FontWeight.bold,
-                                        //   ),
-                                        // ),
-                                        // const SizedBox(height: 8),
-                                        // Container(
-                                        //   height: 38,
-                                        //   width: 90,
-                                        //   decoration: BoxDecoration(
-                                        //     color: Appcolors.darkMagenta,
-                                        //     borderRadius:
-                                        //         BorderRadius.circular(5),
-                                        //   ),
-                                        //   child: Row(
-                                        //     mainAxisAlignment:
-                                        //         MainAxisAlignment.spaceEvenly,
-                                        //     crossAxisAlignment:
-                                        //         CrossAxisAlignment.center,
-                                        //     children: [
-                                        //       InkWell(
-                                        //         onTap: () {
-                                        //           controller.decreaseCount();
-                                        //         },
-                                        //         child: Image.asset(
-                                        //           Assets.minusSign,
-                                        //           width: 15,
-                                        //           height: 15,
-                                        //         ),
-                                        //       ),
-                                        //       Padding(
-                                        //         padding:
-                                        //             const EdgeInsets.symmetric(
-                                        //                 horizontal: 16.0),
-                                        //         child: Text(
-                                        //           controller.cartCount
-                                        //               .toString(),
-                                        //           style: const TextStyle(
-                                        //             fontSize: 20,
-                                        //             fontWeight: FontWeight.bold,
-                                        //           ),
-                                        //         ),
-                                        //       ),
-                                        //       InkWell(
-                                        //         onTap: () {
-                                        //           controller.increaseCount();
-                                        //         },
-                                        //         child: Image.asset(
-                                        //           Assets.plusSign,
-                                        //           width: 15,
-                                        //           height: 15,
-                                        //         ),
-                                        //       ),
-                                        //     ],
-                                        //   ),
-                                        // ),
                                         const Text(
                                           'Reviews (374)',
                                           style: TextStyle(
@@ -345,7 +293,14 @@ class ProductDetailsPage extends StatelessWidget {
                             children: [
                               Expanded(
                                 child: OutlinedButton(
-                                  onPressed: () {},
+                                  onPressed: () {
+                                    if (loginController
+                                        .checkingIsLoggedIn.value) {
+                                      cartController.addToCart(prodId);
+                                    } else {
+                                      Get.to(() => const Login());
+                                    }
+                                  },
                                   style: ElevatedButton.styleFrom(
                                     side: const BorderSide(
                                       color: Appcolors.forestGreen,

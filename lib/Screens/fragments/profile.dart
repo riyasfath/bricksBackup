@@ -52,7 +52,6 @@ class _ProfileState extends State<Profile> {
 
   @override
   Widget build(BuildContext context) {
-    final ProfileController profileController = Get.find<ProfileController>();
     Get.lazyPut(() => LoginController());
     return Scaffold(
       appBar: BaseAppBar(
@@ -257,28 +256,67 @@ class _ProfileState extends State<Profile> {
                     );
                   },
                 ),
-                ListTile(
-                  leading: Icon(
-                    isLoggedIn ? Icons.logout : Icons.login,
-                    color: Appcolors.black,
-                  ),
-                  title: Text(
-                    profileController.userList.isNotEmpty ? 'Logout' : 'Login',
-                    style: TextStyle(
-                      fontSize: ResponsiveInfo.isMobile(context) ? 15 : 17,
-                      color: Colors.black,
-                    ),
-                  ),
-                  onTap: () {
-                    if (profileController.userList.isNotEmpty) {
-                      showLogoutDialog(
-                        context,
-                      );
-                    } else {
-                      Get.to(() => const Login());
-                    }
+                Obx(
+                  () {
+                    final LoginController controller =
+                        Get.find<LoginController>();
+                    return ListTile(
+                      leading: Icon(
+                        controller.checkingIsLoggedIn.value
+                            ? Icons.logout
+                            : Icons.login,
+                        color: Colors.black,
+                      ),
+                      title: Text(
+                        controller.checkingIsLoggedIn.value
+                            ? 'Logout'
+                            : 'Login',
+                        style: const TextStyle(
+                          fontSize: 17,
+                          color: Colors.black,
+                        ),
+                      ),
+                      onTap: () {
+                        if (controller.checkingIsLoggedIn.value) {
+                          showLogoutDialog(
+                            context,
+                            onConfirmLogout: () {
+                              controller.isLogout();
+                            },
+                          );
+                        } else {
+                          // Navigate to login page
+                          Get.to(() => const Login());
+                        }
+                      },
+                    );
                   },
                 ),
+
+                // Obx(
+                //   () => ListTile(
+                //     leading: Icon(
+                //       profileController.isLoggedIn.value
+                //           ? Icons.logout
+                //           : Icons.login,
+                //       color: Appcolors.black,
+                //     ),
+                //     title: Text(
+                //       profileController.isLoggedIn.value ? 'Logout' : 'Login',
+                //       style: TextStyle(
+                //         fontSize: ResponsiveInfo.isMobile(context) ? 15 : 17,
+                //         color: Colors.black,
+                //       ),
+                //     ),
+                //     onTap: () {
+                //       if (profileController.isLoggedIn.value) {
+                //         showLogoutDialog(context);
+                //       } else {
+                //         Get.to(() => const Login());
+                //       }
+                //     },
+                //   ),
+                // ),
               ],
             ),
           ),

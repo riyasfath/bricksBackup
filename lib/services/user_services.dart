@@ -5,7 +5,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class UserService {
-  // static const String baseUrl = 'http://195.35.20.1:8000';
   static String SERVER_URL = dotenv.env['SERVER_URL']!;
 
   static Future<UserSignInResponse?> userSignIn(
@@ -27,15 +26,11 @@ class UserService {
         data: data,
       );
 
-      print(response.data);
-
       if (response.statusCode == 200) {
         final data = response.data['Data'];
         final String accessToken = data['access'];
         final String username = data['user_name'];
         final String userType = data['user_type'];
-
-        print(accessToken);
 
         await storeToken(accessToken);
 
@@ -116,24 +111,6 @@ class UserService {
     } catch (e) {
       return 'An unexpected error occurred';
     }
-  }
-
-  static String _formatErrorMessages(Map<String, dynamic>? errors) {
-    if (errors == null) return 'An unknown error occurred';
-
-    StringBuffer errorMessage = StringBuffer();
-
-    errors.forEach((field, messages) {
-      if (messages is List) {
-        for (var message in messages) {
-          errorMessage.writeln(message);
-        }
-      } else {
-        errorMessage.writeln(messages);
-      }
-    });
-
-    return errorMessage.toString().trim();
   }
 
   static Future<List<UserModel>> getUserProfile() async {
@@ -257,5 +234,23 @@ class UserService {
     } catch (e) {
       return 'An unexpected error occurred';
     }
+  }
+
+  static String _formatErrorMessages(Map<String, dynamic>? errors) {
+    if (errors == null) return 'An unknown error occurred';
+
+    StringBuffer errorMessage = StringBuffer();
+
+    errors.forEach((field, messages) {
+      if (messages is List) {
+        for (var message in messages) {
+          errorMessage.writeln(message);
+        }
+      } else {
+        errorMessage.writeln(messages);
+      }
+    });
+
+    return errorMessage.toString().trim();
   }
 }

@@ -1,12 +1,16 @@
 import 'package:bricksnmix/Controller/LoginController.dart';
+import 'package:bricksnmix/Controller/ProfileController.dart';
 import 'package:bricksnmix/Screens/Home.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-void showLogoutDialog(BuildContext context) {
+void showLogoutDialog(BuildContext context,
+    {required VoidCallback onConfirmLogout}) {
   Get.lazyPut(() => LoginController());
+  Get.lazyPut(() => ProfileController());
 
   final LoginController loginController = Get.find<LoginController>();
+  final ProfileController profileController = Get.find<ProfileController>();
 
   showGeneralDialog(
     context: context,
@@ -47,6 +51,7 @@ void showLogoutDialog(BuildContext context) {
               TextButton(
                 onPressed: () async {
                   Get.back();
+                  onConfirmLogout();
                   await loginController
                       .logout(); // Call logout method from LogoutController
                   Get.offAll(

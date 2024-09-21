@@ -1,6 +1,7 @@
 import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/Screens/Seller/seller_home_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
+import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/services/user_services.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -15,7 +16,28 @@ class LoginController extends GetxController {
   String username = '';
   RxBool loading = false.obs;
   RxBool isLoggedIn = false.obs;
+  RxBool checkingIsLoggedIn = false.obs;
   RxBool isLoading = false.obs;
+
+  @override
+  void onInit() {
+    checkLoginStatus();
+    super.onInit();
+  }
+
+  Future<void> checkLoginStatus() async {
+    String? token = await storage.read(key: 'jwt_token');
+    checkingIsLoggedIn.value = token != null;
+  }
+
+  Future<void> isLogout() async {
+    await storage.delete(key: 'jwt_token');
+    checkingIsLoggedIn.value = false;
+  }
+
+  Future<void> isLogin() async {
+    checkingIsLoggedIn.value = true;
+  }
 
   void postLogin(pUsername, pPassword, context) async {
     try {
@@ -28,10 +50,11 @@ class LoginController extends GetxController {
       } else {
         username = 'hellowwwww';
       }
-        print("---------------------login success ----------");
-        print(res);
+      print("---------------------login success ----------");
+      print(res);
 
       if (res != null) {
+        isLogin();
         isLoggedIn(true);
         if (res.userType == 'seller') {
           Get.offAll(() => const SellersHomepage());
