@@ -17,7 +17,7 @@ class StockController extends GetxController {
     fetchStock();
   }
 
-  void fetchStock() async {
+  Future<void> fetchStock() async {
     try {
       isLoading(true);
       List<SellerProductModel> stock = await SellerProductServices.getSellerProduct();

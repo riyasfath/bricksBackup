@@ -198,7 +198,7 @@ class UserCart extends StatelessWidget {
                 child: const Text(
                   'Proceed to Checkout',
                   style: TextStyle(
-                    fontSize: 16,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold,
                     color: Appcolors.pureWhite,
                   ),

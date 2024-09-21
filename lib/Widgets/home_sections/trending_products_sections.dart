@@ -311,8 +311,8 @@ class TrendingProductsSections extends StatelessWidget {
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                      builder: (context) =>
-                                          const ProductDetailsPage(),
+                                      builder: (context) => ProductDetailsPage(
+                                          prodId: controller.productList[i].id),
                                     ),
                                   );
                                 },

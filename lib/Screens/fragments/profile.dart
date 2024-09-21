@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Bindings/profile_binding.dart';
 import 'package:bricksnmix/Controller/LoginController.dart';
+import 'package:bricksnmix/Controller/ProfileController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/logout_popup.dart';
 import 'package:bricksnmix/Screens/edit_profile.dart';
 import 'package:bricksnmix/Screens/login.dart';
@@ -51,6 +52,7 @@ class _ProfileState extends State<Profile> {
 
   @override
   Widget build(BuildContext context) {
+    final ProfileController profileController = Get.find<ProfileController>();
     Get.lazyPut(() => LoginController());
     return Scaffold(
       appBar: BaseAppBar(
@@ -239,10 +241,9 @@ class _ProfileState extends State<Profile> {
                         title: Text(
                           arrmenus[index],
                           style: TextStyle(
-                            fontSize:
-                                ResponsiveInfo.isMobile(context) ? 15 : 17,
-                            color: Appcolors.black
-                          ),
+                              fontSize:
+                                  ResponsiveInfo.isMobile(context) ? 15 : 17,
+                              color: Appcolors.black),
                         ),
                       ),
                       onTap: () async {
@@ -252,11 +253,6 @@ class _ProfileState extends State<Profile> {
                             binding: ProfileBinding(),
                           );
                         }
-                        // else if (index == 4) {
-                        //   showLogoutDialog(
-                        //     context,
-                        //   ); // Use updated dialog method
-                        // }
                       },
                     );
                   },
@@ -267,14 +263,14 @@ class _ProfileState extends State<Profile> {
                     color: Appcolors.black,
                   ),
                   title: Text(
-                    isLoggedIn ? 'Logout' : 'Login',
+                    profileController.userList.isNotEmpty ? 'Logout' : 'Login',
                     style: TextStyle(
                       fontSize: ResponsiveInfo.isMobile(context) ? 15 : 17,
                       color: Colors.black,
                     ),
                   ),
                   onTap: () {
-                    if (isLoggedIn) {
+                    if (profileController.userList.isNotEmpty) {
                       showLogoutDialog(
                         context,
                       );

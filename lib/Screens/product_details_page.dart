@@ -9,7 +9,8 @@ import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
 
 class ProductDetailsPage extends StatelessWidget {
-  const ProductDetailsPage({super.key});
+  final int prodId;
+  const ProductDetailsPage({super.key, required this.prodId});
 
   @override
   Widget build(BuildContext context) {
@@ -42,14 +43,19 @@ class ProductDetailsPage extends StatelessWidget {
           })
         ],
       ),
-      body: Padding(
-        padding: const EdgeInsets.only(
-          // top: 15,
-          left: 15,
-          right: 15,
-          bottom: 30,
-        ),
-        child: GetBuilder(
+      body: RefreshIndicator(
+        onRefresh: () async {
+          await productDetailsController.getSingleProduct(prodId);
+        },
+        // color: Appcolors.forestGreen,
+        child: Padding(
+          padding: const EdgeInsets.only(
+            // top: 15,
+            left: 15,
+            right: 15,
+            bottom: 30,
+          ),
+          child: GetBuilder(
             init: ProductDetailsController(),
             builder: (controller) {
               return Obx(
@@ -69,43 +75,45 @@ class ProductDetailsPage extends StatelessWidget {
                                           CrossAxisAlignment.start,
                                       children: [
                                         Center(
-                                                    child: SizedBox(
-                                                      height: 200,
-                                                      width: 200,
-                                                      child: controller
-                                                                      .productList[
-                                                                          0]
-                                                                      .image !=
-                                                                  null &&
-                                                              Uri.tryParse(controller
-                                                                          .productList[
-                                                                              0]
-                                                                          .image!)
-                                                                      ?.isAbsolute ==
-                                                                  false
-                                                          ? Image.network(
-                                                              '$SERVER_URL${controller.productList[0].image}',
-                                                              fit: BoxFit.cover,
-                                                              errorBuilder: (context,
-                                                                      error,
-                                                                      stackTrace) =>
-                                                                  Image.asset(Assets
-                                                                      .noImageAvailable),
-                                                            )
-                                                          : Image.asset(
-                                                              Assets
-                                                                  .noImageAvailable,
-                                                            ),
-                                                    ),
+                                          child: SizedBox(
+                                            height: 200,
+                                            width: 200,
+                                            child: controller.productList[0]
+                                                            .image !=
+                                                        null &&
+                                                    Uri.tryParse(controller
+                                                                .productList[0]
+                                                                .image!)
+                                                            ?.isAbsolute ==
+                                                        false
+                                                ? Image.network(
+                                                    '$SERVER_URL${controller.productList[0].image}',
+                                                    fit: BoxFit.cover,
+                                                    errorBuilder: (context,
+                                                            error,
+                                                            stackTrace) =>
+                                                        Image.asset(Assets
+                                                            .noImageAvailable),
+                                                  )
+                                                : Image.asset(
+                                                    Assets.noImageAvailable,
                                                   ),
+                                          ),
+                                        ),
                                         const SizedBox(height: 16),
                                         Row(
                                           children: [
-                                            Text(
-                                              controller.productList[0].name,
-                                              style: const TextStyle(
-                                                fontSize: 22,
-                                                fontWeight: FontWeight.bold,
+                                            Flexible(
+                                              child: Text(
+                                                controller.productList[0].name,
+                                                style: const TextStyle(
+                                                  fontSize: 18,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                                maxLines:
+                                                    2, // Allows unlimited lines
+                                                overflow: TextOverflow
+                                                    .visible, // Text will wrap to the next line
                                               ),
                                             ),
                                             const Spacer(),
@@ -127,6 +135,7 @@ class ProductDetailsPage extends StatelessWidget {
                                             ),
                                           ],
                                         ),
+
                                         Row(
                                           children: [
                                             RatingBar.builder(
@@ -338,17 +347,20 @@ class ProductDetailsPage extends StatelessWidget {
                                 child: OutlinedButton(
                                   onPressed: () {},
                                   style: ElevatedButton.styleFrom(
-                                      side: const BorderSide(
-                                        color: Appcolors.forestGreen,
-                                        width: 2,
-                                      ),
-                                      shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(10))),
+                                    side: const BorderSide(
+                                      color: Appcolors.forestGreen,
+                                      width: 2,
+                                    ),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                  ),
                                   child: const Text(
                                     'Add to Cart',
                                     style: TextStyle(
-                                        color: Appcolors.forestGreen, fontSize: 20),
+                                      color: Appcolors.forestGreen,
+                                      fontSize: 18,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -357,14 +369,17 @@ class ProductDetailsPage extends StatelessWidget {
                                 child: ElevatedButton(
                                   onPressed: () {},
                                   style: ElevatedButton.styleFrom(
-                                      backgroundColor: Appcolors.forestGreen,
-                                      shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(10))),
+                                    backgroundColor: Appcolors.forestGreen,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                  ),
                                   child: const Text(
                                     'Buy Now',
                                     style: TextStyle(
-                                        color: Appcolors.pureWhite, fontSize: 20),
+                                      color: Appcolors.pureWhite,
+                                      fontSize: 18,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -373,7 +388,9 @@ class ProductDetailsPage extends StatelessWidget {
                         ],
                       ),
               );
-            },),
+            },
+          ),
+        ),
       ),
     );
   }
