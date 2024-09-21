@@ -1,4 +1,4 @@
-import 'package:bricksnmix/domain/cartModel.dart';
+import 'package:bricksnmix/domain/cartmodel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';

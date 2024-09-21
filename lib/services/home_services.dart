@@ -6,7 +6,6 @@ import 'package:bricksnmix/domain/trendingBrandModel.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
-import '../domain/cartModel.dart';
 
 class HomeServices {
   static String SERVER_URL = dotenv.env['SERVER_URL']!;
