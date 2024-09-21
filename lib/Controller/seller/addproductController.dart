@@ -1,30 +1,41 @@
-import 'package:bricksnmix/Screens/Seller/product_page.dart';
-import 'package:bricksnmix/generated/appColors.dart';
-import 'package:bricksnmix/services/seller_services.dart';
-import 'package:cross_file/src/types/interface.dart';
-import 'package:get/get.dart';
 import 'dart:io';
 
+import 'package:bricksnmix/Controller/seller/sellerProductController.dart';
+import 'package:bricksnmix/Screens/Seller/product_page.dart';
+import 'package:bricksnmix/generated/appColors.dart';
+import 'package:bricksnmix/services/seller_product_services.dart';
+import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
+
 class AddProductController extends GetxController {
+  final SellerProductController sellerProductController =
+      Get.put(SellerProductController());
   RxBool isLoading = false.obs;
   RxBool addResult = false.obs;
+  RxList<File> imageFileList = <File>[].obs;
+
+  var selectedCategoryId = Rx<int?>(null);
+  var selectedSubCategoryId = Rx<int?>(null);
 
   void addProduct(
     name,
     description,
+    actualPrice,
     price,
-    categoryId,
-    subcategoryId,
     noOfUnits,
     minimumQuantity,
     deliveryCharge,
-    images,
+    List<File> images,
+    categoryId,
+    subcategoryId,
   ) async {
     try {
       isLoading(true);
-      String? errorMessage = await SellerServices.addProduct(
+
+      String? errorMessage = await SellerProductServices.addProduct(
         name,
         description,
+        actualPrice,
         price,
         categoryId,
         subcategoryId,
@@ -38,11 +49,17 @@ class AddProductController extends GetxController {
         addResult(true);
         Get.snackbar(
           'Success',
-          'Product added successfully',
-          backgroundColor: Appcolors.darkGreen, // Success color
+          'Product and image added successfully',
+          backgroundColor: Appcolors.darkGreen,
           colorText: Appcolors.white,
         );
+        sellerProductController.fetchProducts();
+
         Get.offAll(() => const ProductPage());
+        //         // Defer the navigation until the current frame is completed
+        // WidgetsBinding.instance.addPostFrameCallback((_) {
+        //   Get.offAll(() => const ProductPage());
+        // });
       } else {
         addResult(false);
         Get.snackbar(
@@ -53,6 +70,7 @@ class AddProductController extends GetxController {
         );
       }
     } catch (e) {
+      print(e);
       addResult(false);
       Get.snackbar(
         'Error',
@@ -63,5 +81,18 @@ class AddProductController extends GetxController {
     } finally {
       isLoading(false);
     }
+  }
+
+  // Function to pick images
+  Future<void> pickImage() async {
+    final pickedFiles =
+        await ImagePicker().pickMultiImage(); // Allow picking multiple images
+    if (pickedFiles != null) {
+      imageFileList.value = pickedFiles.map((e) => File(e.path)).toList();
+    }
+  }
+
+  void removeImage(int index) {
+    imageFileList.removeAt(index);
   }
 }

@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:bricksnmix/domain/sellerProductModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:dio/dio.dart';
@@ -107,6 +108,75 @@ class SellerProductServices {
       } else {
         return _formatErrorMessages(response.data);
       }
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
+
+  // Add Product Using Post
+  static Future<String?> addProduct(
+    String name,
+    String description,
+    int actualPrice,
+    int price,
+    int categoryId,
+    int subcategoryId,
+    int noOfUnits,
+    int minimumQuantity,
+    int deliveryCharge,
+    List<File> images,
+  ) async {
+    print("----------- api called -------------+++");
+    final dio = Dio();
+    final token = await getToken();
+
+    if (token == null) {
+      return 'No token found';
+    }
+
+    final options = Options(
+      headers: {
+        'Authorization': 'Token $token',
+      },
+    );
+
+    final formData = FormData.fromMap({
+      'name': name,
+      'description': description,
+      "actual_price": actualPrice,
+      'price': price,
+      'category': categoryId,
+      'subcategory': subcategoryId,
+      'stock': noOfUnits,
+      'min_order_quantity': minimumQuantity,
+      'delivery_charge': deliveryCharge,
+      'images': images.map((image) {
+        return MultipartFile.fromFileSync(image.path,
+            filename: image.path.split('/').last);
+      }).toList(), //
+      // 'images': images.map((image) {
+      //   return MultipartFile.fromFileSync(image.path);
+      // }).toList(),
+    });
+
+    try {
+      final response = await dio.post(
+        '$SERVER_URL/accounts/product/',
+        data: formData,
+        options: options,
+      );
+
+      print("----------response -------------");
+      print(response.statusCode);
+      print(response.data);
+
+      if (response.statusCode == 201) {
+        return null; // Success
+      } else {
+        return _formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return _formatErrorMessages(e.response?.data);
     } catch (e) {
       return 'An unexpected error occurred';
     }

@@ -2,7 +2,6 @@ import 'dart:io';
 import 'package:bricksnmix/Controller/seller/SubCategoryController.dart';
 import 'package:bricksnmix/Controller/seller/addproductController.dart';
 import 'package:bricksnmix/Controller/seller/categoryController.dart';
-import 'package:bricksnmix/Screens/Seller/product_page.dart';
 import 'package:bricksnmix/domain/SubCategoryModel.dart';
 import 'package:bricksnmix/domain/categoryModel.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -26,8 +25,9 @@ class _AddProductState extends State<AddProduct> {
   String selectedSubcategory = "Select a subcategory";
   final ImagePicker picker = ImagePicker();
   List<XFile?> imageFileList = [];
-  late final TextEditingController? productController;
+  late final TextEditingController? nameController;
   late final TextEditingController? descriptionController;
+  late final TextEditingController? actualPriceController;
   late final TextEditingController? priceController;
   late final TextEditingController? categoryController;
   late final TextEditingController? subCategoryController;
@@ -41,8 +41,9 @@ class _AddProductState extends State<AddProduct> {
       Get.put(SubcategoriesController());
   @override
   void dispose() {
-    productController?.dispose();
+    nameController?.dispose();
     descriptionController?.dispose();
+    actualPriceController?.dispose();
     priceController?.dispose();
     noOfUnitsController?.dispose();
     minimumquantityController?.dispose();
@@ -53,8 +54,9 @@ class _AddProductState extends State<AddProduct> {
   @override
   void initState() {
     super.initState();
-    productController = TextEditingController();
+    nameController = TextEditingController();
     descriptionController = TextEditingController();
+    actualPriceController = TextEditingController();
     priceController = TextEditingController();
     noOfUnitsController = TextEditingController();
     minimumquantityController = TextEditingController();
@@ -166,7 +168,7 @@ class _AddProductState extends State<AddProduct> {
                           fontSize: 16,
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: 15,
                       ),
                       Container(
@@ -175,7 +177,7 @@ class _AddProductState extends State<AddProduct> {
                           color: Appcolors.textfieldColor,
                         ),
                         child: TextFormField(
-                          controller: descriptionController,
+                          controller: nameController,
                           validator: (value) {
                             if (value == null || value.isEmpty) {
                               return 'Product Name is required';
@@ -191,7 +193,7 @@ class _AddProductState extends State<AddProduct> {
                           ),
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: 15,
                       ),
                       const Text(
@@ -201,7 +203,7 @@ class _AddProductState extends State<AddProduct> {
                           fontSize: 16,
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: 15,
                       ),
                       Container(
@@ -211,7 +213,7 @@ class _AddProductState extends State<AddProduct> {
                           color: Appcolors.textfieldColor,
                         ),
                         child: TextFormField(
-                          controller: productController,
+                          controller: descriptionController,
                           validator: (value) {
                             if (value == null || value.isEmpty) {
                               return 'Product Description is required';
@@ -227,7 +229,46 @@ class _AddProductState extends State<AddProduct> {
                           ),
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
+                        height: 15,
+                      ),
+                      const Text(
+                        "Actual Price",
+                        style: TextStyle(
+                          color: Appcolors.textGrey,
+                          fontSize: 16,
+                        ),
+                      ),
+                      const SizedBox(
+                        height: 15,
+                      ),
+                      Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(10),
+                          color: Appcolors.textfieldColor,
+                        ),
+                        child: TextFormField(
+                          controller: actualPriceController,
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'Actual Price is required';
+                            }
+                            if (double.tryParse(value) == null) {
+                              return 'Enter a valid number';
+                            }
+                            return null;
+                          },
+                          decoration: const InputDecoration(
+                            border: InputBorder.none,
+                            hintText: 'Actual Price',
+                            hintStyle: TextStyle(fontSize: 13),
+                            contentPadding:
+                                EdgeInsets.symmetric(horizontal: 10),
+                          ),
+                        ),
+                      ),
+
+                      const SizedBox(
                         height: 15,
                       ),
                       const Text(
@@ -237,7 +278,7 @@ class _AddProductState extends State<AddProduct> {
                           fontSize: 16,
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: 15,
                       ),
                       Container(
@@ -266,7 +307,7 @@ class _AddProductState extends State<AddProduct> {
                         ),
                       ),
 
-                      SizedBox(
+                      const SizedBox(
                         height: 15,
                       ),
                       const Text(
@@ -276,7 +317,7 @@ class _AddProductState extends State<AddProduct> {
                           fontSize: 16,
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: 15,
                       ),
                       GestureDetector(
@@ -343,14 +384,18 @@ class _AddProductState extends State<AddProduct> {
                                       categoriesController.categoryList[index];
                                   return ListTile(
                                     title: Text(category.name),
-                                    onTap: () => selectCategory(category),
+                                    onTap: () {
+                                      selectCategory(category);
+                                      addProductController.selectedCategoryId
+                                          .value = category.id;
+                                    },
                                   );
                                 },
                               ),
                             );
                           }),
                         ),
-                      SizedBox(
+                      const SizedBox(
                         height: 15,
                       ),
                       const Text(
@@ -360,7 +405,7 @@ class _AddProductState extends State<AddProduct> {
                           fontSize: 16,
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: 15,
                       ),
                       GestureDetector(
@@ -429,14 +474,18 @@ class _AddProductState extends State<AddProduct> {
                                       .subcategoryList[index];
                                   return ListTile(
                                     title: Text(subcategory.name),
-                                    onTap: () => selectSubcategory(subcategory),
+                                    onTap: () {
+                                      selectSubcategory(subcategory);
+                                      addProductController.selectedSubCategoryId
+                                          .value = subcategory.id;
+                                    },
                                   );
                                 },
                               ),
                             );
                           }),
                         ),
-                      SizedBox(
+                      const SizedBox(
                         height: 15,
                       ),
                       const Text(
@@ -446,7 +495,7 @@ class _AddProductState extends State<AddProduct> {
                           fontSize: 16,
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: 15,
                       ),
                       Container(
@@ -471,7 +520,7 @@ class _AddProductState extends State<AddProduct> {
                           ),
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: 15,
                       ),
                       const Text(
@@ -481,7 +530,7 @@ class _AddProductState extends State<AddProduct> {
                           fontSize: 16,
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: 15,
                       ),
                       Container(
@@ -506,7 +555,7 @@ class _AddProductState extends State<AddProduct> {
                           ),
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: 15,
                       ),
                       const Text(
@@ -516,7 +565,7 @@ class _AddProductState extends State<AddProduct> {
                           fontSize: 16,
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: 15,
                       ),
                       Container(
@@ -541,7 +590,7 @@ class _AddProductState extends State<AddProduct> {
                           ),
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: 15,
                       ),
                       const Text(
@@ -626,21 +675,124 @@ class _AddProductState extends State<AddProduct> {
                         ],
                       ),
 
-                      SizedBox(
+                      const SizedBox(
                         height: 15,
                       ),
 
                       InkWell(
-                        onTap: () {
+                        onTap: () async {
                           final valid = formKey.currentState!.validate();
                           if (valid) {
-                            Navigator.of(context).push(MaterialPageRoute(
-                                builder: (context) => ProductPage()));
+                            final subCategoryId = addProductController
+                                    .selectedSubCategoryId.value ??
+                                0;
+
+                            String actualPriceString =
+                                actualPriceController?.text ?? '0';
+                            int actualPrice = int.parse(actualPriceString);
+
+                            String priceString = priceController?.text ?? '0';
+                            int price = int.parse(priceString);
+
+                            String noOfUnitsString =
+                                noOfUnitsController?.text ?? '0';
+                            int noOfUnits = int.parse(noOfUnitsString);
+
+                            String minQtyString =
+                                minimumquantityController?.text ?? '0';
+                            int minQty = int.parse(minQtyString);
+
+                            String deliveryChargeString =
+                                deliverychargeController?.text ?? '0';
+                            int deliveryCharge =
+                                int.parse(deliveryChargeString);
+
+                            if (addProductController.selectedCategoryId.value !=
+                                null) {
+                              addProductController.isLoading.value =
+                                  true; // Set loading to true
+
+                              // Call the addProduct function
+                              addProductController.addProduct(
+                                nameController?.text,
+                                descriptionController?.text,
+                                actualPrice,
+                                price,
+                                noOfUnits,
+                                minQty,
+                                deliveryCharge,
+                                addProductController.imageFileList,
+                                addProductController.selectedCategoryId.value,
+                                subCategoryId,
+                              );
+
+                              addProductController.isLoading.value =
+                                  false; // Set loading to false after completion
+                            } else {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                    content: Text("Please select a category")),
+                              );
+                            }
                           } else {
                             ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(content: Text("Invalid")));
+                              const SnackBar(content: Text("Invalid")),
+                            );
                           }
                         },
+
+                        // onTap: () {
+                        //   final valid = formKey.currentState!.validate();
+                        //   if (valid) {
+                        //     final subCategoryId = addProductController
+                        //             .selectedSubCategoryId.value ??
+                        //         0;
+
+                        //     String actualPriceString =
+                        //         actualPriceController?.text ?? '0';
+                        //     int actualPrice = int.parse(actualPriceString);
+
+                        //     String priceString = priceController?.text ?? '0';
+                        //     int price = int.parse(priceString);
+
+                        //     String noOfUnitsString =
+                        //         noOfUnitsController?.text ?? '0';
+                        //     int noOfUnits = int.parse(noOfUnitsString);
+
+                        //     String minQtyString =
+                        //         minimumquantityController?.text ?? '0';
+                        //     int minQty = int.parse(minQtyString);
+
+                        //     String deliveryChargeString =
+                        //         deliverychargeController?.text ?? '0';
+                        //     int deliveryCharge =
+                        //         int.parse(deliveryChargeString);
+
+                        //     if (addProductController.selectedCategoryId.value !=
+                        //         null) {
+                        //       addProductController.addProduct(
+                        //         nameController?.text,
+                        //         descriptionController?.text,
+                        //         actualPrice,
+                        //         price,
+                        //         noOfUnits,
+                        //         minQty,
+                        //         deliveryCharge,
+                        //         addProductController.selectedCategoryId.value,
+                        //         subCategoryId,
+                        //       );
+                        //     } else {
+                        //       ScaffoldMessenger.of(context).showSnackBar(
+                        //         const SnackBar(
+                        //             content: Text("Please select a category")),
+                        //       );
+                        //     }
+                        //   } else {
+                        //     ScaffoldMessenger.of(context).showSnackBar(
+                        //       const SnackBar(content: Text("Invalid")),
+                        //     );
+                        //   }
+                        // },
                         child: Container(
                           height: 50,
                           width: double.infinity,
@@ -648,18 +800,32 @@ class _AddProductState extends State<AddProduct> {
                             color: Appcolors.forestGreen,
                             borderRadius: BorderRadius.circular(10),
                           ),
-                          child: const Center(
-                            child: Text(
-                              "PUBLISH",
-                              style: TextStyle(
-                                color: Appcolors.pureWhite,
-                                fontSize: 15,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
+                          child: Obx(
+                            () => addProductController.isLoading.isTrue
+                                ? const Center(
+                                    child: SizedBox(
+                                      height: 20,
+                                      width: 20,
+                                      child: CircularProgressIndicator(
+                                        color: Appcolors.pureWhite,
+                                        strokeWidth: 2,
+                                      ),
+                                    ),
+                                  )
+                                : const Center(
+                                    child: Text(
+                                      "PUBLISH",
+                                      style: TextStyle(
+                                        color: Appcolors.pureWhite,
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ),
                           ),
                         ),
                       ),
+
                       // ------------------------------------ end ---------------------------------------------
                     ],
                   ),
