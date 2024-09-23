@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Screens/cart_screen.dart';
+import 'package:bricksnmix/Screens/empty_cart.dart';
 import 'package:bricksnmix/Screens/user_cart.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -71,7 +72,8 @@ class _AppbarWidgettState extends State<AppbarWidgett> {
             width: width * 0.03,
           ),
           InkWell(
-            onTap: () => Get.to(() => const UserCart()),
+             onTap: () => Get.to(() => const EmptyCart()),
+            // onTap: () => Get.to(() => const UserCart()),
             child: const Icon(
               Icons.shopping_cart,
               color: Appcolors.black,
