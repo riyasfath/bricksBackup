@@ -1,3 +1,4 @@
+import 'package:bricksnmix/domain/cartModel.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/services/cart_services.dart';
 import 'package:get/get.dart';
@@ -6,6 +7,7 @@ class CartController extends GetxController {
   RxBool currentStatus = false.obs;
   RxBool isLoading = false.obs;
   var cartCount = 1.obs;
+  var cartList = <CartModel>[].obs;
 
   void changeStatus() {
     currentStatus.value = !currentStatus.value;
@@ -17,6 +19,12 @@ class CartController extends GetxController {
 
   void decreaseCount() {
     cartCount > 1 ? cartCount-- : null;
+  }
+
+  @override
+  void onInit() {
+    getCartProduct();
+    super.onInit();
   }
 
   Future<void> addToCart(prodId) async {
@@ -49,6 +57,20 @@ class CartController extends GetxController {
       );
     } finally {
       isLoading(false);
+    }
+  }
+
+  Future<void> getCartProduct() async {
+    try {
+      isLoading(true);
+      List<CartModel> cartItems = await CartServices.getCart();
+      if (cartItems != null && cartItems.isNotEmpty) {
+        cartList.value = cartItems;
+      }
+    } catch (e) {
+      print(e);
+    } finally {
+      isLoading(true);
     }
   }
 }
