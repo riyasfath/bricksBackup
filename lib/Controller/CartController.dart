@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 class CartController extends GetxController {
   RxBool currentStatus = false.obs;
   RxBool isLoading = false.obs;
+  RxBool cartDataLoading = false.obs;
   var cartCount = 1.obs;
   var cartList = <CartModel>[].obs;
 
@@ -62,7 +63,7 @@ class CartController extends GetxController {
 
   Future<void> getCartProduct() async {
     try {
-      isLoading(true);
+      cartDataLoading(true);
       List<CartModel> cartItems = await CartServices.getCart();
       if (cartItems != null && cartItems.isNotEmpty) {
         cartList.value = cartItems;
@@ -70,7 +71,7 @@ class CartController extends GetxController {
     } catch (e) {
       print(e);
     } finally {
-      isLoading(true);
+      cartDataLoading(false);
     }
   }
 }

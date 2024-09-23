@@ -8,19 +8,38 @@ class CartServices {
 
   static Future<List<CartModel>> getCart() async {
     final dio = Dio();
-    final response = await dio.get('$SERVER_URL/accounts/cart/');
+
+    final token = await getToken();
+
+    if (token == null) {
+      print('No token found');
+      return [];
+    }
+
+    final options = Options(
+      headers: {
+        'Authorization': 'Token $token',
+      },
+    );
+
+    final response = await dio.get(
+      '$SERVER_URL/accounts/cart/',
+      options: options,
+    );
 
     if (response.statusCode == 200) {
-      final jsonResponse = response.data;
+      Map<String, dynamic> jsonData = response.data;
+      List<dynamic> cartJson = jsonData["items"];
 
-      if (jsonResponse["Status"] == "1") {
-        List<CartModel> cartList = (jsonResponse["Data"] as List)
-            .map((json) => CartModel.fromJson(json))
-            .toList();
+      if (jsonData["Status"] == "1") {
+        cartJson = jsonData["items"];
+
+        List<CartModel> cartList =
+            cartJson.map((json) => CartModel.fromJson(json)).toList();
 
         return cartList;
       } else {
-        throw Exception('Error: ${jsonResponse["message"]}');
+        throw Exception('Error: ${jsonData["message"]}');
       }
     } else {
       throw Exception('Failed to load cart items');
