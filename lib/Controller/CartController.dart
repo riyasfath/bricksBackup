@@ -1,5 +1,6 @@
 import 'package:bricksnmix/domain/cartModel.dart';
 import 'package:bricksnmix/generated/appColors.dart';
+import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/services/cart_services.dart';
 import 'package:get/get.dart';
 
@@ -72,6 +73,43 @@ class CartController extends GetxController {
       print(e);
     } finally {
       cartDataLoading(false);
+    }
+  }
+
+  Future<void> deleteCart(productId) async {
+    final token = await getToken();
+
+    if (token == null) {
+      print('No token found');
+      return;
+    }
+
+    try {
+      var result = await CartServices.deleteFromCart(productId);
+
+      if (result == null) {
+        Get.snackbar(
+          'Success',
+          'Product Deleted Successfully',
+          backgroundColor: Appcolors.forestGreen,
+          colorText: Appcolors.white,
+        );
+        getCartProduct();
+      } else {
+        Get.snackbar(
+          'Error',
+          'Failed to Delete',
+          backgroundColor: Appcolors.red,
+          colorText: Appcolors.white,
+        );
+      }
+    } catch (e) {
+      Get.snackbar(
+        'Error',
+        'failed to Delete',
+        backgroundColor: Appcolors.red,
+        colorText: Appcolors.white,
+      );
     }
   }
 }

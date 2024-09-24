@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Controller/CartController.dart';
+import 'package:bricksnmix/Custom_Widget/popups/cart_delete_popup.dart';
 import 'package:bricksnmix/Screens/order_summary.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -148,25 +149,29 @@ class _UserCartState extends State<UserCart> {
 
                                   // -----ending--------
 
-                                  Container(
-                                    height: height * 0.05,
-                                    width: width * width,
-                                    decoration: BoxDecoration(
-                                      border: Border.all(color: Appcolors.grey),
-                                      borderRadius: BorderRadius.circular(3),
-                                    ),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceEvenly,
-                                      children: [
-                                        InkWell(
-                                          onTap: () {
-                                            print("delete button pressed");
-                                          },
-                                          child: const Icon(Icons.delete),
-                                        ),
-                                        const Text("Remove")
-                                      ],
+                                  InkWell(
+                                    onTap: () {
+                                      showDeleteCartDialog(
+                                        context,
+                                        controller.cartList[index].productId,
+                                      );
+                                    },
+                                    child: Container(
+                                      height: height * 0.05,
+                                      width: width * width,
+                                      decoration: BoxDecoration(
+                                        border:
+                                            Border.all(color: Appcolors.grey),
+                                        borderRadius: BorderRadius.circular(3),
+                                      ),
+                                      child: const Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceEvenly,
+                                        children: [
+                                          const Icon(Icons.delete),
+                                          const Text("Remove")
+                                        ],
+                                      ),
                                     ),
                                   )
                                 ],

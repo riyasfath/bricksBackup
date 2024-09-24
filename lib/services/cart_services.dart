@@ -83,6 +83,44 @@ class CartServices {
     }
   }
 
+  static Future<String?> deleteFromCart(int pProductId) async {
+    try {
+      final dio = Dio();
+      final token = await getToken();
+
+      if (token == null) {
+        return 'No Token Found';
+      }
+
+      final options = Options(
+        headers: {
+          'Authorization': 'Token $token',
+        },
+      );
+
+      var data = {
+        'product_id': pProductId,
+      };
+
+
+      final response = await dio.delete(
+        '$SERVER_URL/accounts/cart/',
+        options: options,
+        data: data,
+      );
+
+      if (response.statusCode == 200) {
+        return null; // Item deleted successfully
+      } else {
+        return _formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return _formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
+
   static String _formatErrorMessages(Map<String, dynamic>? errors) {
     if (errors == null) return 'An unknown error occurred';
 
