@@ -16,28 +16,29 @@ class UserCart extends StatefulWidget {
 
 class _UserCartState extends State<UserCart> {
   List<TextEditingController> quantityControllers = [];
+  List<bool> buttonVisibility = [];
   final CartController cartController = Get.put(CartController());
-  bool isButtonVisible = false;
 
   void initializeControllers() {
-    // Initialize controllers only if they are not already initialized and stockList is loaded
     if (quantityControllers.isEmpty && cartController.cartList.isNotEmpty) {
       for (var i = 0; i < cartController.cartList.length; i++) {
-        quantityControllers.add(TextEditingController(
+        var controller = TextEditingController(
           text: cartController.cartList[i].quantity.toString(),
-        ));
+        );
+
+        // Add a listener for each controller to handle text changes
+        controller.addListener(() {
+          setState(() {
+            // Show button only if the text is not empty for the current index
+            buttonVisibility[i] = controller.text.isNotEmpty;
+          });
+        });
+
+        quantityControllers.add(controller);
+        buttonVisibility
+            .add(false); // Initialize button visibility for each item
       }
     }
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    // quantityController.addListener(() {
-    //   setState(() {
-    //     isButtonVisible = quantityController.text.isNotEmpty;
-    //   });
-    // });
   }
 
   @override
@@ -75,27 +76,26 @@ class _UserCartState extends State<UserCart> {
       body: GetBuilder(
         init: CartController(),
         builder: (controller) {
-          return Obx(
-            () {
-              if (controller.cartDataLoading.isTrue) {
-                return const Center(
-                  child: CircularProgressIndicator(),
-                );
-              }
+          return Obx(() {
+            if (controller.cartDataLoading.isTrue) {
+              return const Center(
+                child: CircularProgressIndicator(),
+              );
+            }
 
-              initializeControllers();
+            initializeControllers();
 
-              return ListView.separated(
-                separatorBuilder: (context, index) => Container(
-                  height: 1.0,
-                  color: Colors.transparent,
-                ),
-                itemCount: controller.cartList.length,
-                itemBuilder: (context, index) {
-                  return Padding(
-                    padding: const EdgeInsets.all(8.0),
+            return ListView.separated(
+              separatorBuilder: (context, index) => Container(
+                height: 1.0,
+                color: Colors.transparent,
+              ),
+              itemCount: controller.cartList.length,
+              itemBuilder: (context, index) {
+                return Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: IntrinsicHeight(
                     child: Container(
-                      height: height * 0.30,
                       width: double.infinity,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(10),
@@ -107,7 +107,6 @@ class _UserCartState extends State<UserCart> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             SizedBox(
-                              height: double.infinity,
                               width: width * 0.35,
                               child: Column(
                                 mainAxisAlignment:
@@ -118,37 +117,49 @@ class _UserCartState extends State<UserCart> {
                                     width: width * width,
                                     height: height * 0.14,
                                   ),
-                                  // -----starting----
-
-                                  Container(
-                                    height: height * 0.04,
+                                  const SizedBox(
+                                    height: 4.0,
+                                  ),
+                                  // TextField Section
+                                  SizedBox(
+                                    height: height * 0.055,
                                     width: width * 0.25,
-                                    decoration: BoxDecoration(
-                                      border: Border.all(color: Appcolors.grey),
-                                      borderRadius: BorderRadius.circular(3),
-                                    ),
-                                    child: Center(
-                                      // Center the TextField inside the Container
-                                      child: TextField(
-                                        controller: quantityControllers[index],
-                                        decoration: const InputDecoration(
-                                          border: InputBorder.none,
-                                          // Adjust padding to make the text vertically centered
-                                          contentPadding: EdgeInsets.symmetric(
-                                              vertical: 0.0),
-                                        ),
-                                        keyboardType: TextInputType.number,
-                                        // Align text horizontally to the center
-                                        textAlign: TextAlign.center,
-                                        // Align text vertically to the center
-                                        textAlignVertical:
-                                            TextAlignVertical.center,
+                                    child: TextField(
+                                      controller: quantityControllers[index],
+                                      decoration: const InputDecoration(
+                                        border: OutlineInputBorder(),
                                       ),
                                     ),
                                   ),
-
-                                  // -----ending--------
-
+                                  Visibility(
+                                    visible: buttonVisibility[
+                                        index], // Show button if true
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(top: 4.0),
+                                      child: ElevatedButton(
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor:
+                                              Appcolors.forestGreen,
+                                        ),
+                                        onPressed: () {
+                                          // Button action for the specific index
+                                          print(
+                                              "Button pressed for item $index");
+                                        },
+                                        child: const Text(
+                                          'Update',
+                                          style: TextStyle(
+                                            color: Appcolors.pureWhite,
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(
+                                    height: 8.0,
+                                  ),
                                   InkWell(
                                     onTap: () {
                                       showDeleteCartDialog(
@@ -168,17 +179,16 @@ class _UserCartState extends State<UserCart> {
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceEvenly,
                                         children: [
-                                          const Icon(Icons.delete),
-                                          const Text("Remove")
+                                          Icon(Icons.delete),
+                                          Text("Remove"),
                                         ],
                                       ),
                                     ),
-                                  )
+                                  ),
                                 ],
                               ),
                             ),
                             SizedBox(
-                              height: double.infinity,
                               width: width * 0.55,
                               child: Column(
                                 mainAxisAlignment:
@@ -195,8 +205,7 @@ class _UserCartState extends State<UserCart> {
                                         allowHalfRating: true,
                                         itemCount: 5,
                                         ignoreGestures: true,
-                                        itemSize:
-                                            20, // Use itemSize to control the size of the stars
+                                        itemSize: 20,
                                         itemBuilder: (context, _) => const Icon(
                                           Icons.star,
                                           color: Colors.amber,
@@ -205,11 +214,9 @@ class _UserCartState extends State<UserCart> {
                                           print(rating);
                                         },
                                       ),
-                                      const SizedBox(
-                                          width:
-                                              8), // Spacing between the rating bar and the text
+                                      const SizedBox(width: 8),
                                       const Text(
-                                        "(50 reviews)", // Additional text after the rating stars
+                                        "(50 reviews)",
                                         style: TextStyle(
                                           fontSize: 14,
                                           color: Colors.grey,
@@ -254,11 +261,11 @@ class _UserCartState extends State<UserCart> {
                         ),
                       ),
                     ),
-                  );
-                },
-              );
-            },
-          );
+                  ),
+                );
+              },
+            );
+          });
         },
       ),
       bottomNavigationBar: Padding(

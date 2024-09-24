@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/Screens/Seller/seller_home_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -84,6 +85,8 @@ class LoginController extends GetxController {
   }
 
   Future<void> logout() async {
+      final CartController cartController = Get.find<CartController>();
+
     isLoading(true);
     errorMessage.value = '';
 
@@ -91,6 +94,7 @@ class LoginController extends GetxController {
 
     if (result == null) {
       isLoggedIn(false);
+      cartController.clearCart();
       Get.snackbar(
         'Success',
         'You have been logged out successfully',

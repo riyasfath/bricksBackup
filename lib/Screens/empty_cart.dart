@@ -1,7 +1,8 @@
-
+import 'package:bricksnmix/Screens/Home.dart';
+import 'package:bricksnmix/generated/appColors.dart';
+import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 
 class EmptyCart extends StatelessWidget {
   const EmptyCart({super.key});
@@ -9,7 +10,7 @@ class EmptyCart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(
+      appBar: AppBar(
         title: const Text("My Cart"),
         centerTitle: true,
         leading: IconButton(
@@ -23,35 +24,43 @@ class EmptyCart extends StatelessWidget {
           },
         ),
       ),
-
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(left: 50.0,top: 50),
-            child: Image.asset('assets/cartttttttt-removebg-preview.png'),
-          ),
-          SizedBox(height: 40,),
-
-          Padding(
-            padding: const EdgeInsets.only(left: 65.0),
-            child: Text("Your cart is empty!",style: TextStyle(fontSize:20, ),),
-          ),
-
-           SizedBox(height: 40,),
-
-          Padding(
-            padding: const EdgeInsets.only(left: 60.0),
-            child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blueAccent, // background
-                   // foregroundColor: Colors.yellow, // foreground
-                ),
-                onPressed: () {},
-                child: Text('Shop Now',style: TextStyle(color: Colors.white),),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          // crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Image.asset(Assets.emptyCartImg),
+            const SizedBox(
+              height: 20,
             ),
-          )
-        ],
-
+            const Text(
+              "Your cart is empty!",
+              style: TextStyle(
+                fontSize: 25,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(
+              height: 20,
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Appcolors.forestGreen,
+              ),
+              onPressed: () {
+                Get.to(() => const HomeScreen());
+              },
+              child: const Text(
+                'Shop Now',
+                style: TextStyle(
+                  color: Appcolors.pureWhite,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            )
+          ],
+        ),
       ),
     );
   }

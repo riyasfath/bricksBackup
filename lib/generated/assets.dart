@@ -74,6 +74,7 @@ class Assets {
   static const String facebooklogo = 'assets/facebook.....-removebg-preview.png';
   static const String twitterlogo = 'assets/twitter...-removebg-preview.png';
   static const String noDataFoundImg = 'assets/images/no_data_found.png';
+  static const String emptyCartImg = 'assets/cartttttttt-removebg-preview.png';
 
 
 

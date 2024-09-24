@@ -11,6 +11,10 @@ class CartController extends GetxController {
   var cartCount = 1.obs;
   var cartList = <CartModel>[].obs;
 
+  void clearCart() {
+    cartList.clear();
+  }
+
   void changeStatus() {
     currentStatus.value = !currentStatus.value;
   }
@@ -42,6 +46,7 @@ class CartController extends GetxController {
           backgroundColor: Appcolors.forestGreen,
           colorText: Appcolors.white,
         );
+        getCartProduct();
       } else {
         Get.snackbar(
           'Error',
@@ -64,6 +69,7 @@ class CartController extends GetxController {
 
   Future<void> getCartProduct() async {
     try {
+      print("----------------------- getCartProduct api callled-------");
       cartDataLoading(true);
       List<CartModel> cartItems = await CartServices.getCart();
       if (cartItems != null && cartItems.isNotEmpty) {
