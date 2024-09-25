@@ -11,6 +11,8 @@ import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../generated/assets.dart';
+import '../generated/appColors.dart';
+import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -21,8 +23,9 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
+  final PageController _pageController = PageController();
 
-  static final List<Widget> _Widgetoptions = <Widget>[
+  static final List<Widget> _widgetOptions = <Widget>[
     const Dashboard(),
     const CategoriesScreen(),
     const Orders(),
@@ -50,7 +53,7 @@ class _HomeScreenState extends State<HomeScreen> {
             Expanded(
               flex: 6,
               child: Center(
-                child: _Widgetoptions.elementAt(_selectedIndex),
+                child: _widgetOptions.elementAt(_selectedIndex),
               ),
             ),
             Expanded(
@@ -154,3 +157,4 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
+

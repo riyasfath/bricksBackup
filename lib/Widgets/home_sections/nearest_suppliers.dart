@@ -14,7 +14,7 @@ class NearestSuppliers extends StatelessWidget {
       padding: const EdgeInsets.only(left: 30),
       child: SizedBox(
         width: double.infinity,
-        height: MediaQuery.of(context).size.width / 2.1,
+        height: MediaQuery.of(context).size.width / 2.7,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,

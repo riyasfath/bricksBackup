@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/home_controller/FastMovingItemsController.dart';
 import 'package:bricksnmix/Screens/product_details_page.dart';
@@ -17,13 +16,13 @@ class FastingMovingItemsSection extends StatelessWidget {
     String SERVER_URL = dotenv.env['SERVER_URL']!;
     final FastmovingItemsController fastmovingItemsController =
         Get.put(FastmovingItemsController());
-
-    ProductDetailsController productDetailsController =
+    final ProductDetailsController productDetailsController =
         Get.put(ProductDetailsController());
 
     return SizedBox(
+      
       width: double.infinity,
-      height: MediaQuery.of(context).size.height / 1.52,
+      height: MediaQuery.of(context).size.height / 2.0,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -45,13 +44,18 @@ class FastingMovingItemsSection extends StatelessWidget {
             () => fastmovingItemsController.isLoading.isTrue
                 ? const Expanded(
                     child: Center(
-                    child: CircularProgressIndicator(),
-                  ))
+                      child: CircularProgressIndicator(),
+                    ),
+                  )
                 : Expanded(
                     child: GridView.builder(
+                       scrollDirection: ResponsiveInfo.isMobile(context)
+                          ? Axis.vertical
+                          : Axis.horizontal,
+                      
                       gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
+                        crossAxisCount: 2, 
                         mainAxisSpacing: 4.0,
                         crossAxisSpacing: 4.0,
                       ),
