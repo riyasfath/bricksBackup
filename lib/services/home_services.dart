@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:bricksnmix/domain/bannerModel.dart';
 import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/domain/trendingBrandModel.dart';
+import 'package:bricksnmix/utils/constants.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
@@ -33,8 +34,9 @@ class HomeServices {
 
   static Future<List<ProductModel>> getSingleProduct(int productId) async {
     final dio = Dio();
-    final response =
-        await dio.get('$SERVER_URL/accounts/getProductDetails/$productId');
+    final response = 
+        await dio.get('${ApiConstants.getSingleProductEndpoint}$productId');
+    // await dio.get('$SERVER_URL/accounts/getProductDetails/$productId');
 
     if (response.statusCode == 200) {
       final jsonResponse = response.data;

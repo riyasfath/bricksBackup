@@ -1,6 +1,8 @@
 import 'package:bricksnmix/domain/loginModel.dart';
 import 'package:bricksnmix/domain/userModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
+import 'package:bricksnmix/utils/constants.dart';
+import 'package:bricksnmix/utils/helpers.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
@@ -22,7 +24,7 @@ class UserService {
       };
 
       final response = await dio.post(
-        '$SERVER_URL/accounts/api/v2/login/',
+        ApiConstants.userSignInEndpoint,
         data: data,
       );
 
@@ -72,10 +74,10 @@ class UserService {
       if (response.statusCode == 201) {
         return null;
       } else {
-        return _formatErrorMessages(response.data);
+        return formatErrorMessages(response.data);
       }
     } on DioException catch (e) {
-      return _formatErrorMessages(e.response?.data);
+      return formatErrorMessages(e.response?.data);
     } catch (e) {
       return 'An unexpected error occurred';
     }
@@ -104,10 +106,10 @@ class UserService {
       if (response.statusCode == 201) {
         return null;
       } else {
-        return _formatErrorMessages(response.data);
+        return formatErrorMessages(response.data);
       }
     } on DioException catch (e) {
-      return _formatErrorMessages(e.response?.data);
+      return formatErrorMessages(e.response?.data);
     } catch (e) {
       return 'An unexpected error occurred';
     }
@@ -194,10 +196,10 @@ class UserService {
       if (response.statusCode == 200) {
         return null;
       } else {
-        return _formatErrorMessages(response.data);
+        return formatErrorMessages(response.data);
       }
     } on DioException catch (e) {
-      return _formatErrorMessages(e.response?.data);
+      return formatErrorMessages(e.response?.data);
     } catch (e) {
       return 'An unexpected error occurred';
     }
@@ -227,30 +229,14 @@ class UserService {
       if (response.statusCode == 200) {
         return null;
       } else {
-        return _formatErrorMessages(response.data);
+        return formatErrorMessages(response.data);
       }
     } on DioException catch (e) {
-      return _formatErrorMessages(e.response?.data);
+      return formatErrorMessages(e.response?.data);
     } catch (e) {
       return 'An unexpected error occurred';
     }
   }
 
-  static String _formatErrorMessages(Map<String, dynamic>? errors) {
-    if (errors == null) return 'An unknown error occurred';
-
-    StringBuffer errorMessage = StringBuffer();
-
-    errors.forEach((field, messages) {
-      if (messages is List) {
-        for (var message in messages) {
-          errorMessage.writeln(message);
-        }
-      } else {
-        errorMessage.writeln(messages);
-      }
-    });
-
-    return errorMessage.toString().trim();
-  }
+  
 }
