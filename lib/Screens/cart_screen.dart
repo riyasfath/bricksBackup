@@ -32,7 +32,7 @@ class _CartScreenState extends State<CartScreen> {
           },
         ),
       ),
-      body: GetBuilder(
+      body: GetBuilder<CartController>(
         init: CartController(),
         builder: (controller) {
           return Column(
@@ -43,7 +43,8 @@ class _CartScreenState extends State<CartScreen> {
                   padding:
                       EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 5 : 10),
                   child: ListView.builder(
-                    itemCount: 5,
+                    itemCount: 10,
+                    //  mention index.length
                     itemBuilder: (BuildContext context, int index) {
                       return GestureDetector(
                         child: Padding(
@@ -119,7 +120,16 @@ class _CartScreenState extends State<CartScreen> {
                                                   Expanded(
                                                     flex: 1,
                                                     child: InkWell(
-                                                      onTap: () {},
+                                                      onTap: () {
+                                                        if (controller.quantity.value > 1) {
+                                                          controller.updateCartQuantity(
+                                                              4, 
+                                                              
+                                                              // product_id
+
+                                                              controller.quantity.value - 1);
+                                                        }
+                                                      },
                                                       child: const Icon(
                                                         Icons.remove,
                                                         color: Appcolors.pureWhite,
@@ -143,29 +153,34 @@ class _CartScreenState extends State<CartScreen> {
                                                                 3),
                                                         color: Appcolors.pureWhite,
                                                       ),
-                                                      child: const Stack(
-                                                        children: [
-                                                          Align(
+                                                      child: Obx(() => Align(
                                                             alignment:
                                                                 FractionalOffset
                                                                     .center,
                                                             child: Text(
-                                                              '3',
-                                                              style: TextStyle(
+                                                              controller.quantity
+                                                                  .toString(),
+                                                              style: const TextStyle(
                                                                 color:
                                                                     Appcolors.black,
                                                                 fontSize: 16,
                                                               ),
                                                             ),
-                                                          )
-                                                        ],
-                                                      ),
+                                                          )),
                                                     ),
                                                   ),
                                                   Expanded(
                                                     flex: 1,
                                                     child: InkWell(
-                                                      onTap: () {},
+                                                      onTap: () {
+                                                        controller.updateCartQuantity(
+                                                            4, 
+                                                            
+                                                            // product_id
+
+
+                                                            controller.quantity.value + 1);
+                                                      },
                                                       child: const Icon(
                                                         Icons.add,
                                                         color: Appcolors.pureWhite,
@@ -194,18 +209,18 @@ class _CartScreenState extends State<CartScreen> {
                                           ),
                                           Padding(
                                             padding: const EdgeInsets.all(5),
-                                            child: Text(
-                                              "Total Price : 750",
-                                              maxLines: 2,
-                                              style: TextStyle(
-                                                fontSize:
-                                                    ResponsiveInfo.isMobile(context)
+                                            child: Obx(() => Text(
+                                                  "Total Price : ${controller.quantity.value * 250}",
+                                                  maxLines: 2,
+                                                  style: TextStyle(
+                                                    fontSize: ResponsiveInfo
+                                                            .isMobile(context)
                                                         ? 13
                                                         : 15,
-                                                fontWeight: FontWeight.bold,
-                                              ),
-                                              textAlign: TextAlign.center,
-                                            ),
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
+                                                  textAlign: TextAlign.center,
+                                                )),
                                           ),
                                         ],
                                       ),
@@ -224,8 +239,6 @@ class _CartScreenState extends State<CartScreen> {
                   ),
                 ),
               ),
-          
-              // ----------------
               Expanded(
                 flex: 1,
                 child: Card(
@@ -236,14 +249,14 @@ class _CartScreenState extends State<CartScreen> {
                         flex: 2,
                         child: Padding(
                             padding: const EdgeInsets.all(8),
-                            child: Text(
-                              "Total Amount : 2500",
-                              style: TextStyle(
-                                fontSize:
-                                    ResponsiveInfo.isMobile(context) ? 14 : 17,
-                                color: Appcolors.black87,
-                              ),
-                            )),
+                            child: Obx(() => Text(
+                                  "Total Amount : ${controller.quantity.value * 2500}",
+                                  style: TextStyle(
+                                    fontSize:
+                                        ResponsiveInfo.isMobile(context) ? 14 : 17,
+                                    color: Appcolors.black87,
+                                  ),
+                                ))),
                       ),
                       Expanded(
                         flex: 1,
@@ -295,7 +308,7 @@ class _CartScreenState extends State<CartScreen> {
               )
             ],
           );
-        }
+        },
       ),
     );
   }

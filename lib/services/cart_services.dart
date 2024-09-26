@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:bricksnmix/domain/cartModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:dio/dio.dart';
@@ -110,7 +112,7 @@ class CartServices {
       );
 
       if (response.statusCode == 200) {
-        return null; // Item deleted successfully
+        return null; 
       } else {
         return _formatErrorMessages(response.data);
       }
@@ -138,4 +140,28 @@ class CartServices {
 
     return errorMessage.toString().trim();
   }
+
+
+Future<bool> updateCart(int productId, int quantity, dynamic http) async {
+    final response = await http.post(
+      Uri.parse(''),
+      headers: {''},
+      body: jsonEncode({
+        'product_id': productId,
+        'quantity': quantity,
+      }),
+    );
+
+    if (response.statusCode == 200) {
+      var responseData = jsonDecode(response.body);
+      return responseData['success']; 
+    } else {
+      throw Exception('Failed to update cart');
+    }
+  }
+
+
+
 }
+
+

@@ -39,13 +39,13 @@ class _HomeScreenState extends State<HomeScreen> {
     return WillPopScope(
       onWillPop: () async {
         if (_selectedIndex != 0) {
-          // If not on the initial section, return to the initial section
+          
           setState(() {
             _selectedIndex = 0;
           });
-          return false; // Prevent the app from closing
+          return false; 
         }
-        return true; // Allow the app to close if on the initial section
+        return true; 
       },
       child: Scaffold(
         body: Column(

@@ -36,7 +36,7 @@ class CategorySection extends StatelessWidget {
     final crossAxisCount = ResponsiveInfo.isMobile(context) ? 5 : 10;
 
     return SizedBox(
-      height: 230,
+      height: 235.7,
       width: double.infinity,
       child: GridView.builder(
         shrinkWrap: true,

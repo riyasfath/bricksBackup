@@ -1,4 +1,6 @@
 import 'package:bricksnmix/Controller/LoginController.dart';
+import 'package:bricksnmix/Screens/cart_screen.dart';
+import 'package:bricksnmix/Screens/single_cart_item.dart';
 import 'package:bricksnmix/Screens/splash.dart';
 
 import 'package:flutter/material.dart';
@@ -29,7 +31,7 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      home: const Splash(),
+      home: const CartScreen(),
     );
   }
 }

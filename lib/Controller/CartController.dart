@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:bricksnmix/domain/cartModel.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
@@ -10,6 +12,12 @@ class CartController extends GetxController {
   RxBool cartDataLoading = false.obs;
   var cartCount = 1.obs;
   var cartList = <CartModel>[].obs;
+   var quantity = 5.obs;
+  var totalStock = 50.obs;
+  
+  get http => true; 
+
+  final CartServices _cartService = CartServices();
 
   void clearCart() {
     cartList.clear();
@@ -118,4 +126,34 @@ class CartController extends GetxController {
       );
     }
   }
+
+
+   Future<void> updateCartQuantity(int productId, int newQuantity) async {
+    if (newQuantity > totalStock.value) {
+      Get.snackbar("Stock Error", "Only ${totalStock.value} items available.");
+      return;
+    }
+
+    final response = await http.post(
+      Uri.parse(''),
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({
+        'product_id': productId,
+        'quantity': newQuantity,
+      }),
+    );
+
+    if (response.statusCode == 200) {
+      var responseData = jsonDecode(response.body);
+      if (responseData['success']) {
+        quantity.value = newQuantity;
+        Get.snackbar("Success", "Cart updated successfully.");
+      } else {
+        Get.snackbar("Error", "Failed to update cart.");
+      }
+    } else {
+      Get.snackbar("Error", "Something went wrong.");
+    }
+  }
 }
+
