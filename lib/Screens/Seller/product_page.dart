@@ -308,15 +308,18 @@ class ProductPage extends StatelessWidget {
                                                           FontWeight.bold,
                                                     ),
                                                   ),
-                                                  Align(
-                                                    alignment:
-                                                        Alignment.bottomRight,
-                                                    child: Image.asset(
-                                                      Assets.editIcon,
-                                                      width: width * 0.23,
-                                                      height: height * 0.1,
+                                                  GestureDetector(
+                                                    onTap: () {},
+                                                    child: Align(
+                                                      alignment:
+                                                          Alignment.bottomRight,
+                                                      child: Image.asset(
+                                                        Assets.editIcon,
+                                                        width: width * 0.23,
+                                                        height: height * 0.1,
+                                                      ),
                                                     ),
-                                                  ),
+                                                  )
                                                 ],
                                               ),
                                             ),

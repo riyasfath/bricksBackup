@@ -17,7 +17,6 @@ class AddProduct extends StatefulWidget {
 }
 
 class _AddProductState extends State<AddProduct> {
-  //globalkey
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   bool isCategoryExpanded = false;
   bool isSubcategoryExpanded = false;
@@ -134,7 +133,6 @@ class _AddProductState extends State<AddProduct> {
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
             Get.back();
-            //Get.offAll(() => const ProductPage());
           },
         ),
         centerTitle: false,
