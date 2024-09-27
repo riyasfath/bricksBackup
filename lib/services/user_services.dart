@@ -6,14 +6,15 @@ import 'package:bricksnmix/utils/helpers.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
+
 class UserService {
   static String SERVER_URL = dotenv.env['SERVER_URL']!;
 
   static Future<UserSignInResponse?> userSignIn(
-    String pUsername,
-    String pPassword,
-    context,
-  ) async {
+      String pUsername,
+      String pPassword,
+      context,
+      ) async {
     final dio = Dio();
     print(pUsername);
     print(pPassword);
@@ -52,11 +53,11 @@ class UserService {
   }
 
   static Future<String?> customerSignup(
-    String pUsername,
-    String pEmail,
-    String pPassword,
-    String pConfirmPassword,
-  ) async {
+      String pUsername,
+      String pEmail,
+      String pPassword,
+      String pConfirmPassword,
+      ) async {
     final dio = Dio();
     try {
       var data = {
@@ -67,7 +68,7 @@ class UserService {
       };
 
       final response = await dio.post(
-        '$SERVER_URL/accounts/customer-signup/',
+        ApiConstants.customerSignupEndpoint,
         data: data,
       );
 
@@ -84,11 +85,11 @@ class UserService {
   }
 
   static Future<String?> sellerSignup(
-    String pUsername,
-    String pEmail,
-    String pPassword,
-    String pConfirmPassword,
-  ) async {
+      String pUsername,
+      String pEmail,
+      String pPassword,
+      String pConfirmPassword,
+      ) async {
     final dio = Dio();
     try {
       var data = {
@@ -99,7 +100,7 @@ class UserService {
       };
 
       final response = await dio.post(
-        '$SERVER_URL/accounts/seller-signup/',
+        ApiConstants.sellerSignupEndpoint,
         data: data,
       );
 
@@ -132,7 +133,7 @@ class UserService {
     );
 
     final response = await dio.get(
-      '$SERVER_URL/accounts/v2/profile-update/',
+      ApiConstants.userProfileEndpoint,
       options: options,
     );
 
@@ -143,7 +144,7 @@ class UserService {
       if (jsonData["Status"] == "1") {
         userProfileJson = jsonData["Data"];
         List<UserModel> userList =
-            userProfileJson.map((json) => UserModel.fromJson(json)).toList();
+        userProfileJson.map((json) => UserModel.fromJson(json)).toList();
 
         return userList;
       } else {
@@ -155,13 +156,13 @@ class UserService {
   }
 
   static Future<String?> editUserProfile(
-    String pPhoneNumber,
-    String pAddress,
-    String pPincode,
-    String pCity,
-    String pState,
-    String pCountry,
-  ) async {
+      String pPhoneNumber,
+      String pAddress,
+      String pPincode,
+      String pCity,
+      String pState,
+      String pCountry,
+      ) async {
     final dio = Dio();
 
     try {
@@ -188,7 +189,7 @@ class UserService {
       };
 
       final response = await dio.patch(
-        '$SERVER_URL/accounts/v2/profile-update/',
+        ApiConstants.userProfileEndpoint,
         options: options,
         data: data,
       );
@@ -222,7 +223,7 @@ class UserService {
       );
 
       final response = await dio.post(
-        '$SERVER_URL/accounts/api/v2/logout/',
+        ApiConstants.logoutEndpoint,
         options: options,
       );
 
@@ -237,6 +238,4 @@ class UserService {
       return 'An unexpected error occurred';
     }
   }
-
-  
 }

@@ -3,6 +3,8 @@ import 'package:bricksnmix/domain/sellerProductModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import '../utils/constants.dart';
+
 
 class SellerProductServices {
   static String SERVER_URL = dotenv.env['SERVER_URL']!;
@@ -22,7 +24,7 @@ class SellerProductServices {
       },
     );
     final response = await dio.get(
-      '$SERVER_URL/accounts/product/',
+      ApiConstants.getProductsEndpoint,
       options: options,
     );
 
@@ -45,7 +47,6 @@ class SellerProductServices {
 
   static Future<List<SellerProductModel>> getSellerProduct() async {
     final dio = Dio();
-
     final token = await getToken();
 
     if (token == null) {
@@ -59,7 +60,7 @@ class SellerProductServices {
       },
     );
     final response = await dio.get(
-      '$SERVER_URL/accounts/product/',
+      ApiConstants.getProductsEndpoint,
       options: options,
     );
 
@@ -68,17 +69,15 @@ class SellerProductServices {
       List<dynamic> stockJson = jsonData["Data"];
 
       if (jsonData["Status"] == "1") {
-        stockJson = jsonData["Data"];
-
         List<SellerProductModel> stockList =
-            stockJson.map((json) => SellerProductModel.fromJson(json)).toList();
+        stockJson.map((json) => SellerProductModel.fromJson(json)).toList();
 
         return stockList;
       } else {
         throw Exception('Error: ${jsonData["message"]}');
       }
     } else {
-      throw Exception('Failed to load Category List');
+      throw Exception('Failed to load Product List');
     }
   }
 
@@ -99,7 +98,7 @@ class SellerProductServices {
 
     try {
       final response = await dio.delete(
-        '$SERVER_URL/accounts/product/$productId/',
+        ApiConstants.deleteProductByIdEndpoint(productId),
         options: options,
       );
 
@@ -115,18 +114,18 @@ class SellerProductServices {
 
   // Add Product Using Post
   static Future<String?> addProduct(
-    String name,
-    String description,
-    int actualPrice,
-    int price,
-    int categoryId,
-    int subcategoryId,
-    int noOfUnits,
-    int minimumQuantity,
-    int deliveryCharge,
-    // List<File> images,
-  ) async {
-    print("----------- api called -------------+++");
+      String name,
+      String description,
+      int actualPrice,
+      int price,
+      int categoryId,
+      int subcategoryId,
+      int noOfUnits,
+      int minimumQuantity,
+      int deliveryCharge,
+      // List<File> images,
+      ) async {
+    print("----------- API called -------------+++");
     final dio = Dio();
     final token = await getToken();
 
@@ -145,7 +144,7 @@ class SellerProductServices {
       'description': description,
       "actual_price": actualPrice,
       'price': price,
-      'category': categoryId, 
+      'category': categoryId,
       'subcategory': subcategoryId,
       'stock': noOfUnits,
       'min_order_quantity': minimumQuantity,
@@ -157,7 +156,7 @@ class SellerProductServices {
 
     try {
       final response = await dio.post(
-        '$SERVER_URL/accounts/product/',
+        ApiConstants.addProductEndpoint,
         data: formData,
         options: options,
       );

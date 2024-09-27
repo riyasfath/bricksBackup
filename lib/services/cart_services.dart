@@ -2,13 +2,15 @@ import 'package:bricksnmix/domain/cartModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import '../utils/constants.dart';
+
 
 class CartServices {
   static String SERVER_URL = dotenv.env['SERVER_URL']!;
 
+
   static Future<List<CartModel>> getCart() async {
     final dio = Dio();
-
     final token = await getToken();
 
     if (token == null) {
@@ -23,7 +25,7 @@ class CartServices {
     );
 
     final response = await dio.get(
-      '$SERVER_URL/accounts/cart/',
+      ApiConstants.getCartEndpoint,
       options: options,
     );
 
@@ -32,10 +34,8 @@ class CartServices {
       List<dynamic> cartJson = jsonData["items"];
 
       if (jsonData["Status"] == "1") {
-        cartJson = jsonData["items"];
-
         List<CartModel> cartList =
-            cartJson.map((json) => CartModel.fromJson(json)).toList();
+        cartJson.map((json) => CartModel.fromJson(json)).toList();
 
         return cartList;
       } else {
@@ -46,6 +46,7 @@ class CartServices {
     }
   }
 
+  // Add a product to the cart
   static Future<String?> addToCart(int pProductId) async {
     try {
       final dio = Dio();
@@ -66,13 +67,13 @@ class CartServices {
       };
 
       final response = await dio.post(
-        '$SERVER_URL/accounts/cart/',
+        ApiConstants.addToCartEndpoint,
         options: options,
         data: data,
       );
 
       if (response.statusCode == 201) {
-        return null;
+        return null; // Item added successfully
       } else {
         return _formatErrorMessages(response.data);
       }
@@ -83,6 +84,7 @@ class CartServices {
     }
   }
 
+  // Delete a product from the cart
   static Future<String?> deleteFromCart(int pProductId) async {
     try {
       final dio = Dio();
@@ -102,9 +104,8 @@ class CartServices {
         'product_id': pProductId,
       };
 
-
       final response = await dio.delete(
-        '$SERVER_URL/accounts/cart/',
+        ApiConstants.deleteFromCartEndpoint,
         options: options,
         data: data,
       );
@@ -121,6 +122,7 @@ class CartServices {
     }
   }
 
+  // Format error messages for better display
   static String _formatErrorMessages(Map<String, dynamic>? errors) {
     if (errors == null) return 'An unknown error occurred';
 

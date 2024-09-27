@@ -4,6 +4,8 @@ import 'package:bricksnmix/domain/categoryModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import '../utils/constants.dart';
+
 
 class SellerServices {
   static String SERVER_URL = dotenv.env['SERVER_URL']!;
@@ -23,7 +25,7 @@ class SellerServices {
       },
     );
     final response = await dio.get(
-      '$SERVER_URL/accounts/categories/',
+      ApiConstants.getCategoriesEndpoint,
       options: options,
     );
 
@@ -33,7 +35,7 @@ class SellerServices {
 
       if (jsonData["Status"] == "1") {
         List<CategoryModel> categoryList =
-            categoryJson.map((json) => CategoryModel.fromJson(json)).toList();
+        categoryJson.map((json) => CategoryModel.fromJson(json)).toList();
         return categoryList;
       } else {
         throw Exception('Error: ${jsonData["message"]}');
@@ -43,7 +45,7 @@ class SellerServices {
     }
   }
 
-// Get Subcategories service (category ID is , subcategories optional)
+  // Get Subcategories service (category ID is mandatory, subcategories optional)
   static Future<List<SubCategoryModel>> getSubcategories(int categoryId) async {
     final dio = Dio();
     final token = await getToken();
@@ -60,7 +62,7 @@ class SellerServices {
     );
 
     final response = await dio.get(
-      '$SERVER_URL/accounts/categories/$categoryId/',
+      ApiConstants.getSubcategoriesEndpoint(categoryId),
       options: options,
     );
 
@@ -69,15 +71,12 @@ class SellerServices {
       List<dynamic> categoryJson = jsonData["Data"];
 
       if (jsonData["Status"] == "1") {
-        // Parse the category to extract subcategories (if available)
         List<CategoryModel> categoryList =
-            categoryJson.map((json) => CategoryModel.fromJson(json)).toList();
+        categoryJson.map((json) => CategoryModel.fromJson(json)).toList();
 
         List<SubCategoryModel> allSubcategories = [];
         for (CategoryModel category in categoryList) {
-          // Only add subcategories if they exist (subcategory optional)
-          if (category.subcategories != null &&
-              category.subcategories.isNotEmpty) {
+          if (category.subcategories != null && category.subcategories.isNotEmpty) {
             allSubcategories.addAll(category.subcategories);
           }
         }
@@ -92,10 +91,10 @@ class SellerServices {
   }
 
   static Future<String?> updateProductStock(
-    int pProdId,
-    int pStockQty,
-    bool pStockStatus,
-  ) async {
+      int pProdId,
+      int pStockQty,
+      bool pStockStatus,
+      ) async {
     final dio = Dio();
 
     print("pStockStatus ==> $pStockStatus");
@@ -120,7 +119,7 @@ class SellerServices {
       };
 
       final response = await dio.patch(
-        '$SERVER_URL/accounts/product/$pProdId/',
+        ApiConstants.updateProductStockEndpoint(pProdId),
         options: options,
         data: data,
       );
@@ -153,7 +152,7 @@ class SellerServices {
     return errorMessage.toString().trim();
   }
 
-// ============= Seller Logout ===============//
+  // Seller Logout Service
   static Future<String?> sellerlogout() async {
     final dio = Dio();
     try {
@@ -171,7 +170,7 @@ class SellerServices {
       );
 
       final response = await dio.post(
-        '$SERVER_URL/accounts/api/v2/logout/',
+        ApiConstants.sellerLogoutEndpoint,
         options: options,
       );
 
