@@ -37,7 +37,7 @@ class CategorySection extends StatelessWidget {
 
     return SizedBox(
       // color: Colors.red,
-      height: 250,
+      //height: 250,
       width: double.infinity,
       child: GridView.builder(
         shrinkWrap: true,

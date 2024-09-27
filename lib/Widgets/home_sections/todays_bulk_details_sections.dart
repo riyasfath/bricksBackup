@@ -4,7 +4,6 @@ import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-
 class TodaysBulkDetailsSections extends StatelessWidget {
   TodaysBulkDetailsSections({super.key});
   List<String> datas = ['bulk1.png', 'bulk1.png'];
@@ -14,7 +13,7 @@ class TodaysBulkDetailsSections extends StatelessWidget {
     Bulkdealscontroller bulkdealscontroller = Get.put(Bulkdealscontroller());
     return SizedBox(
       width: double.infinity,
-      height: MediaQuery.of(context).size.width / 2.3,
+      //height: MediaQuery.of(context).size.width / 2.3,
       child: Column(
         children: [
           Row(

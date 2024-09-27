@@ -14,7 +14,7 @@ class TrendingBrandSection extends StatelessWidget {
     String SERVER_URL = dotenv.env['SERVER_URL']!;
     return SizedBox(
       width: double.infinity,
-      height: MediaQuery.of(context).size.width / 2.1,
+      //height: MediaQuery.of(context).size.width / 2.1,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -29,6 +29,9 @@ class TrendingBrandSection extends StatelessWidget {
                   fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
+          ),
+          SizedBox(
+            height: 9,
           ),
           MediaQuery.removePadding(
             context: context,
