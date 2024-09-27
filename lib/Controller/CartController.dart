@@ -12,10 +12,10 @@ class CartController extends GetxController {
   RxBool cartDataLoading = false.obs;
   var cartCount = 1.obs;
   var cartList = <CartModel>[].obs;
-   var quantity = 5.obs;
+  var quantity = 5.obs;
   var totalStock = 50.obs;
-  
-  get http => true; 
+
+  get http => true;
 
   final CartServices _cartService = CartServices();
 
@@ -77,7 +77,6 @@ class CartController extends GetxController {
 
   Future<void> getCartProduct() async {
     try {
-      print("----------------------- getCartProduct api callled-------");
       cartDataLoading(true);
       List<CartModel> cartItems = await CartServices.getCart();
       if (cartItems != null && cartItems.isNotEmpty) {
@@ -127,33 +126,43 @@ class CartController extends GetxController {
     }
   }
 
+  Future<void> updateCartQuantity(int productId, int newQuantity) async {
+    print("new quantity ==> $newQuantity");
+    print("productId ==> $productId");
 
-   Future<void> updateCartQuantity(int productId, int newQuantity) async {
-    if (newQuantity > totalStock.value) {
-      Get.snackbar("Stock Error", "Only ${totalStock.value} items available.");
+    final token = await getToken();
+
+    if (token == null) {
+      print('No token found');
       return;
     }
 
-    final response = await http.post(
-      Uri.parse(''),
-      headers: {'Content-Type': 'application/json'},
-      body: jsonEncode({
-        'product_id': productId,
-        'quantity': newQuantity,
-      }),
-    );
+    try {
+      var result = await CartServices.updateCart(productId, newQuantity);
 
-    if (response.statusCode == 200) {
-      var responseData = jsonDecode(response.body);
-      if (responseData['success']) {
-        quantity.value = newQuantity;
-        Get.snackbar("Success", "Cart updated successfully.");
+      if (result == null) {
+        Get.snackbar(
+          'Success',
+          'Quantity Increased Successfully',
+          backgroundColor: Appcolors.forestGreen,
+          colorText: Appcolors.white,
+        );
+        getCartProduct();
       } else {
-        Get.snackbar("Error", "Failed to update cart.");
+        Get.snackbar(
+          'Error',
+          'Failed to Increase Quantity',
+          backgroundColor: Appcolors.red,
+          colorText: Appcolors.white,
+        );
       }
-    } else {
-      Get.snackbar("Error", "Something went wrong.");
+    } catch (e) {
+      Get.snackbar(
+        'Error',
+        'Failed to Update Quantity',
+        backgroundColor: Appcolors.red,
+        colorText: Appcolors.white,
+      );
     }
   }
 }
-

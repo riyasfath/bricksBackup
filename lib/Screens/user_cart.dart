@@ -142,9 +142,11 @@ class _UserCartState extends State<UserCart> {
                                               Appcolors.forestGreen,
                                         ),
                                         onPressed: () {
-                                          // Button action for the specific index
-                                          print(
-                                              "Button pressed for item $index");
+                                          controller.updateCartQuantity(
+                                            controller
+                                                .cartList[index].productId,
+                                            int.parse(quantityControllers[index].text),
+                                          );
                                         },
                                         child: const Text(
                                           'Update',
