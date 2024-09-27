@@ -148,7 +148,7 @@ class CartController extends GetxController {
       } else {
         Get.snackbar(
           'Error',
-          'Failed to Increase Quantity',
+          result,
           backgroundColor: Appcolors.red,
           colorText: Appcolors.white,
         );

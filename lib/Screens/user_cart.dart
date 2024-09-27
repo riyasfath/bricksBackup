@@ -1,10 +1,13 @@
 import 'package:bricksnmix/Controller/CartController.dart';
+import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/cart_delete_popup.dart';
 import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/Screens/order_summary.dart';
+import 'package:bricksnmix/Screens/product_details_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
 
@@ -16,9 +19,12 @@ class UserCart extends StatefulWidget {
 }
 
 class _UserCartState extends State<UserCart> {
+  String SERVER_URL = dotenv.env['SERVER_URL']!;
   List<TextEditingController> quantityControllers = [];
   List<bool> buttonVisibility = [];
   final CartController cartController = Get.put(CartController());
+  final ProductDetailsController productDetailsController =
+      Get.put(ProductDetailsController());
 
   void initializeControllers() {
     if (quantityControllers.isEmpty && cartController.cartList.isNotEmpty) {
@@ -113,6 +119,27 @@ class _UserCartState extends State<UserCart> {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
+                                  // SizedBox(
+                                  //   height: height * 0.14,
+                                  //   width: width * width,
+                                  //   child: controller.cartList[0].image !=
+                                  //               null &&
+                                  //           Uri.tryParse(controller
+                                  //                       .cartList[index].image!)
+                                  //                   ?.isAbsolute ==
+                                  //               false
+                                  //       ? Image.network(
+                                  //           '$SERVER_URL${controller.cartList[index].image}',
+                                  //           fit: BoxFit.cover,
+                                  //           errorBuilder: (context, error,
+                                  //                   stackTrace) =>
+                                  //               Image.asset(
+                                  //                   Assets.noImageAvailable),
+                                  //         )
+                                  //       : Image.asset(
+                                  //           Assets.noImageAvailable,
+                                  //         ),
+                                  // ),
                                   Image.asset(
                                     Assets.noImageAvailable,
                                     width: width * width,
@@ -199,7 +226,25 @@ class _UserCartState extends State<UserCart> {
                                     MainAxisAlignment.spaceBetween,
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(controller.cartList[index].productName),
+                                  InkWell(
+                                    onTap: () {
+                                      productDetailsController.getSingleProduct(
+                                        controller.cartList[index].productId,
+                                      );
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) =>
+                                              ProductDetailsPage(
+                                            prodId: controller
+                                                .cartList[index].productId,
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                    child: Text(
+                                        controller.cartList[index].productName),
+                                  ),
                                   Row(
                                     children: [
                                       RatingBar.builder(
@@ -281,7 +326,7 @@ class _UserCartState extends State<UserCart> {
               flex: 1,
               child: ElevatedButton(
                 onPressed: () {
-                  Get.to(OrderSummary());
+                  Get.to(() => OrderSummary());
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.green,
@@ -305,6 +350,7 @@ class _UserCartState extends State<UserCart> {
               flex: 1,
               child: ElevatedButton(
                 onPressed: () {
+                  // Get.to(() => const SingleCartItem());
                   Get.to(const HomeScreen());
                 },
                 style: ElevatedButton.styleFrom(

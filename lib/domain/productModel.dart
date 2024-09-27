@@ -7,7 +7,7 @@ class ProductModel {
   // int category;
   String name;
   double price;
-  double offerPercent;
+  double? offerPercent;
   double actualPrice;
   String? image;
   // String description;
@@ -21,7 +21,7 @@ class ProductModel {
     // required this.category,
     required this.name,
     required this.price,
-    required this.offerPercent,
+    this.offerPercent,
     required this.actualPrice,
     required this.image,
     // required this.description,
@@ -41,7 +41,7 @@ class ProductModel {
         // category: json["category"],
         name: json["name"] ?? '',
         price: json["price"] ?? '',
-        offerPercent: json["offer_percent"] ?? '',
+        offerPercent: json["offer_percent"]?.toDouble(),
         actualPrice: json["actual_price"] ?? '',
         image: json["image"],
         // description: json["description"],
