@@ -1,8 +1,8 @@
 import 'dart:convert';
-
 import 'package:bricksnmix/domain/bannerModel.dart';
 import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/domain/trendingBrandModel.dart';
+import 'package:bricksnmix/utils/constants.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
@@ -12,7 +12,7 @@ class HomeServices {
 
   static Future<List<ProductModel>> getTrendingProducts() async {
     final dio = Dio();
-    final response = await dio.get('$SERVER_URL/accounts/trending-products/');
+    final response = await dio.get(ApiConstants.trendingProductsEndpoint);
 
     if (response.statusCode == 200) {
       final jsonResponse = response.data;
@@ -33,8 +33,7 @@ class HomeServices {
 
   static Future<List<ProductModel>> getSingleProduct(int productId) async {
     final dio = Dio();
-    final response =
-        await dio.get('$SERVER_URL/accounts/getProductDetails/$productId');
+    final response = await dio.get('${ApiConstants.getSingleProductEndpoint}$productId');
 
     if (response.statusCode == 200) {
       final jsonResponse = response.data;
@@ -55,17 +54,15 @@ class HomeServices {
 
   static Future<List<ProductModel>> getFastMovingProducts() async {
     final dio = Dio();
-    final response =
-        await dio.get('$SERVER_URL/accounts/fast-moving-products/');
+    final response = await dio.get(ApiConstants.fastMovingProductsEndpoint);
 
     if (response.statusCode == 200) {
       final jsonResponse = response.data;
 
       if (jsonResponse["Status"] == "1") {
-        List<ProductModel> fastMovingProductList =
-            (jsonResponse["Data"] as List)
-                .map((json) => ProductModel.fromJson(json))
-                .toList();
+        List<ProductModel> fastMovingProductList = (jsonResponse["Data"] as List)
+            .map((json) => ProductModel.fromJson(json))
+            .toList();
 
         return fastMovingProductList;
       } else {
@@ -78,7 +75,7 @@ class HomeServices {
 
   static Future<List<ProductModel>> getOfferProducts() async {
     final dio = Dio();
-    final response = await dio.get('$SERVER_URL/accounts/getOfferProducts/');
+    final response = await dio.get(ApiConstants.offerProductsEndpoint);
 
     if (response.statusCode == 200) {
       final jsonResponse = response.data;
@@ -99,7 +96,7 @@ class HomeServices {
 
   static Future<List<BannerModel>> getBanner() async {
     final dio = Dio();
-    final response = await dio.get('$SERVER_URL/accounts/banners/');
+    final response = await dio.get(ApiConstants.bannersEndpoint);
 
     if (response.statusCode == 200) {
       final jsonResponse = response.data;
@@ -120,7 +117,7 @@ class HomeServices {
 
   static Future<List<TrendingBrandModel>> getBrands() async {
     final dio = Dio();
-    final response = await dio.get('$SERVER_URL/accounts/getTrendingBrands/');
+    final response = await dio.get(ApiConstants.trendingBrandsEndpoint);
 
     if (response.statusCode == 200) {
       final jsonResponse = response.data;

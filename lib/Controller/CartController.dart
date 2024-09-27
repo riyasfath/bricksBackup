@@ -127,9 +127,6 @@ class CartController extends GetxController {
   }
 
   Future<void> updateCartQuantity(int productId, int newQuantity) async {
-    print("new quantity ==> $newQuantity");
-    print("productId ==> $productId");
-
     final token = await getToken();
 
     if (token == null) {
