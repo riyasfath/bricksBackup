@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/cart_delete_popup.dart';
+import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/Screens/order_summary.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -145,7 +146,8 @@ class _UserCartState extends State<UserCart> {
                                           controller.updateCartQuantity(
                                             controller
                                                 .cartList[index].productId,
-                                            int.parse(quantityControllers[index].text),
+                                            int.parse(quantityControllers[index]
+                                                .text),
                                           );
                                         },
                                         child: const Text(
@@ -279,12 +281,7 @@ class _UserCartState extends State<UserCart> {
               flex: 1,
               child: ElevatedButton(
                 onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => OrderSummary(),
-                    ),
-                  );
+                  Get.to(OrderSummary());
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.green,
@@ -308,7 +305,7 @@ class _UserCartState extends State<UserCart> {
               flex: 1,
               child: ElevatedButton(
                 onPressed: () {
-                  print("Continue Shopping button pressed");
+                  Get.to(const HomeScreen());
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.blue,
