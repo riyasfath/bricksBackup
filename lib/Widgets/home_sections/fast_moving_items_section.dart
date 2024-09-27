@@ -315,185 +315,192 @@ class FastingMovingItemsSection extends StatelessWidget {
       };
     });
 
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.start,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 8 : 12),
-          child: Text(
-            "Fast Moving Items",
-            maxLines: 1,
-            style: TextStyle(
-              fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
+    return SizedBox(
+      width: double.infinity,
+      height: MediaQuery.of(context).size.height / 1.52,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 8 : 12),
+            child: Text(
+              "Fast Moving Items",
+              maxLines: 1,
+              style: TextStyle(
+                fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
+                fontWeight: FontWeight.bold,
+                color: Colors.black,
+              ),
+              textAlign: TextAlign.center,
             ),
-            textAlign: TextAlign.center,
           ),
-        ),
-        Expanded(
-          child: GridView.builder(
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              mainAxisSpacing: 4.0,
-              crossAxisSpacing: 4.0,
-            ),
-            itemCount: 10,
-            itemBuilder: (context, index) {
-              var product = staticProducts[index];
-              return GestureDetector(
-                child: Center(
-                  child: Padding(
-                    padding: EdgeInsets.all(
-                        ResponsiveInfo.isMobile(context) ? 5 : 10),
-                    child: Container(
-                      width: ResponsiveInfo.isMobile(context) ? 150 : 180,
-                      height: ResponsiveInfo.isMobile(context) ? 185 : 215,
-                      padding: const EdgeInsets.only(
-                        left: 10,
-                        right: 10,
-                        top: 5,
-                        bottom: 5,
-                      ),
-                      decoration: BoxDecoration(
-                        border: Border.all(
-                          color: Colors.black26,
+          Expanded(
+            child: GridView.builder(
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                mainAxisSpacing: 4.0,
+                crossAxisSpacing: 4.0,
+              ),
+              itemCount: 10,
+              itemBuilder: (context, index) {
+                var product = staticProducts[index];
+                return GestureDetector(
+                  child: Center(
+                    child: Padding(
+                      padding: EdgeInsets.all(
+                          ResponsiveInfo.isMobile(context) ? 5 : 10),
+                      child: Container(
+                        width: ResponsiveInfo.isMobile(context) ? 150 : 180,
+                        height: ResponsiveInfo.isMobile(context) ? 185 : 215,
+                        padding: const EdgeInsets.only(
+                          left: 10,
+                          right: 10,
+                          top: 5,
+                          bottom: 5,
                         ),
-                        borderRadius:
-                            const BorderRadius.all(Radius.circular(10)),
-                        color: Colors.white,
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Expanded(
-                            flex: 2,
-                            child: Stack(
-                              children: [
-                                Center(
-                                  child: SizedBox(
-                                    height: 90,
-                                    width: 90,
-                                    child: Image.asset(
-                                      product['image'],
-                                      fit: BoxFit.cover,
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                            color: Colors.black26,
+                          ),
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(10)),
+                          color: Colors.white,
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Expanded(
+                              flex: 2,
+                              child: Stack(
+                                children: [
+                                  Center(
+                                    child: SizedBox(
+                                      height: 90,
+                                      width: 90,
+                                      child: Image.asset(
+                                        product['image'],
+                                        fit: BoxFit.cover,
+                                      ),
                                     ),
                                   ),
-                                ),
-                                Align(
-                                  alignment: FractionalOffset.topRight,
-                                  child: Padding(
-                                    padding: EdgeInsets.all(
-                                      ResponsiveInfo.isMobile(context) ? 5 : 8,
-                                    ),
-                                    child: Container(
-                                      width: ResponsiveInfo.isMobile(context)
-                                          ? 40
-                                          : 50,
-                                      height: 22,
+                                  Align(
+                                    alignment: FractionalOffset.topRight,
+                                    child: Padding(
                                       padding: EdgeInsets.all(
                                         ResponsiveInfo.isMobile(context)
-                                            ? 3
-                                            : 5,
+                                            ? 5
+                                            : 8,
                                       ),
-                                      decoration: BoxDecoration(
-                                        color: Colors.red,
-                                        border: Border.all(
+                                      child: Container(
+                                        width: ResponsiveInfo.isMobile(context)
+                                            ? 40
+                                            : 50,
+                                        height: 22,
+                                        padding: EdgeInsets.all(
+                                          ResponsiveInfo.isMobile(context)
+                                              ? 3
+                                              : 5,
+                                        ),
+                                        decoration: BoxDecoration(
                                           color: Colors.red,
+                                          border: Border.all(
+                                            color: Colors.red,
+                                          ),
+                                          borderRadius: const BorderRadius.all(
+                                            Radius.circular(5),
+                                          ),
                                         ),
-                                        borderRadius: const BorderRadius.all(
-                                          Radius.circular(5),
-                                        ),
-                                      ),
-                                      child: Center(
-                                        child: Text(
-                                          product['offerPercent'].toString(),
-                                          textAlign: TextAlign.center,
-                                          style: const TextStyle(
-                                            fontSize: 10,
-                                            color: Colors.white,
+                                        child: Center(
+                                          child: Text(
+                                            product['offerPercent'].toString(),
+                                            textAlign: TextAlign.center,
+                                            style: const TextStyle(
+                                              fontSize: 10,
+                                              color: Colors.white,
+                                            ),
                                           ),
                                         ),
                                       ),
                                     ),
-                                  ),
-                                )
-                              ],
-                            ),
-                          ),
-                          Expanded(
-                            child: Padding(
-                              padding: EdgeInsets.fromLTRB(
-                                ResponsiveInfo.isMobile(context) ? 5 : 8,
-                                0,
-                                0,
-                                0,
-                              ),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    product['name'],
-                                    maxLines: 1,
-                                    style: TextStyle(
-                                      fontSize: ResponsiveInfo.isMobile(context)
-                                          ? 13
-                                          : 15,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                    textAlign: TextAlign.center,
-                                  ),
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text(
-                                        "\$ ${product['price']}",
-                                        maxLines: 2,
-                                        style: TextStyle(
-                                          fontSize:
-                                              ResponsiveInfo.isMobile(context)
-                                                  ? 13
-                                                  : 15,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                        textAlign: TextAlign.center,
-                                      ),
-                                      Icon(
-                                        Icons.add_box_rounded,
-                                        color: Colors.green,
-                                        size: ResponsiveInfo.isMobile(context)
-                                            ? 18
-                                            : 23,
-                                      ),
-                                    ],
                                   )
                                 ],
                               ),
                             ),
-                          )
-                        ],
+                            Expanded(
+                              child: Padding(
+                                padding: EdgeInsets.fromLTRB(
+                                  ResponsiveInfo.isMobile(context) ? 5 : 8,
+                                  0,
+                                  0,
+                                  0,
+                                ),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      product['name'],
+                                      maxLines: 1,
+                                      style: TextStyle(
+                                        fontSize:
+                                            ResponsiveInfo.isMobile(context)
+                                                ? 13
+                                                : 15,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text(
+                                          "\$ ${product['price']}",
+                                          maxLines: 2,
+                                          style: TextStyle(
+                                            fontSize:
+                                                ResponsiveInfo.isMobile(context)
+                                                    ? 13
+                                                    : 15,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                          textAlign: TextAlign.center,
+                                        ),
+                                        Icon(
+                                          Icons.add_box_rounded,
+                                          color: Colors.green,
+                                          size: ResponsiveInfo.isMobile(context)
+                                              ? 18
+                                              : 23,
+                                        ),
+                                      ],
+                                    )
+                                  ],
+                                ),
+                              ),
+                            )
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-                onTap: () {
-                  productDetailsController.getSingleProduct(product['id']);
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const ProductDetailsPage(),
-                    ),
-                  );
-                },
-              );
-            },
+                  onTap: () {
+                    productDetailsController.getSingleProduct(product['id']);
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const ProductDetailsPage(),
+                      ),
+                    );
+                  },
+                );
+              },
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

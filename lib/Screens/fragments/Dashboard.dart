@@ -11,7 +11,6 @@ import 'package:bricksnmix/Widgets/home_sections/todays_special_offer_section.da
 import 'package:bricksnmix/Widgets/home_sections/trending_brand_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/trending_products_sections.dart';
 import 'package:bricksnmix/Widgets/home_sections/user_role_buttons.dart';
-import 'package:bricksnmix/grid.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
