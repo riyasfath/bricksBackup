@@ -48,11 +48,11 @@ class _BannerSectionState extends State<BannerSection> {
         CarouselSlider(
           options: CarouselOptions(
             autoPlayCurve: Curves.fastOutSlowIn,
-            autoPlayAnimationDuration: const Duration(microseconds: 800),
+            autoPlayAnimationDuration: const Duration(milliseconds: 800),
             autoPlayInterval: const Duration(seconds: 2),
             autoPlay: true,
             enlargeCenterPage: true,
-            aspectRatio: 2.0,
+            aspectRatio: 2.3,
             onPageChanged: (index, reason) {
               setState(() {
                 AdsCurrentIndex = index;
@@ -62,11 +62,20 @@ class _BannerSectionState extends State<BannerSection> {
           items: bannerImg.map((imageUrl) {
             return Center(
               child: Container(
-                height: 170,
+                height: 180,
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(15),
-                  // border: Border.all(color: Colors.grey, width: 2), // Border color and width
+                     borderRadius: BorderRadius.circular(17.8),
+                  shape: BoxShape.rectangle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.3),
+                      blurRadius: 2.4,
+                      offset: Offset(0,2),
+                      spreadRadius: 1.2,
+                    )
+                  ],
+                 
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: Uri.tryParse(imageUrl)?.isAbsolute == true
@@ -93,6 +102,7 @@ class _BannerSectionState extends State<BannerSection> {
             );
           }).toList(),
         ),
+        const SizedBox(height: 16), 
         if (bannerImg.isNotEmpty)
           AnimatedSmoothIndicator(
             activeIndex: AdsCurrentIndex,

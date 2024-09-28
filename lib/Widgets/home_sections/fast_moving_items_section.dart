@@ -486,15 +486,15 @@ class FastingMovingItemsSection extends StatelessWidget {
                       ),
                     ),
                   ),
-                  onTap: () {
-                    productDetailsController.getSingleProduct(product['id']);
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const ProductDetailsPage(),
-                      ),
-                    );
-                  },
+                  // onTap: () {
+                  //   productDetailsController.getSingleProduct(product['id']);
+                  //   Navigator.push(
+                  //     context,
+                  //     MaterialPageRoute(
+                  //       builder: (context) => const ProductDetailsPage(),
+                  //     ),
+                  //   );
+                  // },
                 );
               },
             ),

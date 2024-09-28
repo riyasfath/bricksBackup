@@ -261,7 +261,7 @@ class _CreateAccountState extends State<CreateAccount> {
                     const Text(" I understand the "),
                     const Text(
                       "terms & policy",
-                      style: TextStyle(color: Appcolors.forestGreen),
+                      style: TextStyle(color: Color.fromARGB(255, 39, 154, 37),fontWeight: FontWeight.bold),
                     )
                   ],
                 ),
@@ -273,8 +273,8 @@ class _CreateAccountState extends State<CreateAccount> {
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
                         backgroundColor: is_checked
-                            ? Appcolors.forestGreen
-                            : Appcolors.buttonDisableColor,
+                            ? const Color.fromARGB(255, 80, 176, 78)
+                            : const Color.fromARGB(255, 70, 178, 70),
                         foregroundColor: Colors.white,
                       ),
                       onPressed: signupController.isLoading.isTrue
@@ -296,14 +296,17 @@ class _CreateAccountState extends State<CreateAccount> {
                           : const Text(
                               'SIGN UP',
                               style: TextStyle(
-                                fontSize: 15,
-                                color: Appcolors.white,
-                                fontWeight: FontWeight.w600,
+                                
+                                fontSize: 20,
+                                
+                                color: Color.fromARGB(255, 121, 6, 6),
+                                fontWeight: FontWeight.bold,
                               ),
                             ),
                     ),
                   );
                 }),
+              
 
                 const Text("or sign up with"),
                 const SizedBox(
@@ -352,7 +355,10 @@ class _CreateAccountState extends State<CreateAccount> {
                       },
                       child: const Text(
                         "SIGN IN ",
-                        style: TextStyle(color: Appcolors.forestGreen),
+                        style: TextStyle
+                        
+                        (color: Appcolors.forestGreen,fontWeight: FontWeight.bold),
+                        
                       ),
                     ),
                   ],

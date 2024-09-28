@@ -1,4 +1,3 @@
-import 'package:bricksnmix/Const/Colors.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:flutter/material.dart';
 
@@ -48,35 +47,44 @@ class CategorySection extends StatelessWidget {
         ),
         itemCount: images.length,
         itemBuilder: (context, index) {
-          return Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            // crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: ResponsiveInfo.isMobile(context) ? 50 : 70,
-                height: ResponsiveInfo.isMobile(context) ? 50 : 70,
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Color(0xFF9fddff),
-                ),
-                child: Center(
-                  child: Image.asset(
-                    'assets/homecategory/${images[index]}',
-                    width: ResponsiveInfo.isMobile(context) ? 50 : 60,
-                    height: ResponsiveInfo.isMobile(context) ? 50 : 60,
+          return SizedBox(
+            height: ResponsiveInfo.isMobile(context) ? 90 : 120,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  width: ResponsiveInfo.isMobile(context) ? 50 : 70,
+                  height: ResponsiveInfo.isMobile(context) ? 50 : 70,
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: LinearGradient(colors: [
+                      Color.fromARGB(255, 51, 180, 141),
+                      Color.fromARGB(255, 63, 237, 71)
+                    ]),
+                  ),
+                  child: Center(
+                    child: Image.asset(
+                      'assets/homecategory/${images[index]}',
+                      width: ResponsiveInfo.isMobile(context) ? 50 : 60,
+                      height: ResponsiveInfo.isMobile(context) ? 50 : 60,
+                    ),
                   ),
                 ),
-              ),
-              Text(
-                text[index],
-                maxLines: 2,
-                style: TextStyle(
-                  fontSize: ResponsiveInfo.isMobile(context) ? 10 : 13,
-                  fontWeight: FontWeight.bold,
+                const SizedBox(
+                    height:
+                        5), // Optional: adjust spacing between image and text
+                Text(
+                  text[index],
+                  maxLines: 2,
+                  style: TextStyle(
+                    fontSize: ResponsiveInfo.isMobile(context) ? 10 : 13,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  textAlign: TextAlign.center,
                 ),
-                textAlign: TextAlign.center,
-              ),
-            ],
+              ],
+            ),
           );
         },
       ),

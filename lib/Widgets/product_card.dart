@@ -74,12 +74,12 @@ class ProductCard extends StatelessWidget {
       ) ,
       onTap: (){
 
-        Navigator.push(context,
-            MaterialPageRoute(builder:
-                (context) =>
-                ProductDetailsPage()
-            )
-        );
+        // Navigator.push(context,
+        //     MaterialPageRoute(builder:
+        //         (context) =>
+        //         ProductDetailsPage()
+        //     )
+        // );
       },
     )
 

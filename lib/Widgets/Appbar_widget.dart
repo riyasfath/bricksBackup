@@ -1,10 +1,13 @@
-import 'package:bricksnmix/Screens/cart_screen.dart';
+
+import 'package:bricksnmix/Controller/CartController.dart';
+import 'package:bricksnmix/Controller/LoginController.dart';
+
+import 'package:bricksnmix/Screens/empty_cart.dart';
+import 'package:bricksnmix/Screens/login.dart';
 import 'package:bricksnmix/Screens/user_cart.dart';
-import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 class AppbarWidgett extends StatefulWidget {
   const AppbarWidgett({super.key});
@@ -19,14 +22,12 @@ class _AppbarWidgettState extends State<AppbarWidgett> {
 
   @override
   Widget build(BuildContext context) {
+    Get.lazyPut(() => CartController());
     var screeenSize = MediaQuery.of(context).size;
     var width = screeenSize.width;
-    var height = screeenSize.height;
     return SizedBox(
       width: double.infinity,
       child: Row(
-        // mainAxisAlignment: MainAxisAlignment.center,
-        // crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           SizedBox(
             width: width * 0.08,
@@ -71,12 +72,30 @@ class _AppbarWidgettState extends State<AppbarWidgett> {
           SizedBox(
             width: width * 0.03,
           ),
-          InkWell(
-            onTap: () => Get.to(() => const UserCart()),
-            child: const Icon(
-              Icons.shopping_cart,
-              color: Appcolors.black,
-            ),
+          GetBuilder(
+            init: LoginController(),
+            builder: (controller) {
+              final CartController cartController = Get.find<CartController>();
+
+              return InkWell(
+                onTap: () {
+                  if (controller.checkingIsLoggedIn.isTrue) {
+                    Get.to(() => const UserCart());
+                    // if (cartController.cartList.isNotEmpty) {
+                    //   Get.to(() => const EmptyCart());
+                    // } else {
+                    //   Get.to(() => const UserCart());
+                    // }
+                  } else {
+                    Get.to(() => const Login());
+                  }
+                },
+                child: const Icon(
+                  Icons.shopping_cart,
+                  color: Appcolors.black,
+                ),
+              );
+            },
           ),
         ],
       ),

@@ -3,8 +3,10 @@ import 'package:bricksnmix/domain/SubCategoryModel.dart';
 import 'package:bricksnmix/domain/categoryModel.dart';
 import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
+import 'package:bricksnmix/utils/helpers.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import '../utils/constants.dart';
 
 class SellerServices {
   static String SERVER_URL = dotenv.env['SERVER_URL']!;
@@ -25,7 +27,7 @@ class SellerServices {
       },
     );
     final response = await dio.get(
-      '$SERVER_URL/accounts/categories/',
+      ApiConstants.getCategoriesEndpoint,
       options: options,
     );
 
@@ -62,7 +64,7 @@ class SellerServices {
     );
 
     final response = await dio.get(
-      '$SERVER_URL/accounts/categories/$categoryId/',
+      ApiConstants.getSubcategoriesEndpoint(categoryId),
       options: options,
     );
 
@@ -71,13 +73,11 @@ class SellerServices {
       List<dynamic> categoryJson = jsonData["Data"];
 
       if (jsonData["Status"] == "1") {
-        // Parse the category to extract subcategories (if available)
         List<CategoryModel> categoryList =
             categoryJson.map((json) => CategoryModel.fromJson(json)).toList();
 
         List<SubCategoryModel> allSubcategories = [];
         for (CategoryModel category in categoryList) {
-          // Only add subcategories if they exist (subcategory optional)
           if (category.subcategories != null &&
               category.subcategories.isNotEmpty) {
             allSubcategories.addAll(category.subcategories);
@@ -123,7 +123,7 @@ class SellerServices {
       };
 
       final response = await dio.patch(
-        '$SERVER_URL/accounts/product/$pProdId/',
+        ApiConstants.updateProductStockEndpoint(pProdId),
         options: options,
         data: data,
       );
@@ -131,29 +131,11 @@ class SellerServices {
       if (response.statusCode == 200) {
         return null;
       } else {
-        return _formatErrorMessages(response.data);
+        return formatErrorMessages(response.data);
       }
     } catch (e) {
       return 'An unexpected error occurred';
     }
-  }
-
-  static String _formatErrorMessages(Map<String, dynamic>? errors) {
-    if (errors == null) return 'An unknown error occurred';
-
-    StringBuffer errorMessage = StringBuffer();
-
-    errors.forEach((field, messages) {
-      if (messages is List) {
-        for (var message in messages) {
-          errorMessage.writeln(message);
-        }
-      } else {
-        errorMessage.writeln(messages);
-      }
-    });
-
-    return errorMessage.toString().trim();
   }
 
 // ============= Seller Logout ===============//
@@ -174,17 +156,17 @@ class SellerServices {
       );
 
       final response = await dio.post(
-        '$SERVER_URL/accounts/api/v2/logout/',
+        ApiConstants.sellerLogoutEndpoint,
         options: options,
       );
 
       if (response.statusCode == 200) {
         return null;
       } else {
-        return _formatErrorMessages(response.data);
+        return formatErrorMessages(response.data);
       }
     } on DioException catch (e) {
-      return _formatErrorMessages(e.response?.data);
+      return formatErrorMessages(e.response?.data);
     } catch (e) {
       return 'An unexpected error occurred';
     }

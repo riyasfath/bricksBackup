@@ -1,18 +1,20 @@
 import 'package:bricksnmix/domain/loginModel.dart';
 import 'package:bricksnmix/domain/userModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
+import 'package:bricksnmix/utils/constants.dart';
+import 'package:bricksnmix/utils/helpers.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
+
 class UserService {
-  // static const String baseUrl = 'http://195.35.20.1:8000';
   static String SERVER_URL = dotenv.env['SERVER_URL']!;
 
   static Future<UserSignInResponse?> userSignIn(
-    String pUsername,
-    String pPassword,
-    context,
-  ) async {
+      String pUsername,
+      String pPassword,
+      context,
+      ) async {
     final dio = Dio();
     print(pUsername);
     print(pPassword);
@@ -23,19 +25,15 @@ class UserService {
       };
 
       final response = await dio.post(
-        '$SERVER_URL/accounts/api/v2/login/',
+        ApiConstants.userSignInEndpoint,
         data: data,
       );
-
-      print(response.data);
 
       if (response.statusCode == 200) {
         final data = response.data['Data'];
         final String accessToken = data['access'];
         final String username = data['user_name'];
         final String userType = data['user_type'];
-
-        print(accessToken);
 
         await storeToken(accessToken);
 
@@ -55,11 +53,11 @@ class UserService {
   }
 
   static Future<String?> customerSignup(
-    String pUsername,
-    String pEmail,
-    String pPassword,
-    String pConfirmPassword,
-  ) async {
+      String pUsername,
+      String pEmail,
+      String pPassword,
+      String pConfirmPassword,
+      ) async {
     final dio = Dio();
     try {
       var data = {
@@ -70,28 +68,28 @@ class UserService {
       };
 
       final response = await dio.post(
-        '$SERVER_URL/accounts/customer-signup/',
+        ApiConstants.customerSignupEndpoint,
         data: data,
       );
 
       if (response.statusCode == 201) {
         return null;
       } else {
-        return _formatErrorMessages(response.data);
+        return formatErrorMessages(response.data);
       }
     } on DioException catch (e) {
-      return _formatErrorMessages(e.response?.data);
+      return formatErrorMessages(e.response?.data);
     } catch (e) {
       return 'An unexpected error occurred';
     }
   }
 
   static Future<String?> sellerSignup(
-    String pUsername,
-    String pEmail,
-    String pPassword,
-    String pConfirmPassword,
-  ) async {
+      String pUsername,
+      String pEmail,
+      String pPassword,
+      String pConfirmPassword,
+      ) async {
     final dio = Dio();
     try {
       var data = {
@@ -102,38 +100,20 @@ class UserService {
       };
 
       final response = await dio.post(
-        '$SERVER_URL/accounts/seller-signup/',
+        ApiConstants.sellerSignupEndpoint,
         data: data,
       );
 
       if (response.statusCode == 201) {
         return null;
       } else {
-        return _formatErrorMessages(response.data);
+        return formatErrorMessages(response.data);
       }
     } on DioException catch (e) {
-      return _formatErrorMessages(e.response?.data);
+      return formatErrorMessages(e.response?.data);
     } catch (e) {
       return 'An unexpected error occurred';
     }
-  }
-
-  static String _formatErrorMessages(Map<String, dynamic>? errors) {
-    if (errors == null) return 'An unknown error occurred';
-
-    StringBuffer errorMessage = StringBuffer();
-
-    errors.forEach((field, messages) {
-      if (messages is List) {
-        for (var message in messages) {
-          errorMessage.writeln(message);
-        }
-      } else {
-        errorMessage.writeln(messages);
-      }
-    });
-
-    return errorMessage.toString().trim();
   }
 
   static Future<List<UserModel>> getUserProfile() async {
@@ -153,7 +133,7 @@ class UserService {
     );
 
     final response = await dio.get(
-      '$SERVER_URL/accounts/v2/profile-update/',
+      ApiConstants.userProfileEndpoint,
       options: options,
     );
 
@@ -164,7 +144,7 @@ class UserService {
       if (jsonData["Status"] == "1") {
         userProfileJson = jsonData["Data"];
         List<UserModel> userList =
-            userProfileJson.map((json) => UserModel.fromJson(json)).toList();
+        userProfileJson.map((json) => UserModel.fromJson(json)).toList();
 
         return userList;
       } else {
@@ -176,13 +156,13 @@ class UserService {
   }
 
   static Future<String?> editUserProfile(
-    String pPhoneNumber,
-    String pAddress,
-    String pPincode,
-    String pCity,
-    String pState,
-    String pCountry,
-  ) async {
+      String pPhoneNumber,
+      String pAddress,
+      String pPincode,
+      String pCity,
+      String pState,
+      String pCountry,
+      ) async {
     final dio = Dio();
 
     try {
@@ -209,7 +189,7 @@ class UserService {
       };
 
       final response = await dio.patch(
-        '$SERVER_URL/accounts/v2/profile-update/',
+        ApiConstants.userProfileEndpoint,
         options: options,
         data: data,
       );
@@ -217,10 +197,10 @@ class UserService {
       if (response.statusCode == 200) {
         return null;
       } else {
-        return _formatErrorMessages(response.data);
+        return formatErrorMessages(response.data);
       }
     } on DioException catch (e) {
-      return _formatErrorMessages(e.response?.data);
+      return formatErrorMessages(e.response?.data);
     } catch (e) {
       return 'An unexpected error occurred';
     }
@@ -243,17 +223,17 @@ class UserService {
       );
 
       final response = await dio.post(
-        '$SERVER_URL/accounts/api/v2/logout/',
+        ApiConstants.logoutEndpoint,
         options: options,
       );
 
       if (response.statusCode == 200) {
         return null;
       } else {
-        return _formatErrorMessages(response.data);
+        return formatErrorMessages(response.data);
       }
     } on DioException catch (e) {
-      return _formatErrorMessages(e.response?.data);
+      return formatErrorMessages(e.response?.data);
     } catch (e) {
       return 'An unexpected error occurred';
     }

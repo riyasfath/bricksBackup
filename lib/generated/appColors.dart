@@ -16,11 +16,6 @@ class Appcolors {
   static const stockcolor2 = Color(0xffFFFCB5);
   static const stocktextcolor = Color(0xff9E9A25);
 
-
-
-
-
-
   static const yellow = Colors.yellow;
 
   static const amber = Colors.amber;
@@ -62,18 +57,7 @@ class Appcolors {
   static const textcolor3 = Color(0xff606060);
   static const containercolor2 = Color(0xffFF6624);
 
-
-
-
-
-
-
-
-
-
-
 // #106939
 
   // #233FA3
-  
 }

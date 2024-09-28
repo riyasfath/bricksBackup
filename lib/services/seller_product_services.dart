@@ -1,8 +1,10 @@
 import 'dart:io';
 import 'package:bricksnmix/domain/sellerProductModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
+import 'package:bricksnmix/utils/helpers.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import '../utils/constants.dart';
 
 class SellerProductServices {
   static String SERVER_URL = dotenv.env['SERVER_URL']!;
@@ -22,7 +24,7 @@ class SellerProductServices {
       },
     );
     final response = await dio.get(
-      '$SERVER_URL/accounts/product/',
+      ApiConstants.getProductsEndpoint,
       options: options,
     );
 
@@ -45,7 +47,6 @@ class SellerProductServices {
 
   static Future<List<SellerProductModel>> getSellerProduct() async {
     final dio = Dio();
-
     final token = await getToken();
 
     if (token == null) {
@@ -59,7 +60,7 @@ class SellerProductServices {
       },
     );
     final response = await dio.get(
-      '$SERVER_URL/accounts/product/',
+      ApiConstants.getProductsEndpoint,
       options: options,
     );
 
@@ -68,8 +69,6 @@ class SellerProductServices {
       List<dynamic> stockJson = jsonData["Data"];
 
       if (jsonData["Status"] == "1") {
-        stockJson = jsonData["Data"];
-
         List<SellerProductModel> stockList =
             stockJson.map((json) => SellerProductModel.fromJson(json)).toList();
 
@@ -78,7 +77,7 @@ class SellerProductServices {
         throw Exception('Error: ${jsonData["message"]}');
       }
     } else {
-      throw Exception('Failed to load Category List');
+      throw Exception('Failed to load Product List');
     }
   }
 
@@ -99,14 +98,14 @@ class SellerProductServices {
 
     try {
       final response = await dio.delete(
-        '$SERVER_URL/accounts/product/$productId/',
+        ApiConstants.deleteProductByIdEndpoint(productId),
         options: options,
       );
 
       if (response.statusCode == 200) {
         return null;
       } else {
-        return _formatErrorMessages(response.data);
+        return formatErrorMessages(response.data);
       }
     } catch (e) {
       return 'An unexpected error occurred';
@@ -158,7 +157,7 @@ class SellerProductServices {
 
     try {
       final response = await dio.post(
-        '$SERVER_URL/accounts/product/',
+        ApiConstants.addProductEndpoint,
         data: formData,
         options: options,
       );
@@ -170,10 +169,10 @@ class SellerProductServices {
       if (response.statusCode == 201) {
         return null; // Success
       } else {
-        return _formatErrorMessages(response.data);
+        return formatErrorMessages(response.data);
       }
     } on DioException catch (e) {
-      return _formatErrorMessages(e.response?.data);
+      return formatErrorMessages(e.response?.data);
     } catch (e) {
       return 'An unexpected error occurred';
     }

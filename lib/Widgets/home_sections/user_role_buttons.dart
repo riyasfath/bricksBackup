@@ -13,32 +13,52 @@ class UserRoleButtons extends StatelessWidget {
     var screeenSize = MediaQuery.of(context).size;
     var width = screeenSize.width;
     var height = screeenSize.height;
+
     return Row(
-      // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
         SizedBox(
           width: width * 0.08,
         ),
+      
         InkWell(
           onTap: () {
             Get.to(() => const SellerLoginPage());
-            // Get.offAll(() => const SellerLoginPage());
           },
           child: Container(
             height: height * 0.055,
             width: width * 0.40,
             decoration: BoxDecoration(
               color: Appcolors.pureWhite,
-              border: Border.all(color: Appcolors.forestGreen),
+              border: Border.all(
+                color: Appcolors.forestGreen,
+                width: 2.56,
+              ),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Center(
-              child: Text(
-                "Be a Seller",
-                style: TextStyle(
-                  fontSize: 16,
-                  color: Appcolors.black,
-                  fontWeight: FontWeight.bold,
+            child: AspectRatio(
+              aspectRatio: 4 / 1,
+              child:  Center(
+                child: RichText(
+                  text: TextSpan(
+                    children: [
+                      TextSpan(
+                        text: "Be a ",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black, 
+                        ),
+                      ),
+                      TextSpan(
+                        text: "Seller",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color:Appcolors.forestGreen, 
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -47,6 +67,7 @@ class UserRoleButtons extends StatelessWidget {
         SizedBox(
           width: width * 0.04,
         ),
+       
         InkWell(
           onTap: () {
             Get.to(() => const Login());
@@ -56,16 +77,36 @@ class UserRoleButtons extends StatelessWidget {
             width: width * 0.40,
             decoration: BoxDecoration(
               color: Appcolors.pureWhite,
-              border: Border.all(color: Appcolors.forestGreen),
+              border: Border.all(
+                color: Appcolors.forestGreen,
+                width: 2.56,
+              ),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Center(
-              child: Text(
-                "Be a Customer",
-                style: TextStyle(
-                  fontSize: 16,
-                  color: Appcolors.black,
-                  fontWeight: FontWeight.bold,
+            child: AspectRatio(
+              aspectRatio: 4 / 1,
+              child: Center(
+                child: RichText(
+                  text: TextSpan(
+                    children: [
+                      TextSpan(
+                        text: 'Customer ',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: Appcolors.black, // Color for "Customer"
+                        ),
+                      ),
+                      TextSpan(
+                        text: 'Login',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: Appcolors.forestGreen, // Color for "Login"
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -75,3 +116,4 @@ class UserRoleButtons extends StatelessWidget {
     );
   }
 }
+

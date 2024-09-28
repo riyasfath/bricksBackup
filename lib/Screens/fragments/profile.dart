@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Bindings/profile_binding.dart';
 import 'package:bricksnmix/Controller/LoginController.dart';
+import 'package:bricksnmix/Controller/ProfileController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/logout_popup.dart';
 import 'package:bricksnmix/Screens/edit_profile.dart';
 import 'package:bricksnmix/Screens/login.dart';
@@ -239,10 +240,9 @@ class _ProfileState extends State<Profile> {
                         title: Text(
                           arrmenus[index],
                           style: TextStyle(
-                            fontSize:
-                                ResponsiveInfo.isMobile(context) ? 15 : 17,
-                            color: Appcolors.black
-                          ),
+                              fontSize:
+                                  ResponsiveInfo.isMobile(context) ? 15 : 17,
+                              color: Appcolors.black),
                         ),
                       ),
                       onTap: () async {
@@ -252,37 +252,71 @@ class _ProfileState extends State<Profile> {
                             binding: ProfileBinding(),
                           );
                         }
-                        // else if (index == 4) {
-                        //   showLogoutDialog(
-                        //     context,
-                        //   ); // Use updated dialog method
-                        // }
                       },
                     );
                   },
                 ),
-                ListTile(
-                  leading: Icon(
-                    isLoggedIn ? Icons.logout : Icons.login,
-                    color: Appcolors.black,
-                  ),
-                  title: Text(
-                    isLoggedIn ? 'Logout' : 'Login',
-                    style: TextStyle(
-                      fontSize: ResponsiveInfo.isMobile(context) ? 15 : 17,
-                      color: Colors.black,
-                    ),
-                  ),
-                  onTap: () {
-                    if (isLoggedIn) {
-                      showLogoutDialog(
-                        context,
-                      );
-                    } else {
-                      Get.to(() => const Login());
-                    }
+                Obx(
+                  () {
+                    final LoginController controller =
+                        Get.find<LoginController>();
+                    return ListTile(
+                      leading: Icon(
+                        controller.checkingIsLoggedIn.value
+                            ? Icons.logout
+                            : Icons.login,
+                        color: Colors.black,
+                      ),
+                      title: Text(
+                        controller.checkingIsLoggedIn.value
+                            ? 'Logout'
+                            : 'Login',
+                        style: const TextStyle(
+                          fontSize: 17,
+                          color: Colors.black,
+                        ),
+                      ),
+                      onTap: () {
+                        if (controller.checkingIsLoggedIn.value) {
+                          showLogoutDialog(
+                            context,
+                            onConfirmLogout: () {
+                              controller.isLogout();
+                            },
+                          );
+                        } else {
+                          // Navigate to login page
+                          Get.to(() => const Login());
+                        }
+                      },
+                    );
                   },
                 ),
+
+                // Obx(
+                //   () => ListTile(
+                //     leading: Icon(
+                //       profileController.isLoggedIn.value
+                //           ? Icons.logout
+                //           : Icons.login,
+                //       color: Appcolors.black,
+                //     ),
+                //     title: Text(
+                //       profileController.isLoggedIn.value ? 'Logout' : 'Login',
+                //       style: TextStyle(
+                //         fontSize: ResponsiveInfo.isMobile(context) ? 15 : 17,
+                //         color: Colors.black,
+                //       ),
+                //     ),
+                //     onTap: () {
+                //       if (profileController.isLoggedIn.value) {
+                //         showLogoutDialog(context);
+                //       } else {
+                //         Get.to(() => const Login());
+                //       }
+                //     },
+                //   ),
+                // ),
               ],
             ),
           ),

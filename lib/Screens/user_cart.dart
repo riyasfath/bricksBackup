@@ -1,12 +1,54 @@
-import 'package:bricksnmix/Custom_Widget/popups/quantity_popup.dart';
+import 'package:bricksnmix/Controller/CartController.dart';
+import 'package:bricksnmix/Custom_Widget/popups/cart_delete_popup.dart';
+import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/Screens/order_summary.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:get/get.dart';
 
-class UserCart extends StatelessWidget {
+class UserCart extends StatefulWidget {
   const UserCart({super.key});
+
+  @override
+  State<UserCart> createState() => _UserCartState();
+}
+
+class _UserCartState extends State<UserCart> {
+  List<TextEditingController> quantityControllers = [];
+  List<bool> buttonVisibility = [];
+  final CartController cartController = Get.put(CartController());
+
+  void initializeControllers() {
+    if (quantityControllers.isEmpty && cartController.cartList.isNotEmpty) {
+      for (var i = 0; i < cartController.cartList.length; i++) {
+        var controller = TextEditingController(
+          text: cartController.cartList[i].quantity.toString(),
+        );
+
+        // Add a listener for each controller to handle text changes
+        controller.addListener(() {
+          setState(() {
+            // Show button only if the text is not empty for the current index
+            buttonVisibility[i] = controller.text.isNotEmpty;
+          });
+        });
+
+        quantityControllers.add(controller);
+        buttonVisibility
+            .add(false); // Initialize button visibility for each item
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    for (var controller in quantityControllers) {
+      controller.dispose();
+    }
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,145 +73,203 @@ class UserCart extends StatelessWidget {
           },
         ),
       ),
-      body: ListView.separated(
-        separatorBuilder: (context, index) => Container(
-          height: 15.0,
-          color: Colors.transparent,
-        ),
-        itemCount: 8,
-        itemBuilder: (context, index) {
-          return Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Container(
-              height: height * 0.30,
-              width: double.infinity,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                color: Appcolors.cartColor,
+      backgroundColor: Appcolors.cartColor,
+      body: GetBuilder(
+        init: CartController(),
+        builder: (controller) {
+          return Obx(() {
+            if (controller.cartDataLoading.isTrue) {
+              return const Center(
+                child: CircularProgressIndicator(),
+              );
+            }
+
+            initializeControllers();
+
+            return ListView.separated(
+              separatorBuilder: (context, index) => Container(
+                height: 1.0,
+                color: Colors.transparent,
               ),
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    SizedBox(
-                      height: double.infinity,
-                      width: width * 0.35,
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Image.asset(
-                            Assets.noImageAvailable,
-                            width: width * width,
-                            height: height * 0.14,
-                          ),
-                          InkWell(
-                            onTap: () {
-                              showQuantityPopup(
-                                context,
-                              );
-                            },
-                            child: Container(
-                              height: height * 0.04,
-                              width: width * 0.25,
-                              decoration: BoxDecoration(
-                                border: Border.all(color: Appcolors.grey),
-                                borderRadius: BorderRadius.circular(3),
-                              ),
-                              child: const Row(
+              itemCount: controller.cartList.length,
+              itemBuilder: (context, index) {
+                return Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: IntrinsicHeight(
+                    child: Container(
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: Appcolors.pureWhite,
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            SizedBox(
+                              width: width * 0.35,
+                              child: Column(
                                 mainAxisAlignment:
-                                    MainAxisAlignment.spaceEvenly,
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text("Qty:"),
-                                  Text("10"),
-                                  Icon(Icons.arrow_drop_down)
+                                  Image.asset(
+                                    Assets.noImageAvailable,
+                                    width: width * width,
+                                    height: height * 0.14,
+                                  ),
+                                  const SizedBox(
+                                    height: 4.0,
+                                  ),
+                                  // TextField Section
+                                  SizedBox(
+                                    height: height * 0.055,
+                                    width: width * 0.25,
+                                    child: TextField(
+                                      controller: quantityControllers[index],
+                                      decoration: const InputDecoration(
+                                        border: OutlineInputBorder(),
+                                      ),
+                                    ),
+                                  ),
+                                  Visibility(
+                                    visible: buttonVisibility[
+                                        index], // Show button if true
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(top: 4.0),
+                                      child: ElevatedButton(
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor:
+                                              Appcolors.forestGreen,
+                                        ),
+                                        onPressed: () {
+                                          controller.updateCartQuantity(
+                                            controller
+                                                .cartList[index].productId,
+                                            int.parse(quantityControllers[index]
+                                                .text),
+                                          );
+                                        },
+                                        child: const Text(
+                                          'Update',
+                                          style: TextStyle(
+                                            color: Appcolors.pureWhite,
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(
+                                    height: 8.0,
+                                  ),
+                                  InkWell(
+                                    onTap: () {
+                                      showDeleteCartDialog(
+                                        context,
+                                        controller.cartList[index].productId,
+                                      );
+                                    },
+                                    child: Container(
+                                      height: height * 0.05,
+                                      width: width * width,
+                                      decoration: BoxDecoration(
+                                        border:
+                                            Border.all(color: Appcolors.grey),
+                                        borderRadius: BorderRadius.circular(3),
+                                      ),
+                                      child: const Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceEvenly,
+                                        children: [
+                                          Icon(Icons.delete),
+                                          Text("Remove"),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
                                 ],
                               ),
                             ),
-                          ),
-                          Container(
-                            height: height * 0.05,
-                            width: width * width,
-                            decoration: BoxDecoration(
-                              border: Border.all(color: Appcolors.grey),
-                              borderRadius: BorderRadius.circular(3),
+                            SizedBox(
+                              width: width * 0.55,
+                              child: Column(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(controller.cartList[index].productName),
+                                  Row(
+                                    children: [
+                                      RatingBar.builder(
+                                        initialRating: 3.4,
+                                        minRating: 1,
+                                        direction: Axis.horizontal,
+                                        allowHalfRating: true,
+                                        itemCount: 5,
+                                        ignoreGestures: true,
+                                        itemSize: 20,
+                                        itemBuilder: (context, _) => const Icon(
+                                          Icons.star,
+                                          color: Colors.amber,
+                                        ),
+                                        onRatingUpdate: (rating) {
+                                          print(rating);
+                                        },
+                                      ),
+                                      const SizedBox(width: 8),
+                                      const Text(
+                                        "(50 reviews)",
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          color: Colors.grey,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  const Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text("56%"),
+                                      Text("440"),
+                                      Text("250"),
+                                    ],
+                                  ),
+                                  Container(
+                                    height: height * 0.05,
+                                    width: width * 0.4,
+                                    decoration: BoxDecoration(
+                                      border: Border.all(color: Appcolors.grey),
+                                      borderRadius: BorderRadius.circular(3),
+                                    ),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceEvenly,
+                                      children: [
+                                        InkWell(
+                                          onTap: () {
+                                            print("add button pressed");
+                                          },
+                                          child: const Icon(Icons.add_box),
+                                        ),
+                                        const Text("Buy Now")
+                                      ],
+                                    ),
+                                  )
+                                ],
+                              ),
                             ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: [
-                                InkWell(
-                                  onTap: () {
-                                    print("delete button pressed");
-                                  },
-                                  child: const Icon(Icons.delete),
-                                ),
-                                const Text("Remove")
-                              ],
-                            ),
-                          )
-                        ],
+                          ],
+                        ),
                       ),
                     ),
-                    SizedBox(
-                      height: double.infinity,
-                      width: width * 0.55,
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text("this is a text to show the product name"),
-                          RatingBar.builder(
-                            initialRating: 3.4,
-                            minRating: 1,
-                            direction: Axis.horizontal,
-                            allowHalfRating: true,
-                            itemCount: 5,
-                            ignoreGestures: true,
-                            itemBuilder: (context, _) => const Icon(
-                              Icons.star,
-                              color: Colors.amber,
-                              size: 1,
-                            ),
-                            onRatingUpdate: (rating) {
-                              print(rating);
-                            },
-                          ),
-                          const Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text("56%"),
-                              Text("440"),
-                              Text("250"),
-                            ],
-                          ),
-                          Container(
-                            height: height * 0.05,
-                            width: width * 0.4,
-                            decoration: BoxDecoration(
-                              border: Border.all(color: Appcolors.grey),
-                              borderRadius: BorderRadius.circular(3),
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: [
-                                InkWell(
-                                  onTap: () {
-                                    print("add button pressed");
-                                  },
-                                  child: const Icon(Icons.add_box),
-                                ),
-                                const Text("Buy Now")
-                              ],
-                            ),
-                          )
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          );
+                  ),
+                );
+              },
+            );
+          });
         },
       ),
       bottomNavigationBar: Padding(
@@ -181,12 +281,7 @@ class UserCart extends StatelessWidget {
               flex: 1,
               child: ElevatedButton(
                 onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => OrderSummary(),
-                    ),
-                  );
+                  Get.to(OrderSummary());
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.green,
@@ -198,7 +293,7 @@ class UserCart extends StatelessWidget {
                 child: const Text(
                   'Proceed to Checkout',
                   style: TextStyle(
-                    fontSize: 16,
+                    fontSize: 14,
                     fontWeight: FontWeight.bold,
                     color: Appcolors.pureWhite,
                   ),
@@ -210,7 +305,7 @@ class UserCart extends StatelessWidget {
               flex: 1,
               child: ElevatedButton(
                 onPressed: () {
-                  print("Continue Shopping button pressed");
+                  Get.to(const HomeScreen());
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.blue,

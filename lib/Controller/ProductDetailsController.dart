@@ -20,7 +20,7 @@ class ProductDetailsController extends GetxController {
     cartCount > 1 ? cartCount-- : null;
   }
 
-  void getSingleProduct(prodId) async {
+  Future<void> getSingleProduct(prodId) async {
     try {
       isLoading(true);
       List<ProductModel> products = await HomeServices.getSingleProduct(prodId);

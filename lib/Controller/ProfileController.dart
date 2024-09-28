@@ -2,13 +2,13 @@ import 'package:bricksnmix/domain/userModel.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/services/user_services.dart';
-import 'package:dio/dio.dart';
 import 'package:get/get.dart';
 
 class ProfileController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool editLoading = false.obs;
   var userList = <UserModel>[].obs;
+  RxBool isLoggedIn = false.obs;
 
   @override
   void onInit() {
@@ -16,7 +16,7 @@ class ProfileController extends GetxController {
     super.onInit();
   }
 
-    void getUserProfile() async {
+  void getUserProfile() async {
     final token = await getToken();
 
     if (token == null) {
@@ -27,6 +27,8 @@ class ProfileController extends GetxController {
       isLoading(true);
 
       List<UserModel> user = await UserService.getUserProfile();
+      print("----------- user details ----------");
+      print(user);
 
       if (user.isNotEmpty) {
         userList.value = user;
@@ -38,9 +40,7 @@ class ProfileController extends GetxController {
     }
   }
 
-
-
-    void editProfile(
+  void editProfile(
     pPhoneNumber,
     pAddress,
     pPincode,
@@ -88,6 +88,4 @@ class ProfileController extends GetxController {
       editLoading(false);
     }
   }
-
-
 }

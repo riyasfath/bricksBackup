@@ -88,12 +88,12 @@ class TodaysBulkDetailsSections extends StatelessWidget {
                   ),
                 ),
                 onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const ProductDetailsPage(),
-                    ),
-                  );
+                  // Navigator.push(
+                  //   context,
+                  //   MaterialPageRoute(
+                  //     builder: (context) => const ProductDetailsPage(),
+                  //   ),
+                  // );
                 },
               ),
             ),

@@ -308,8 +308,9 @@ class ProductPage extends StatelessWidget {
                                                           FontWeight.bold,
                                                     ),
                                                   ),
-                                                  GestureDetector(
-                                                    onTap: () {},
+                                                  InkWell(
+                                                    // onTap: () => Get.to(() =>
+                                                    //     const EditProduct()),
                                                     child: Align(
                                                       alignment:
                                                           Alignment.bottomRight,

@@ -31,7 +31,7 @@ class AddProductController extends GetxController {
   ) async {
     try {
       isLoading(true);
-
+      print("---------------------------------- starts------------");
       String? errorMessage = await SellerProductServices.addProduct(
         name,
         description,
