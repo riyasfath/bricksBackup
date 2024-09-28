@@ -326,7 +326,7 @@ class _UserCartState extends State<UserCart> {
               flex: 1,
               child: ElevatedButton(
                 onPressed: () {
-                  Get.to(() => OrderSummary());
+                  Get.to(() => const OrderSummary());
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.green,

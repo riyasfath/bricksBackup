@@ -1,13 +1,9 @@
 import 'dart:io';
-
-import 'package:bricksnmix/Controller/HomeController.dart';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Screens/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
-import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
@@ -52,7 +48,7 @@ class TrendingProductsSections extends StatelessWidget {
                                 ResponsiveInfo.isMobile(context) ? 19 : 22,
                             fontWeight: FontWeight.bold,
                             color: const Color.fromARGB(
-                                255, 14, 101, 17), // Set this to green
+                                255, 14, 101, 17,), // Set this to green
                           ),
                         ),
                         TextSpan(
@@ -84,9 +80,9 @@ class TrendingProductsSections extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(
-            height: 10,
-          ),
+          // const SizedBox(
+          //   height: 10,
+          // ),
           GetBuilder(
             init: Trendingproductscontroller(),
             builder: (controller) {
@@ -326,12 +322,14 @@ class TrendingProductsSections extends StatelessWidget {
                                 ),
                                 onTap: () {
                                   productDetailsController.getSingleProduct(
-                                      controller.productList[i].id);
+                                    controller.productList[i].id,
+                                  );
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
                                       builder: (context) => ProductDetailsPage(
-                                          prodId: controller.productList[i].id),
+                                        prodId: controller.productList[i].id,
+                                      ),
                                     ),
                                   );
                                 },
