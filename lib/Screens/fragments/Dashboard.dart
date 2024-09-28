@@ -39,86 +39,95 @@ class _DashboardState extends State<Dashboard> {
     var width = screeenSize.width;
     var height = screeenSize.height;
     return Scaffold(
-      body: Column(
-        children: [
-          const SizedBox(
-            height: 25,
-          ),
-          const Expanded(
-            flex: 1,
-            child: AppbarWidgett(),
-          ),
-          Expanded(
-            flex: 6,
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  const UserRoleButtons(),
-                  SizedBox(
-                    height: height * 0.02,
-                  ),
-                  const NearestSuppliers(),
-                  GetBuilder(
-                    init: BannerController(),
-                    builder: (controller) {
-                      return Obx(
-                        () => controller.isLoading.isTrue
-                            ?  Center(
-                                child: CircularProgressIndicator(
-                                  color: Appcolors.circularprogressindicator,
+      body: SafeArea(
+        child: Column(
+          children: [
+            const Expanded(
+              flex: 1,
+              child: AppbarWidgett(),
+            ),
+            Expanded(
+              flex: 6,
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    const UserRoleButtons(),
+                    SizedBox(
+                      height: height * 0.02,
+                    ),
+                    const NearestSuppliers(),
+                    GetBuilder(
+                      init: BannerController(),
+                      builder: (controller) {
+                        return Obx(
+                          () => controller.isLoading.isTrue
+                              ? Center(
+                                  child: CircularProgressIndicator(
+                                    color: Appcolors.circularprogressindicator,
+                                  ),
+                                )
+                              : BannerSection(
+                                  productList: controller.productList,
                                 ),
-                              )
-                            : BannerSection(
-                                productList: controller.productList,
-                              ),
-                      );
-                    },
-                  ),
-                  SizedBox(
-                    height: ResponsiveInfo.isMobile(context) ? 20 : 25,
-                  ),
-                  CategorySection(),
-                  GetBuilder(
-                    init: TrendingBrandController(),
-                    builder: (controller) {
-                      return Obx(
-                        () => controller.isLoading.isTrue
-                            ? Center(
-                                child: LoadingAnimationWidget.staggeredDotsWave(
-                                  color:  Appcolors.circularprogressindicator,
-                                  size: 35,
+                        );
+                      },
+                    ),
+                    SizedBox(
+                      height: ResponsiveInfo.isMobile(context) ? 10 : 20,
+                    ),
+                    CategorySection(),
+                    SizedBox(
+                      height: 10,
+                    ),
+                    GetBuilder(
+                      init: TrendingBrandController(),
+                      builder: (controller) {
+                        return Obx(
+                          () => controller.isLoading.isTrue
+                              ? Center(
+                                  child:
+                                      LoadingAnimationWidget.staggeredDotsWave(
+                                    color: Appcolors.circularprogressindicator,
+                                    size: 35,
+                                  ),
+                                )
+                              : TrendingBrandSection(
+                                  productList: controller.productList,
                                 ),
-                              )
-                            : TrendingBrandSection(
-                                productList: controller.productList,
-                              ),
-                      );
-                    },
-                  ),
-                  const TrendingProductsSections(),
-                  TodaysBulkDetailsSections(),
-                  Image.asset(
-                    Assets.homecategoryHirenow,
-                    width: double.infinity,
-                    height: MediaQuery.of(context).size.width / 1.75,
-                  ),
-                  const TodaysSpecialOfferSection(),
-                  Image.asset(
-                    Assets.homecategoryRewardpoints,
-                    width: double.infinity,
-                    height: MediaQuery.of(context).size.width / 1.75,
-                  ),
-                  const FastingMovingItemsSection(),
-                  Image.asset(
-                    Assets.homecategoryLastposter,
-                    width: double.infinity,
-                    height: MediaQuery.of(context).size.width / 1.75,
-                  ),
-                ],
+                        );
+                      },
+                    ),
+                    SizedBox(
+                      height: 12,
+                    ),
+                    const TrendingProductsSections(),
+                    SizedBox(
+                      height: 12,
+                    ),
+                    TodaysBulkDetailsSections(),
+                    Image.asset(
+                      Assets.homecategoryHirenow,
+                      width: double.infinity,
+                      height: MediaQuery.of(context).size.width / 1.75,
+                    ),
+                    const TodaysSpecialOfferSection(),
+                    Image.asset(
+                      Assets.homecategoryRewardpoints,
+                      width: double.infinity,
+                      height: MediaQuery.of(context).size.width / 1.75,
+                    ),
+                    FastingMovingItemsSection(),
+                    Image.asset(
+                      Assets.homecategoryLastposter,
+                      width: double.infinity,
+                      height: MediaQuery.of(context).size.width / 1.75,
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

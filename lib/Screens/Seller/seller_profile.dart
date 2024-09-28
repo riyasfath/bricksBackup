@@ -30,19 +30,18 @@ class _SellerProfileState extends State<SellerProfile> {
       ),
       body: Column(
         children: [
-          // Centered avatar and name
           Center(
             child: Column(
               children: [
                 SizedBox(height: 40),
                 CircleAvatar(
                   radius: 80,
-                  backgroundImage: AssetImage(
-                      'assets/avatar.png'), // Provide your image path here
+                  // backgroundImage: AssetImage(
+                  //     'assets/avatar.png'),
                 ),
                 SizedBox(height: 20),
                 Text(
-                  'John Doe',
+                  'Jo',
                   style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                 ),
               ],
@@ -67,9 +66,7 @@ class _SellerProfileState extends State<SellerProfile> {
                     'Settings',
                     style: TextStyle(fontSize: 18),
                   ),
-                  onTap: () {
-                    // Handle settings action here
-                  },
+                  onTap: () {},
                 ),
                 ListTile(
                   leading: Icon(Icons.logout),

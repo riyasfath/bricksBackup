@@ -31,41 +31,42 @@ class TrendingProductsSections extends StatelessWidget {
       child: Column(
         children: [
           const SizedBox(
-            height:6,
+            height: 6,
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding:
-                    EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 8 : 12),
-                child:RichText(
-  maxLines: 1,
-  textAlign: TextAlign.center,
-  text: TextSpan(
-    children: [
-      TextSpan(
-        text: 'Trending ', // "Trending" will be green
-        style: TextStyle(
-          fontSize: ResponsiveInfo.isMobile(context) ? 19 : 22,
-          fontWeight: FontWeight.bold,
-          color: const Color.fromARGB(255, 14, 101, 17), // Set this to green
-        ),
-      ),
-      TextSpan(
-        text: 'Products', // "Products" will be blue
-        style: TextStyle(
-          fontSize: ResponsiveInfo.isMobile(context) ? 19 : 22,
-          fontWeight: FontWeight.bold,
-          color: Colors.green, // Set this to blue
-        ),
-      ),
-    ],
-  ),
-)
-
-              ),
+                  padding:
+                      EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 8 : 12),
+                  child: RichText(
+                    maxLines: 1,
+                    textAlign: TextAlign.center,
+                    text: TextSpan(
+                      children: [
+                        TextSpan(
+                          text: 'Trending ', // "Trending" will be green
+                          style: TextStyle(
+                            fontSize:
+                                ResponsiveInfo.isMobile(context) ? 19 : 22,
+                            fontWeight: FontWeight.bold,
+                            color: const Color.fromARGB(
+                                255, 14, 101, 17), // Set this to green
+                          ),
+                        ),
+                        TextSpan(
+                          text: 'Products', // "Products" will be blue
+                          style: TextStyle(
+                            fontSize:
+                                ResponsiveInfo.isMobile(context) ? 19 : 22,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.green, // Set this to blue
+                          ),
+                        ),
+                      ],
+                    ),
+                  )),
               InkWell(
                 onTap: () {
                   trendingproductscontroller.scrollToRight();
@@ -83,7 +84,9 @@ class TrendingProductsSections extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 10,),
+          SizedBox(
+            height: 10,
+          ),
           GetBuilder(
             init: Trendingproductscontroller(),
             builder: (controller) {

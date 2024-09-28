@@ -1,15 +1,18 @@
+import 'dart:io';
+
 import 'package:bricksnmix/Controller/seller/sellerProductController.dart';
 import 'package:bricksnmix/Screens/Seller/product_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/services/seller_product_services.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 
 class AddProductController extends GetxController {
   final SellerProductController sellerProductController =
-        Get.put(SellerProductController());
+      Get.put(SellerProductController());
   RxBool isLoading = false.obs;
   RxBool addResult = false.obs;
+  RxList<File> imageFileList = <File>[].obs;
 
   var selectedCategoryId = Rx<int?>(null);
   var selectedSubCategoryId = Rx<int?>(null);
@@ -22,7 +25,7 @@ class AddProductController extends GetxController {
     noOfUnits,
     minimumQuantity,
     deliveryCharge,
-    // images,
+    List<File> images,
     categoryId,
     subcategoryId,
   ) async {
@@ -39,15 +42,15 @@ class AddProductController extends GetxController {
         noOfUnits,
         minimumQuantity,
         deliveryCharge,
-        // images,
+        images,
       );
 
       if (errorMessage == null) {
         addResult(true);
         Get.snackbar(
           'Success',
-          'Product added successfully',
-          backgroundColor: Appcolors.darkGreen, // Success color
+          'Product and image added successfully',
+          backgroundColor: Appcolors.darkGreen,
           colorText: Appcolors.white,
         );
         sellerProductController.fetchProducts();
@@ -57,9 +60,6 @@ class AddProductController extends GetxController {
         // WidgetsBinding.instance.addPostFrameCallback((_) {
         //   Get.offAll(() => const ProductPage());
         // });
-
-
-
       } else {
         addResult(false);
         Get.snackbar(
@@ -81,5 +81,18 @@ class AddProductController extends GetxController {
     } finally {
       isLoading(false);
     }
+  }
+
+  // Function to pick images
+  Future<void> pickImage() async {
+    final pickedFiles =
+        await ImagePicker().pickMultiImage(); // Allow picking multiple images
+    if (pickedFiles != null) {
+      imageFileList.value = pickedFiles.map((e) => File(e.path)).toList();
+    }
+  }
+
+  void removeImage(int index) {
+    imageFileList.removeAt(index);
   }
 }

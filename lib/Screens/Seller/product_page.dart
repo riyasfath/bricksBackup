@@ -309,8 +309,8 @@ class ProductPage extends StatelessWidget {
                                                     ),
                                                   ),
                                                   InkWell(
-                                                    onTap: () => Get.to(() =>
-                                                        const EditProduct()),
+                                                    // onTap: () => Get.to(() =>
+                                                    //     const EditProduct()),
                                                     child: Align(
                                                       alignment:
                                                           Alignment.bottomRight,
@@ -320,7 +320,7 @@ class ProductPage extends StatelessWidget {
                                                         height: height * 0.1,
                                                       ),
                                                     ),
-                                                  ),
+                                                  )
                                                 ],
                                               ),
                                             ),

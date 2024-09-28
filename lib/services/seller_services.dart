@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:bricksnmix/domain/SubCategoryModel.dart';
 import 'package:bricksnmix/domain/categoryModel.dart';
+import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/utils/helpers.dart';
 import 'package:dio/dio.dart';
@@ -10,6 +11,7 @@ import '../utils/constants.dart';
 class SellerServices {
   static String SERVER_URL = dotenv.env['SERVER_URL']!;
 
+//==================Categories ==========================//
   static Future<List<CategoryModel>> getCategories() async {
     final dio = Dio();
     final token = await getToken();
@@ -45,7 +47,7 @@ class SellerServices {
     }
   }
 
-  // Get Subcategories service (category ID is mandatory, subcategories optional)
+// ===========Get Subcategories service (category ID is , subcategories optional)========//
   static Future<List<SubCategoryModel>> getSubcategories(int categoryId) async {
     final dio = Dio();
     final token = await getToken();
@@ -91,6 +93,7 @@ class SellerServices {
     }
   }
 
+// ========Upadate Stock=========//
   static Future<String?> updateProductStock(
     int pProdId,
     int pStockQty,
@@ -135,7 +138,7 @@ class SellerServices {
     }
   }
 
-  // Seller Logout Service
+// ============= Seller Logout ===============//
   static Future<String?> sellerlogout() async {
     final dio = Dio();
     try {

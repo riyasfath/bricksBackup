@@ -35,7 +35,8 @@ class CategorySection extends StatelessWidget {
     final crossAxisCount = ResponsiveInfo.isMobile(context) ? 5 : 10;
 
     return SizedBox(
-      height: 235.7,
+      // color: Colors.red,
+      //height: 250,
       width: double.infinity,
       child: GridView.builder(
         shrinkWrap: true,
@@ -47,7 +48,7 @@ class CategorySection extends StatelessWidget {
         itemCount: images.length,
         itemBuilder: (context, index) {
           return SizedBox(
-            height: ResponsiveInfo.isMobile(context) ? 90 : 120, 
+            height: ResponsiveInfo.isMobile(context) ? 90 : 120,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -70,7 +71,9 @@ class CategorySection extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: 5), // Optional: adjust spacing between image and text
+                const SizedBox(
+                    height:
+                        5), // Optional: adjust spacing between image and text
                 Text(
                   text[index],
                   maxLines: 2,
@@ -88,4 +91,3 @@ class CategorySection extends StatelessWidget {
     );
   }
 }
-

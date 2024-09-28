@@ -1,13 +1,15 @@
-import 'package:bricksnmix/Screens/Seller/product_page.dart';
 import 'package:bricksnmix/domain/sellerProductModel.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/services/seller_product_services.dart';
 import 'package:get/get.dart';
+import 'dart:io';
 
 class SellerProductController extends GetxController {
   var products = <SellerProductModel>[].obs;
+  var productDetails = Rx<SellerProductModel?>(null);
   var isLoading = true.obs;
+  var errorMessage = ''.obs;
 
   @override
   void onInit() {
@@ -15,6 +17,7 @@ class SellerProductController extends GetxController {
     fetchProducts();
   }
 
+  // Fetch all products
   Future<void> fetchProducts() async {
     try {
       isLoading(true);
@@ -33,7 +36,8 @@ class SellerProductController extends GetxController {
     }
   }
 
-  Future<void> deleteProduct(productId) async {
+  // Delete a product by ID
+  Future<void> deleteProduct(int productId) async {
     final token = await getToken();
 
     if (token == null) {
@@ -54,7 +58,7 @@ class SellerProductController extends GetxController {
       } else {
         Get.snackbar(
           'Error',
-          'failed to Delete',
+          'Failed to delete',
           backgroundColor: Appcolors.red,
           colorText: Appcolors.white,
         );
@@ -62,10 +66,60 @@ class SellerProductController extends GetxController {
     } catch (e) {
       Get.snackbar(
         'Error',
-        'failed to Delete',
+        'Failed to delete',
         backgroundColor: Appcolors.red,
         colorText: Appcolors.white,
       );
     }
+  }
+
+  // Update a product by ID
+  Future<void> updateProduct(
+    int productId,
+    String name,
+    String description,
+    int actualPrice,
+    int price,
+    int categoryId,
+    int subcategoryId,
+    int noOfUnits,
+    int minimumQuantity,
+    int deliveryCharge,
+    List<File> images,
+  ) async {
+    isLoading(true);
+
+    String? result = await SellerProductServices.updateProduct(
+      productId,
+      name,
+      description,
+      actualPrice,
+      price,
+      categoryId,
+      subcategoryId,
+      noOfUnits,
+      minimumQuantity,
+      deliveryCharge,
+      images,
+    );
+
+    if (result == null) {
+      Get.snackbar(
+        'Success',
+        'Product updated successfully',
+        backgroundColor: Appcolors.forestGreen,
+        colorText: Appcolors.white,
+      );
+      fetchProducts();
+    } else {
+      Get.snackbar(
+        'Error',
+        result,
+        backgroundColor: Appcolors.red,
+        colorText: Appcolors.white,
+      );
+    }
+
+    isLoading(false);
   }
 }

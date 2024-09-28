@@ -60,7 +60,7 @@ class _AppbarWidgettState extends State<AppbarWidgett> {
             },
           ),
           SizedBox(
-            width: width * 0.06,
+            width: width * 0.10,
           ),
           IconButton(
             onPressed: () {},

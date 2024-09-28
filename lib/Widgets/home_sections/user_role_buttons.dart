@@ -65,7 +65,7 @@ class UserRoleButtons extends StatelessWidget {
           ),
         ),
         SizedBox(
-          width: width * 0.03,
+          width: width * 0.04,
         ),
        
         InkWell(

@@ -17,99 +17,97 @@ class TrendingBrandSection extends StatelessWidget {
     double textFontSize = ResponsiveInfo.isMobile(context) ? 10 : 12;
 
     return SafeArea(
-        child: SizedBox(
-          width: double.infinity,
-          height: containerHeight + 50,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 8 : 12),
-                child: Text(
-                  "Trending Brands",
-                  maxLines: 1,
-                  style: TextStyle(
-                    fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
-                    fontWeight: FontWeight.bold,
-                  ),
-                  textAlign: TextAlign.start,
+      child: SizedBox(
+        width: double.infinity,
+        height: containerHeight + 50,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding:
+                  EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 8 : 12),
+              child: Text(
+                "Trending Brands",
+                maxLines: 1,
+                style: TextStyle(
+                  fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
+                  fontWeight: FontWeight.bold,
                 ),
+                textAlign: TextAlign.start,
               ),
-              Expanded(
-                child: MediaQuery.removePadding(
-                  context: context,
-                  removeBottom: false,
-                  removeLeft: false,
-                  removeRight: false,
-                  removeTop: false,
-                  child: ListView.builder(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: productList.length,
-                    itemBuilder: (context, i) {
-                      final imageUri = productList[i].image;
-                      bool isValidUri = imageUri != null && Uri.tryParse(imageUri)?.isAbsolute == true;
+            ),
+            Expanded(
+              child: MediaQuery.removePadding(
+                context: context,
+                removeBottom: false,
+                removeLeft: false,
+                removeRight: false,
+                removeTop: false,
+                child: ListView.builder(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: productList.length,
+                  itemBuilder: (context, i) {
+                    final imageUri = productList[i].image;
+                    bool isValidUri = imageUri != null &&
+                        Uri.tryParse(imageUri)?.isAbsolute == true;
 
-                      return SizedBox(
-                        width: avatarSize + 20,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Container(
-                              height: avatarSize,
-                              width: avatarSize,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                border: Border.all(
-                                  color: const Color.fromARGB(255, 128, 233, 152),
-                                  width: 2.40,
-                                ),
-                              ),
-                              child: ClipOval(
-                                child: isValidUri
-                                    ? Image.network(
-                                        '$SERVER_URL$imageUri',
-                                        fit: BoxFit.cover,
-                                        errorBuilder: (context, error, stackTrace) {
-                                          return Image.asset(
-                                            Assets.noImageAvailable,
-                                            fit: BoxFit.cover,
-                                          );
-                                        },
-                                      )
-                                    : Image.asset(
-                                        Assets.noImageAvailable,
-                                        fit: BoxFit.cover,
-                                      ),
+                    return SizedBox(
+                      width: avatarSize + 20,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Container(
+                            height: avatarSize,
+                            width: avatarSize,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: const Color.fromARGB(255, 128, 233, 152),
+                                width: 2.40,
                               ),
                             ),
-                            const SizedBox(height: 8),
-                            Text(
-                              productList[i].brandName,
-                              maxLines: 2,
-                              style: TextStyle(
-                                fontSize: textFontSize,
-                                fontWeight: FontWeight.bold,
-                                color: const Color.fromARGB(255, 17, 61, 18),
-                              ),
-                              textAlign: TextAlign.center,
+                            child: ClipOval(
+                              child: isValidUri
+                                  ? Image.network(
+                                      '$SERVER_URL$imageUri',
+                                      fit: BoxFit.cover,
+                                      errorBuilder:
+                                          (context, error, stackTrace) {
+                                        return Image.asset(
+                                          Assets.noImageAvailable,
+                                          fit: BoxFit.cover,
+                                        );
+                                      },
+                                    )
+                                  : Image.asset(
+                                      Assets.noImageAvailable,
+                                      fit: BoxFit.cover,
+                                    ),
                             ),
-                          ],
-                        ),
-                      );
-                    },
-                  ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            productList[i].brandName,
+                            maxLines: 2,
+                            style: TextStyle(
+                              fontSize: textFontSize,
+                              fontWeight: FontWeight.bold,
+                              color: const Color.fromARGB(255, 17, 61, 18),
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                      ),
+                    );
+                  },
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
-      
+      ),
     );
   }
 }
-
-
-
-
