@@ -35,4 +35,7 @@ class ApiConstants {
   static String deleteFromCartEndpoint = '$SERVER_URL/accounts/cart/';
   static String updateCartQuantityEndpoint = '$SERVER_URL/accounts/update_cart/';
 
+  // Address
+  static String addAddressEndpoint = '$SERVER_URL/accounts/addresses/';
+
 }
