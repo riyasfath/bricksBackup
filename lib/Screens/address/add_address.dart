@@ -156,43 +156,22 @@ class _AddAddressState extends State<AddAddress> {
                 SizedBox(
                   height: height * 0.020,
                 ),
-                Row(
-                  children: [
-                    Expanded(
-                      child: AddressTextFormField(
-                        controller: stateController!,
-                        hintText: 'State(Required) *',
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'State is required';
-                          }
-                          return null;
-                        },
-                      ),
-                    ),
-                    const SizedBox(
-                      width: 10,
-                    ),
-                    Expanded(
-                      child: AddressTextFormField(
-                        controller: countryController!,
-                        hintText: 'Country(Required) *',
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Country is required';
-                          }
-                          return null;
-                        },
-                      ),
-                    ),
-                  ],
+                AddressTextFormField(
+                  controller: stateController!,
+                  hintText: 'State(Required) *',
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'State is required';
+                    }
+                    return null;
+                  },
                 ),
                 SizedBox(
                   height: height * 0.020,
                 ),
                 AddressTextFormField(
                   controller: landmarkController!,
-                  hintText: 'Enter Landmark',
+                  hintText: 'Landmark(Required) *',
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return 'Landmark is required';

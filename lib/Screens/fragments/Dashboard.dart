@@ -50,6 +50,8 @@ class _DashboardState extends State<Dashboard> {
               flex: 6,
               child: SingleChildScrollView(
                 child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const UserRoleButtons(),
                     SizedBox(
@@ -97,30 +99,39 @@ class _DashboardState extends State<Dashboard> {
                         );
                       },
                     ),
-                    SizedBox(
-                      height: 12,
+                    const SizedBox(
+                      height: 8,
                     ),
                     const TrendingProductsSections(),
-                    SizedBox(
-                      height: 12,
-                    ),
                     TodaysBulkDetailsSections(),
                     Image.asset(
                       Assets.homecategoryHirenow,
                       width: double.infinity,
-                      height: MediaQuery.of(context).size.width / 1.75,
+                      height: MediaQuery.of(context).size.width / 1.95,
                     ),
                     const TodaysSpecialOfferSection(),
                     Image.asset(
                       Assets.homecategoryRewardpoints,
                       width: double.infinity,
-                      height: MediaQuery.of(context).size.width / 1.75,
+                      height: MediaQuery.of(context).size.width / 1.97,
                     ),
-                    FastingMovingItemsSection(),
+                    Padding(
+                      padding: EdgeInsets.all(
+                          ResponsiveInfo.isMobile(context) ? 8 : 12),
+                      child: Text(
+                        "Fast Moving Items",
+                        maxLines: 1,
+                        style: TextStyle(
+                          fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black,
+                        ),
+                      ),
+                    ),
+                    const FastMovingItemsSection(),
                     Image.asset(
                       Assets.homecategoryLastposter,
                       width: double.infinity,
-                      height: MediaQuery.of(context).size.width / 1.75,
                     ),
                   ],
                 ),
