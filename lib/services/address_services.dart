@@ -35,7 +35,7 @@ class AddressServices {
         'name': pName,
         'mobile': pMobileNumber,
         'housename': pHouseName,
-        'place': pPlace,
+        'city': pPlace,
         'pincode': pPincode,
         'landmark': pLandmark,
         'state': pState,
@@ -93,6 +93,38 @@ class AddressServices {
       }
     } else {
       throw Exception('Failed to load Address');
+    }
+  }
+
+  static Future<String?> deleteFromAddress(int pAddressId) async {
+    try {
+      final dio = Dio();
+      final token = await getToken();
+
+      if (token == null) {
+        return 'No Token Found';
+      }
+
+      final options = Options(
+        headers: {
+          'Authorization': 'Token $token',
+        },
+      );
+
+      final response = await dio.delete(
+        ApiConstants.deleteAddressByIdEndpoint(pAddressId),
+        options: options,
+      );
+
+      if (response.statusCode == 200) {
+        return null;
+      } else {
+        return formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
     }
   }
 }

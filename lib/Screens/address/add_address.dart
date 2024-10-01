@@ -198,37 +198,45 @@ class _AddAddressState extends State<AddAddress> {
                 ),
                 SizedBox(
                   width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      if (anFormKey.currentState!.validate()) {
-                        addresscontroller.addAddress(
-                          nameController?.text,
-                          phoneController?.text,
-                          houseNameController?.text,
-                          int.parse(pincodeController?.text ?? '0'),
-                          placeController?.text,
-                          landmarkController?.text,
-                          stateController?.text,
-                        );
-                      }
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Appcolors.forestGreen,
-                      foregroundColor: Appcolors.white,
-                      elevation: 5,
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 30, vertical: 15),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20),
+                  child: Obx(
+                    () => ElevatedButton(
+                      onPressed: addresscontroller.isLoading.isTrue
+                          ? null
+                          : () async {
+                              if (anFormKey.currentState!.validate()) {
+                                addresscontroller.addAddress(
+                                  nameController?.text,
+                                  phoneController?.text,
+                                  houseNameController?.text,
+                                  int.parse(pincodeController?.text ?? '0'),
+                                  placeController?.text,
+                                  landmarkController?.text,
+                                  stateController?.text,
+                                );
+                              }
+                            },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Appcolors.forestGreen,
+                        foregroundColor: Appcolors.white,
+                        elevation: 5,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 30,
+                          vertical: 15,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(20),
+                        ),
                       ),
-                    ),
-                    child: const Text(
-                      'Save Address',
-                      style: TextStyle(
-                        fontSize: 20,
-                        color: Appcolors.pureWhite,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      child: addresscontroller.isLoading.isTrue
+                          ? const CircularProgressIndicator()
+                          : const Text(
+                              'Save Address',
+                              style: TextStyle(
+                                fontSize: 20,
+                                color: Appcolors.pureWhite,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                     ),
                   ),
                 ),

@@ -160,8 +160,7 @@ class _UserCartState extends State<UserCart> {
                                     ),
                                   ),
                                   Visibility(
-                                    visible: buttonVisibility[
-                                        index], // Show button if true
+                                    visible: buttonVisibility[index],
                                     child: Padding(
                                       padding: const EdgeInsets.only(top: 4.0),
                                       child: ElevatedButton(

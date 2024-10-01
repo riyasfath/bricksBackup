@@ -81,6 +81,8 @@ class CartController extends GetxController {
       List<CartModel> cartItems = await CartServices.getCart();
       if (cartItems != null && cartItems.isNotEmpty) {
         cartList.value = cartItems;
+      } else {
+        cartList.clear();
       }
     } catch (e) {
       print(e);
@@ -107,6 +109,7 @@ class CartController extends GetxController {
           backgroundColor: Appcolors.forestGreen,
           colorText: Appcolors.white,
         );
+        update();
         getCartProduct();
       } else {
         Get.snackbar(

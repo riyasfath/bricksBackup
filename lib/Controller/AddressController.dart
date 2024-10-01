@@ -1,6 +1,8 @@
+import 'package:bricksnmix/Screens/address/select_address.dart';
 import 'package:bricksnmix/domain/addressModel.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/services/address_services.dart';
+import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:get/get.dart';
 
 class Addresscontroller extends GetxController {
@@ -48,6 +50,7 @@ class Addresscontroller extends GetxController {
           backgroundColor: Appcolors.forestGreen,
           colorText: Appcolors.white,
         );
+        Get.to(() => const SelectAddress());
         getAddresses();
       } else {
         Get.snackbar(
@@ -75,11 +78,51 @@ class Addresscontroller extends GetxController {
       List<AddressModel> addressItems = await AddressServices.getAddress();
       if (addressItems != null && addressItems.isNotEmpty) {
         addressList.value = addressItems;
+      } else {
+        addressList.clear();
       }
     } catch (e) {
       print(e);
     } finally {
       getAddressLoading(false);
+    }
+  }
+
+  Future<void> deleteAddress(addresssId) async {
+    final token = await getToken();
+
+    if (token == null) {
+      print('No token found');
+      return;
+    }
+
+    try {
+      var result = await AddressServices.deleteFromAddress(addresssId);
+
+      if (result == null) {
+        Get.snackbar(
+          'Success',
+          'Product Deleted Successfully',
+          backgroundColor: Appcolors.forestGreen,
+          colorText: Appcolors.white,
+        );
+        update();
+        getAddresses();
+      } else {
+        Get.snackbar(
+          'Error',
+          'Failed to Delete',
+          backgroundColor: Appcolors.red,
+          colorText: Appcolors.white,
+        );
+      }
+    } catch (e) {
+      Get.snackbar(
+        'Error',
+        'failed to Delete',
+        backgroundColor: Appcolors.red,
+        colorText: Appcolors.white,
+      );
     }
   }
 }

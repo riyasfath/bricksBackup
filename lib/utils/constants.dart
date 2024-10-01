@@ -37,5 +37,6 @@ class ApiConstants {
 
   // Address
   static String addAddressEndpoint = '$SERVER_URL/accounts/addresses/';
+  static String deleteAddressByIdEndpoint(int addressId) => '$SERVER_URL/accounts/addresses/$addressId/';
 
 }

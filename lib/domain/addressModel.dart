@@ -5,20 +5,20 @@ class AddressModel {
   String name;
   String mobile;
   String houseName;
-  String place;
-  int pincode;
   String state;
+  String city;
   String landmark;
+  int pincode;
 
   AddressModel({
     required this.addressId,
     required this.name,
     required this.mobile,
     required this.houseName,
-    required this.place,
-    required this.pincode,
     required this.state,
+    required this.city,
     required this.landmark,
+    required this.pincode,
   });
 
   factory AddressModel.fromRawJson(String str) =>
@@ -31,10 +31,10 @@ class AddressModel {
         name: json["name"] ?? '',
         mobile: json["mobile"] ?? '',
         houseName: json["housename"] ?? '',
-        place: json["place"],
-        pincode: json["pincode"] ?? 0,
-        state: json["state"],
+        state: json["state"] ?? '',
+        city: json["city"] ?? '',
         landmark: json["landmark"] ?? '',
+        pincode: json["pincode"] ?? 0,
       );
 
   Map<String, dynamic> toJson() => {
@@ -42,9 +42,9 @@ class AddressModel {
         "name": name,
         "mobile": mobile,
         "housename": houseName,
-        "place": place,
-        "pincode": pincode,
         "state": state,
+        "city": city,
         "landmark": landmark,
+        "pincode": pincode,
       };
 }
