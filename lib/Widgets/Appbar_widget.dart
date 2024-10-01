@@ -1,4 +1,3 @@
-
 import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/LoginController.dart';
 
@@ -80,12 +79,12 @@ class _AppbarWidgettState extends State<AppbarWidgett> {
               return InkWell(
                 onTap: () {
                   if (controller.checkingIsLoggedIn.isTrue) {
-                    Get.to(() => const UserCart());
-                    // if (cartController.cartList.isNotEmpty) {
-                    //   Get.to(() => const EmptyCart());
-                    // } else {
-                    //   Get.to(() => const UserCart());
-                    // }
+                    // Get.to(() => const UserCart());
+                    if (cartController.cartList.isEmpty) {
+                      Get.to(() => const EmptyCart());
+                    } else {
+                      Get.to(() => const UserCart());
+                    }
                   } else {
                     Get.to(() => const Login());
                   }

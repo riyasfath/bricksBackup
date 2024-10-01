@@ -1,3 +1,4 @@
+import 'package:bricksnmix/domain/addressModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/utils/constants.dart';
 import 'package:bricksnmix/utils/helpers.dart';
@@ -14,6 +15,7 @@ class AddressServices {
     String pPlace,
     int pPincode,
     String pLandmark,
+    String pState,
   ) async {
     try {
       final dio = Dio();
@@ -36,7 +38,7 @@ class AddressServices {
         'place': pPlace,
         'pincode': pPincode,
         'landmark': pLandmark,
-        // 'state': pState,
+        'state': pState,
       };
 
       final response = await dio.post(
@@ -54,6 +56,43 @@ class AddressServices {
       return formatErrorMessages(e.response?.data);
     } catch (e) {
       return 'An unexpected error occurred';
+    }
+  }
+
+  static Future<List<AddressModel>> getAddress() async {
+    final dio = Dio();
+    final token = await getToken();
+
+    if (token == null) {
+      print('No token found');
+      return [];
+    }
+
+    final options = Options(
+      headers: {
+        'Authorization': 'Token $token',
+      },
+    );
+
+    final response = await dio.get(
+      ApiConstants.addAddressEndpoint,
+      options: options,
+    );
+
+    if (response.statusCode == 200) {
+      Map<String, dynamic> jsonData = response.data;
+      List<dynamic> addressJson = jsonData["data"];
+
+      if (jsonData["Status"] == "1") {
+        List<AddressModel> addressList =
+            addressJson.map((json) => AddressModel.fromJson(json)).toList();
+
+        return addressList;
+      } else {
+        throw Exception('Error: ${jsonData["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load Address');
     }
   }
 }

@@ -1,3 +1,4 @@
+import 'package:bricksnmix/domain/addressModel.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/services/address_services.dart';
 import 'package:get/get.dart';
@@ -5,18 +6,27 @@ import 'package:get/get.dart';
 class Addresscontroller extends GetxController {
   var selectedAddressIndex = 0.obs;
   RxBool isLoading = false.obs;
+  RxBool getAddressLoading = false.obs;
+  var addressList = <AddressModel>[].obs;
 
   void selectAddress(int index) {
     selectedAddressIndex.value = index;
   }
 
-  Future<void> addToCart(
+  @override
+  void onInit() {
+    getAddresses();
+    super.onInit();
+  }
+
+  Future<void> addAddress(
     pName,
     pMobileNumber,
     pHouseName,
-    pPlace,
     pPincode,
+    pPlace,
     pLandmark,
+    pState,
   ) async {
     try {
       isLoading(true);
@@ -28,6 +38,7 @@ class Addresscontroller extends GetxController {
         pPlace,
         pPincode,
         pLandmark,
+        pState,
       );
 
       if (errorMessage == null) {
@@ -37,7 +48,7 @@ class Addresscontroller extends GetxController {
           backgroundColor: Appcolors.forestGreen,
           colorText: Appcolors.white,
         );
-        // getCartProduct();
+        getAddresses();
       } else {
         Get.snackbar(
           'Error',
@@ -55,6 +66,20 @@ class Addresscontroller extends GetxController {
       );
     } finally {
       isLoading(false);
+    }
+  }
+
+  Future<void> getAddresses() async {
+    try {
+      getAddressLoading(true);
+      List<AddressModel> addressItems = await AddressServices.getAddress();
+      if (addressItems != null && addressItems.isNotEmpty) {
+        addressList.value = addressItems;
+      }
+    } catch (e) {
+      print(e);
+    } finally {
+      getAddressLoading(false);
     }
   }
 }

@@ -1,6 +1,8 @@
+import 'package:bricksnmix/Controller/AddressController.dart';
 import 'package:bricksnmix/Custom_Widget/AddressTextformfield.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 class AddAddress extends StatefulWidget {
@@ -49,6 +51,7 @@ class _AddAddressState extends State<AddAddress> {
 
   @override
   Widget build(BuildContext context) {
+    Addresscontroller addresscontroller = Get.put(Addresscontroller());
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
     var height = screenSize.height;
@@ -89,12 +92,19 @@ class _AddAddressState extends State<AddAddress> {
                 ),
                 AddressTextFormField(
                   controller: phoneController!,
-                  hintText: 'Phone Number(Required) *',
+                  hintText: 'Phone Number (Required) *',
+                  keyboardType: TextInputType.phone,
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return 'Phone Number is required';
                     }
+
                     String trimmedValue = value.trim();
+
+                    if (trimmedValue.length < 7 || trimmedValue.length > 15) {
+                      return 'Phone Number must be between 7 and 15 digits';
+                    }
 
                     String pattern = r'^\+?[1-9]\d{1,14}$';
                     RegExp regExp = RegExp(pattern);
@@ -128,6 +138,10 @@ class _AddAddressState extends State<AddAddress> {
                       child: AddressTextFormField(
                         controller: pincodeController!,
                         hintText: 'Pincode(Required) *',
+                        keyboardType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly
+                        ],
                         validator: (value) {
                           if (value == null || value.isEmpty) {
                             return 'Pincode is required';
@@ -186,9 +200,16 @@ class _AddAddressState extends State<AddAddress> {
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: () {
-                      print("haiii");
                       if (anFormKey.currentState!.validate()) {
-                        print("true");
+                        addresscontroller.addAddress(
+                          nameController?.text,
+                          phoneController?.text,
+                          houseNameController?.text,
+                          int.parse(pincodeController?.text ?? '0'),
+                          placeController?.text,
+                          landmarkController?.text,
+                          stateController?.text,
+                        );
                       }
                     },
                     style: ElevatedButton.styleFrom(
