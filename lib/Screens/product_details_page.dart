@@ -93,26 +93,28 @@ class ProductDetailsPage extends StatelessWidget {
                                       child: SizedBox(
                                         height: 200,
                                         width: 200,
-                                        child:
-                                            controller.productList[0].image !=
-                                                        null &&
-                                                    Uri.tryParse(controller
-                                                                .productList[0]
-                                                                .image!)
-                                                            ?.isAbsolute ==
-                                                        false
-                                                ? Image.network(
-                                                    '$SERVER_URL${controller.productList[0].image}',
-                                                    fit: BoxFit.cover,
-                                                    errorBuilder: (context,
-                                                            error,
-                                                            stackTrace) =>
-                                                        Image.asset(Assets
-                                                            .noImageAvailable),
-                                                  )
-                                                : Image.asset(
-                                                    Assets.noImageAvailable,
-                                                  ),
+                                        child: controller
+                                                        .productList[0]
+                                                        .productImages[0]
+                                                        .imageUrl !=
+                                                    null &&
+                                                Uri.tryParse(controller
+                                                            .productList[0]
+                                                            .productImages[0]
+                                                            .imageUrl!)
+                                                        ?.isAbsolute ==
+                                                    false
+                                            ? Image.network(
+                                                '$SERVER_URL${controller.productList[0].productImages[0].imageUrl}',
+                                                fit: BoxFit.cover,
+                                                errorBuilder: (context, error,
+                                                        stackTrace) =>
+                                                    Image.asset(Assets
+                                                        .noImageAvailable),
+                                              )
+                                            : Image.asset(
+                                                Assets.noImageAvailable,
+                                              ),
                                       ),
                                     ),
                                     const SizedBox(height: 16),

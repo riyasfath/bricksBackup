@@ -129,16 +129,20 @@ class TodaysSpecialOfferSection extends StatelessWidget {
                                                       child: controller
                                                                       .productList[
                                                                           i]
-                                                                      .image !=
+                                                                      .productImages[
+                                                                          0]
+                                                                      .imageUrl !=
                                                                   null &&
                                                               Uri.tryParse(controller
                                                                           .productList[
                                                                               i]
-                                                                          .image!)
+                                                                          .productImages[
+                                                                              0]
+                                                                          .imageUrl!)
                                                                       ?.isAbsolute ==
                                                                   false
                                                           ? Image.network(
-                                                              '$SERVER_URL${controller.productList[i].image}',
+                                                              '$SERVER_URL${controller.productList[i].productImages[0].imageUrl}',
                                                               fit: BoxFit.cover,
                                                               errorBuilder: (context,
                                                                       error,
