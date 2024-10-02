@@ -261,7 +261,9 @@ class _CreateAccountState extends State<CreateAccount> {
                     const Text(" I understand the "),
                     const Text(
                       "terms & policy",
-                      style: TextStyle(color: Color.fromARGB(255, 39, 154, 37),fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                          color: Color.fromARGB(255, 39, 154, 37),
+                          fontWeight: FontWeight.bold),
                     )
                   ],
                 ),
@@ -296,17 +298,14 @@ class _CreateAccountState extends State<CreateAccount> {
                           : const Text(
                               'SIGN UP',
                               style: TextStyle(
-                                
                                 fontSize: 20,
-                                
-                                color: Color.fromARGB(255, 121, 6, 6),
+                                color: Appcolors.white,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
                     ),
                   );
                 }),
-              
 
                 const Text("or sign up with"),
                 const SizedBox(
@@ -355,10 +354,9 @@ class _CreateAccountState extends State<CreateAccount> {
                       },
                       child: const Text(
                         "SIGN IN ",
-                        style: TextStyle
-                        
-                        (color: Appcolors.forestGreen,fontWeight: FontWeight.bold),
-                        
+                        style: TextStyle(
+                            color: Appcolors.forestGreen,
+                            fontWeight: FontWeight.bold),
                       ),
                     ),
                   ],

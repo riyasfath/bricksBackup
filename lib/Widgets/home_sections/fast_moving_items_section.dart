@@ -108,15 +108,19 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                                                   child: fastmovingItemsController
                                                                   .productList[
                                                                       index]
-                                                                  .image !=
+                                                                  .productImages[
+                                                                      0]
+                                                                  .imageUrl !=
                                                               null &&
                                                           Uri.tryParse(fastmovingItemsController
                                                                   .productList[
                                                                       index]
-                                                                  .image!)!
+                                                                  .productImages[
+                                                                      0]
+                                                                  .imageUrl!)!
                                                               .isAbsolute
                                                       ? Image.network(
-                                                          '$SERVER_URL${fastmovingItemsController.productList[index].image}',
+                                                          '$SERVER_URL${fastmovingItemsController.productList[index].productImages[0].imageUrl}',
                                                           fit: BoxFit.cover,
                                                           errorBuilder: (context,
                                                                   error,
