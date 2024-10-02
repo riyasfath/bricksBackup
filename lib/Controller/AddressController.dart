@@ -45,7 +45,8 @@ class Addresscontroller extends GetxController {
       );
 
       if (errorMessage == null) {
-        showSuccessSnackbar('Success', 'New Address Created');
+        // showSuccessSnackbar('Success', 'New Address Created');
+        showCustomSnackbar('New Address Created');
 
         Get.to(() => const SelectAddress());
         getAddresses();
@@ -87,7 +88,8 @@ class Addresscontroller extends GetxController {
       var result = await AddressServices.deleteFromAddress(addresssId);
 
       if (result == null) {
-        showSuccessSnackbar('Success', 'Addresss Deleted Successfully');
+        // showSuccessSnackbar('Success', 'Addresss Deleted Successfully');
+        showCustomSnackbar('Addresss Deleted Successfully');
 
         update();
         getAddresses();
@@ -108,7 +110,8 @@ class Addresscontroller extends GetxController {
       );
 
       if (errorMessage == null) {
-        showSuccessSnackbar('Success', 'Delivery Address Seleted');
+        // showSuccessSnackbar('Success', 'Delivery Address Seleted');
+        showCustomSnackbar('Delivery Address Seleted');
 
         Get.to(() => const SelectAddress());
         getAddresses();

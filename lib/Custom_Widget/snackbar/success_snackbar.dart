@@ -1,51 +1,44 @@
 import 'package:bricksnmix/generated/appColors.dart';
+import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-void showSuccessSnackbar(String title, String message) {
-  Get.snackbar(
-    '',
-    '',
+void showCustomSnackbar(String message) {
+  Get.rawSnackbar(
     backgroundColor: Appcolors.successSnackbarColor,
-    colorText: Appcolors.white,
-    titleText: Text(
-      title,
-      style: const TextStyle(
-        fontWeight: FontWeight.bold, // Set fontWeight to bold
-        color: Appcolors.white,
-        // fontSize: 25,
-      ),
-    ),
-    messageText: Text(
-      message,
-      style: const TextStyle(
-        fontWeight: FontWeight.normal, // Customize fontWeight for the message
-        color: Appcolors.white,
-        // fontSize: 25,
-      ),
-    ),
-    snackPosition: SnackPosition.TOP,
     margin: const EdgeInsets.only(
-        bottom: 120, left: 10, right: 10), // Increase margin from bottom
-    padding: const EdgeInsets.symmetric(
-        horizontal: 15,
-        vertical: 10), // Decrease total height by reducing padding
-    snackStyle: SnackStyle.FLOATING, // Optional: make the snackbar floating
+      bottom: 120,
+      left: 10,
+      right: 10,
+    ),
+    padding: const EdgeInsets.symmetric(horizontal: 15),
+    snackPosition: SnackPosition.BOTTOM,
+    snackStyle: SnackStyle.FLOATING,
+    duration: const Duration(seconds: 2),
+    borderRadius: 20,
+    messageText: Container(
+      height: 50,
+      alignment: Alignment.center,
+      child: IntrinsicWidth(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Image.asset(
+              Assets.logo,
+              height: 24,
+              width: 24,
+            ),
+            const SizedBox(width: 10),
+            Text(
+              message,
+              style: const TextStyle(
+                color: Appcolors.pureWhite,
+                fontWeight: FontWeight.normal,
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
   );
 }
-
-// void showSuccessSnackbar(BuildContext context) {
-//   const snackBar = SnackBar(
-//     content: Text("Testing Snackbar"),
-//     backgroundColor: Colors.teal,
-//     dismissDirection: DismissDirection.up,
-//     behavior: SnackBarBehavior.floating,
-//     margin: EdgeInsets.only(
-//       bottom: 120,
-//       left: 10,
-//       right: 10,
-//     ),
-//   );
-
-//   ScaffoldMessenger.of(context).showSnackBar(snackBar);
-// }

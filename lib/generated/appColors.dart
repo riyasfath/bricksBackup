@@ -56,7 +56,7 @@ class Appcolors {
   static const containercolor = Color(0xffCDCBCB);
   static const textcolor3 = Color(0xff606060);
   static const containercolor2 = Color(0xffFF6624);
-  static const successSnackbarColor = Colors.teal;
+  static const successSnackbarColor = Color.fromARGB(184, 16, 15, 15);
 
 // #106939
 
