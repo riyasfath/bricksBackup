@@ -6,7 +6,6 @@ import 'package:bricksnmix/utils/constants.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
-
 class HomeServices {
   static String SERVER_URL = dotenv.env['SERVER_URL']!;
 
@@ -33,7 +32,8 @@ class HomeServices {
 
   static Future<List<ProductModel>> getSingleProduct(int productId) async {
     final dio = Dio();
-    final response = await dio.get('${ApiConstants.getSingleProductEndpoint}$productId');
+    final response =
+        await dio.get('${ApiConstants.getSingleProductEndpoint}$productId');
 
     if (response.statusCode == 200) {
       final jsonResponse = response.data;
@@ -60,9 +60,10 @@ class HomeServices {
       final jsonResponse = response.data;
 
       if (jsonResponse["Status"] == "1") {
-        List<ProductModel> fastMovingProductList = (jsonResponse["Data"] as List)
-            .map((json) => ProductModel.fromJson(json))
-            .toList();
+        List<ProductModel> fastMovingProductList =
+            (jsonResponse["Data"] as List)
+                .map((json) => ProductModel.fromJson(json))
+                .toList();
 
         return fastMovingProductList;
       } else {

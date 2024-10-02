@@ -27,8 +27,6 @@ class ProfileController extends GetxController {
       isLoading(true);
 
       List<UserModel> user = await UserService.getUserProfile();
-      print("----------- user details ----------");
-      print(user);
 
       if (user.isNotEmpty) {
         userList.value = user;

@@ -3,6 +3,7 @@ import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Screens/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
+import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -48,7 +49,11 @@ class TrendingProductsSections extends StatelessWidget {
                                 ResponsiveInfo.isMobile(context) ? 19 : 22,
                             fontWeight: FontWeight.bold,
                             color: const Color.fromARGB(
-                                255, 14, 101, 17,), // Set this to green
+                              255,
+                              14,
+                              101,
+                              17,
+                            ), // Set this to green
                           ),
                         ),
                         TextSpan(
@@ -80,9 +85,6 @@ class TrendingProductsSections extends StatelessWidget {
               ),
             ],
           ),
-          // const SizedBox(
-          //   height: 10,
-          // ),
           GetBuilder(
             init: Trendingproductscontroller(),
             builder: (controller) {
@@ -110,7 +112,6 @@ class TrendingProductsSections extends StatelessWidget {
                             ),
                             children: List.generate(
                               controller.productList.length,
-                              // 5,
                               (i) => GestureDetector(
                                 child: Padding(
                                   padding: EdgeInsets.fromLTRB(
@@ -225,9 +226,10 @@ class TrendingProductsSections extends StatelessWidget {
                                                           fontSize: ResponsiveInfo
                                                                   .isMobile(
                                                                       context)
-                                                              ? 7
-                                                              : 10,
-                                                          color: Colors.white,
+                                                              ? 10
+                                                              : 12,
+                                                          color: Appcolors
+                                                              .pureWhite,
                                                         ),
                                                       ),
                                                     ),
@@ -266,20 +268,6 @@ class TrendingProductsSections extends StatelessWidget {
                                                     ),
                                                     textAlign: TextAlign.center,
                                                   ),
-                                                  // Text(
-                                                  //   "200 x 100 x 150",
-                                                  //   maxLines: 2,
-                                                  //   style: TextStyle(
-                                                  //     fontSize: ResponsiveInfo
-                                                  //             .isMobile(context)
-                                                  //         ? 11
-                                                  //         : 13,
-                                                  //     fontWeight:
-                                                  //         FontWeight.bold,
-                                                  //     color: Colors.black26,
-                                                  //   ),
-                                                  //   textAlign: TextAlign.center,
-                                                  // ),
                                                   Row(
                                                     children: [
                                                       Text(
@@ -305,7 +293,7 @@ class TrendingProductsSections extends StatelessWidget {
                                                         flex: 1,
                                                         child: Icon(
                                                           Icons.add_box_rounded,
-                                                          color: Colors.green,
+                                                          color: Appcolors.forestGreen,
                                                           size: ResponsiveInfo
                                                                   .isMobile(
                                                                       context)

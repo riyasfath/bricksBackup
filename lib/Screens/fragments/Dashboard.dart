@@ -53,17 +53,17 @@ class _DashboardState extends State<Dashboard> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const UserRoleButtons(),
-                    SizedBox(
-                      height: height * 0.02,
-                    ),
+                    // const UserRoleButtons(),
+                    // SizedBox(
+                    //   height: height * 0.02,
+                    // ),
                     const NearestSuppliers(),
                     GetBuilder(
                       init: BannerController(),
                       builder: (controller) {
                         return Obx(
                           () => controller.isLoading.isTrue
-                              ? Center(
+                              ? const Center(
                                   child: CircularProgressIndicator(
                                     color: Appcolors.circularprogressindicator,
                                   ),
@@ -78,7 +78,7 @@ class _DashboardState extends State<Dashboard> {
                       height: ResponsiveInfo.isMobile(context) ? 10 : 20,
                     ),
                     CategorySection(),
-                    SizedBox(
+                    const SizedBox(
                       height: 10,
                     ),
                     GetBuilder(

@@ -10,20 +10,20 @@ class EmptyCart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("My Cart"),
-        centerTitle: true,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-            FocusScope.of(context).unfocus();
+      // appBar: AppBar(
+      //   title: const Text("My Cart"),
+      //   centerTitle: true,
+      //   leading: IconButton(
+      //     icon: const Icon(Icons.arrow_back),
+      //     onPressed: () {
+      //       FocusScope.of(context).unfocus();
 
-            Future.delayed(const Duration(milliseconds: 300), () {
-              Get.back();
-            });
-          },
-        ),
-      ),
+      //       Future.delayed(const Duration(milliseconds: 300), () {
+      //         Get.back();
+      //       });
+      //     },
+      //   ),
+      // ),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

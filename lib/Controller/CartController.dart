@@ -1,7 +1,8 @@
 import 'dart:convert';
 
+import 'package:bricksnmix/Custom_Widget/snackbar/failure_snackbar.dart';
+import 'package:bricksnmix/Custom_Widget/snackbar/success_snackbar.dart';
 import 'package:bricksnmix/domain/cartModel.dart';
-import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/services/cart_services.dart';
 import 'package:get/get.dart';
@@ -48,28 +49,13 @@ class CartController extends GetxController {
       String? errorMessage = await CartServices.addToCart(prodId);
 
       if (errorMessage == null) {
-        Get.snackbar(
-          'Success',
-          '1 Product Added to Cart Successfully',
-          backgroundColor: Appcolors.forestGreen,
-          colorText: Appcolors.white,
-        );
+        showCustomSnackbar('Item Added to Cart');
         getCartProduct();
       } else {
-        Get.snackbar(
-          'Error',
-          errorMessage,
-          backgroundColor: Appcolors.red,
-          colorText: Appcolors.white,
-        );
+        showFailureSnackbar('Error', errorMessage);
       }
     } catch (e) {
-      Get.snackbar(
-        'Error',
-        'Failed To Add Product To The Cart',
-        backgroundColor: Appcolors.red,
-        colorText: Appcolors.white,
-      );
+      showFailureSnackbar('Error', 'Failed To Add Product To The Cart');
     } finally {
       isLoading(false);
     }
@@ -103,29 +89,14 @@ class CartController extends GetxController {
       var result = await CartServices.deleteFromCart(productId);
 
       if (result == null) {
-        Get.snackbar(
-          'Success',
-          'Product Deleted Successfully',
-          backgroundColor: Appcolors.forestGreen,
-          colorText: Appcolors.white,
-        );
+        showCustomSnackbar('Item removed from cart');
         update();
         getCartProduct();
       } else {
-        Get.snackbar(
-          'Error',
-          'Failed to Delete',
-          backgroundColor: Appcolors.red,
-          colorText: Appcolors.white,
-        );
+        showFailureSnackbar('Error', 'failed to Delete');
       }
     } catch (e) {
-      Get.snackbar(
-        'Error',
-        'failed to Delete',
-        backgroundColor: Appcolors.red,
-        colorText: Appcolors.white,
-      );
+      showFailureSnackbar('Error', 'failed to Delete');
     }
   }
 
@@ -141,28 +112,13 @@ class CartController extends GetxController {
       var result = await CartServices.updateCart(productId, newQuantity);
 
       if (result == null) {
-        Get.snackbar(
-          'Success',
-          'Quantity Increased Successfully',
-          backgroundColor: Appcolors.forestGreen,
-          colorText: Appcolors.white,
-        );
+        showCustomSnackbar('Item quantity increased');
         getCartProduct();
       } else {
-        Get.snackbar(
-          'Error',
-          result,
-          backgroundColor: Appcolors.red,
-          colorText: Appcolors.white,
-        );
+        showFailureSnackbar('Error', result);
       }
     } catch (e) {
-      Get.snackbar(
-        'Error',
-        'Failed to Update Quantity',
-        backgroundColor: Appcolors.red,
-        colorText: Appcolors.white,
-      );
+      showFailureSnackbar('Error', 'Failed to Update Quantity');
     }
   }
 }

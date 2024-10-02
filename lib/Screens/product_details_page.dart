@@ -19,7 +19,6 @@ class ProductDetailsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // const String baseUrl = 'http://195.35.20.1:8000';
     String SERVER_URL = dotenv.env['SERVER_URL']!;
     ProductDetailsController productDetailsController =
         Get.put(ProductDetailsController());
@@ -55,7 +54,6 @@ class ProductDetailsPage extends StatelessWidget {
         onRefresh: () async {
           await productDetailsController.getSingleProduct(prodId);
         },
-        // color: Appcolors.forestGreen,
         child: Padding(
           padding: const EdgeInsets.only(
             // top: 15,
@@ -78,7 +76,7 @@ class ProductDetailsPage extends StatelessWidget {
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
                     ),
-                  ));
+                  ),);
                 } else {
                   return Column(
                     children: [
@@ -99,12 +97,10 @@ class ProductDetailsPage extends StatelessWidget {
                                         itemBuilder: (context, index) {
                                           String imageUrl = controller
                                               .productList[0]
-                                              .productImages[0]
-                                              .imageUrl;
-                                          return imageUrl != null &&
-                                                  Uri.tryParse(imageUrl)
-                                                          ?.isAbsolute ==
-                                                      true
+                                              .productImages[index]
+                                              .imageUrl; // Use index here
+                                        
+                                          return imageUrl.isNotEmpty
                                               ? Image.network(
                                                   '$SERVER_URL$imageUrl',
                                                   fit: BoxFit.cover,
@@ -118,7 +114,7 @@ class ProductDetailsPage extends StatelessWidget {
                                         },
                                       ),
                                     ),
-                                    SizedBox(
+                                    const SizedBox(
                                       height: 15,
                                     ),
                                     Center(
@@ -134,35 +130,6 @@ class ProductDetailsPage extends StatelessWidget {
                                         ),
                                       ),
                                     ),
-                                    // First Time single images show in this Page code
-                                    // Center(
-                                    // child: SizedBox(
-                                    //   height: 200,
-                                    //   width: 200,
-                                    //   child: controller
-                                    //                   .productList[0]
-                                    //                   .productImages[0]
-                                    //                   .imageUrl !=
-                                    //               null &&
-                                    //           Uri.tryParse(controller
-                                    //                       .productList[0]
-                                    //                       .productImages[0]
-                                    //                       .imageUrl!)
-                                    //                   ?.isAbsolute ==
-                                    //               false
-                                    //       ? Image.network(
-                                    //           '$SERVER_URL${controller.productList[0].productImages[0].imageUrl}',
-                                    //           fit: BoxFit.cover,
-                                    //           errorBuilder: (context, error,
-                                    //                   stackTrace) =>
-                                    //               Image.asset(Assets
-                                    //                   .noImageAvailable),
-                                    //         )
-                                    //       : Image.asset(
-                                    //           Assets.noImageAvailable,
-                                    //         ),
-                                    // ),
-                                    // ),
                                     const SizedBox(height: 16),
                                     Row(
                                       children: [
