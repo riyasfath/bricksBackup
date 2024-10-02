@@ -2,7 +2,6 @@ import 'package:bricksnmix/Controller/AddressController.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-
 void showDeleteAddressDialog(BuildContext context, addressId) {
   Get.lazyPut(() => Addresscontroller());
 

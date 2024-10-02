@@ -268,6 +268,30 @@ class SelectAddress extends StatelessWidget {
           ),
         ],
       ),
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: ElevatedButton(
+          onPressed: () {
+            print("delivery here button pressed");
+            // Get.to(() => const OrderSummary());
+          },
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Appcolors.forestGreen,
+            padding: const EdgeInsets.symmetric(vertical: 15),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
+          ),
+          child: const Text(
+            'Delivery Here',
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+              color: Appcolors.pureWhite,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

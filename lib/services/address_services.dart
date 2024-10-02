@@ -127,4 +127,41 @@ class AddressServices {
       return 'An unexpected error occurred';
     }
   }
+
+  static Future<String?> selectDeliveryAddress(int pAddressId) async {
+    try {
+      final dio = Dio();
+      final token = await getToken();
+
+      if (token == null) {
+        return 'No Token Found';
+      }
+
+      final options = Options(
+        headers: {
+          'Authorization': 'Token $token',
+        },
+      );
+
+      var data = {
+        'addressId': pAddressId,
+      };
+
+      final response = await dio.post(
+        ApiConstants.addAddressEndpoint,
+        options: options,
+        data: data,
+      );
+
+      if (response.statusCode == 201) {
+        return null;
+      } else {
+        return formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
 }

@@ -1,6 +1,7 @@
+import 'package:bricksnmix/Custom_Widget/snackbar/failure_snackbar.dart';
+import 'package:bricksnmix/Custom_Widget/snackbar/success_snackbar.dart';
 import 'package:bricksnmix/Screens/address/select_address.dart';
 import 'package:bricksnmix/domain/addressModel.dart';
-import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/services/address_services.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:get/get.dart';
@@ -44,29 +45,15 @@ class Addresscontroller extends GetxController {
       );
 
       if (errorMessage == null) {
-        Get.snackbar(
-          'Success',
-          'New Address Created',
-          backgroundColor: Appcolors.forestGreen,
-          colorText: Appcolors.white,
-        );
+        showSuccessSnackbar('Success', 'New Address Created');
+
         Get.to(() => const SelectAddress());
         getAddresses();
       } else {
-        Get.snackbar(
-          'Error',
-          errorMessage,
-          backgroundColor: Appcolors.red,
-          colorText: Appcolors.white,
-        );
+        showFailureSnackbar('Error', errorMessage);
       }
     } catch (e) {
-      Get.snackbar(
-        'Error',
-        'Failed To Add Address,',
-        backgroundColor: Appcolors.red,
-        colorText: Appcolors.white,
-      );
+      showFailureSnackbar('Error', 'Failed To Add Address');
     } finally {
       isLoading(false);
     }
@@ -100,29 +87,38 @@ class Addresscontroller extends GetxController {
       var result = await AddressServices.deleteFromAddress(addresssId);
 
       if (result == null) {
-        Get.snackbar(
-          'Success',
-          'Product Deleted Successfully',
-          backgroundColor: Appcolors.forestGreen,
-          colorText: Appcolors.white,
-        );
+        showSuccessSnackbar('Success', 'Addresss Deleted Successfully');
+
         update();
         getAddresses();
       } else {
-        Get.snackbar(
-          'Error',
-          'Failed to Delete',
-          backgroundColor: Appcolors.red,
-          colorText: Appcolors.white,
-        );
+        showFailureSnackbar('Error', 'Failed to Delete');
       }
     } catch (e) {
-      Get.snackbar(
-        'Error',
-        'failed to Delete',
-        backgroundColor: Appcolors.red,
-        colorText: Appcolors.white,
+      showFailureSnackbar('Error', 'Failed to Delete');
+    }
+  }
+
+  Future<void> selectDeliveryAddress(addresssId) async {
+    try {
+      isLoading(true);
+
+      String? errorMessage = await AddressServices.selectDeliveryAddress(
+        addresssId,
       );
+
+      if (errorMessage == null) {
+        showSuccessSnackbar('Success', 'Delivery Address Seleted');
+
+        Get.to(() => const SelectAddress());
+        getAddresses();
+      } else {
+        showFailureSnackbar('Error', errorMessage);
+      }
+    } catch (e) {
+      showFailureSnackbar('Error', 'Failed To Select Address');
+    } finally {
+      isLoading(false);
     }
   }
 }

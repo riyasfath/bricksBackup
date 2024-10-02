@@ -1,9 +1,8 @@
 import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/LoginController.dart';
-
-import 'package:bricksnmix/Screens/empty_cart.dart';
+import 'package:bricksnmix/Screens/cart/empty_cart.dart';
+import 'package:bricksnmix/Screens/cart/user_cart.dart';
 import 'package:bricksnmix/Screens/login.dart';
-import 'package:bricksnmix/Screens/user_cart.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
