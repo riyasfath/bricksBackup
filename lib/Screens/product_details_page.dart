@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
+import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class ProductDetailsPage extends StatelessWidget {
   final int prodId;
@@ -25,7 +26,7 @@ class ProductDetailsPage extends StatelessWidget {
     ProfileController profileController = Get.put(ProfileController());
     CartController cartController = Get.put(CartController());
     LoginController loginController = Get.put(LoginController());
-
+    PageController _pageController = PageController();
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -89,34 +90,79 @@ class ProductDetailsPage extends StatelessWidget {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Center(
-                                      child: SizedBox(
-                                        height: 200,
-                                        width: 200,
-                                        child: controller
-                                                        .productList[0]
-                                                        .productImages[0]
-                                                        .imageUrl !=
-                                                    null &&
-                                                Uri.tryParse(controller
-                                                            .productList[0]
-                                                            .productImages[0]
-                                                            .imageUrl!)
-                                                        ?.isAbsolute ==
-                                                    false
-                                            ? Image.network(
-                                                '$SERVER_URL${controller.productList[0].productImages[0].imageUrl}',
-                                                fit: BoxFit.cover,
-                                                errorBuilder: (context, error,
-                                                        stackTrace) =>
-                                                    Image.asset(Assets
-                                                        .noImageAvailable),
-                                              )
-                                            : Image.asset(
-                                                Assets.noImageAvailable,
-                                              ),
+                                    SizedBox(
+                                      height: 200,
+                                      child: PageView.builder(
+                                        controller: _pageController,
+                                        itemCount: controller.productList[0]
+                                            .productImages.length,
+                                        itemBuilder: (context, index) {
+                                          String imageUrl = controller
+                                              .productList[0]
+                                              .productImages[0]
+                                              .imageUrl;
+                                          return imageUrl != null &&
+                                                  Uri.tryParse(imageUrl)
+                                                          ?.isAbsolute ==
+                                                      true
+                                              ? Image.network(
+                                                  '$SERVER_URL$imageUrl',
+                                                  fit: BoxFit.cover,
+                                                  errorBuilder: (context, error,
+                                                          stackTrace) =>
+                                                      Image.asset(Assets
+                                                          .noImageAvailable),
+                                                )
+                                              : Image.asset(
+                                                  Assets.noImageAvailable);
+                                        },
                                       ),
                                     ),
+                                    SizedBox(
+                                      height: 15,
+                                    ),
+                                    Center(
+                                      child: SmoothPageIndicator(
+                                        controller: _pageController,
+                                        count: controller.productList[0]
+                                            .productImages.length,
+                                        effect: const ExpandingDotsEffect(
+                                          dotHeight: 8,
+                                          dotWidth: 5,
+                                          activeDotColor: Appcolors.forestGreen,
+                                          dotColor: Appcolors.grey,
+                                        ),
+                                      ),
+                                    ),
+                                    // First Time single images show in this Page code
+                                    // Center(
+                                    // child: SizedBox(
+                                    //   height: 200,
+                                    //   width: 200,
+                                    //   child: controller
+                                    //                   .productList[0]
+                                    //                   .productImages[0]
+                                    //                   .imageUrl !=
+                                    //               null &&
+                                    //           Uri.tryParse(controller
+                                    //                       .productList[0]
+                                    //                       .productImages[0]
+                                    //                       .imageUrl!)
+                                    //                   ?.isAbsolute ==
+                                    //               false
+                                    //       ? Image.network(
+                                    //           '$SERVER_URL${controller.productList[0].productImages[0].imageUrl}',
+                                    //           fit: BoxFit.cover,
+                                    //           errorBuilder: (context, error,
+                                    //                   stackTrace) =>
+                                    //               Image.asset(Assets
+                                    //                   .noImageAvailable),
+                                    //         )
+                                    //       : Image.asset(
+                                    //           Assets.noImageAvailable,
+                                    //         ),
+                                    // ),
+                                    // ),
                                     const SizedBox(height: 16),
                                     Row(
                                       children: [
@@ -127,10 +173,8 @@ class ProductDetailsPage extends StatelessWidget {
                                               fontSize: 18,
                                               fontWeight: FontWeight.bold,
                                             ),
-                                            maxLines:
-                                                2, // Allows unlimited lines
-                                            overflow: TextOverflow
-                                                .visible, // Text will wrap to the next line
+                                            maxLines: 2,
+                                            overflow: TextOverflow.visible,
                                           ),
                                         ),
                                         const Spacer(),

@@ -1,4 +1,3 @@
-
 import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/LoginController.dart';
 
@@ -77,24 +76,61 @@ class _AppbarWidgettState extends State<AppbarWidgett> {
             builder: (controller) {
               final CartController cartController = Get.find<CartController>();
 
-              return InkWell(
-                onTap: () {
-                  if (controller.checkingIsLoggedIn.isTrue) {
-                    Get.to(() => const UserCart());
-                    // if (cartController.cartList.isNotEmpty) {
-                    //   Get.to(() => const EmptyCart());
-                    // } else {
-                    //   Get.to(() => const UserCart());
-                    // }
-                  } else {
-                    Get.to(() => const Login());
-                  }
-                },
-                child: const Icon(
-                  Icons.shopping_cart,
-                  color: Appcolors.black,
+              return Stack(children: [
+                InkWell(
+                  onTap: () {
+                    if (controller.checkingIsLoggedIn.isTrue) {
+                      Get.to(() => const UserCart());
+                      // if (cartController.cartList.isNotEmpty) {
+                      //   Get.to(() => const EmptyCart());
+                      // } else {
+                      //   Get.to(() => const UserCart());
+                      // }
+                    } else {
+                      Get.to(() => const Login());
+                    }
+                  },
+                  child: const Icon(
+                    Icons.shopping_cart,
+                    color: Appcolors.black,
+                  ),
                 ),
-              );
+                Positioned(
+                  right: 0,
+                  top: 0,
+                  child: Obx(() {
+                    if (cartController.cartList.isNotEmpty) {
+                      return GestureDetector(
+                        onTap: () {
+                          // Navigate to the cart page when the badge is tapped
+                          if (controller.checkingIsLoggedIn.isTrue) {
+                            Get.to(() => const UserCart());
+                          } else {
+                            Get.to(() => const Login());
+                          }
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.all(4),
+                          decoration: BoxDecoration(
+                            color: Colors.red, // Badge background color
+                            shape: BoxShape.circle,
+                          ),
+                          child: Text(
+                            cartController.cartList.length.toString(),
+                            style: const TextStyle(
+                              color: Colors.white, // Badge text color
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      );
+                    } else {
+                      return const SizedBox();
+                    }
+                  }),
+                )
+              ]);
             },
           ),
         ],
