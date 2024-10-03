@@ -6,6 +6,7 @@ class CartModel {
   int quantity;
   double pricePerItem;
   double totalPrice;
+  String productImages;
 
   CartModel({
     required this.productId,
@@ -13,6 +14,7 @@ class CartModel {
     required this.quantity,
     required this.pricePerItem,
     required this.totalPrice,
+    required this.productImages,
   });
 
   factory CartModel.fromRawJson(String str) =>
@@ -26,6 +28,7 @@ class CartModel {
         quantity: json["quantity"] ?? 0,
         pricePerItem: json["price_per_item"]?.toDouble() ?? 0.0,
         totalPrice: json["total_price"]?.toDouble() ?? 0.0,
+        productImages: json["product_images"] ?? '',
       );
 
   Map<String, dynamic> toJson() => {
@@ -34,5 +37,6 @@ class CartModel {
         "quantity": quantity,
         "price_per_item": pricePerItem,
         "total_price": totalPrice,
+        "product_images": productImages,
       };
 }
