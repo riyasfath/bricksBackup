@@ -1,6 +1,7 @@
 import 'package:bricksnmix/Controller/AddressController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/address_delete_popup.dart';
 import 'package:bricksnmix/Screens/address/add_address.dart';
+import 'package:bricksnmix/Screens/address/edit_address.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -204,7 +205,11 @@ class SelectAddress extends StatelessWidget {
                                     ),
                                     onSelected: (value) {
                                       if (value == "edit") {
-                                        print("pressed edit button ");
+                                        //Get.to(() => EditAddress(addressId:));
+                                        Get.to(() => EditAddress(
+                                              addressId: controller
+                                                  .addressList[index].addressId,
+                                            ));
                                       } else if (value == "delete") {
                                         showDeleteAddressDialog(
                                           context,

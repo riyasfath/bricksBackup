@@ -164,4 +164,96 @@ class AddressServices {
       return 'An unexpected error occurred';
     }
   }
+
+  static Future<AddressModel?> getAddressById(int pAddressId) async {
+    try {
+      final dio = Dio();
+      final token = await getToken();
+
+      if (token == null) {
+        print('No token found');
+        return null;
+      }
+
+      final options = Options(
+        headers: {
+          'Authorization': 'Token $token',
+        },
+      );
+
+      final response = await dio.get(
+        ApiConstants.getAddressByIdEndpoint(pAddressId),
+        options: options,
+      );
+
+      if (response.statusCode == 200) {
+        Map<String, dynamic> jsonData = response.data;
+        if (jsonData["Status"] == "1") {
+          return AddressModel.fromJson(jsonData["data"]);
+        } else {
+          throw Exception('Error: ${jsonData["message"]}');
+        }
+      } else {
+        throw Exception('Failed to load Address');
+      }
+    } on DioException catch (e) {
+      print('Dio error: ${e.message}');
+      return null;
+    } catch (e) {
+      print('Error: $e');
+      return null;
+    }
+  }
+
+  static Future<String?> updateAddress(
+    int pAddressId,
+    String pName,
+    String pMobileNumber,
+    String pHouseName,
+    String pPlace,
+    int pPincode,
+    String pLandmark,
+    String pState,
+  ) async {
+    try {
+      final dio = Dio();
+      final token = await getToken();
+
+      if (token == null) {
+        return 'No Token Found';
+      }
+
+      final options = Options(
+        headers: {
+          'Authorization': 'Token $token',
+        },
+      );
+
+      var data = {
+        'name': pName,
+        'mobile': pMobileNumber,
+        'housename': pHouseName,
+        'city': pPlace,
+        'pincode': pPincode,
+        'landmark': pLandmark,
+        'state': pState,
+      };
+
+      final response = await dio.patch(
+        ApiConstants.updateAddressEndpoint(pAddressId),
+        options: options,
+        data: data,
+      );
+
+      if (response.statusCode == 200) {
+        return null;
+      } else {
+        return formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
 }
