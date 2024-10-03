@@ -1,7 +1,9 @@
 import 'package:bricksnmix/Controller/AddressController.dart';
+import 'package:bricksnmix/Controller/edit_address_contoller.dart';
 import 'package:bricksnmix/Custom_Widget/popups/address_delete_popup.dart';
 import 'package:bricksnmix/Screens/address/add_address.dart';
 import 'package:bricksnmix/Screens/address/edit_address.dart';
+import 'package:bricksnmix/Screens/order_summary.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -12,6 +14,8 @@ class SelectAddress extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Addresscontroller addresscontroller = Get.put(Addresscontroller());
+    final EditAddressController editAddressController =
+        Get.put(EditAddressController());
 
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
@@ -26,7 +30,8 @@ class SelectAddress extends StatelessWidget {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
-            Get.back();
+            // Get.back();
+            Get.to(() => const OrderSummary());
           },
         ),
       ),
@@ -206,6 +211,9 @@ class SelectAddress extends StatelessWidget {
                                     onSelected: (value) {
                                       if (value == "edit") {
                                         //Get.to(() => EditAddress(addressId:));
+                                        editAddressController.getAddressById(
+                                            controller
+                                                .addressList[index].addressId);
                                         Get.to(() => EditAddress(
                                               addressId: controller
                                                   .addressList[index].addressId,

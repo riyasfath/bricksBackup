@@ -165,14 +165,14 @@ class AddressServices {
     }
   }
 
-  static Future<AddressModel?> getAddressById(int pAddressId) async {
+  static Future<List<AddressModel>> getAddressById(int pAddressId) async {
     try {
       final dio = Dio();
       final token = await getToken();
 
       if (token == null) {
         print('No token found');
-        return null;
+        return [];
       }
 
       final options = Options(
@@ -188,8 +188,13 @@ class AddressServices {
 
       if (response.statusCode == 200) {
         Map<String, dynamic> jsonData = response.data;
+        List<dynamic> addressJson = jsonData["data"];
+
         if (jsonData["Status"] == "1") {
-          return AddressModel.fromJson(jsonData["data"]);
+          List<AddressModel> addressList =
+              addressJson.map((json) => AddressModel.fromJson(json)).toList();
+
+          return addressList;
         } else {
           throw Exception('Error: ${jsonData["message"]}');
         }
@@ -197,11 +202,9 @@ class AddressServices {
         throw Exception('Failed to load Address');
       }
     } on DioException catch (e) {
-      print('Dio error: ${e.message}');
-      return null;
+      throw Exception('Failed to load Address');
     } catch (e) {
-      print('Error: $e');
-      return null;
+      throw Exception(e);
     }
   }
 

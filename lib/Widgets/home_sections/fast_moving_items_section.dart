@@ -103,36 +103,68 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                                             children: [
                                               Center(
                                                 child: SizedBox(
-                                                  height: 90,
-                                                  width: 90,
-                                                  child: fastmovingItemsController
-                                                                  .productList[
-                                                                      index]
-                                                                  .productImages[
-                                                                      0]
-                                                                  .imageUrl !=
-                                                              null &&
-                                                          Uri.tryParse(fastmovingItemsController
-                                                                  .productList[
-                                                                      index]
-                                                                  .productImages[
-                                                                      0]
-                                                                  .imageUrl!)!
-                                                              .isAbsolute
-                                                      ? Image.network(
-                                                          '$SERVER_URL${fastmovingItemsController.productList[index].productImages[0].imageUrl}',
-                                                          fit: BoxFit.cover,
-                                                          errorBuilder: (context,
-                                                                  error,
-                                                                  stackTrace) =>
-                                                              Image.asset(Assets
-                                                                  .noImageAvailable),
-                                                        )
-                                                      : Image.asset(
-                                                          Assets
-                                                              .noImageAvailable,
-                                                        ),
-                                                ),
+                                                    height: 90,
+                                                    width: 90,
+                                                    child: fastmovingItemsController
+                                                                    .productList[
+                                                                        index]
+                                                                    .productImages[
+                                                                        0]
+                                                                    .imageUrl !=
+                                                                null &&
+                                                            Uri.tryParse(fastmovingItemsController
+                                                                        .productList[
+                                                                            index]
+                                                                        .productImages[
+                                                                            0]
+                                                                        .imageUrl!)
+                                                                    ?.isAbsolute ==
+                                                                false
+                                                        ? Image.network(
+                                                            '$SERVER_URL${fastmovingItemsController.productList[index].productImages[0].imageUrl}',
+                                                            fit: BoxFit.cover,
+                                                            errorBuilder: (context,
+                                                                    error,
+                                                                    stackTrace) =>
+                                                                Image.asset(Assets
+                                                                    .noImageAvailable),
+                                                          )
+                                                        : Image.asset(
+                                                            Assets
+                                                                .noImageAvailable,
+                                                          ),
+                                                  ),
+                                                // child: SizedBox(
+                                                //   height: 90,
+                                                //   width: 90,
+                                                //   child: fastmovingItemsController
+                                                //                   .productList[
+                                                //                       index]
+                                                //                   .productImages[
+                                                //                       0]
+                                                //                   .imageUrl !=
+                                                //               null &&
+                                                //           Uri.tryParse(fastmovingItemsController
+                                                //                   .productList[
+                                                //                       index]
+                                                //                   .productImages[
+                                                //                       0]
+                                                //                   .imageUrl!)!
+                                                //               .isAbsolute == false
+                                                //       ? Image.network(
+                                                //           '$SERVER_URL${fastmovingItemsController.productList[index].productImages[0].imageUrl}',
+                                                //           fit: BoxFit.cover,
+                                                //           errorBuilder: (context,
+                                                //                   error,
+                                                //                   stackTrace) =>
+                                                //               Image.asset(Assets
+                                                //                   .noImageAvailable),
+                                                //         )
+                                                //       : Image.asset(
+                                                //           Assets
+                                                //               .noImageAvailable,
+                                                //         ),
+                                                // ),
                                               ),
                                               Align(
                                                 alignment:

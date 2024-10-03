@@ -1,3 +1,6 @@
+import 'package:bricksnmix/Controller/AddressController.dart';
+import 'package:bricksnmix/Screens/address/select_address.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:bricksnmix/services/address_services.dart';
 import 'package:bricksnmix/domain/addressModel.dart';
@@ -6,27 +9,29 @@ import 'package:bricksnmix/Custom_Widget/snackbar/success_snackbar.dart';
 
 class EditAddressController extends GetxController {
   RxBool isLoading = false.obs;
+  RxBool getAddressLoading = false.obs;
+  var addressList = <AddressModel>[].obs;
   Rx<AddressModel?> addressToEdit = Rx<AddressModel?>(null);
+  final Addresscontroller addresscontroller = Get.put(Addresscontroller());
 
-  /// Fetches the address by its ID and updates the state
   Future<void> getAddressById(int addressId) async {
     try {
-      isLoading(true);
-      AddressModel? address = await AddressServices.getAddressById(addressId);
-
-      if (address != null) {
-        addressToEdit.value = address; // Store the retrieved address
+      getAddressLoading(true);
+      List<AddressModel> addressItems =
+          await AddressServices.getAddressById(addressId);
+      if (addressItems != null && addressItems.isNotEmpty) {
+        addressList.value = addressItems;
       } else {
-        showFailureSnackbar('Error', 'Address not found');
+        addressList.clear();
       }
     } catch (e) {
-      showFailureSnackbar('Error', 'Failed to fetch address');
+      print(e);
     } finally {
-      isLoading(false);
+      getAddressLoading(false);
+      update();
     }
   }
 
-  /// Updates the address using the provided details
   Future<void> updateAddress({
     required int addressId,
     required String name,
@@ -52,8 +57,10 @@ class EditAddressController extends GetxController {
       );
 
       if (errorMessage == null) {
+        addresscontroller.onInit();
         showCustomSnackbar('Address Updated Successfully');
-        // Optionally navigate back or refresh the address list
+        Get.off(() => const SelectAddress());
+        // Get.to(() => const SelectAddress());
       } else {
         showFailureSnackbar('Error', errorMessage);
       }
