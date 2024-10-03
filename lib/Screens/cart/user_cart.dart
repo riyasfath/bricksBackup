@@ -5,6 +5,7 @@ import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/Screens/cart/empty_cart.dart';
 import 'package:bricksnmix/Screens/order_summary.dart';
 import 'package:bricksnmix/Screens/product_details_page.dart';
+import 'package:bricksnmix/domain/cartModel.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
@@ -124,11 +125,35 @@ class _UserCartState extends State<UserCart> {
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Image.asset(
-                                        Assets.noImageAvailable,
-                                        width: width * width,
-                                        height: height * 0.14,
-                                      ),
+                                      controller.cartList[index].productImages
+                                                  .isNotEmpty &&
+                                              controller.cartList[index]
+                                                      .productImages[0] !=
+                                                  null &&
+                                              Uri.tryParse(controller
+                                                          .cartList[index]
+                                                          .productImages[0])
+                                                      ?.isAbsolute ==
+                                                  true
+                                          ? Image.network(
+                                              '$SERVER_URL${controller.cartList[index].productImages[0]}',
+                                              width: width * 0.35,
+                                              height: height * 0.14,
+                                              fit: BoxFit.cover,
+                                              errorBuilder: (context, error,
+                                                      stackTrace) =>
+                                                  Image.asset(
+                                                Assets.noImageAvailable,
+                                                width: width * 0.35,
+                                                height: height * 0.14,
+                                              ),
+                                            )
+                                          : Image.asset(
+                                              Assets.noImageAvailable,
+                                              width: width * 0.35,
+                                              height: height * 0.14,
+                                            ),
+
                                       const SizedBox(
                                         height: 4.0,
                                       ),
