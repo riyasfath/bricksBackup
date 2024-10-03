@@ -85,6 +85,10 @@ class _UserCartState extends State<UserCart> {
       body: GetBuilder(
         init: CartController(),
         builder: (controller) {
+          print("----- start-");
+          print(
+              '$SERVER_URL${controller.cartList[0].productImages[0].startsWith('/') ? '' : '/'}${controller.cartList[0].productImages[0]}');
+          print("----end");
           return Obx(
             () {
               if (controller.cartDataLoading.isTrue) {
@@ -159,12 +163,18 @@ class _UserCartState extends State<UserCart> {
                                       ),
                                       // TextField Section
                                       SizedBox(
-                                        height: height * 0.055,
+                                        height: height * 0.045,
                                         width: width * 0.25,
                                         child: TextField(
                                           controller:
                                               quantityControllers[index],
                                           decoration: const InputDecoration(
+                                            contentPadding:
+                                                EdgeInsets.symmetric(
+                                                    vertical: 5,
+                                                    horizontal:
+                                                        5), // Adjust padding
+
                                             border: OutlineInputBorder(),
                                           ),
                                         ),
@@ -258,8 +268,14 @@ class _UserCartState extends State<UserCart> {
                                             ),
                                           );
                                         },
-                                        child: Text(controller
-                                            .cartList[index].productName),
+                                        child: Text(
+                                          controller
+                                              .cartList[index].productName,
+                                          style: const TextStyle(
+                                            fontSize: 20,
+                                            color: Appcolors.black,
+                                          ),
+                                        ),
                                       ),
                                       Row(
                                         children: [
@@ -274,13 +290,13 @@ class _UserCartState extends State<UserCart> {
                                             itemBuilder: (context, _) =>
                                                 const Icon(
                                               Icons.star,
-                                              color: Colors.amber,
+                                              color: Appcolors.forestGreen,
                                             ),
                                             onRatingUpdate: (rating) {
                                               print(rating);
                                             },
                                           ),
-                                          const SizedBox(width: 8),
+                                          // const SizedBox(width: 8),
                                           const Text(
                                             "(50 reviews)",
                                             style: TextStyle(
@@ -290,13 +306,21 @@ class _UserCartState extends State<UserCart> {
                                           ),
                                         ],
                                       ),
-                                      const Row(
+                                      Row(
                                         mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
+                                            MainAxisAlignment.spaceEvenly,
                                         children: [
                                           Text("56%"),
                                           Text("440"),
-                                          Text("250"),
+                                          Text(
+                                            controller
+                                                .cartList[index].totalPrice
+                                                .toString(),
+                                            style: const TextStyle(
+                                              color: Appcolors.black,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
                                         ],
                                       ),
                                       Container(
