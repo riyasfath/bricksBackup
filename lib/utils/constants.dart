@@ -4,39 +4,53 @@ class ApiConstants {
   static String SERVER_URL = dotenv.env['SERVER_URL']!;
 
   static String userSignInEndpoint = '$SERVER_URL/accounts/api/v2/login/';
-  static String customerSignupEndpoint = '$SERVER_URL/accounts/customer-signup/';
+  static String customerSignupEndpoint =
+      '$SERVER_URL/accounts/customer-signup/';
   static String sellerSignupEndpoint = '$SERVER_URL/accounts/seller-signup/';
   static String userProfileEndpoint = '$SERVER_URL/accounts/v2/profile-update/';
   static String logoutEndpoint = '$SERVER_URL/accounts/api/v2/logout/';
 
-  static String getSingleProductEndpoint = '$SERVER_URL/accounts/getProductDetails/';
-  static String trendingProductsEndpoint = '$SERVER_URL/accounts/trending-products/';
-  static String fastMovingProductsEndpoint = '$SERVER_URL/accounts/fast-moving-products/';
-  static String offerProductsEndpoint = '$SERVER_URL/accounts/getOfferProducts/';
+  static String getSingleProductEndpoint =
+      '$SERVER_URL/accounts/getProductDetails/';
+  static String trendingProductsEndpoint =
+      '$SERVER_URL/accounts/trending-products/';
+  static String fastMovingProductsEndpoint =
+      '$SERVER_URL/accounts/fast-moving-products/';
+  static String offerProductsEndpoint =
+      '$SERVER_URL/accounts/getOfferProducts/';
   static String bannersEndpoint = '$SERVER_URL/accounts/banners/';
-  static String trendingBrandsEndpoint = '$SERVER_URL/accounts/getTrendingBrands/';
+  static String trendingBrandsEndpoint =
+      '$SERVER_URL/accounts/getTrendingBrands/';
 
   static String getProductsEndpoint = '$SERVER_URL/accounts/product/';
-  static String deleteProductByIdEndpoint(int productId) => '$SERVER_URL/accounts/product/$productId/';
+  static String deleteProductByIdEndpoint(int productId) =>
+      '$SERVER_URL/accounts/product/$productId/';
   static String addProductEndpoint = '$SERVER_URL/accounts/product/';
 
   static String getCategoriesEndpoint = '$SERVER_URL/accounts/categories/';
-  static String getSubcategoriesEndpoint(int categoryId) => '$SERVER_URL/accounts/categories/$categoryId/';
+  static String getSubcategoriesEndpoint(int categoryId) =>
+      '$SERVER_URL/accounts/categories/$categoryId/';
 
   // Product and Stock-related Endpoints
-  static String updateProductStockEndpoint(int productId) => '$SERVER_URL/accounts/product/$productId/';
+  static String updateProductStockEndpoint(int productId) =>
+      '$SERVER_URL/accounts/product/$productId/';
 
   // Seller Logout Endpoint
   static String sellerLogoutEndpoint = '$SERVER_URL/accounts/api/v2/logout/';
 
-  // Cart 
+  // Cart
   static String getCartEndpoint = '$SERVER_URL/accounts/cart/';
   static String addToCartEndpoint = '$SERVER_URL/accounts/cart/';
   static String deleteFromCartEndpoint = '$SERVER_URL/accounts/cart/';
-  static String updateCartQuantityEndpoint = '$SERVER_URL/accounts/update_cart/';
+  static String updateCartQuantityEndpoint =
+      '$SERVER_URL/accounts/update_cart/';
 
   // Address
   static String addAddressEndpoint = '$SERVER_URL/accounts/addresses/';
-  static String deleteAddressByIdEndpoint(int addressId) => '$SERVER_URL/accounts/addresses/$addressId/';
-
+  static String deleteAddressByIdEndpoint(int addressId) =>
+      '$SERVER_URL/accounts/addresses/$addressId/';
+  static String getAddressByIdEndpoint(int addressId) =>
+      '$SERVER_URL/accounts/addresses/$addressId/';
+  static String updateAddressEndpoint(int addressId) =>
+      '$SERVER_URL/accounts/addresses/$addressId/';
 }
