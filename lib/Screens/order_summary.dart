@@ -1,4 +1,6 @@
+import 'package:bricksnmix/Controller/OrderSummaryController.dart';
 import 'package:bricksnmix/Screens/address/select_address.dart';
+import 'package:bricksnmix/Screens/cart/user_cart.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../designs/ResponsiveInfo.dart';
@@ -13,6 +15,9 @@ class OrderSummary extends StatefulWidget {
 }
 
 class _OrderSummaryState extends State<OrderSummary> {
+  final OrderSummaryController orderSummaryController =
+      Get.put(OrderSummaryController());
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -25,112 +30,107 @@ class _OrderSummaryState extends State<OrderSummary> {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
-            Get.back();
+            // Get.back();
+            Get.to(() => const UserCart());
           },
         ),
       ),
-      body: Column(
-        children: [
-          Expanded(
-            flex: 1,
-            child: Padding(
-              padding:
-                  EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 5 : 10),
+      body: Padding(
+        padding: const EdgeInsets.all(12.0),
+        child: Column(
+          children: [
+            Expanded(
+              flex: 1,
               child: ListView.builder(
                 itemCount: 1,
                 itemBuilder: (BuildContext context, int index) {
                   return GestureDetector(
-                    child: Padding(
-                      padding: EdgeInsets.all(
-                          ResponsiveInfo.isMobile(context) ? 10 : 14),
-                      child: Container(
-                        width: double.infinity,
-                        height: ResponsiveInfo.isMobile(context) ? 130 : 170,
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            color: Appcolors.black26,
-                          ),
-                          borderRadius:
-                              const BorderRadius.all(Radius.circular(10)),
-                          color: Appcolors.pureWhite,
+                    child: Container(
+                      width: double.infinity,
+                      height: ResponsiveInfo.isMobile(context) ? 130 : 170,
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: Appcolors.black26,
                         ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Row(
-                              children: [
-                                Expanded(
-                                  flex: 1,
-                                  child: Image.asset(
-                                    Assets.homecategoryCementbag,
-                                    width: ResponsiveInfo.isMobile(context)
-                                        ? 100
-                                        : 120,
-                                    height: ResponsiveInfo.isMobile(context)
-                                        ? 100
-                                        : 120,
-                                    fit: BoxFit.fill,
-                                  ),
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(10)),
+                        color: Appcolors.pureWhite,
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                flex: 1,
+                                child: Image.asset(
+                                  Assets.homecategoryCementbag,
+                                  width: ResponsiveInfo.isMobile(context)
+                                      ? 100
+                                      : 120,
+                                  height: ResponsiveInfo.isMobile(context)
+                                      ? 100
+                                      : 120,
+                                  fit: BoxFit.fill,
                                 ),
-                                Expanded(
-                                  flex: 2,
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Padding(
+                              ),
+                              Expanded(
+                                flex: 2,
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.all(5),
+                                      child: Text(
+                                        "Cement Bags 25 kg",
+                                        maxLines: 2,
+                                        style: TextStyle(
+                                          fontSize:
+                                              ResponsiveInfo.isMobile(context)
+                                                  ? 13
+                                                  : 15,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                        textAlign: TextAlign.center,
+                                      ),
+                                    ),
+                                    Padding(
                                         padding: const EdgeInsets.all(5),
                                         child: Text(
-                                          "Cement Bags 25 kg",
-                                          maxLines: 2,
+                                          "Quantity - 1",
+                                          maxLines: 1,
                                           style: TextStyle(
                                             fontSize:
                                                 ResponsiveInfo.isMobile(context)
-                                                    ? 13
-                                                    : 15,
+                                                    ? 11
+                                                    : 13,
                                             fontWeight: FontWeight.bold,
                                           ),
                                           textAlign: TextAlign.center,
+                                        )),
+                                    Padding(
+                                      padding: const EdgeInsets.all(5),
+                                      child: Text(
+                                        "\$ 2.0",
+                                        maxLines: 2,
+                                        style: TextStyle(
+                                          fontSize:
+                                              ResponsiveInfo.isMobile(context)
+                                                  ? 17
+                                                  : 19,
+                                          fontWeight: FontWeight.bold,
                                         ),
+                                        textAlign: TextAlign.center,
                                       ),
-                                      Padding(
-                                          padding: const EdgeInsets.all(5),
-                                          child: Text(
-                                            "Quantity - 1",
-                                            maxLines: 1,
-                                            style: TextStyle(
-                                              fontSize: ResponsiveInfo.isMobile(
-                                                      context)
-                                                  ? 11
-                                                  : 13,
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                            textAlign: TextAlign.center,
-                                          )),
-                                      Padding(
-                                        padding: const EdgeInsets.all(5),
-                                        child: Text(
-                                          "\$ 2.0",
-                                          maxLines: 2,
-                                          style: TextStyle(
-                                            fontSize:
-                                                ResponsiveInfo.isMobile(context)
-                                                    ? 17
-                                                    : 19,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                          textAlign: TextAlign.center,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                )
-                              ],
-                            ),
-                          ],
-                        ),
+                                    ),
+                                  ],
+                                ),
+                              )
+                            ],
+                          ),
+                        ],
                       ),
                     ),
                     onTap: () {
@@ -145,19 +145,12 @@ class _OrderSummaryState extends State<OrderSummary> {
                 },
               ),
             ),
-          ),
-          Expanded(
-            flex: 3,
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  Padding(
-                    padding: EdgeInsets.fromLTRB(
-                        ResponsiveInfo.isMobile(context) ? 20 : 30,
-                        0,
-                        ResponsiveInfo.isMobile(context) ? 20 : 30,
-                        0),
-                    child: Row(
+            Expanded(
+              flex: 3,
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -197,98 +190,86 @@ class _OrderSummaryState extends State<OrderSummary> {
                             ),
                           ),
                         )
-                        // Expanded(
-                        //   flex: 1,
-                        //   child: Stack(
-                        //     children: [
-                        //       Align(
-                        //         alignment: FractionalOffset.topRight,
-                        //         child: Icon(
-                        //           Icons.more_horiz,
-                        //           color: Appcolors.black,
-                        //           size: ResponsiveInfo.isMobile(context)
-                        //               ? 30
-                        //               : 35,
-                        //         ),
-                        //       )
-                        //     ],
-                        //   ),
-                        // )
                       ],
                     ),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.fromLTRB(
-                      ResponsiveInfo.isMobile(context) ? 20 : 30,
-                      ResponsiveInfo.isMobile(context) ? 5 : 8,
-                      ResponsiveInfo.isMobile(context) ? 20 : 30,
-                      ResponsiveInfo.isMobile(context) ? 5 : 8,
+                    const SizedBox(
+                      height: 15,
                     ),
-                    child: Text(
-                      "Expected Delivery Date : 14th April 2024",
-                      style: TextStyle(
-                        color: Appcolors.black,
-                        fontSize: ResponsiveInfo.isMobile(context) ? 15 : 18,
-                        fontWeight: FontWeight.w500,
-                      ),
-                      maxLines: 1,
-                    ),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.fromLTRB(
-                      ResponsiveInfo.isMobile(context) ? 20 : 30,
-                      0,
-                      ResponsiveInfo.isMobile(context) ? 20 : 30,
-                      0,
-                    ),
-                    child: ListView.builder(
-                      itemCount: 2,
-                      shrinkWrap: true,
-                      primary: false,
-                      itemBuilder: (BuildContext context, int index) {
-                        return Padding(
-                          padding: EdgeInsets.all(
-                              ResponsiveInfo.isMobile(context) ? 10 : 14),
-                          child: Container(
-                            width: double.infinity,
-                            decoration: BoxDecoration(
-                              border: Border.all(
-                                color: Appcolors.black26,
-                              ),
-                              borderRadius:
-                                  const BorderRadius.all(Radius.circular(10)),
-                              color: Appcolors.transparent,
-                            ),
-                            child: ListTile(
-                              leading: Icon(
-                                Icons.radio_button_checked,
-                                color: Appcolors.checkboxcolor,
-                                size:
-                                    ResponsiveInfo.isMobile(context) ? 25 : 30,
-                              ),
-                              title: Text(
-                                "Adam Johns\nHouse Name, Place, District, State\n682352",
-                                style: TextStyle(
-                                  color: Appcolors.textcolor2,
-                                  fontSize: ResponsiveInfo.isMobile(context)
-                                      ? 14
-                                      : 17,
-                                ),
-                                maxLines: 3,
-                              ),
-                            ),
+                    Row(
+                      children: [
+                        Text(
+                          "Expected Delivery Date : 14th April 2024",
+                          style: TextStyle(
+                            color: Appcolors.black,
+                            fontSize:
+                                ResponsiveInfo.isMobile(context) ? 15 : 18,
+                            fontWeight: FontWeight.w500,
                           ),
-                        );
+                          maxLines: 1,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(
+                      height: 15,
+                    ),
+                    GetBuilder(
+                      init: OrderSummaryController(),
+                      builder: (controller) {
+                        return controller.getSelectedAddressLoading.isTrue
+                            ? const Center(child: CircularProgressIndicator())
+                            : Container(
+                                width: double.infinity,
+                                decoration: BoxDecoration(
+                                  border: Border.all(
+                                    color: Appcolors.black26,
+                                  ),
+                                  borderRadius: const BorderRadius.all(
+                                      Radius.circular(10)),
+                                  color: Appcolors.transparent,
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(10.0),
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        controller.addressList[0].name,
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 10),
+                                      Wrap(
+                                        spacing: 8.0,
+                                        runSpacing: 4.0,
+                                        children: [
+                                          Text(
+                                            "${controller.addressList[0].houseName},"
+                                          ),
+                                          Text("${controller.addressList[0].city},"),
+                                          Text("${controller
+                                              .addressList[0].landmark},"),
+                                          Text(
+                                              "${controller.addressList[0].state} - ${controller.addressList[0].pincode}"),
+                                        ],
+                                      ),
+                                      const SizedBox(height: 10),
+                                      Text(
+                                        controller.addressList[0].mobile,
+                                        style: const TextStyle(),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              );
                       },
                     ),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.fromLTRB(
-                        ResponsiveInfo.isMobile(context) ? 30 : 40,
-                        0,
-                        ResponsiveInfo.isMobile(context) ? 30 : 40,
-                        0),
-                    child: Container(
+                    const SizedBox(
+                      height: 15,
+                    ),
+                    Container(
                       width: double.infinity,
                       height: ResponsiveInfo.isMobile(context) ? 210 : 240,
                       decoration: BoxDecoration(
@@ -299,45 +280,45 @@ class _OrderSummaryState extends State<OrderSummary> {
                             const BorderRadius.all(Radius.circular(10)),
                         color: Appcolors.transparent,
                       ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          Padding(
-                              padding: EdgeInsets.fromLTRB(
-                                ResponsiveInfo.isMobile(context) ? 20 : 30,
-                                ResponsiveInfo.isMobile(context) ? 5 : 8,
-                                ResponsiveInfo.isMobile(context) ? 20 : 30,
-                                ResponsiveInfo.isMobile(context) ? 5 : 8,
+                      child: Padding(
+                        padding: EdgeInsets.fromLTRB(
+                          ResponsiveInfo.isMobile(context) ? 20 : 30,
+                          ResponsiveInfo.isMobile(context) ? 5 : 8,
+                          ResponsiveInfo.isMobile(context) ? 20 : 30,
+                          ResponsiveInfo.isMobile(context) ? 5 : 8,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            SizedBox(
+                              height:
+                                  ResponsiveInfo.isMobile(context) ? 10 : 20,
+                            ),
+                            Text(
+                              "Price Details",
+                              style: TextStyle(
+                                color: Appcolors.black,
+                                fontSize:
+                                    ResponsiveInfo.isMobile(context) ? 12 : 14,
+                                fontWeight: FontWeight.bold,
                               ),
-                              child: Text(
-                                "Price Details",
-                                style: TextStyle(
-                                  color: Appcolors.black,
-                                  fontSize: ResponsiveInfo.isMobile(context)
-                                      ? 12
-                                      : 14,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                                maxLines: 1,
-                              )),
-                          Padding(
-                            padding: EdgeInsets.all(
-                                ResponsiveInfo.isMobile(context) ? 8 : 10),
-                            child: Container(
+                              maxLines: 1,
+                            ),
+                            SizedBox(
+                              height:
+                                  ResponsiveInfo.isMobile(context) ? 10 : 20,
+                            ),
+                            Container(
                               width: double.infinity,
                               height: 1,
                               color: Appcolors.containercolor,
                             ),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.fromLTRB(
-                              ResponsiveInfo.isMobile(context) ? 20 : 30,
-                              ResponsiveInfo.isMobile(context) ? 5 : 8,
-                              ResponsiveInfo.isMobile(context) ? 20 : 30,
-                              ResponsiveInfo.isMobile(context) ? 5 : 8,
+                            SizedBox(
+                              height:
+                                  ResponsiveInfo.isMobile(context) ? 10 : 20,
                             ),
-                            child: Row(
+                            Row(
                               children: [
                                 Expanded(
                                   flex: 1,
@@ -377,14 +358,10 @@ class _OrderSummaryState extends State<OrderSummary> {
                                 )
                               ],
                             ),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.fromLTRB(
-                                ResponsiveInfo.isMobile(context) ? 20 : 30,
-                                ResponsiveInfo.isMobile(context) ? 5 : 8,
-                                ResponsiveInfo.isMobile(context) ? 20 : 30,
-                                ResponsiveInfo.isMobile(context) ? 5 : 8),
-                            child: Row(
+                            SizedBox(
+                              height: ResponsiveInfo.isMobile(context) ? 8 : 30,
+                            ),
+                            Row(
                               children: [
                                 Expanded(
                                   flex: 1,
@@ -424,14 +401,10 @@ class _OrderSummaryState extends State<OrderSummary> {
                                 )
                               ],
                             ),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.fromLTRB(
-                                ResponsiveInfo.isMobile(context) ? 20 : 30,
-                                ResponsiveInfo.isMobile(context) ? 5 : 8,
-                                ResponsiveInfo.isMobile(context) ? 20 : 30,
-                                ResponsiveInfo.isMobile(context) ? 5 : 8),
-                            child: Row(
+                            SizedBox(
+                              height: ResponsiveInfo.isMobile(context) ? 8 : 30,
+                            ),
+                            Row(
                               children: [
                                 Expanded(
                                   flex: 1,
@@ -471,14 +444,10 @@ class _OrderSummaryState extends State<OrderSummary> {
                                 )
                               ],
                             ),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.fromLTRB(
-                                ResponsiveInfo.isMobile(context) ? 20 : 30,
-                                ResponsiveInfo.isMobile(context) ? 5 : 8,
-                                ResponsiveInfo.isMobile(context) ? 20 : 30,
-                                ResponsiveInfo.isMobile(context) ? 5 : 8),
-                            child: Row(
+                            SizedBox(
+                              height: ResponsiveInfo.isMobile(context) ? 8 : 30,
+                            ),
+                            Row(
                               children: [
                                 Expanded(
                                   flex: 1,
@@ -518,23 +487,20 @@ class _OrderSummaryState extends State<OrderSummary> {
                                 ),
                               ],
                             ),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.all(
-                                ResponsiveInfo.isMobile(context) ? 8 : 10),
-                            child: Container(
+                            SizedBox(
+                              height:
+                                  ResponsiveInfo.isMobile(context) ? 10 : 30,
+                            ),
+                            Container(
                               width: double.infinity,
                               height: 1,
                               color: Appcolors.containercolor,
                             ),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.fromLTRB(
-                                ResponsiveInfo.isMobile(context) ? 20 : 30,
-                                ResponsiveInfo.isMobile(context) ? 5 : 8,
-                                ResponsiveInfo.isMobile(context) ? 20 : 30,
-                                ResponsiveInfo.isMobile(context) ? 5 : 8),
-                            child: Row(
+                            SizedBox(
+                              height:
+                                  ResponsiveInfo.isMobile(context) ? 10 : 30,
+                            ),
+                            Row(
                               children: [
                                 Expanded(
                                   flex: 1,
@@ -574,32 +540,32 @@ class _OrderSummaryState extends State<OrderSummary> {
                                 )
                               ],
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const OrderSummary(),
-                        ),
-                      );
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.all(20),
+                    const SizedBox(
+                      height: 15,
+                    ),
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const OrderSummary(),
+                          ),
+                        );
+                      },
                       child: Container(
                         width: double.infinity,
                         height: ResponsiveInfo.isMobile(context) ? 50 : 60,
                         decoration: BoxDecoration(
                           border: Border.all(
-                            color: Appcolors.containercolor2,
+                            color: Appcolors.forestGreen,
                           ),
                           borderRadius:
                               const BorderRadius.all(Radius.circular(10)),
-                          color: Appcolors.containercolor2,
+                          color: Appcolors.forestGreen,
                         ),
                         child: Stack(
                           children: [
@@ -609,9 +575,10 @@ class _OrderSummaryState extends State<OrderSummary> {
                                 "Place Order",
                                 style: TextStyle(
                                   fontSize: ResponsiveInfo.isMobile(context)
-                                      ? 14
+                                      ? 17
                                       : 17,
                                   color: Appcolors.pureWhite,
+                                  fontWeight: FontWeight.bold,
                                 ),
                               ),
                             )
@@ -619,12 +586,12 @@ class _OrderSummaryState extends State<OrderSummary> {
                         ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

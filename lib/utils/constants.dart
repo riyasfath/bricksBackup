@@ -53,4 +53,5 @@ class ApiConstants {
       '$SERVER_URL/accounts/addresses/$addressId/';
   static String updateAddressEndpoint(int addressId) =>
       '$SERVER_URL/accounts/addresses/$addressId/';
+  static String selectDeliveryAddressEndpoint = '$SERVER_URL/accounts/select_delivery_option/';
 }

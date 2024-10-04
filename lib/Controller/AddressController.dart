@@ -1,6 +1,8 @@
+import 'package:bricksnmix/Controller/OrderSummaryController.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/failure_snackbar.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/success_snackbar.dart';
 import 'package:bricksnmix/Screens/address/select_address.dart';
+import 'package:bricksnmix/Screens/order_summary.dart';
 import 'package:bricksnmix/domain/addressModel.dart';
 import 'package:bricksnmix/services/address_services.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
@@ -10,7 +12,10 @@ class Addresscontroller extends GetxController {
   var selectedAddressIndex = 0.obs;
   RxBool isLoading = false.obs;
   RxBool getAddressLoading = false.obs;
+  RxBool selectDefaultAddressLoading = false.obs;
   var addressList = <AddressModel>[].obs;
+  final OrderSummaryController orderSummaryController =
+      Get.put(OrderSummaryController());
 
   void selectAddress(int index) {
     selectedAddressIndex.value = index;
@@ -109,7 +114,6 @@ class Addresscontroller extends GetxController {
       );
 
       if (errorMessage == null) {
-        // showSuccessSnackbar('Success', 'Delivery Address Seleted');
         showCustomSnackbar('Delivery Address Seleted');
 
         Get.to(() => const SelectAddress());
@@ -121,6 +125,29 @@ class Addresscontroller extends GetxController {
       showFailureSnackbar('Error', 'Failed To Select Address');
     } finally {
       isLoading(false);
+    }
+  }
+
+  Future<void> selectDefaultAddress(pAddressId) async {
+    try {
+      selectDefaultAddressLoading(true);
+
+      String? errorMessage =
+          await AddressServices.selectDefaultAddress(pAddressId);
+
+      if (errorMessage == null) {
+        showCustomSnackbar('Address Selected');
+
+        orderSummaryController.getAddresses();
+        Get.off(() => const OrderSummary());
+        // getAddresses();
+      } else {
+        showFailureSnackbar('Error', errorMessage);
+      }
+    } catch (e) {
+      showFailureSnackbar('Error', 'Failed To Select Address');
+    } finally {
+      selectDefaultAddressLoading(false);
     }
   }
 }

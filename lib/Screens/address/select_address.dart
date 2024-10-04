@@ -1,6 +1,8 @@
+import 'package:bricksnmix/Bindings/order_summary_binding.dart';
 import 'package:bricksnmix/Controller/AddressController.dart';
 import 'package:bricksnmix/Controller/edit_address_contoller.dart';
 import 'package:bricksnmix/Custom_Widget/popups/address_delete_popup.dart';
+import 'package:bricksnmix/Custom_Widget/snackbar/failure_snackbar.dart';
 import 'package:bricksnmix/Screens/address/add_address.dart';
 import 'package:bricksnmix/Screens/address/edit_address.dart';
 import 'package:bricksnmix/Screens/order_summary.dart';
@@ -30,8 +32,7 @@ class SelectAddress extends StatelessWidget {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
-            Get.back();
-            // Get.to(() => const OrderSummary());
+            Get.to(() => const OrderSummary(), binding: OrderSummaryBinding());
           },
         ),
       ),
@@ -283,25 +284,40 @@ class SelectAddress extends StatelessWidget {
       ),
       bottomNavigationBar: Padding(
         padding: const EdgeInsets.all(8.0),
-        child: ElevatedButton(
-          onPressed: () {
-            print("delivery here button pressed");
-            // Get.to(() => const OrderSummary());
-          },
-          style: ElevatedButton.styleFrom(
-            backgroundColor: Appcolors.forestGreen,
-            padding: const EdgeInsets.symmetric(vertical: 15),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10),
+        child: Obx(
+          () => ElevatedButton(
+            onPressed: addresscontroller.selectDefaultAddressLoading.isTrue
+                ? null
+                : () {
+                    final selectedIndex =
+                        addresscontroller.selectedAddressIndex.value;
+                    if (selectedIndex >= 0 &&
+                        selectedIndex < addresscontroller.addressList.length) {
+                      final selectedAddressId = addresscontroller
+                          .addressList[selectedIndex].addressId;
+                      addresscontroller.selectDefaultAddress(selectedAddressId);
+                    } else {
+                      showFailureSnackbar(
+                          'Error', 'Please select an address first.');
+                    }
+                  },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Appcolors.forestGreen,
+              padding: const EdgeInsets.symmetric(vertical: 15),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
             ),
-          ),
-          child: const Text(
-            'Delivery Here',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: Appcolors.pureWhite,
-            ),
+            child: addresscontroller.selectDefaultAddressLoading.isTrue
+                ? const CircularProgressIndicator()
+                : const Text(
+                    'Delivery Here',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: Appcolors.pureWhite,
+                    ),
+                  ),
           ),
         ),
       ),

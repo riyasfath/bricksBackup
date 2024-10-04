@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Bindings/order_summary_binding.dart';
 import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/cart_delete_popup.dart';
@@ -375,7 +376,9 @@ class _UserCartState extends State<UserCart> {
                         flex: 1,
                         child: ElevatedButton(
                           onPressed: () {
-                            Get.to(() => const OrderSummary());
+                            // Get.to(() => const OrderSummary());
+                            Get.to(() => const OrderSummary(), binding: OrderSummaryBinding());
+
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.green,
