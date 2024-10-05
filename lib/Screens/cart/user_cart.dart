@@ -78,7 +78,7 @@ class _UserCartState extends State<UserCart> {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
-            Navigator.pop(context);
+            Get.to(() => const HomeScreen());
           },
         ),
       ),

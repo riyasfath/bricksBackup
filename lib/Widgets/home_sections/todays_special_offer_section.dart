@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/home_controller/TodaySpecialOfferController.dart';
 import 'package:bricksnmix/Screens/product_details_page.dart';
@@ -16,11 +15,15 @@ class TodaysSpecialOfferSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String SERVER_URL = dotenv.env['SERVER_URL']!;
-    TodaySpecialOfferController todaySpecialOfferController =
+
+    // Put controllers here
+        TodaySpecialOfferController todaySpecialOfferController =
         Get.put(TodaySpecialOfferController());
 
     ProductDetailsController productDetailsController =
         Get.put(ProductDetailsController());
+
+
 
     return Container(
       width: double.infinity,
@@ -47,9 +50,7 @@ class TodaysSpecialOfferSection extends StatelessWidget {
                 ),
               ),
               InkWell(
-                onTap: () {
-                  todaySpecialOfferController.scrollToRight();
-                },
+                onTap: todaySpecialOfferController.scrollToRight,
                 child: Padding(
                   padding:
                       EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 8 : 12),
@@ -63,266 +64,178 @@ class TodaysSpecialOfferSection extends StatelessWidget {
               ),
             ],
           ),
-          GetBuilder(
-              init: TodaySpecialOfferController(),
-              builder: (controller) {
-                return Obx(
-                  () => controller.isLoading.isTrue
-                      ? const CircularProgressIndicator()
-                      : MediaQuery.removePadding(
-                          context: context,
-                          removeBottom: false,
-                          removeLeft: false,
-                          removeRight: false,
-                          removeTop: false,
-                          child: SizedBox(
-                            width: double.infinity,
-                            height:
-                                ResponsiveInfo.isMobile(context) ? 200 : 220,
-                            child: ListView(
-                              controller:
-                                  todaySpecialOfferController.scrollController,
-                              scrollDirection: Axis.horizontal,
-                              padding: EdgeInsets.fromLTRB(
-                                ResponsiveInfo.isMobile(context) ? 10 : 15,
-                                0,
-                                ResponsiveInfo.isMobile(context) ? 10 : 15,
-                                0,
-                              ),
-                              children: List.generate(
-                                controller.productList.length,
-                                (i) => GestureDetector(
-                                  child: Padding(
-                                    padding: EdgeInsets.fromLTRB(
-                                      ResponsiveInfo.isMobile(context) ? 5 : 10,
-                                      0,
-                                      ResponsiveInfo.isMobile(context) ? 5 : 10,
-                                      0,
+          GetBuilder<TodaySpecialOfferController>(
+            init: TodaySpecialOfferController(),
+            builder: (controller) {
+              return Obx(
+                () => controller.isLoading.isTrue
+                    ? const CircularProgressIndicator()
+                    : MediaQuery.removePadding(
+                        context: context,
+                        removeBottom: false,
+                        removeLeft: false,
+                        removeRight: false,
+                        removeTop: false,
+                        child: SizedBox(
+                          width: double.infinity,
+                          height: ResponsiveInfo.isMobile(context) ? 200 : 220,
+                          child: ListView.builder(
+                            controller: todaySpecialOfferController.scrollController,
+                            scrollDirection: Axis.horizontal,
+                            padding: EdgeInsets.fromLTRB(
+                              ResponsiveInfo.isMobile(context) ? 10 : 15,
+                              0,
+                              ResponsiveInfo.isMobile(context) ? 10 : 15,
+                              0,
+                            ),
+                            itemCount: controller.productList.length,
+                            itemBuilder: (context, i) {
+                              final product = controller.productList[i];
+                              return GestureDetector(
+                                onTap: () {
+                                  productDetailsController.getSingleProduct(product.id);
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => ProductDetailsPage(
+                                        prodId: product.id,
+                                      ),
                                     ),
-                                    child: SizedBox(
-                                      width: ResponsiveInfo.isMobile(context)
-                                          ? 140
-                                          : 173,
-                                      height: ResponsiveInfo.isMobile(context)
-                                          ? 165
-                                          : 195,
-                                      child: Card(
-                                        color: Colors.white,
-                                        elevation:
-                                            ResponsiveInfo.isMobile(context)
-                                                ? 5
-                                                : 10,
-                                        child: Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.center,
-                                          children: [
-                                            Expanded(
-                                              flex: 2,
-                                              child: Stack(
-                                                children: [
-                                                  Center(
-                                                    child: SizedBox(
-                                                      height: 90,
-                                                      width: 90,
-                                                      child: controller
-                                                                      .productList[
-                                                                          i]
-                                                                      .productImages[
-                                                                          0]
-                                                                      .imageUrl !=
-                                                                  null &&
-                                                              Uri.tryParse(controller
-                                                                          .productList[
-                                                                              i]
-                                                                          .productImages[
-                                                                              0]
-                                                                          .imageUrl!)
-                                                                      ?.isAbsolute ==
-                                                                  false
-                                                          ? Image.network(
-                                                              '$SERVER_URL${controller.productList[i].productImages[0].imageUrl}',
-                                                              fit: BoxFit.cover,
-                                                              errorBuilder: (context,
-                                                                      error,
-                                                                      stackTrace) =>
-                                                                  Image.asset(Assets
-                                                                      .noImageAvailable),
-                                                            )
-                                                          : Image.asset(
-                                                              Assets
-                                                                  .noImageAvailable,
-                                                            ),
+                                  );
+                                },
+                                child: Padding(
+                                  padding: EdgeInsets.fromLTRB(
+                                    ResponsiveInfo.isMobile(context) ? 5 : 10,
+                                    0,
+                                    ResponsiveInfo.isMobile(context) ? 5 : 10,
+                                    0,
+                                  ),
+                                  child: SizedBox(
+                                    width: ResponsiveInfo.isMobile(context) ? 140 : 173,
+                                    height: ResponsiveInfo.isMobile(context) ? 165 : 195,
+                                    child: Card(
+                                      color: Colors.white,
+                                      elevation: ResponsiveInfo.isMobile(context) ? 5 : 10,
+                                      child: Column(
+                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        crossAxisAlignment: CrossAxisAlignment.center,
+                                        children: [
+                                          Expanded(
+                                            flex: 2,
+                                            child: Stack(
+                                              children: [
+                                                Center(
+                                                  child: SizedBox(
+                                                    height: 90,
+                                                    width: 90,
+                                                    child: product.productImages.isNotEmpty &&
+                                                        product.productImages[0].imageUrl != null &&
+                                                        product.productImages[0].imageUrl!.isNotEmpty
+                                                        ? Image.network(
+                                                            '$SERVER_URL${product.productImages[0].imageUrl}',
+                                                            fit: BoxFit.cover,
+                                                            errorBuilder: (context, error, stackTrace) =>
+                                                                Image.asset(Assets.noImageAvailable),
+                                                          )
+                                                        : Image.asset(Assets.noImageAvailable),
+                                                  ),
+                                                ),
+                                                Align(
+                                                  alignment: FractionalOffset.topRight,
+                                                  child: Padding(
+                                                    padding: EdgeInsets.all(
+                                                      ResponsiveInfo.isMobile(context) ? 5 : 8,
+                                                    ),
+                                                    child: Container(
+                                                      width: ResponsiveInfo.isMobile(context) ? 40 : 50,
+                                                      padding: EdgeInsets.all(
+                                                        ResponsiveInfo.isMobile(context) ? 3 : 5,
+                                                      ),
+                                                      decoration: BoxDecoration(
+                                                        color: Appcolors.red,
+                                                        border: Border.all(
+                                                          color: Appcolors.red,
+                                                        ),
+                                                        borderRadius: const BorderRadius.all(
+                                                          Radius.circular(5),
+                                                        ),
+                                                      ),
+                                                      child: Text(
+                                                        product.offerPercent?.toString() ?? '0',
+                                                        textAlign: TextAlign.center,
+                                                        style: TextStyle(
+                                                          fontSize: ResponsiveInfo.isMobile(context) ? 7 : 10,
+                                                          color: Colors.white,
+                                                        ),
+                                                      ),
                                                     ),
                                                   ),
-                                                  Align(
-                                                    alignment: FractionalOffset
-                                                        .topRight,
-                                                    child: Padding(
-                                                      padding: EdgeInsets.all(
-                                                        ResponsiveInfo.isMobile(
-                                                                context)
-                                                            ? 5
-                                                            : 8,
-                                                      ),
-                                                      child: Container(
-                                                        width: ResponsiveInfo
-                                                                .isMobile(
-                                                                    context)
-                                                            ? 40
-                                                            : 50,
-                                                        padding: EdgeInsets.all(
-                                                          ResponsiveInfo
-                                                                  .isMobile(
-                                                                      context)
-                                                              ? 3
-                                                              : 5,
-                                                        ),
-                                                        decoration:
-                                                            BoxDecoration(
-                                                          color: Appcolors.red,
-                                                          border: Border.all(
-                                                            color:
-                                                                Appcolors.red,
-                                                          ),
-                                                          borderRadius:
-                                                              const BorderRadius
-                                                                  .all(
-                                                            Radius.circular(5),
-                                                          ),
-                                                        ),
-                                                        child: Text(
-                                                          controller
-                                                                      .productList[
-                                                                          i]
-                                                                      .offerPercent !=
-                                                                  null
-                                                              ? controller
-                                                                  .productList[
-                                                                      i]
-                                                                  .offerPercent
-                                                                  .toString()
-                                                              : '0',
-                                                          textAlign:
-                                                              TextAlign.center,
-                                                          style: TextStyle(
-                                                            fontSize: ResponsiveInfo
-                                                                    .isMobile(
-                                                                        context)
-                                                                ? 7
-                                                                : 10,
-                                                            color: Colors.white,
-                                                          ),
-                                                        ),
-                                                      ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                          Expanded(
+                                            child: Padding(
+                                              padding: EdgeInsets.fromLTRB(
+                                                ResponsiveInfo.isMobile(context) ? 5 : 8,
+                                                0,
+                                                0,
+                                                0,
+                                              ),
+                                              child: Column(
+                                                mainAxisAlignment: MainAxisAlignment.start,
+                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                children: [
+                                                  Text(
+                                                    product.name,
+                                                    maxLines: 2,
+                                                    style: TextStyle(
+                                                      fontSize: ResponsiveInfo.isMobile(context) ? 13 : 15,
+                                                      fontWeight: FontWeight.bold,
                                                     ),
+                                                    textAlign: TextAlign.center,
+                                                  ),
+                                                  Row(
+                                                    children: [
+                                                      Expanded(
+                                                        flex: 1,
+                                                        child: Text(
+                                                          product.price != null ? "\$ ${product.price}" : "0",
+                                                          maxLines: 2,
+                                                          style: TextStyle(
+                                                            fontSize: ResponsiveInfo.isMobile(context) ? 13 : 15,
+                                                            fontWeight: FontWeight.bold,
+                                                          ),
+                                                          textAlign: TextAlign.center,
+                                                        ),
+                                                      ),
+                                                      Expanded(
+                                                        flex: 1,
+                                                        child: Icon(
+                                                          Icons.add_box_rounded,
+                                                          color: Colors.green,
+                                                          size: ResponsiveInfo.isMobile(context) ? 18 : 23,
+                                                        ),
+                                                      ),
+                                                    ],
                                                   ),
                                                 ],
                                               ),
                                             ),
-                                            Expanded(
-                                              child: Padding(
-                                                padding: EdgeInsets.fromLTRB(
-                                                  ResponsiveInfo.isMobile(
-                                                          context)
-                                                      ? 5
-                                                      : 8,
-                                                  0,
-                                                  0,
-                                                  0,
-                                                ),
-                                                child: Column(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.start,
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Text(
-                                                      controller
-                                                          .productList[i].name,
-                                                      maxLines: 2,
-                                                      style: TextStyle(
-                                                        fontSize: ResponsiveInfo
-                                                                .isMobile(
-                                                                    context)
-                                                            ? 13
-                                                            : 15,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                      ),
-                                                      textAlign:
-                                                          TextAlign.center,
-                                                    ),
-                                                    Row(
-                                                      children: [
-                                                        Expanded(
-                                                          flex: 1,
-                                                          child: Text(
-                                                            controller.productList[i]
-                                                                        .price !=
-                                                                    null
-                                                                ? "\$ ${controller.productList[i].price}"
-                                                                : "0",
-                                                            maxLines: 2,
-                                                            style: TextStyle(
-                                                              fontSize: ResponsiveInfo
-                                                                      .isMobile(
-                                                                          context)
-                                                                  ? 13
-                                                                  : 15,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .bold,
-                                                            ),
-                                                            textAlign: TextAlign
-                                                                .center,
-                                                          ),
-                                                        ),
-                                                        Expanded(
-                                                          flex: 1,
-                                                          child: Icon(
-                                                            Icons
-                                                                .add_box_rounded,
-                                                            color: Colors.green,
-                                                            size: ResponsiveInfo
-                                                                    .isMobile(
-                                                                        context)
-                                                                ? 18
-                                                                : 23,
-                                                          ),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
+                                          ),
+                                        ],
                                       ),
                                     ),
                                   ),
-                                  onTap: () {
-                                    productDetailsController.getSingleProduct(
-                                        controller.productList[i].id);
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) =>
-                                            ProductDetailsPage(
-                                          prodId: controller.productList[i].id,
-                                        ),
-                                      ),
-                                    );
-                                  },
                                 ),
-                              ),
-                            ),
+                              );
+                            },
                           ),
                         ),
-                );
-              }),
+                      ),
+              );
+            },
+          ),
         ],
       ),
     );
