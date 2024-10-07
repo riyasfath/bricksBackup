@@ -103,6 +103,7 @@
 import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Screens/cart/empty_cart.dart';
+import 'package:bricksnmix/Screens/cart/my_cart.dart';
 import 'package:bricksnmix/Screens/cart/user_cart.dart';
 
 import 'package:bricksnmix/Screens/login.dart';
@@ -182,7 +183,8 @@ class _AppbarWidgettState extends State<AppbarWidgett> {
                 InkWell(
                   onTap: () {
                     if (controller.checkingIsLoggedIn.isTrue) {
-                      Get.to(() => const UserCart());
+                      // Get.to(() => const UserCart());
+                      Get.to(() => MyCart());
                       // if (cartController.cartList.isEmpty) {
                       //   Get.to(() => const EmptyCart());
                       // } else {
@@ -206,7 +208,8 @@ class _AppbarWidgettState extends State<AppbarWidgett> {
                         onTap: () {
                           // Navigate to the cart page when the badge is tapped
                           if (controller.checkingIsLoggedIn.isTrue) {
-                            Get.to(() => const UserCart());
+                            // Get.to(() => const UserCart());
+                            Get.to(() => MyCart());
                           } else {
                             Get.to(() => const Login());
                           }

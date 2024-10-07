@@ -6,7 +6,6 @@ import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/Screens/cart/empty_cart.dart';
 import 'package:bricksnmix/Screens/order_summary.dart';
 import 'package:bricksnmix/Screens/product_details_page.dart';
-import 'package:bricksnmix/domain/cartModel.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
@@ -28,6 +27,9 @@ class _UserCartState extends State<UserCart> {
   final CartController cartController = Get.put(CartController());
   final ProductDetailsController productDetailsController =
       Get.put(ProductDetailsController());
+
+  // Minimum quantity set to 5
+  final int minOrderQuantity = 5;
 
   void initializeControllers() {
     if (quantityControllers.isEmpty && cartController.cartList.isNotEmpty) {
@@ -110,6 +112,7 @@ class _UserCartState extends State<UserCart> {
                   ),
                   itemCount: controller.cartList.length,
                   itemBuilder: (context, index) {
+                    var cartItem = controller.cartList[index]; //cartItem
                     return Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: IntrinsicHeight(
@@ -162,7 +165,7 @@ class _UserCartState extends State<UserCart> {
                                       const SizedBox(
                                         height: 4.0,
                                       ),
-                                      // TextField Section
+                                      // Quantity TextField
                                       SizedBox(
                                         height: height * 0.045,
                                         width: width * 0.25,
@@ -177,6 +180,23 @@ class _UserCartState extends State<UserCart> {
                                                         5), // Adjust padding
 
                                             border: OutlineInputBorder(),
+                                          ),
+                                        ),
+                                      ),
+                                      // Conditional message for minimum quantity (minOrderQuantity = 5)
+                                      Visibility(
+                                        visible: cartItem.quantity <
+                                            minOrderQuantity,
+                                        child: Padding(
+                                          padding:
+                                              const EdgeInsets.only(top: 8.0),
+                                          child: Text(
+                                            "Less than min.quantity. Delivery charges apply.",
+                                            style: const TextStyle(
+                                              color: Colors.red,
+                                              fontSize: 10,
+                                            ),
+                                            textAlign: TextAlign.start,
                                           ),
                                         ),
                                       ),
