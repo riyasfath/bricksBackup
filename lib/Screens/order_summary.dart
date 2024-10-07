@@ -1,6 +1,7 @@
 import 'package:bricksnmix/Controller/OrderSummaryController.dart';
 import 'package:bricksnmix/Screens/address/add_address.dart';
 import 'package:bricksnmix/Screens/address/select_address.dart';
+import 'package:bricksnmix/Screens/cart/my_cart.dart';
 import 'package:bricksnmix/Screens/cart/user_cart.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -35,7 +36,7 @@ class _OrderSummaryState extends State<OrderSummary> {
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
             // Get.back();
-            Get.to(() => const UserCart());
+            Get.to(() => const MyCart());
           },
         ),
       ),
@@ -193,7 +194,7 @@ class _OrderSummaryState extends State<OrderSummary> {
                   ),
                   InkWell(
                     onTap: () {
-                      Get.to(() => const SelectAddress());
+                      Get.to(() =>  SelectAddress());
                     },
                     child: Container(
                       height: 30,
@@ -607,7 +608,7 @@ class _OrderSummaryState extends State<OrderSummary> {
                       Align(
                         alignment: FractionalOffset.center,
                         child: Text(
-                          "Place Order",
+                          "Continue",
                           style: TextStyle(
                             fontSize:
                                 ResponsiveInfo.isMobile(context) ? 17 : 17,

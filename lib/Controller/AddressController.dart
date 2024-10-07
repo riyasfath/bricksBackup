@@ -52,7 +52,7 @@ class Addresscontroller extends GetxController {
       if (errorMessage == null) {
         showCustomSnackbar('New Address Created');
 
-        Get.to(() => const SelectAddress());
+        Get.to(() =>  SelectAddress());
         getAddresses();
       } else {
         showFailureSnackbar('Error', errorMessage);
@@ -116,7 +116,7 @@ class Addresscontroller extends GetxController {
       if (errorMessage == null) {
         showCustomSnackbar('Delivery Address Seleted');
 
-        Get.to(() => const SelectAddress());
+        Get.to(() => SelectAddress());
         getAddresses();
       } else {
         showFailureSnackbar('Error', errorMessage);

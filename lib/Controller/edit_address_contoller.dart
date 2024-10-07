@@ -59,7 +59,7 @@ class EditAddressController extends GetxController {
       if (errorMessage == null) {
         addresscontroller.onInit();
         showCustomSnackbar('Address Updated Successfully');
-        Get.off(() => const SelectAddress());
+        Get.off(() =>  SelectAddress());
         // Get.to(() => const SelectAddress());
       } else {
         showFailureSnackbar('Error', errorMessage);

@@ -15,6 +15,7 @@ class SelectAddress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print("-------------------------- select address page");
     final Addresscontroller addresscontroller = Get.put(Addresscontroller());
     final EditAddressController editAddressController =
         Get.put(EditAddressController());
@@ -32,7 +33,10 @@ class SelectAddress extends StatelessWidget {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
-            Get.to(() => const OrderSummary(), binding: OrderSummaryBinding());
+            Get.to(
+              () => const OrderSummary(),
+              binding: OrderSummaryBinding(),
+            );
           },
         ),
       ),

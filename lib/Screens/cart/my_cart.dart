@@ -5,6 +5,7 @@ import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/Screens/cart/empty_cart.dart';
 import 'package:bricksnmix/Screens/order_summary.dart';
 import 'package:bricksnmix/Screens/product_details_page.dart';
+import 'package:bricksnmix/Screens/stepper_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
@@ -163,7 +164,7 @@ class _MyCartState extends State<MyCart> {
                                 ),
                               ),
                               const SizedBox(height: 5),
-                              Text(
+                              const Text(
                                 "Description",
                                 // cartItem.description,
                                 style: const TextStyle(
@@ -215,7 +216,7 @@ class _MyCartState extends State<MyCart> {
                                         color: Colors.green.withOpacity(0.2),
                                         borderRadius: BorderRadius.circular(4),
                                       ),
-                                      child: Row(
+                                      child: const Row(
                                         children: const [
                                           Icon(
                                             Icons.local_shipping,
@@ -240,13 +241,13 @@ class _MyCartState extends State<MyCart> {
                                           cartItem.quantity <
                                               cartItem.minOrderQuantity,
                                       child: Container(
-                                        padding: EdgeInsets.symmetric(
+                                        padding: const EdgeInsets.symmetric(
                                             horizontal: 3, vertical: 2),
                                         decoration: BoxDecoration(
                                             color: Colors.red.withOpacity(0.2),
                                             borderRadius:
                                                 BorderRadius.circular(4)),
-                                        child: Row(
+                                        child: const Row(
                                           children: [
                                             Icon(
                                               Icons.warning,
@@ -443,63 +444,65 @@ class _MyCartState extends State<MyCart> {
         },
       ),
       // Bottom Navigation for Checkout
-      bottomNavigationBar: Obx(() {
-        return cartController.cartList.isEmpty
-            ? const SizedBox.shrink()
-            : Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: ElevatedButton(
-                        onPressed: () {
-                          Get.to(() => const OrderSummary());
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.green,
-                          padding: const EdgeInsets.symmetric(vertical: 15),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
+      bottomNavigationBar: Obx(
+        () {
+          return cartController.cartList.isEmpty
+              ? const SizedBox.shrink()
+              : Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: ElevatedButton(
+                          onPressed: () {
+                            Get.to(() => const OrderSummary());
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.green,
+                            padding: const EdgeInsets.symmetric(vertical: 15),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
                           ),
-                        ),
-                        child: const Text(
-                          'Proceed to Checkout',
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: ElevatedButton(
-                        onPressed: () {
-                          Get.to(() => const HomeScreen());
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.blue,
-                          padding: const EdgeInsets.symmetric(vertical: 15),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                        ),
-                        child: const Text(
-                          'Continue Shopping',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
+                          child: const Text(
+                            'Proceed to Checkout',
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
-                ),
-              );
-      }),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: ElevatedButton(
+                          onPressed: () {
+                            Get.to(() => const HomeScreen());
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.blue,
+                            padding: const EdgeInsets.symmetric(vertical: 15),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
+                          child: const Text(
+                            'Continue Shopping',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+        },
+      ),
     );
   }
 }
