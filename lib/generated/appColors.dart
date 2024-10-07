@@ -57,6 +57,11 @@ class Appcolors {
   static const textcolor3 = Color(0xff606060);
   static const containercolor2 = Color(0xffFF6624);
   static const successSnackbarColor = Color.fromARGB(184, 16, 15, 15);
+  static const dividerColor = Color.fromARGB(255, 173, 169, 169);
+  static Color greeyWithOpacity = Colors.green.withOpacity(0.2);
+  static Color redWithOpacity = Colors.red.withOpacity(0.2);
+  static Color orangeWithOpacity = Colors.orange.withOpacity(0.1);
+  static const darkGrey = Color.fromARGB(255, 113, 113, 113);
 
 // #106939
 

@@ -75,6 +75,11 @@ class Assets {
   static const String twitterlogo = 'assets/twitter...-removebg-preview.png';
   static const String noDataFoundImg = 'assets/images/no_data_found.png';
   static const String emptyCartImg = 'assets/cartttttttt-removebg-preview.png';
+  static const String upiImg = 'assets/images/upi_img.png';
+  static const String codImg = 'assets/images/cod_img.png';
+  static const String creditOrDebitImg = 'assets/images/credit_or_debit_img.png';
+  static const String netBankingImg = 'assets/images/net_banking_Img.png';
+  
 
 
 

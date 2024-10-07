@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'order_status_step.dart';
 
 class OrderStatus extends StatelessWidget {
-   OrderStatus() ;
+  const OrderStatus({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -36,3 +36,4 @@ class OrderStatus extends StatelessWidget {
     );
   }
 }
+

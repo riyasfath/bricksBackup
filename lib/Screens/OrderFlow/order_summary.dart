@@ -1,15 +1,15 @@
 import 'package:bricksnmix/Controller/OrderSummaryController.dart';
+import 'package:bricksnmix/Screens/OrderFlow/payment_screen.dart';
 import 'package:bricksnmix/Screens/address/add_address.dart';
 import 'package:bricksnmix/Screens/address/select_address.dart';
 import 'package:bricksnmix/Screens/cart/my_cart.dart';
-import 'package:bricksnmix/Screens/cart/user_cart.dart';
+import 'package:bricksnmix/designs/ResponsiveInfo.dart';
+import 'package:bricksnmix/generated/appColors.dart';
+import 'package:bricksnmix/generated/assets.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
-import '../designs/ResponsiveInfo.dart';
-import '../generated/appColors.dart';
-import '../generated/assets.dart';
 
 class OrderSummary extends StatefulWidget {
   const OrderSummary({super.key});
@@ -194,7 +194,7 @@ class _OrderSummaryState extends State<OrderSummary> {
                   ),
                   InkWell(
                     onTap: () {
-                      Get.to(() =>  SelectAddress());
+                      Get.to(() => SelectAddress());
                     },
                     child: Container(
                       height: 30,
@@ -586,10 +586,11 @@ class _OrderSummaryState extends State<OrderSummary> {
               ),
               GestureDetector(
                 onTap: () {
+                  print("continue button pressed");
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => const OrderSummary(),
+                      builder: (context) => const PaymentScreen(),
                     ),
                   );
                 },

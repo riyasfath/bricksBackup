@@ -172,7 +172,7 @@ class _OrdersState extends State<Orders> {
                                   height: ResponsiveInfo.isMobile(context)
                                       ? 0.7
                                       : 1,
-                                    color: Appcolors.black26,
+                                  color: Appcolors.black26,
                                 ),
                               ),
                               Row(
@@ -274,7 +274,7 @@ class _OrdersState extends State<Orders> {
                                       : 45,
                                   padding: EdgeInsets.all(
                                       ResponsiveInfo.isMobile(context) ? 3 : 5),
-                                  decoration: BoxDecoration(
+                                  decoration: const BoxDecoration(
                                       color: Appcolors.forestGreen,
                                       // border: Border.all(
                                       //   color: Colors.red,
@@ -299,9 +299,11 @@ class _OrdersState extends State<Orders> {
                       ),
                       onTap: () {
                         Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => OrderDetailsScreen()));
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => OrderDetailsScreen(),
+                          ),
+                        );
                       },
                     );
                   },

@@ -113,6 +113,7 @@ class CartController extends GetxController {
 
       if (result == null) {
         showCustomSnackbar('Item quantity increased');
+        update();
         getCartProduct();
       } else {
         showFailureSnackbar('Error', result);

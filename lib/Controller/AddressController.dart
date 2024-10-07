@@ -1,8 +1,8 @@
 import 'package:bricksnmix/Controller/OrderSummaryController.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/failure_snackbar.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/success_snackbar.dart';
+import 'package:bricksnmix/Screens/OrderFlow/order_summary.dart';
 import 'package:bricksnmix/Screens/address/select_address.dart';
-import 'package:bricksnmix/Screens/order_summary.dart';
 import 'package:bricksnmix/domain/addressModel.dart';
 import 'package:bricksnmix/services/address_services.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
