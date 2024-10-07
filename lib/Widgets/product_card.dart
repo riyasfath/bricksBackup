@@ -1,90 +1,138 @@
-import 'package:bricksnmix/Screens/product_details_page.dart';
-import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:flutter/material.dart';
-
-import '../backup.dart';
 import '../domain/Product.dart';
 
-class ProductCard extends StatelessWidget {
+class ProductCard extends StatefulWidget {
   final Product product;
   final VoidCallback toggleWishlist;
 
   ProductCard({required this.product, required this.toggleWishlist});
 
   @override
+  State<ProductCard> createState() => _ProductCardState();
+}
+
+class _ProductCardState extends State<ProductCard> {
+  @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      child:Container(
-        width: double.infinity,
-        height: ResponsiveInfo.isMobile(context)?180:220,
-        child: Card(
-          child: Stack(
+      onTap: () {
+        // Get.to(() => ProductDetailsPage());
+      },
+      child: Padding(
+        padding: EdgeInsets.all(10.0),
+        child: Container(
+          height: 300,
+          width: 300,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.grey.withOpacity(0.2),
+                spreadRadius: 2,
+                blurRadius: 5,
+                offset: Offset(0, 3),
+              ),
+            ],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Image.asset(product.image, fit: BoxFit.fill, height: ResponsiveInfo.isMobile(context)?120:140),
-                  Padding(
-                    padding:  EdgeInsets.all(ResponsiveInfo.isMobile(context)?5.0:  8.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+              SizedBox(height: 10),
+              // Product Image
+              Center(
+                child: Container(
+                  height: 140,
+                  width: 160,
+                  decoration: BoxDecoration(
+                    color: Color.fromARGB(255, 231, 225, 225),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Stack(
+                    children: [
+                      Center(
+                        child: Image.asset(
+                          widget.product.image,
+                          fit: BoxFit.cover,
+                          width: 110,
+                          height: 110,
+                        ),
+                      ),
+                      Positioned(
+                        top: 4,
+                        right: 4,
+                        child: IconButton(
+                          icon: Icon(
+                            widget.product.isWishlisted
+                                ? Icons.favorite
+                                : Icons.favorite_border,
+                            color: widget.product.isWishlisted
+                                ? Colors.red
+                                : Colors.grey,
+                          ),
+                          onPressed: widget.toggleWishlist,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(10.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      widget.product.name,
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    SizedBox(height: 5),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         Text(
-                          product.name,
+                          '\$${widget.product.offerPrice}',
                           style: TextStyle(
-                              fontSize: 16, fontWeight: FontWeight.bold),
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black,
+                          ),
                         ),
-                        SizedBox(height: 8),
-                        Row(
-                          children: [
-                            Icon(Icons.star, color: Colors.yellow, size: 16),
-                            Text('${product.rating}'),
-                            Text('(${product.reviews} reviews)'),
-                          ],
-                        ),
-                        SizedBox(height: 8),
+                        SizedBox(width: 8),
                         Text(
-                          '\$${product.price}',
+                          '\$${widget.product.originalprice}',
                           style: TextStyle(
-                              fontSize: 16, fontWeight: FontWeight.w800),
+                            fontSize: 13,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.grey,
+                            decoration: TextDecoration.lineThrough,
+                          ),
                         ),
                       ],
                     ),
-                  ),
-                ],
-              ),
-              Positioned(
-                top: 8,
-                right: 8,
-                child: IconButton(
-                  icon: Icon(
-                    product.isWishlisted
-                        ? Icons.favorite
-                        : Icons.favorite_border,
-                    color:
-                    product.isWishlisted ? Colors.red : Colors.grey,
-                  ),
-                  onPressed: toggleWishlist,
+                    SizedBox(
+                      height: 5,
+                    ),
+                    Text(
+                      '${widget.product.discount} off',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.green,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
           ),
         ),
-
-      ) ,
-      onTap: (){
-
-        // Navigator.push(context,
-        //     MaterialPageRoute(builder:
-        //         (context) =>
-        //         ProductDetailsPage()
-        //     )
-        // );
-      },
-    )
-
-
-
-      ;
+      ),
+    );
   }
 }

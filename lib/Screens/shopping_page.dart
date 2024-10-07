@@ -16,26 +16,42 @@ class _ShoppingPageState extends State<ShoppingPage> {
   List<Product> products = [
     Product(
       name: 'Cement Bags',
-      price: 2.50,
+      originalprice: 250,
+      offerPrice: 100,
       image: Assets.homecategoryCementbag,
-      rating: 4.5,
-      reviews: 120,
+      discount: "50%",
       isWishlisted: false,
     ),
     Product(
       name: 'Cement Bags',
-      price: 2.50,
+      originalprice: 450,
+      offerPrice: 300,
       image: Assets.homecategoryCementbag,
-      rating: 4.5,
-      reviews: 120,
+      discount: "10%",
       isWishlisted: false,
     ),
     Product(
       name: 'Cement Bags',
-      price: 2.80,
+      originalprice: 280,
+      offerPrice: 200,
       image: Assets.homecategoryCementbag,
-      rating: 4.0,
-      reviews: 100,
+      discount: "30%",
+      isWishlisted: false,
+    ),
+    Product(
+      name: 'Cement Bags',
+      originalprice: 280,
+      offerPrice: 200,
+      image: Assets.homecategoryCementbag,
+      discount: "30%",
+      isWishlisted: false,
+    ),
+    Product(
+      name: 'Cement Bags',
+      originalprice: 280,
+      offerPrice: 200,
+      image: Assets.homecategoryCementbag,
+      discount: "30%",
       isWishlisted: false,
     ),
   ];
@@ -68,7 +84,7 @@ class _ShoppingPageState extends State<ShoppingPage> {
         title: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              padding: EdgeInsets.all(10),
               child: Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(15),
@@ -106,12 +122,21 @@ class _ShoppingPageState extends State<ShoppingPage> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  _buildFilterButton(0, 'Top Rated'),
-                  SizedBox(width: 10,),
+                  _buildFilterButton(
+                    0,
+                    'Top Rated',
+                  ),
+                  SizedBox(
+                    width: 10,
+                  ),
                   _buildFilterButton(1, 'Offers'),
-                  SizedBox(width: 10,),
+                  SizedBox(
+                    width: 10,
+                  ),
                   _buildFilterButton(2, 'Price: Low'),
-                  SizedBox(width: 10,),
+                  SizedBox(
+                    width: 10,
+                  ),
                   _buildFilterButton(3, 'Price: High'),
                 ],
               ),
@@ -121,9 +146,9 @@ class _ShoppingPageState extends State<ShoppingPage> {
             child: GridView.builder(
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
-                childAspectRatio: 0.7,
-                crossAxisSpacing: 8,
-                mainAxisSpacing: 8,
+                childAspectRatio: 0.76,
+                // crossAxisSpacing: 6.0,
+                // mainAxisSpacing: 6.0
               ),
               itemCount: products.length,
               itemBuilder: (context, index) {
@@ -169,8 +194,10 @@ class _ShoppingPageState extends State<ShoppingPage> {
           borderRadius: BorderRadius.circular(10),
         ),
       ),
-      child: Text(text),
+      child: Text(
+        text,
+        style: TextStyle(fontWeight: FontWeight.bold),
+      ),
     );
   }
-
 }

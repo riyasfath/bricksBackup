@@ -1,17 +1,18 @@
 class Product {
   final String name;
-  final double price;
+  final double originalprice;
+  final double offerPrice;
   final String image;
-  final double rating;
-  final int reviews;
+  final String discount;
+
   bool isWishlisted;
 
   Product({
     required this.name,
-    required this.price,
+    required this.originalprice,
+    required this.offerPrice,
     required this.image,
-    required this.rating,
-    required this.reviews,
+    required this.discount,
     this.isWishlisted = false,
   });
 }
