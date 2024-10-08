@@ -53,7 +53,14 @@ class ApiConstants {
       '$SERVER_URL/accounts/addresses/$addressId/';
   static String updateAddressEndpoint(int addressId) =>
       '$SERVER_URL/accounts/addresses/$addressId/';
-  static String selectDeliveryAddressEndpoint = '$SERVER_URL/accounts/select_delivery_option/';
+  static String selectDeliveryAddressEndpoint =
+      '$SERVER_URL/accounts/select_delivery_option/';
 
   static String orderSummaryEndpoint = '$SERVER_URL/accounts/order-checkout/';
+
+  // Category
+  static String getCategoriesbottomEndpoint =
+      '$SERVER_URL/accounts/categories/';
+  static String getSingleCategoryEndpoint =
+      '$SERVER_URL/accounts/getProductDetails/';
 }

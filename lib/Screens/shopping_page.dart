@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../Widgets/product_card.dart';
 import '../domain/Product.dart';
 import '../generated/appColors.dart';
@@ -79,12 +78,19 @@ class _ShoppingPageState extends State<ShoppingPage> {
 
   @override
   Widget build(BuildContext context) {
+    var screenSize = MediaQuery.of(context).size;
+    var width = screenSize.width;
+    var height = screenSize.height;
     return Scaffold(
       appBar: AppBar(
         title: Column(
           children: [
             Padding(
-              padding: EdgeInsets.all(10),
+              // padding: EdgeInsets.all(10),
+              padding: EdgeInsets.symmetric(
+                vertical: height * 0.01, // Dynamic padding based on height
+                horizontal: width * 0.05, // Dynamic padding based on width
+              ),
               child: Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(15),
@@ -118,7 +124,9 @@ class _ShoppingPageState extends State<ShoppingPage> {
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Padding(
-              padding: const EdgeInsets.all(8.0),
+              // padding: const EdgeInsets.all(8.0),
+              padding: EdgeInsets.all(
+                  height * 0.01), // Dynamic padding for filter row
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
@@ -126,17 +134,14 @@ class _ShoppingPageState extends State<ShoppingPage> {
                     0,
                     'Top Rated',
                   ),
-                  SizedBox(
-                    width: 10,
-                  ),
+                  // SizedBox(
+                  //   width: 10,
+                  // ),
+                  SizedBox(width: width * 0.03),
                   _buildFilterButton(1, 'Offers'),
-                  SizedBox(
-                    width: 10,
-                  ),
+                  SizedBox(width: width * 0.03),
                   _buildFilterButton(2, 'Price: Low'),
-                  SizedBox(
-                    width: 10,
-                  ),
+                  SizedBox(width: width * 0.03),
                   _buildFilterButton(3, 'Price: High'),
                 ],
               ),
@@ -145,11 +150,11 @@ class _ShoppingPageState extends State<ShoppingPage> {
           Expanded(
             child: GridView.builder(
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                childAspectRatio: 0.76,
-                // crossAxisSpacing: 6.0,
-                // mainAxisSpacing: 6.0
-              ),
+                  crossAxisCount: 2, childAspectRatio: (width / height) * 1.5
+                  // childAspectRatio: 0.76,
+                  // crossAxisSpacing: 6.0,
+                  // mainAxisSpacing: 6.0
+                  ),
               itemCount: products.length,
               itemBuilder: (context, index) {
                 return ProductCard(
