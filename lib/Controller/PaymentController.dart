@@ -1,10 +1,40 @@
+import 'package:bricksnmix/Custom_Widget/snackbar/failure_snackbar.dart';
+import 'package:bricksnmix/Screens/OrderFlow/order_confirmation_page.dart';
+import 'package:bricksnmix/services/place_order_services.dart';
 import 'package:get/get.dart';
 
 class PaymentController extends GetxController {
   var selectedValue = 0.obs;
+  var errorMessage = ''.obs;
+  RxBool isLoading = false.obs;
 
-  void updateRadioButton( value) {
+  void updateRadioButton(value) {
     print(value);
     selectedValue(value);
+    errorMessage.value = '';
+  }
+
+  void setErrorMessage(String message) {
+    errorMessage.value = message;
+  }
+
+  Future<void> placeOrder() async {
+    try {
+      isLoading(true);
+
+      String? errorMessage = await PlaceOrderServices.placeOrder();
+
+      if (errorMessage == null) {
+        // showCustomSnackbar('New Address Created');
+
+        Get.to(() => const OrderConfirmationPage());
+      } else {
+        showFailureSnackbar('Error', errorMessage);
+      }
+    } catch (e) {
+      showFailureSnackbar('Error', 'Failed To Add Address');
+    } finally {
+      isLoading(false);
+    }
   }
 }

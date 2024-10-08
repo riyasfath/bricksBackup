@@ -56,4 +56,5 @@ class ApiConstants {
   static String selectDeliveryAddressEndpoint = '$SERVER_URL/accounts/select_delivery_option/';
 
   static String orderSummaryEndpoint = '$SERVER_URL/accounts/order-checkout/';
+  static String placeOrderEndpoint = '$SERVER_URL/accounts/place_order/';
 }

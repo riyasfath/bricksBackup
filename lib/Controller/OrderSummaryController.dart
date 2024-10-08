@@ -7,8 +7,7 @@ class OrderSummaryController extends GetxController {
   RxBool getSelectedAddressLoading = false.obs;
   RxBool getOrderSummaryLoading = false.obs;
   var addressList = <AddressModel>[].obs;
-  var orderSummaryList =
-      <OrderSummaryProductModel>[].obs; 
+  var orderSummaryList = <OrderSummaryProductModel>[].obs;
   RxDouble actualPrices = 0.0.obs;
   RxDouble offerPrice = 0.0.obs;
   RxDouble deliveryCharge = 0.0.obs;
@@ -41,33 +40,35 @@ class OrderSummaryController extends GetxController {
   }
 
   Future<void> getOrderSummary() async {
-  try {
-    getOrderSummaryLoading(true); // Indicate loading state
+    try {
+      getOrderSummaryLoading(true); // Indicate loading state
 
-    // Call the modified API function
-    OrderSummaryResponse orderSummaryResponse = await OrderSummaryServices.getOrderSummary();
+      // Call the modified API function
+      OrderSummaryResponse orderSummaryResponse =
+          await OrderSummaryServices.getOrderSummary();
 
-    // Check if there are any products
-    if (orderSummaryResponse.products.isNotEmpty) {
-      // Populate the order summary list with products
-      orderSummaryList.value = orderSummaryResponse.products;
+      // Check if there are any products
+      if (orderSummaryResponse.products.isNotEmpty) {
+        // Populate the order summary list with products
+        orderSummaryList.value = orderSummaryResponse.products;
 
-      // Store the additional fields
-      deliveryCharge.value = orderSummaryResponse.deliveryCharge; // You might need to declare these variables
-      actualPrices.value = orderSummaryResponse.actualPrices; // Similar for these variables
-      offerPrice.value = orderSummaryResponse.offerPrice;
-      totalPrice.value = orderSummaryResponse.totalPrice;
-      
-      print(orderSummaryResponse.products);
-    } else {
-      orderSummaryList.clear(); // Clear if no products are present
+        // Store the additional fields
+        deliveryCharge.value = orderSummaryResponse
+            .deliveryCharge; // You might need to declare these variables
+        actualPrices.value =
+            orderSummaryResponse.actualPrices; // Similar for these variables
+        offerPrice.value = orderSummaryResponse.offerPrice;
+        totalPrice.value = orderSummaryResponse.totalPrice;
+
+        print(orderSummaryResponse.products);
+      } else {
+        orderSummaryList.clear(); // Clear if no products are present
+      }
+    } catch (e) {
+      print(e); // Handle any exceptions
+    } finally {
+      getOrderSummaryLoading(false); // Indicate loading has finished
+      update(); // Update the UI
     }
-  } catch (e) {
-    print(e); // Handle any exceptions
-  } finally {
-    getOrderSummaryLoading(false); // Indicate loading has finished
-    update(); // Update the UI
   }
-}
-
 }

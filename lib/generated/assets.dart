@@ -4,7 +4,8 @@ class Assets {
 
   static const String assetsBox = 'assets/box.png';
   static const String assetsBricksnmixlogo = 'assets/bricksnmixlogo.jpg';
-  static const String assetsBricksnmixlogoRemovebgPreview = 'assets/bricksnmixlogo-removebg-preview.png';
+  static const String assetsBricksnmixlogoRemovebgPreview =
+      'assets/bricksnmixlogo-removebg-preview.png';
   // static const String assetsFacebook.....RemovebgPreview = 'assets/facebook.....-removebg-preview.png';
   static const String assetsGoods = 'assets/goods.png';
   // static const String assetsGoogle....RemovebgPreview = 'assets/google....-removebg-preview.png';
@@ -20,30 +21,47 @@ class Assets {
   static const String fontsMonteserat = 'assets/fonts/monteserat.ttf';
   static const String homecategoryAccblock = 'assets/homecategory/accblock.png';
   static const String homecategoryArrow = 'assets/homecategory/arrow.png';
-  static const String homecategoryBlackarrow = 'assets/homecategory/blackarrow.png';
+  static const String homecategoryBlackarrow =
+      'assets/homecategory/blackarrow.png';
   static const String homecategoryBrand = 'assets/homecategory/brand.png';
   static const String homecategoryBulk1 = 'assets/homecategory/bulk1.png';
-  static const String homecategoryCementSandRemovebgPreview = 'assets/homecategory/cement_Sand-removebg-preview.png';
-  static const String homecategoryCementbag = 'assets/homecategory/cementbag.png';
-  static const String homecategoryConcreateReadyRemovebgPreview = 'assets/homecategory/ConcreateReady-removebg-preview.png';
-  static const String homecategoryConstructionChemicalsRemovebgPreview = 'assets/homecategory/ConstructionChemicals-removebg-preview.png';
-  static const String homecategoryDrywallRemovebgPreview = 'assets/homecategory/drywall-removebg-preview.png';
+  static const String homecategoryCementSandRemovebgPreview =
+      'assets/homecategory/cement_Sand-removebg-preview.png';
+  static const String homecategoryCementbag =
+      'assets/homecategory/cementbag.png';
+  static const String homecategoryConcreateReadyRemovebgPreview =
+      'assets/homecategory/ConcreateReady-removebg-preview.png';
+  static const String homecategoryConstructionChemicalsRemovebgPreview =
+      'assets/homecategory/ConstructionChemicals-removebg-preview.png';
+  static const String homecategoryDrywallRemovebgPreview =
+      'assets/homecategory/drywall-removebg-preview.png';
   static const String homecategoryFind2 = 'assets/homecategory/find2.png';
-  static const String homecategoryFindcustomers = 'assets/homecategory/findcustomers.png';
+  static const String homecategoryFindcustomers =
+      'assets/homecategory/findcustomers.png';
   static const String homecategoryHirenow = 'assets/homecategory/hirenow.png';
-  static const String homecategoryLandscapeRemovebgPreview = 'assets/homecategory/landscape-removebg-preview.png';
-  static const String homecategoryLastposter = 'assets/homecategory/lastposter.png';
-  static const String homecategoryMasonryRemovebgPreview = 'assets/homecategory/masonry-removebg-preview.png';
-  static const String homecategoryMetalimage = 'assets/homecategory/metalimage.png';
+  static const String homecategoryLandscapeRemovebgPreview =
+      'assets/homecategory/landscape-removebg-preview.png';
+  static const String homecategoryLastposter =
+      'assets/homecategory/lastposter.png';
+  static const String homecategoryMasonryRemovebgPreview =
+      'assets/homecategory/masonry-removebg-preview.png';
+  static const String homecategoryMetalimage =
+      'assets/homecategory/metalimage.png';
   static const String homecategoryOrg = 'assets/homecategory/org.png';
-  static const String homecategoryPlasterandmoterRemovebgPreview = 'assets/homecategory/plasterandmoter-removebg-preview.png';
-  static const String homecategoryPrecastRemovebgPreview = 'assets/homecategory/precast-removebg-preview.png';
+  static const String homecategoryPlasterandmoterRemovebgPreview =
+      'assets/homecategory/plasterandmoter-removebg-preview.png';
+  static const String homecategoryPrecastRemovebgPreview =
+      'assets/homecategory/precast-removebg-preview.png';
   static const String homecategoryRedarrow = 'assets/homecategory/redarrow.png';
-  static const String homecategoryRewardpoints = 'assets/homecategory/rewardpoints.png';
-  static const String homecategoryRightcirclearrow = 'assets/homecategory/rightcirclearrow.png';
+  static const String homecategoryRewardpoints =
+      'assets/homecategory/rewardpoints.png';
+  static const String homecategoryRightcirclearrow =
+      'assets/homecategory/rightcirclearrow.png';
   static const String homecategorySettings = 'assets/homecategory/settings.png';
-  static const String homecategorySteelspacersScaffoldingRemovebgPreview = 'assets/homecategory/SteelspacersScaffolding-removebg-preview.png';
-  static const String homecategoryWhiteewoodRemovebgPreview = 'assets/homecategory/whiteewood-removebg-preview.png';
+  static const String homecategorySteelspacersScaffoldingRemovebgPreview =
+      'assets/homecategory/SteelspacersScaffolding-removebg-preview.png';
+  static const String homecategoryWhiteewoodRemovebgPreview =
+      'assets/homecategory/whiteewood-removebg-preview.png';
   static const String iconsBox = 'assets/icons/box.png';
   static const String iconsCategory = 'assets/icons/category.png';
   static const String iconsClanguage = 'assets/icons/clanguage.png';
@@ -54,7 +72,8 @@ class Assets {
   static const String iconsProfile = 'assets/icons/profile.png';
   static const String iconsSettings = 'assets/icons/settings.png';
   static const String getStartedImage = 'assets/getStartedPageImg.png';
-  static const String nearestSuppliersTestImg = 'assets/nearest_supplier_test_img.png';
+  static const String nearestSuppliersTestImg =
+      'assets/nearest_supplier_test_img.png';
   static const String minusSign = 'assets/minus.png';
   static const String plusSign = 'assets/plus.png';
   static const String demoProfileImg = 'assets/profile.png';
@@ -67,20 +86,20 @@ class Assets {
   static const String orderDummyImg = 'assets/order_dummy_img.png';
   static const String rightArrowImg = 'assets/right_arrow_img.png';
   static const String updateStockImg = 'assets/update_stock_img.png';
-  static const String singleProductDummy = 'assets/single_product_cart_dummy.png';
+  static const String singleProductDummy =
+      'assets/single_product_cart_dummy.png';
   static const String logo = 'assets/logo.png';
   static const String noImageAvailable = 'assets/images/no_img.png';
   static const String googlelogo = 'assets/google....-removebg-preview.png';
-  static const String facebooklogo = 'assets/facebook.....-removebg-preview.png';
+  static const String facebooklogo =
+      'assets/facebook.....-removebg-preview.png';
   static const String twitterlogo = 'assets/twitter...-removebg-preview.png';
   static const String noDataFoundImg = 'assets/images/no_data_found.png';
   static const String emptyCartImg = 'assets/cartttttttt-removebg-preview.png';
   static const String upiImg = 'assets/images/upi_img.png';
   static const String codImg = 'assets/images/cod_img.png';
-  static const String creditOrDebitImg = 'assets/images/credit_or_debit_img.png';
+  static const String creditOrDebitImg =
+      'assets/images/credit_or_debit_img.png';
   static const String netBankingImg = 'assets/images/net_banking_Img.png';
-  
-
-
-
+  static const String tickImg = 'assets/images/tick_img.png';
 }

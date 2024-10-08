@@ -1,11 +1,13 @@
 import 'package:bricksnmix/Controller/PaymentController.dart';
+import 'package:bricksnmix/Screens/OrderFlow/order_confirmation_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class PaymentScreen extends StatelessWidget {
-  const PaymentScreen({super.key});
+  final double totalPrice;
+  const PaymentScreen({super.key, required this.totalPrice});
 
   @override
   Widget build(BuildContext context) {
@@ -48,26 +50,27 @@ class PaymentScreen extends StatelessWidget {
               height: height * 0.09,
               width: width * width,
               decoration: BoxDecoration(
+                color: Appcolors.forestGreen,
                 border: Border.all(color: Appcolors.grey),
                 borderRadius: BorderRadius.circular(20),
               ),
-              child: const Padding(
-                padding: EdgeInsets.all(12.0),
+              child: Padding(
+                padding: const EdgeInsets.all(12.0),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
+                    const Text(
                       "Total Amount",
                       style: TextStyle(
-                        color: Appcolors.black,
+                        color: Appcolors.pureWhite,
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     Text(
-                      "\$ 5.00",
-                      style: TextStyle(
-                        color: Appcolors.black,
+                      totalPrice.toString(),
+                      style: const TextStyle(
+                        color: Appcolors.pureWhite,
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
@@ -116,6 +119,15 @@ class PaymentScreen extends StatelessWidget {
                             ),
                           ],
                         ),
+                        if (paymentController.selectedValue.value == 1 &&
+                            paymentController.errorMessage.isNotEmpty)
+                          Padding(
+                            padding: const EdgeInsets.only(left: 16.0),
+                            child: Text(
+                              paymentController.errorMessage.value,
+                              style: const TextStyle(color: Appcolors.red),
+                            ),
+                          ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -160,6 +172,15 @@ class PaymentScreen extends StatelessWidget {
                             ),
                           ],
                         ),
+                        if (paymentController.selectedValue.value == 3 &&
+                            paymentController.errorMessage.isNotEmpty)
+                          Padding(
+                            padding: const EdgeInsets.only(left: 16.0),
+                            child: Text(
+                              paymentController.errorMessage.value,
+                              style: const TextStyle(color: Appcolors.red),
+                            ),
+                          ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -182,6 +203,15 @@ class PaymentScreen extends StatelessWidget {
                             ),
                           ],
                         ),
+                        if (paymentController.selectedValue.value == 4 &&
+                            paymentController.errorMessage.isNotEmpty)
+                          Padding(
+                            padding: const EdgeInsets.only(left: 16.0),
+                            child: Text(
+                              paymentController.errorMessage.value,
+                              style: const TextStyle(color: Appcolors.red),
+                            ),
+                          ),
                       ],
                     );
                   },
@@ -193,23 +223,42 @@ class PaymentScreen extends StatelessWidget {
       ),
       bottomNavigationBar: Padding(
         padding: const EdgeInsets.all(8.0),
-        child: ElevatedButton(
-          onPressed: () {},
-          style: ElevatedButton.styleFrom(
-            backgroundColor: Appcolors.forestGreen,
-            padding: const EdgeInsets.symmetric(vertical: 15),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10),
-            ),
-          ),
-          child: const Text(
-            'Place Order',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: Appcolors.pureWhite,
-            ),
-          ),
+        child: Obx(
+          () {
+            return ElevatedButton(
+              onPressed: paymentController.selectedValue.value == null
+                  ? null
+                  : () {
+                      if (paymentController.selectedValue.value != 2) {
+                        paymentController.setErrorMessage(
+                            'This feature is currently unavailable');
+                      } else {
+                        paymentController.setErrorMessage('');
+                        paymentController.placeOrder();
+                      }
+                    },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: paymentController.selectedValue.value == null
+                    ? Appcolors.grey // Disable color when no selection
+                    : Appcolors.forestGreen,
+                foregroundColor: Appcolors.white,
+                padding: const EdgeInsets.symmetric(vertical: 15),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+              child: paymentController.isLoading.isTrue
+                  ? const CircularProgressIndicator()
+                  : const Text(
+                      'Place Order',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: Appcolors.pureWhite,
+                      ),
+                    ),
+            );
+          },
         ),
       ),
     );

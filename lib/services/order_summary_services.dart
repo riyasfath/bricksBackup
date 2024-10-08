@@ -83,7 +83,6 @@ class OrderSummaryServices {
   //   }
   // }
 
-
   static Future<OrderSummaryResponse> getOrderSummary() async {
     final dio = Dio();
     final token = await getToken();
@@ -125,6 +124,5 @@ class OrderSummaryServices {
     } else {
       throw Exception('Failed to load Address');
     }
-}
-
+  }
 }
