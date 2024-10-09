@@ -1,10 +1,10 @@
 import 'package:bricksnmix/Controller/category_Contoller/bottomcategory_contoller.dart';
 import 'package:bricksnmix/Screens/shopping_page.dart';
+import 'package:bricksnmix/Widgets/Base_App_Bar.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 import '../../generated/assets.dart';
 
@@ -27,17 +27,10 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
           'Categories',
           style: TextStyle(fontWeight: FontWeight.w600),
         ),
-        centerTitle: true,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-            // handle back button press
-          },
-        ),
+        centerTitle: false,
       ),
       body: Padding(
-        padding: const EdgeInsets.all(
-            10), // Set common padding for the entire screen
+        padding: const EdgeInsets.all(10),
         child: Column(
           children: [
             const SizedBox(height: 10),

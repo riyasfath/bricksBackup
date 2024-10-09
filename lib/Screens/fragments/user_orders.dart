@@ -1,0 +1,57 @@
+import 'package:bricksnmix/Screens/order/all_orders_page.dart';
+import 'package:bricksnmix/generated/appColors.dart';
+import 'package:flutter/material.dart';
+
+class UserOrders extends StatefulWidget {
+  const UserOrders({super.key});
+
+  @override
+  State<UserOrders> createState() => _UserOrdersState();
+}
+
+class _UserOrdersState extends State<UserOrders> {
+  @override
+  Widget build(BuildContext context) {
+    return DefaultTabController(
+      length: 3,
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text(
+            'Orders',
+            style: TextStyle(fontWeight: FontWeight.w600),
+          ),
+          centerTitle: false,
+          bottom: const TabBar(
+            labelColor: Appcolors.forestGreen,
+            indicatorColor: Appcolors.forestGreen,
+            tabs: [
+              Tab(
+                icon: Icon(Icons.other_houses_outlined),
+                text: "All",
+              ),
+              Tab(
+                icon: Icon(Icons.pending),
+                text: "Pending",
+              ),
+              Tab(
+                icon: Icon(Icons.delivery_dining_sharp),
+                text: "Delivered",
+              ),
+            ],
+          ),
+        ),
+        body: const TabBarView(
+          children: [
+            AllOrdersPage(),
+            Center(
+              child: Icon(Icons.account_circle),
+            ),
+            Center(
+              child: Icon(Icons.alarm),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

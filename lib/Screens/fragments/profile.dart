@@ -53,10 +53,12 @@ class _ProfileState extends State<Profile> {
   Widget build(BuildContext context) {
     Get.lazyPut(() => LoginController());
     return Scaffold(
-      appBar: BaseAppBar(
-        appBar: AppBar(),
-        title: const Text("Profile"),
-        centerResult: false,
+      appBar: AppBar(
+        title: const Text(
+          'Profile',
+          style: TextStyle(fontWeight: FontWeight.w600),
+        ),
+        centerTitle: false,
       ),
       body: Column(
         mainAxisAlignment: MainAxisAlignment.start,

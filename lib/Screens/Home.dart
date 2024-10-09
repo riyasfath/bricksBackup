@@ -4,8 +4,8 @@ import 'package:bricksnmix/Controller/ProfileController.dart';
 import 'package:bricksnmix/Screens/Account_Screen.dart';
 import 'package:bricksnmix/Screens/fragments/Dashboard.dart';
 import 'package:bricksnmix/Screens/fragments/categories.dart';
-import 'package:bricksnmix/Screens/fragments/orders.dart';
 import 'package:bricksnmix/Screens/fragments/profile.dart';
+import 'package:bricksnmix/Screens/fragments/user_orders.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
@@ -28,7 +28,7 @@ class _HomeScreenState extends State<HomeScreen> {
   static final List<Widget> _widgetOptions = <Widget>[
     const Dashboard(),
     const CategoriesScreen(),
-    const Orders(),
+    const UserOrders(),
     const Profile(),
   ];
 
@@ -39,13 +39,12 @@ class _HomeScreenState extends State<HomeScreen> {
     return WillPopScope(
       onWillPop: () async {
         if (_selectedIndex != 0) {
-          
           setState(() {
             _selectedIndex = 0;
           });
-          return false; 
+          return false;
         }
-        return true; 
+        return true;
       },
       child: Scaffold(
         body: Column(
@@ -157,4 +156,3 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
-
