@@ -69,14 +69,15 @@ class ProductDetailsPage extends StatelessWidget {
                   return const Center(child: CircularProgressIndicator());
                 } else if (controller.productList.isEmpty) {
                   return const Center(
-                      child: Text(
-                    "Product Not Found",
-                    style: TextStyle(
-                      color: Appcolors.black,
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
+                    child: Text(
+                      "Product Not Found",
+                      style: TextStyle(
+                        color: Appcolors.black,
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
-                  ),);
+                  );
                 } else {
                   return Column(
                     children: [
@@ -99,7 +100,7 @@ class ProductDetailsPage extends StatelessWidget {
                                               .productList[0]
                                               .productImages[index]
                                               .imageUrl; // Use index here
-                                        
+
                                           return imageUrl.isNotEmpty
                                               ? Image.network(
                                                   '$SERVER_URL$imageUrl',

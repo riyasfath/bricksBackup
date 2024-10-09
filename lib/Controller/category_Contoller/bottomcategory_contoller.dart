@@ -1,3 +1,4 @@
+import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/services/category_services.dart';
 import 'package:get/get.dart';
 import 'package:bricksnmix/domain/homecategoryModel.dart';
@@ -6,7 +7,7 @@ class HomeCategoryController extends GetxController {
   var categories = <HomeCategoryModel>[].obs;
   var isLoading = true.obs;
   var errorMessage = ''.obs;
-  var categoryList = <HomeCategoryModel>[].obs;
+  var productList = <ProductModel>[].obs;
 
   @override
   void onInit() {
@@ -30,14 +31,14 @@ class HomeCategoryController extends GetxController {
     }
   }
 
-  Future<void> getSingleCategory(int categoryId) async {
+  Future<void> getSingleCategory(categoryId) async {
     try {
       isLoading(true);
-      List<HomeCategoryModel> categories =
+      List<ProductModel> products =
           await CategoryService.getSingleCategory(categoryId);
 
-      if (categories != null && categories.isNotEmpty) {
-        categoryList.value = categories;
+      if (products != null && products.isNotEmpty) {
+        productList.value = products;
       }
     } catch (e) {
       print(e);
