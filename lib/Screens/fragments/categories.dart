@@ -1,11 +1,9 @@
-import 'package:bricksnmix/Controller/category_Contoller/bottomcategory_contoller.dart';
+import 'package:bricksnmix/Controller/HomeCategoryController.dart';
 import 'package:bricksnmix/Screens/shopping_page.dart';
-import 'package:bricksnmix/Widgets/Base_App_Bar.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../generated/assets.dart';
 
 class CategoriesScreen extends StatefulWidget {
@@ -39,7 +37,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  Container(
+                  SizedBox(
                     // width: 320,
                     width: width * 0.76,
                     child: TextFormField(
@@ -51,7 +49,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                         ),
                         filled: true,
                         fillColor: Appcolors.filltextfield,
-                        suffixIcon: Icon(Icons.search),
+                        suffixIcon: const Icon(Icons.search),
                       ),
                     ),
                   ),
@@ -241,13 +239,13 @@ class CategoryList extends StatelessWidget {
   final double width;
   final double height;
 
-  CategoryList({required this.width, required this.height});
+  CategoryList({super.key, required this.width, required this.height});
 
   @override
   Widget build(BuildContext context) {
     return Obx(() {
       if (homeCategoryController.isLoading.value) {
-        return Center(child: CircularProgressIndicator());
+        return const Center(child: CircularProgressIndicator());
       }
 
       if (homeCategoryController.errorMessage.isNotEmpty) {
@@ -255,7 +253,7 @@ class CategoryList extends StatelessWidget {
       }
 
       if (homeCategoryController.categories.isEmpty) {
-        return Center(child: Text('No categories found'));
+        return const Center(child: Text('No categories found'));
       }
       return ListView.builder(
         itemCount: homeCategoryController.categories.length,
@@ -272,10 +270,21 @@ class CategoryList extends StatelessWidget {
                 title: Text(category.name),
                 trailing: const Icon(Icons.arrow_forward_ios),
                 onTap: () {
+                  homeCategoryController.getSingleCategory(category.id);
+
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => ShoppingPage()),
+                    MaterialPageRoute(
+                      builder: (context) => const ShoppingPage(),
+                    ),
                   );
+
+                  // Navigator.push(
+                  //   context,
+                  //   MaterialPageRoute(
+                  //     builder: (context) => const ShoppingPage(),
+                  //   ),
+                  // );
                 },
               ),
             ),

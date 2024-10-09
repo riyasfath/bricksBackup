@@ -1,11 +1,19 @@
+import 'package:bricksnmix/Controller/HomeCategoryController.dart';
+import 'package:bricksnmix/generated/appColors.dart';
+import 'package:bricksnmix/generated/assets.dart';
+import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
-import '../domain/Product.dart';
+import 'package:get/get.dart';
 
 class ProductCard extends StatefulWidget {
-  final Product product;
+  final int index;
   final VoidCallback toggleWishlist;
 
-  ProductCard({required this.product, required this.toggleWishlist});
+  const ProductCard({
+    super.key,
+    required this.index,
+    required this.toggleWishlist,
+  });
 
   @override
   State<ProductCard> createState() => _ProductCardState();
@@ -14,125 +22,158 @@ class ProductCard extends StatefulWidget {
 class _ProductCardState extends State<ProductCard> {
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        // Get.to(() => ProductDetailsPage());
-      },
-      child: Padding(
-        padding: EdgeInsets.all(10.0),
-        child: Container(
-          height: 300,
-          width: 300,
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.grey.withOpacity(0.2),
-                spreadRadius: 2,
-                blurRadius: 5,
-                offset: Offset(0, 3),
-              ),
-            ],
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              SizedBox(height: 10),
-              // Product Image
-              Center(
-                child: Container(
-                  height: 140,
-                  width: 160,
-                  decoration: BoxDecoration(
-                    color: Color.fromARGB(255, 231, 225, 225),
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Stack(
-                    children: [
-                      Center(
-                        child: Image.asset(
-                          widget.product.image,
-                          fit: BoxFit.cover,
-                          width: 110,
-                          height: 110,
-                        ),
-                      ),
-                      Positioned(
-                        top: 4,
-                        right: 4,
-                        child: IconButton(
-                          icon: Icon(
-                            widget.product.isWishlisted
-                                ? Icons.favorite
-                                : Icons.favorite_border,
-                            color: widget.product.isWishlisted
-                                ? Colors.red
-                                : Colors.grey,
-                          ),
-                          onPressed: widget.toggleWishlist,
-                        ),
-                      ),
-                    ],
-                  ),
+    String SERVER_URL = ApiConfig.baseUrl;
+    HomeCategoryController homeCategoryController =
+        Get.put(HomeCategoryController());
+    var screeenSize = MediaQuery.of(context).size;
+    var width = screeenSize.width;
+    var height = screeenSize.height;
+    return Obx(
+      () {
+        return GestureDetector(
+          onTap: () {},
+          child: Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.grey.withOpacity(0.2),
+                  spreadRadius: 2,
+                  blurRadius: 5,
+                  offset: const Offset(0, 3),
                 ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(10.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      widget.product.name,
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.bold,
+              ],
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Center(
+                    child: Container(
+                      height: height * 0.18,
+                      width: width * width,
+                      decoration: BoxDecoration(
+                        color: const Color.fromARGB(255, 231, 225, 225),
+                        borderRadius: BorderRadius.circular(16),
                       ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      child: Stack(
+                        children: [
+                          Center(
+                            child: SizedBox(
+                              width: width * 0.3,
+                              height: height * 0.5,
+                              child: homeCategoryController
+                                          .productList[widget.index]
+                                          .productImages
+                                          .isNotEmpty &&
+                                      homeCategoryController
+                                              .productList[widget.index]
+                                              .productImages[0]
+                                              .imageUrl !=
+                                          null &&
+                                      homeCategoryController
+                                          .productList[widget.index]
+                                          .productImages[0]
+                                          .imageUrl
+                                          .isNotEmpty
+                                  ? Image.network(
+                                      '$SERVER_URL${homeCategoryController.productList[widget.index].productImages[0].imageUrl}',
+                                      fit: BoxFit.cover,
+                                      errorBuilder: (context, error,
+                                              stackTrace) =>
+                                          Image.asset(Assets.noImageAvailable),
+                                    )
+                                  : Image.asset(
+                                      Assets.noImageAvailable,
+                                    ),
+                            ),
+                          ),
+
+                          // Center(
+                          //   child: Image.asset(
+                          //     widget.product.productImages,
+                          //     fit: BoxFit.cover,
+                          //     width: width * 0.3,
+                          //     height: height * 0.5,
+                          //   ),
+                          // ),
+                          // Positioned(
+                          //   top: 4,
+                          //   right: 4,
+                          //   child: IconButton(
+                          //     icon: Icon(
+                          //       widget.product.isWishlisted
+                          //           ? Icons.favorite
+                          //           : Icons.favorite_border,
+                          //       color: widget.product.isWishlisted
+                          //           ? Appcolors.red
+                          //           : Appcolors.grey,
+                          //     ),
+                          //     onPressed: widget.toggleWishlist,
+                          //   ),
+                          // ),
+                        ],
+                      ),
                     ),
-                    SizedBox(height: 5),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(10.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '\$${widget.product.offerPrice}',
+                          homeCategoryController.productList[widget.index].name,
                           style: TextStyle(
-                            fontSize: 16,
+                            fontSize: width * 0.04,
                             fontWeight: FontWeight.bold,
-                            color: Colors.black,
                           ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
-                        SizedBox(width: 8),
+                        SizedBox(height: height * 0.001),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            Text(
+                              '\$${homeCategoryController.productList[widget.index].offerPercent}',
+                              style: TextStyle(
+                                fontSize: width * 0.04,
+                                fontWeight: FontWeight.bold,
+                                color: Appcolors.black,
+                              ),
+                            ),
+                            SizedBox(width: width * 0.02),
+                            Text(
+                              '\$${homeCategoryController.productList[widget.index].actualPrice}',
+                              style: TextStyle(
+                                fontSize: width * 0.032,
+                                fontWeight: FontWeight.bold,
+                                color: Appcolors.grey,
+                                decoration: TextDecoration.lineThrough,
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: height * 0.001),
                         Text(
-                          '\$${widget.product.originalprice}',
+                          '${homeCategoryController.productList[widget.index].offerPercent} off',
                           style: TextStyle(
-                            fontSize: 13,
+                            fontSize: width * 0.04,
                             fontWeight: FontWeight.bold,
-                            color: Colors.grey,
-                            decoration: TextDecoration.lineThrough,
+                            color: Appcolors.forestGreen,
                           ),
                         ),
                       ],
                     ),
-                    SizedBox(
-                      height: 5,
-                    ),
-                    Text(
-                      '${widget.product.discount} off',
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.green,
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }

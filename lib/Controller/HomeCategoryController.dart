@@ -5,7 +5,8 @@ import 'package:bricksnmix/domain/homecategoryModel.dart';
 
 class HomeCategoryController extends GetxController {
   var categories = <HomeCategoryModel>[].obs;
-  var isLoading = true.obs;
+  var isLoading = false.obs;
+  var isProductLoading = false.obs;
   var errorMessage = ''.obs;
   var productList = <ProductModel>[].obs;
 
@@ -33,17 +34,20 @@ class HomeCategoryController extends GetxController {
 
   Future<void> getSingleCategory(categoryId) async {
     try {
-      isLoading(true);
+      isProductLoading(true);
+
       List<ProductModel> products =
           await CategoryService.getSingleCategory(categoryId);
-
       if (products != null && products.isNotEmpty) {
         productList.value = products;
+      } else {
+        productList.clear();
       }
     } catch (e) {
       print(e);
     } finally {
-      isLoading(false);
+      isProductLoading(false);
+      update();
     }
   }
 }

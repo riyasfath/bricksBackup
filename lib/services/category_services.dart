@@ -1,32 +1,19 @@
 import 'package:bricksnmix/domain/homecategoryModel.dart';
 import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
+import 'package:bricksnmix/utils/config.dart';
 import 'package:bricksnmix/utils/constants.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class CategoryService {
-  static String SERVER_URL = dotenv.env['SERVER_URL']!;
+  static String SERVER_URL = ApiConfig.baseUrl;
 
   static Future<List<HomeCategoryModel>> fetchCategories() async {
     final dio = Dio();
-    final token = await getToken();
-
-    if (token == null) {
-      print('No token found');
-      return [];
-    }
-
-    final options = Options(
-      headers: {
-        'Authorization': 'Token $token',
-      },
-    );
 
     try {
       final response = await dio.get(
         ApiConstants.getCategoriesbottomEndpoint,
-        options: options,
       );
 
       if (response.statusCode == 200) {
@@ -53,7 +40,7 @@ class CategoryService {
   static Future<List<ProductModel>> getSingleCategory(int categoryId) async {
     final dio = Dio();
     final response =
-        await dio.get('${ApiConstants.getSingleCategoryEndpoint}$categoryId');
+        await dio.get(ApiConstants.getProductByCategoryEndpoint(categoryId));
 
     if (response.statusCode == 200) {
       final jsonResponse = response.data;

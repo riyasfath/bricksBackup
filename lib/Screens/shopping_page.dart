@@ -1,14 +1,16 @@
+import 'package:bricksnmix/Controller/HomeCategoryController.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import '../Widgets/product_card.dart';
 import '../domain/Product.dart';
 import '../generated/appColors.dart';
 import '../generated/assets.dart';
 
 class ShoppingPage extends StatefulWidget {
-  ShoppingPage();
+  const ShoppingPage({super.key});
 
   @override
-  _ShoppingPageState createState() => _ShoppingPageState();
+  State<ShoppingPage> createState() => _ShoppingPageState();
 }
 
 class _ShoppingPageState extends State<ShoppingPage> {
@@ -81,90 +83,101 @@ class _ShoppingPageState extends State<ShoppingPage> {
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
     var height = screenSize.height;
+    final HomeCategoryController homeCategoryController =
+        Get.put(HomeCategoryController());
+
     return Scaffold(
       appBar: AppBar(
         title: Column(
           children: [
-            Padding(
-              // padding: EdgeInsets.all(10),
-              padding: EdgeInsets.symmetric(
-                vertical: height * 0.01, // Dynamic padding based on height
-                horizontal: width * 0.05, // Dynamic padding based on width
+            Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(15),
+                color: Appcolors.cyan,
               ),
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(15),
-                  color: Appcolors.cyan,
-                ),
-                child: TextFormField(
-                  decoration: InputDecoration(
-                    hintText: 'Search',
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8.0),
-                      borderSide: BorderSide.none,
-                    ),
-                    filled: true,
-                    fillColor: Appcolors.filltextfield,
-                    suffixIcon: Icon(Icons.search),
+              child: TextFormField(
+                decoration: InputDecoration(
+                  hintText: 'Search',
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8.0),
+                    borderSide: BorderSide.none,
                   ),
+                  filled: true,
+                  fillColor: Appcolors.filltextfield,
+                  suffixIcon: const Icon(Icons.search),
                 ),
               ),
             ),
           ],
         ),
         leading: IconButton(
-          icon: Icon(Icons.arrow_back),
+          icon: const Icon(Icons.arrow_back),
           onPressed: () {
             Navigator.pop(context);
           },
         ),
       ),
-      body: Column(
-        children: [
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Padding(
-              // padding: const EdgeInsets.all(8.0),
-              padding: EdgeInsets.all(
-                  height * 0.01), // Dynamic padding for filter row
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  _buildFilterButton(
-                    0,
-                    'Top Rated',
-                  ),
-                  // SizedBox(
-                  //   width: 10,
-                  // ),
-                  SizedBox(width: width * 0.03),
-                  _buildFilterButton(1, 'Offers'),
-                  SizedBox(width: width * 0.03),
-                  _buildFilterButton(2, 'Price: Low'),
-                  SizedBox(width: width * 0.03),
-                  _buildFilterButton(3, 'Price: High'),
-                ],
+      body: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Column(
+          children: [
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Padding(
+                // padding: const EdgeInsets.all(8.0),
+                padding: EdgeInsets.all(
+                    height * 0.01), // Dynamic padding for filter row
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    _buildFilterButton(
+                      0,
+                      'Top Rated',
+                    ),
+                    // SizedBox(
+                    //   width: 10,
+                    // ),
+                    SizedBox(width: width * 0.03),
+                    _buildFilterButton(1, 'Offers'),
+                    SizedBox(width: width * 0.03),
+                    _buildFilterButton(2, 'Price: Low'),
+                    SizedBox(width: width * 0.03),
+                    _buildFilterButton(3, 'Price: High'),
+                  ],
+                ),
               ),
             ),
-          ),
-          Expanded(
-            child: GridView.builder(
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2, childAspectRatio: (width / height) * 1.5
-                  // childAspectRatio: 0.76,
-                  // crossAxisSpacing: 6.0,
-                  // mainAxisSpacing: 6.0
-                  ),
-              itemCount: products.length,
-              itemBuilder: (context, index) {
-                return ProductCard(
-                  product: products[index],
-                  toggleWishlist: () => toggleWishlist(index),
-                );
+            GetBuilder(
+              init: HomeCategoryController(),
+              builder: (controller) {
+                if (controller.isProductLoading.isTrue) {
+                  return const Center(child: CircularProgressIndicator());
+                } else if (controller.productList.isEmpty) {
+                  return const Center(child: Text("No products found"));
+                } else {
+                  return Expanded(
+                    child: GridView.builder(
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          childAspectRatio: (width / (height / 1.5)),
+                          crossAxisSpacing: 6.0,
+                          mainAxisSpacing: 6.0),
+                      itemCount: homeCategoryController.productList.isNotEmpty
+                          ? homeCategoryController.productList.length
+                          : 0,
+                      itemBuilder: (context, index) {
+                        return ProductCard(
+                          index: index,
+                          toggleWishlist: () => toggleWishlist(index),
+                        );
+                      },
+                    ),
+                  );
+                }
               },
             ),
-          ),
-        ],
+          ],
+        ),
       ),
       bottomNavigationBar: BottomNavigationBar(
         items: const <BottomNavigationBarItem>[
@@ -201,7 +214,7 @@ class _ShoppingPageState extends State<ShoppingPage> {
       ),
       child: Text(
         text,
-        style: TextStyle(fontWeight: FontWeight.bold),
+        style: const TextStyle(fontWeight: FontWeight.bold),
       ),
     );
   }
