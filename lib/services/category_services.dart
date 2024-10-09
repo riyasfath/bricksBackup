@@ -1,4 +1,5 @@
 import 'package:bricksnmix/domain/homecategoryModel.dart';
+import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/utils/constants.dart';
 import 'package:dio/dio.dart';
@@ -49,8 +50,7 @@ class CategoryService {
   }
 
 // Get Single Category Product
-  static Future<List<HomeCategoryModel>> getSingleCategory(
-      int categoryId) async {
+  static Future<List<ProductModel>> getSingleCategory(int categoryId) async {
     final dio = Dio();
     final response =
         await dio.get('${ApiConstants.getSingleCategoryEndpoint}$categoryId');
@@ -59,11 +59,11 @@ class CategoryService {
       final jsonResponse = response.data;
 
       if (jsonResponse["Status"] == "1") {
-        List<HomeCategoryModel> categoriesList = (jsonResponse["Data"] as List)
-            .map((json) => HomeCategoryModel.fromJson(json))
+        List<ProductModel> productsList = (jsonResponse["Data"] as List)
+            .map((json) => ProductModel.fromJson(json))
             .toList();
 
-        return categoriesList;
+        return productsList;
       } else {
         throw Exception('Error: ${jsonResponse["message"]}');
       }

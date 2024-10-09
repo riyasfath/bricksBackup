@@ -238,8 +238,8 @@ class CategoryList extends StatelessWidget {
   final HomeCategoryController homeCategoryController =
       Get.put(HomeCategoryController());
 
-  final double width; // Width from parent
-  final double height; // Height from parent
+  final double width;
+  final double height;
 
   CategoryList({required this.width, required this.height});
 
