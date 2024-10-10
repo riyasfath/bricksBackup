@@ -1,4 +1,6 @@
 import 'package:bricksnmix/Controller/HomeCategoryController.dart';
+import 'package:bricksnmix/Controller/ProductDetailsController.dart';
+import 'package:bricksnmix/Screens/product_details_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/utils/config.dart';
@@ -25,13 +27,28 @@ class _ProductCardState extends State<ProductCard> {
     String SERVER_URL = ApiConfig.baseUrl;
     HomeCategoryController homeCategoryController =
         Get.put(HomeCategoryController());
+    ProductDetailsController productDetailsController =
+        Get.put(ProductDetailsController());
     var screeenSize = MediaQuery.of(context).size;
     var width = screeenSize.width;
     var height = screeenSize.height;
     return Obx(
       () {
         return GestureDetector(
-          onTap: () {},
+          onTap: () {
+            productDetailsController.getSingleProduct(
+              homeCategoryController.productList[widget.index].id,
+            );
+
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => ProductDetailsPage(
+                  prodId: homeCategoryController.productList[widget.index].id,
+                ),
+              ),
+            );
+          },
           child: Container(
             decoration: BoxDecoration(
               color: Colors.white,

@@ -8,6 +8,7 @@ import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get/get.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../designs/ResponsiveInfo.dart';
 
 class Profile extends StatefulWidget {
@@ -31,7 +32,7 @@ class _ProfileState extends State<Profile> {
   List<String> arrmenus = [
     'Edit Profile',
     'FAQ & Questions',
-    'Language',
+    'Sell on BricknMix',
     'Settings',
     // 'Logout'
   ];
@@ -234,6 +235,7 @@ class _ProfileState extends State<Profile> {
                     return GestureDetector(
                       child: ListTile(
                         leading: Image.asset(
+                          color: Colors.green,
                           arricons[index],
                           width: ResponsiveInfo.isMobile(context) ? 25 : 30,
                           height: ResponsiveInfo.isMobile(context) ? 25 : 30,
@@ -252,7 +254,17 @@ class _ProfileState extends State<Profile> {
                             () => const EditProfile(),
                             binding: ProfileBinding(),
                           );
-                        }
+                        } 
+                        // else if (index == 2) {
+                        //   final Uri url = Uri.parse(
+                        //       'https://docs.flutter.io/flutter/services/UrlLauncher-class.html');
+
+                        //   if (await canLaunchUrl(url)) {
+                        //     await launchUrl(url);
+                        //   } else {
+                        //     throw 'Could not launch $url';
+                        //   }
+                        // }
                       },
                     );
                   },
@@ -266,7 +278,7 @@ class _ProfileState extends State<Profile> {
                         controller.checkingIsLoggedIn.value
                             ? Icons.logout
                             : Icons.login,
-                        color: Colors.black,
+                        color: Colors.green,
                       ),
                       title: Text(
                         controller.checkingIsLoggedIn.value

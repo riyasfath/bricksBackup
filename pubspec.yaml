@@ -57,6 +57,7 @@ dependencies:
   liquid_swipe: ^3.1.0
   fluttertoast: ^8.2.8
   flutter_svg: ^2.0.10+1
+  url_launcher: ^6.1.10
   # carousel_slider_plus:
 
 dev_dependencies:

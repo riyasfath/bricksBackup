@@ -151,17 +151,35 @@ class _ShoppingPageState extends State<ShoppingPage> {
               init: HomeCategoryController(),
               builder: (controller) {
                 if (controller.isProductLoading.isTrue) {
-                  return const Center(child: CircularProgressIndicator());
+                  return const Padding(
+                    padding: EdgeInsets.only(top: 150),
+                    child: Center(
+                      child: CircularProgressIndicator(),
+                    ),
+                  );
                 } else if (controller.productList.isEmpty) {
-                  return const Center(child: Text("No products found"));
+                  return const Padding(
+                    padding: EdgeInsets.only(top: 150),
+                    child: Center(
+                      child: Text(
+                        "No products found !!!",
+                        style: TextStyle(
+                          color: Appcolors.black,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 20,
+                        ),
+                      ),
+                    ),
+                  );
                 } else {
                   return Expanded(
                     child: GridView.builder(
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          childAspectRatio: (width / (height / 1.5)),
-                          crossAxisSpacing: 6.0,
-                          mainAxisSpacing: 6.0),
+                        crossAxisCount: 2,
+                        childAspectRatio: (width / (height / 1.5)),
+                        crossAxisSpacing: 6.0,
+                        mainAxisSpacing: 6.0,
+                      ),
                       itemCount: homeCategoryController.productList.isNotEmpty
                           ? homeCategoryController.productList.length
                           : 0,
