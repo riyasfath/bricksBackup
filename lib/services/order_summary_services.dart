@@ -110,13 +110,10 @@ class OrderSummaryServices {
       options: options,
     );
 
-    // Check if the response is successful
     if (response.statusCode == 200) {
       Map<String, dynamic> jsonData = response.data;
 
-      // Check the status of the API response
       if (jsonData["Status"] == "1") {
-        // Return the parsed response
         return OrderSummaryResponse.fromJson(jsonData);
       } else {
         throw Exception('Error: ${jsonData["message"]}');

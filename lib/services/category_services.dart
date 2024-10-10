@@ -1,12 +1,12 @@
 import 'package:bricksnmix/domain/homecategoryModel.dart';
 import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
+import 'package:bricksnmix/utils/config.dart';
 import 'package:bricksnmix/utils/constants.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class CategoryService {
-  static String SERVER_URL = dotenv.env['SERVER_URL']!;
+  static String SERVER_URL = ApiConfig.baseUrl;
 
   static Future<List<HomeCategoryModel>> fetchCategories() async {
     final dio = Dio();
@@ -49,7 +49,6 @@ class CategoryService {
     }
   }
 
-// Get Single Category Product
   static Future<List<ProductModel>> getSingleCategory(int categoryId) async {
     final dio = Dio();
     final response =

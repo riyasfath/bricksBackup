@@ -2,13 +2,13 @@ import 'dart:convert';
 
 import 'package:bricksnmix/domain/cartModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
+import 'package:bricksnmix/utils/config.dart';
 import 'package:bricksnmix/utils/helpers.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import '../utils/constants.dart';
 
 class CartServices {
-  static String SERVER_URL = dotenv.env['SERVER_URL']!;
+  static String SERVER_URL = ApiConfig.baseUrl;
 
   static Future<List<CartModel>> getCart() async {
     final dio = Dio();
@@ -47,7 +47,6 @@ class CartServices {
     }
   }
 
-  // Add a product to the cart
   static Future<String?> addToCart(int pProductId) async {
     try {
       final dio = Dio();
@@ -74,7 +73,7 @@ class CartServices {
       );
 
       if (response.statusCode == 201) {
-        return null; // Item added successfully
+        return null;
       } else {
         return formatErrorMessages(response.data);
       }
@@ -85,7 +84,6 @@ class CartServices {
     }
   }
 
-  // Delete a product from the cart
   static Future<String?> deleteFromCart(int pProductId) async {
     try {
       final dio = Dio();

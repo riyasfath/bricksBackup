@@ -17,13 +17,11 @@ class TodaysSpecialOfferSection extends StatelessWidget {
     String SERVER_URL = dotenv.env['SERVER_URL']!;
 
     // Put controllers here
-        TodaySpecialOfferController todaySpecialOfferController =
+    TodaySpecialOfferController todaySpecialOfferController =
         Get.put(TodaySpecialOfferController());
 
     ProductDetailsController productDetailsController =
         Get.put(ProductDetailsController());
-
-
 
     return Container(
       width: double.infinity,
@@ -80,7 +78,8 @@ class TodaysSpecialOfferSection extends StatelessWidget {
                           width: double.infinity,
                           height: ResponsiveInfo.isMobile(context) ? 200 : 220,
                           child: ListView.builder(
-                            controller: todaySpecialOfferController.scrollController,
+                            controller:
+                                todaySpecialOfferController.scrollController,
                             scrollDirection: Axis.horizontal,
                             padding: EdgeInsets.fromLTRB(
                               ResponsiveInfo.isMobile(context) ? 10 : 15,
@@ -93,7 +92,8 @@ class TodaysSpecialOfferSection extends StatelessWidget {
                               final product = controller.productList[i];
                               return GestureDetector(
                                 onTap: () {
-                                  productDetailsController.getSingleProduct(product.id);
+                                  productDetailsController
+                                      .getSingleProduct(product.id);
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
@@ -111,14 +111,23 @@ class TodaysSpecialOfferSection extends StatelessWidget {
                                     0,
                                   ),
                                   child: SizedBox(
-                                    width: ResponsiveInfo.isMobile(context) ? 140 : 173,
-                                    height: ResponsiveInfo.isMobile(context) ? 165 : 195,
+                                    width: ResponsiveInfo.isMobile(context)
+                                        ? 140
+                                        : 173,
+                                    height: ResponsiveInfo.isMobile(context)
+                                        ? 165
+                                        : 195,
                                     child: Card(
                                       color: Colors.white,
-                                      elevation: ResponsiveInfo.isMobile(context) ? 5 : 10,
+                                      elevation:
+                                          ResponsiveInfo.isMobile(context)
+                                              ? 5
+                                              : 10,
                                       child: Column(
-                                        mainAxisAlignment: MainAxisAlignment.center,
-                                        crossAxisAlignment: CrossAxisAlignment.center,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
                                         children: [
                                           Expanded(
                                             flex: 2,
@@ -128,43 +137,75 @@ class TodaysSpecialOfferSection extends StatelessWidget {
                                                   child: SizedBox(
                                                     height: 90,
                                                     width: 90,
-                                                    child: product.productImages.isNotEmpty &&
-                                                        product.productImages[0].imageUrl != null &&
-                                                        product.productImages[0].imageUrl!.isNotEmpty
+                                                    child: product.productImages
+                                                                .isNotEmpty &&
+                                                            product
+                                                                    .productImages[
+                                                                        0]
+                                                                    .imageUrl !=
+                                                                null &&
+                                                            product
+                                                                .productImages[
+                                                                    0]
+                                                                .imageUrl!
+                                                                .isNotEmpty
                                                         ? Image.network(
                                                             '$SERVER_URL${product.productImages[0].imageUrl}',
                                                             fit: BoxFit.cover,
-                                                            errorBuilder: (context, error, stackTrace) =>
-                                                                Image.asset(Assets.noImageAvailable),
+                                                            errorBuilder: (context,
+                                                                    error,
+                                                                    stackTrace) =>
+                                                                Image.asset(Assets
+                                                                    .noImageAvailable),
                                                           )
-                                                        : Image.asset(Assets.noImageAvailable),
+                                                        : Image.asset(Assets
+                                                            .noImageAvailable),
                                                   ),
                                                 ),
                                                 Align(
-                                                  alignment: FractionalOffset.topRight,
+                                                  alignment:
+                                                      FractionalOffset.topRight,
                                                   child: Padding(
                                                     padding: EdgeInsets.all(
-                                                      ResponsiveInfo.isMobile(context) ? 5 : 8,
+                                                      ResponsiveInfo.isMobile(
+                                                              context)
+                                                          ? 5
+                                                          : 8,
                                                     ),
                                                     child: Container(
-                                                      width: ResponsiveInfo.isMobile(context) ? 40 : 50,
+                                                      width: ResponsiveInfo
+                                                              .isMobile(context)
+                                                          ? 40
+                                                          : 50,
                                                       padding: EdgeInsets.all(
-                                                        ResponsiveInfo.isMobile(context) ? 3 : 5,
+                                                        ResponsiveInfo.isMobile(
+                                                                context)
+                                                            ? 3
+                                                            : 5,
                                                       ),
                                                       decoration: BoxDecoration(
                                                         color: Appcolors.red,
                                                         border: Border.all(
                                                           color: Appcolors.red,
                                                         ),
-                                                        borderRadius: const BorderRadius.all(
+                                                        borderRadius:
+                                                            const BorderRadius
+                                                                .all(
                                                           Radius.circular(5),
                                                         ),
                                                       ),
                                                       child: Text(
-                                                        product.offerPercent?.toString() ?? '0',
-                                                        textAlign: TextAlign.center,
+                                                        product.offerPercent
+                                                                ?.toString() ??
+                                                            '0',
+                                                        textAlign:
+                                                            TextAlign.center,
                                                         style: TextStyle(
-                                                          fontSize: ResponsiveInfo.isMobile(context) ? 7 : 10,
+                                                          fontSize: ResponsiveInfo
+                                                                  .isMobile(
+                                                                      context)
+                                                              ? 7
+                                                              : 10,
                                                           color: Colors.white,
                                                         ),
                                                       ),
@@ -177,21 +218,29 @@ class TodaysSpecialOfferSection extends StatelessWidget {
                                           Expanded(
                                             child: Padding(
                                               padding: EdgeInsets.fromLTRB(
-                                                ResponsiveInfo.isMobile(context) ? 5 : 8,
+                                                ResponsiveInfo.isMobile(context)
+                                                    ? 5
+                                                    : 8,
                                                 0,
                                                 0,
                                                 0,
                                               ),
                                               child: Column(
-                                                mainAxisAlignment: MainAxisAlignment.start,
-                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.start,
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
                                                     product.name,
                                                     maxLines: 2,
                                                     style: TextStyle(
-                                                      fontSize: ResponsiveInfo.isMobile(context) ? 13 : 15,
-                                                      fontWeight: FontWeight.bold,
+                                                      fontSize: ResponsiveInfo
+                                                              .isMobile(context)
+                                                          ? 13
+                                                          : 15,
+                                                      fontWeight:
+                                                          FontWeight.bold,
                                                     ),
                                                     textAlign: TextAlign.center,
                                                   ),
@@ -200,13 +249,21 @@ class TodaysSpecialOfferSection extends StatelessWidget {
                                                       Expanded(
                                                         flex: 1,
                                                         child: Text(
-                                                          product.price != null ? "\$ ${product.price}" : "0",
+                                                          product.price != null
+                                                              ? "\$ ${product.price}"
+                                                              : "0",
                                                           maxLines: 2,
                                                           style: TextStyle(
-                                                            fontSize: ResponsiveInfo.isMobile(context) ? 13 : 15,
-                                                            fontWeight: FontWeight.bold,
+                                                            fontSize: ResponsiveInfo
+                                                                    .isMobile(
+                                                                        context)
+                                                                ? 13
+                                                                : 15,
+                                                            fontWeight:
+                                                                FontWeight.bold,
                                                           ),
-                                                          textAlign: TextAlign.center,
+                                                          textAlign:
+                                                              TextAlign.center,
                                                         ),
                                                       ),
                                                       Expanded(
@@ -214,7 +271,11 @@ class TodaysSpecialOfferSection extends StatelessWidget {
                                                         child: Icon(
                                                           Icons.add_box_rounded,
                                                           color: Colors.green,
-                                                          size: ResponsiveInfo.isMobile(context) ? 18 : 23,
+                                                          size: ResponsiveInfo
+                                                                  .isMobile(
+                                                                      context)
+                                                              ? 18
+                                                              : 23,
                                                         ),
                                                       ),
                                                     ],

@@ -71,9 +71,7 @@ class CategorySection extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(
-                    height:
-                        5), // Optional: adjust spacing between image and text
+                const SizedBox(height: 5),
                 Text(
                   text[index],
                   maxLines: 2,

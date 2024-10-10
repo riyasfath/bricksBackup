@@ -23,7 +23,7 @@ class TrendingProductsSections extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      height: MediaQuery.of(context).size.width / 1.5,
+      height: MediaQuery.of(context).size.width / 1.45,
       color: const Color(0xffEAFFC8),
       child: Column(
         children: [
@@ -293,7 +293,8 @@ class TrendingProductsSections extends StatelessWidget {
                                                         flex: 1,
                                                         child: Icon(
                                                           Icons.add_box_rounded,
-                                                          color: Appcolors.forestGreen,
+                                                          color: Appcolors
+                                                              .forestGreen,
                                                           size: ResponsiveInfo
                                                                   .isMobile(
                                                                       context)
