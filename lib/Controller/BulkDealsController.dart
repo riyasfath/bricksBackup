@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 class Bulkdealscontroller extends GetxController {
   final ScrollController scrollController = ScrollController();
+  RxBool isLoading = false.obs;
 
   void scrollToRight() {
     scrollController.animateTo(

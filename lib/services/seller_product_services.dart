@@ -1,13 +1,13 @@
 import 'dart:io';
 import 'package:bricksnmix/domain/sellerProductModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
+import 'package:bricksnmix/utils/config.dart';
 import 'package:bricksnmix/utils/helpers.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import '../utils/constants.dart';
 
 class SellerProductServices {
-  static String SERVER_URL = dotenv.env['SERVER_URL']!;
+  static String SERVER_URL = ApiConfig.baseUrl;
 
   static Future<List<SellerProductModel>> getProducts() async {
     final dio = Dio();
@@ -112,7 +112,6 @@ class SellerProductServices {
     }
   }
 
-  // Add Product Using Post
   static Future<String?> addProduct(
     String name,
     String description,
@@ -196,8 +195,6 @@ class SellerProductServices {
     return errorMessage.toString().trim();
   }
 
-//==================== get single product details =========================//
-
   static Future<List<SellerProductModel>> getSingleProductDetails(
       int productId) async {
     final dio = Dio();
@@ -221,7 +218,6 @@ class SellerProductServices {
     }
   }
 
-  // ============== Update product by ID ==========================//
   static Future<String?> updateProduct(
     int productId,
     String name,

@@ -1,4 +1,6 @@
 import 'package:bricksnmix/Screens/order/all_orders_page.dart';
+import 'package:bricksnmix/Screens/order/delivered.dart';
+import 'package:bricksnmix/Screens/order/pending.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 
@@ -40,15 +42,11 @@ class _UserOrdersState extends State<UserOrders> {
             ],
           ),
         ),
-        body: const TabBarView(
+        body: TabBarView(
           children: [
             AllOrdersPage(),
-            Center(
-              child: Icon(Icons.account_circle),
-            ),
-            Center(
-              child: Icon(Icons.alarm),
-            ),
+            Pending(),
+            Delivered(),
           ],
         ),
       ),

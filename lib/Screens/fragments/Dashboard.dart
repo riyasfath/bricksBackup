@@ -33,11 +33,13 @@ class _DashboardState extends State<Dashboard> {
 
   @override
   Widget build(BuildContext context) {
-    HomeController homeController = Get.put(HomeController());
-    final BannerController bannerController = Get.put(BannerController());
     var screeenSize = MediaQuery.of(context).size;
     var width = screeenSize.width;
     var height = screeenSize.height;
+
+    HomeController homeController = Get.put(HomeController());
+    final BannerController bannerController = Get.put(BannerController());
+
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -78,8 +80,8 @@ class _DashboardState extends State<Dashboard> {
                       height: ResponsiveInfo.isMobile(context) ? 10 : 20,
                     ),
                     CategorySection(),
-                    const SizedBox(
-                      height: 10,
+                    SizedBox(
+                      height: height * 0.10,
                     ),
                     GetBuilder(
                       init: TrendingBrandController(),
@@ -99,9 +101,7 @@ class _DashboardState extends State<Dashboard> {
                         );
                       },
                     ),
-                    const SizedBox(
-                      height: 8,
-                    ),
+                    SizedBox(height: height * 0.01),
                     const TrendingProductsSections(),
                     TodaysBulkDetailsSections(),
                     Image.asset(

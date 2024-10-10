@@ -1,7 +1,6 @@
 import 'package:bricksnmix/Bindings/profile_binding.dart';
 import 'package:bricksnmix/Controller/HomeController.dart';
 import 'package:bricksnmix/Controller/ProfileController.dart';
-import 'package:bricksnmix/Screens/Account_Screen.dart';
 import 'package:bricksnmix/Screens/fragments/Dashboard.dart';
 import 'package:bricksnmix/Screens/fragments/categories.dart';
 import 'package:bricksnmix/Screens/fragments/profile.dart';
@@ -11,8 +10,6 @@ import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../generated/assets.dart';
-import '../generated/appColors.dart';
-import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});

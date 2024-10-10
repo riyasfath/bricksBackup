@@ -1,20 +1,19 @@
 import 'package:bricksnmix/domain/loginModel.dart';
 import 'package:bricksnmix/domain/userModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
+import 'package:bricksnmix/utils/config.dart';
 import 'package:bricksnmix/utils/constants.dart';
 import 'package:bricksnmix/utils/helpers.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
-
 
 class UserService {
-  static String SERVER_URL = dotenv.env['SERVER_URL']!;
+  static String SERVER_URL = ApiConfig.baseUrl;
 
   static Future<UserSignInResponse?> userSignIn(
-      String pUsername,
-      String pPassword,
-      context,
-      ) async {
+    String pUsername,
+    String pPassword,
+    context,
+  ) async {
     final dio = Dio();
     print(pUsername);
     print(pPassword);
@@ -53,11 +52,11 @@ class UserService {
   }
 
   static Future<String?> customerSignup(
-      String pUsername,
-      String pEmail,
-      String pPassword,
-      String pConfirmPassword,
-      ) async {
+    String pUsername,
+    String pEmail,
+    String pPassword,
+    String pConfirmPassword,
+  ) async {
     final dio = Dio();
     try {
       var data = {
@@ -85,11 +84,11 @@ class UserService {
   }
 
   static Future<String?> sellerSignup(
-      String pUsername,
-      String pEmail,
-      String pPassword,
-      String pConfirmPassword,
-      ) async {
+    String pUsername,
+    String pEmail,
+    String pPassword,
+    String pConfirmPassword,
+  ) async {
     final dio = Dio();
     try {
       var data = {
@@ -144,7 +143,7 @@ class UserService {
       if (jsonData["Status"] == "1") {
         userProfileJson = jsonData["Data"];
         List<UserModel> userList =
-        userProfileJson.map((json) => UserModel.fromJson(json)).toList();
+            userProfileJson.map((json) => UserModel.fromJson(json)).toList();
 
         return userList;
       } else {
@@ -156,13 +155,13 @@ class UserService {
   }
 
   static Future<String?> editUserProfile(
-      String pPhoneNumber,
-      String pAddress,
-      String pPincode,
-      String pCity,
-      String pState,
-      String pCountry,
-      ) async {
+    String pPhoneNumber,
+    String pAddress,
+    String pPincode,
+    String pCity,
+    String pState,
+    String pCountry,
+  ) async {
     final dio = Dio();
 
     try {

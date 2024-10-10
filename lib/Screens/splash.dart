@@ -1,20 +1,10 @@
 import 'dart:async';
 import 'package:connectivity_plus/connectivity_plus.dart';
-
-import 'package:bricksnmix/Screens/Account_Screen.dart';
 import 'package:bricksnmix/Screens/Home.dart';
-import 'package:bricksnmix/Screens/getStartedPage.dart';
-import 'package:bricksnmix/Screens/login.dart';
 import 'package:bricksnmix/Widgets/no_internet_screen.dart';
 import 'package:flutter/material.dart';
 import '../generated/appColors.dart';
 import '../generated/assets.dart';
-
-void main() {
-  runApp(const MaterialApp(
-    home: Splash(),
-  ));
-}
 
 class Splash extends StatefulWidget {
   const Splash({super.key});
@@ -66,12 +56,14 @@ class _SplashState extends State<Splash> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Appcolors.backgroundsplash,
-      body: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Image.asset(Assets.assetsBricksnmixlogoRemovebgPreview),
-        ],
+      body: SafeArea(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Image.asset(Assets.assetsBricksnmixlogoRemovebgPreview),
+          ],
+        ),
       ),
     );
   }

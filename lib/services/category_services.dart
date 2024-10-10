@@ -36,7 +36,6 @@ class CategoryService {
     }
   }
 
-// Get Single Category Product
   static Future<List<ProductModel>> getSingleCategory(int categoryId) async {
     final dio = Dio();
     final response =
