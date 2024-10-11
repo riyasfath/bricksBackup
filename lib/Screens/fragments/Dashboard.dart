@@ -65,9 +65,14 @@ class _DashboardState extends State<Dashboard> {
                       builder: (controller) {
                         return Obx(
                           () => controller.isLoading.isTrue
-                              ? const Center(
-                                  child: CircularProgressIndicator(
-                                    color: Appcolors.circularprogressindicator,
+                              ? const SizedBox(
+                                  height: 180,
+                                  width: double.infinity,
+                                  child: Center(
+                                    child: CircularProgressIndicator(
+                                      color:
+                                          Appcolors.circularprogressindicator,
+                                    ),
                                   ),
                                 )
                               : BannerSection(
@@ -81,18 +86,22 @@ class _DashboardState extends State<Dashboard> {
                     ),
                     CategorySection(),
                     SizedBox(
-                      height: height * 0.10,
+                      height: height * 0.01,
                     ),
                     GetBuilder(
                       init: TrendingBrandController(),
                       builder: (controller) {
                         return Obx(
                           () => controller.isLoading.isTrue
-                              ? Center(
-                                  child:
-                                      LoadingAnimationWidget.staggeredDotsWave(
-                                    color: Appcolors.circularprogressindicator,
-                                    size: 35,
+                              ? SizedBox(
+                                  height: 200,
+                                  child: Center(
+                                    child: LoadingAnimationWidget
+                                        .staggeredDotsWave(
+                                      color:
+                                          Appcolors.circularprogressindicator,
+                                      size: 35,
+                                    ),
                                   ),
                                 )
                               : TrendingBrandSection(

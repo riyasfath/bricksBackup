@@ -89,7 +89,9 @@ class TrendingProductsSections extends StatelessWidget {
             builder: (controller) {
               return Obx(
                 () => controller.isLoading.isTrue
-                    ? const CircularProgressIndicator()
+                    ? const SizedBox(
+                        height: 200,
+                        child: Center(child: CircularProgressIndicator()))
                     : MediaQuery.removePadding(
                         context: context,
                         removeBottom: false,

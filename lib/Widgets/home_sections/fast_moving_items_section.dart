@@ -34,8 +34,11 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
         children: [
           Obx(
             () => fastmovingItemsController.isLoading.isTrue
-                ? const Center(
-                    child: CircularProgressIndicator(),
+                ? const SizedBox(
+                    height: 200,
+                    child: Center(
+                      child: CircularProgressIndicator(),
+                    ),
                   )
                 : Column(
                     children: [
@@ -57,8 +60,7 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                           ),
                           itemCount: isExpanded
                               ? fastmovingItemsController.productList.length
-                              : fastmovingItemsController.productList.length >
-                                      2
+                              : fastmovingItemsController.productList.length > 2
                                   ? 2
                                   : fastmovingItemsController
                                       .productList.length,
@@ -103,37 +105,37 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                                             children: [
                                               Center(
                                                 child: SizedBox(
-                                                    height: 90,
-                                                    width: 90,
-                                                    child: fastmovingItemsController
-                                                                    .productList[
-                                                                        index]
-                                                                    .productImages[
-                                                                        0]
-                                                                    .imageUrl !=
-                                                                null &&
-                                                            Uri.tryParse(fastmovingItemsController
-                                                                        .productList[
-                                                                            index]
-                                                                        .productImages[
-                                                                            0]
-                                                                        .imageUrl!)
-                                                                    ?.isAbsolute ==
-                                                                false
-                                                        ? Image.network(
-                                                            '$SERVER_URL${fastmovingItemsController.productList[index].productImages[0].imageUrl}',
-                                                            fit: BoxFit.cover,
-                                                            errorBuilder: (context,
-                                                                    error,
-                                                                    stackTrace) =>
-                                                                Image.asset(Assets
-                                                                    .noImageAvailable),
-                                                          )
-                                                        : Image.asset(
-                                                            Assets
-                                                                .noImageAvailable,
-                                                          ),
-                                                  ),
+                                                  height: 90,
+                                                  width: 90,
+                                                  child: fastmovingItemsController
+                                                                  .productList[
+                                                                      index]
+                                                                  .productImages[
+                                                                      0]
+                                                                  .imageUrl !=
+                                                              null &&
+                                                          Uri.tryParse(fastmovingItemsController
+                                                                      .productList[
+                                                                          index]
+                                                                      .productImages[
+                                                                          0]
+                                                                      .imageUrl!)
+                                                                  ?.isAbsolute ==
+                                                              false
+                                                      ? Image.network(
+                                                          '$SERVER_URL${fastmovingItemsController.productList[index].productImages[0].imageUrl}',
+                                                          fit: BoxFit.cover,
+                                                          errorBuilder: (context,
+                                                                  error,
+                                                                  stackTrace) =>
+                                                              Image.asset(Assets
+                                                                  .noImageAvailable),
+                                                        )
+                                                      : Image.asset(
+                                                          Assets
+                                                              .noImageAvailable,
+                                                        ),
+                                                ),
                                                 // child: SizedBox(
                                                 //   height: 90,
                                                 //   width: 90,
@@ -177,10 +179,11 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                                                         : 8,
                                                   ),
                                                   child: Container(
-                                                    width: ResponsiveInfo
-                                                            .isMobile(context)
-                                                        ? 40
-                                                        : 50,
+                                                    width:
+                                                        ResponsiveInfo.isMobile(
+                                                                context)
+                                                            ? 40
+                                                            : 50,
                                                     height: 22,
                                                     padding: EdgeInsets.all(
                                                       ResponsiveInfo.isMobile(
@@ -214,8 +217,7 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                                                             : '0',
                                                         textAlign:
                                                             TextAlign.center,
-                                                        style:
-                                                            const TextStyle(
+                                                        style: const TextStyle(
                                                           fontSize: 10,
                                                           color: Colors.white,
                                                         ),
@@ -245,16 +247,15 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                                               children: [
                                                 Text(
                                                   fastmovingItemsController
-                                                      .productList[index]
-                                                      .name,
+                                                      .productList[index].name,
                                                   maxLines: 2,
                                                   style: TextStyle(
-                                                    fontSize: ResponsiveInfo
-                                                            .isMobile(context)
-                                                        ? 13
-                                                        : 15,
-                                                    fontWeight:
-                                                        FontWeight.bold,
+                                                    fontSize:
+                                                        ResponsiveInfo.isMobile(
+                                                                context)
+                                                            ? 13
+                                                            : 15,
+                                                    fontWeight: FontWeight.bold,
                                                   ),
                                                   textAlign: TextAlign.center,
                                                 ),
@@ -288,8 +289,7 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                                                       Icons.add_box_rounded,
                                                       color: Colors.green,
                                                       size: ResponsiveInfo
-                                                              .isMobile(
-                                                                  context)
+                                                              .isMobile(context)
                                                           ? 18
                                                           : 23,
                                                     ),

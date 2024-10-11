@@ -43,7 +43,9 @@ class TrendingBrandSection extends StatelessWidget {
             ),
             Obx(
               () => trendingBrandController.isLoading.isTrue
-                  ? const CircularProgressIndicator()
+                  ? const SizedBox(
+                      height: 200,
+                      child: Center(child: CircularProgressIndicator()))
                   : Expanded(
                       child: MediaQuery.removePadding(
                         context: context,

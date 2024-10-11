@@ -51,8 +51,12 @@ class _BannerSectionState extends State<BannerSection> {
       children: [
         Obx(
           () => bannerController.isLoading.isTrue
-              ? const Center(
-                  child: CircularProgressIndicator(),
+              ? const SizedBox(
+                  height: 180,
+                  width: double.infinity,
+                  child: Center(
+                    child: CircularProgressIndicator(),
+                  ),
                 )
               : CarouselSlider(
                   options: CarouselOptions(
