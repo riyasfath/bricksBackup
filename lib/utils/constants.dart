@@ -62,5 +62,10 @@ class ApiConstants {
   // Category
   static String getCategoriesbottomEndpoint =
       '$SERVER_URL/accounts/categories/';
-static String getProductByCategoryEndpoint(int categoryId) =>
-      '$SERVER_URL/accounts/customer-categories/$categoryId/';}
+  static String getProductByCategoryEndpoint(int categoryId) =>
+      '$SERVER_URL/accounts/customer-categories/$categoryId/';
+  
+  // Orders
+  static String getAllOrdersEndpoint =
+      '$SERVER_URL/accounts/all-orders/';
+}

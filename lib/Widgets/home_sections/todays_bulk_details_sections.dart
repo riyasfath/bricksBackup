@@ -52,7 +52,7 @@ class TodaysBulkDetailsSections extends StatelessWidget {
           ),
           Obx(
             () => bulkdealscontroller.isLoading.isTrue
-                ? const CircularProgressIndicator()
+                ? const Center(child: CircularProgressIndicator())
                 : MediaQuery.removePadding(
                     context: context,
                     removeBottom: false,
