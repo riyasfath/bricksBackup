@@ -5,9 +5,9 @@ import 'package:bricksnmix/Screens/Seller/edit_product.dart';
 import 'package:bricksnmix/Screens/sellers_dashboardscreen.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
+import 'package:bricksnmix/utils/config.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
 
 class ProductPage extends StatelessWidget {
@@ -15,7 +15,7 @@ class ProductPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    String SERVER_URL = dotenv.env['SERVER_URL']!;
+    String SERVER_URL = ApiConfig.baseUrl;
     final SellerProductController productController =
         Get.put(SellerProductController());
     productController.onInit();

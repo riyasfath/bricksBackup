@@ -72,7 +72,7 @@ class _ProductCardState extends State<ProductCard> {
                       height: height * 0.18,
                       width: width * width,
                       decoration: BoxDecoration(
-                        color: const Color.fromARGB(255, 231, 225, 225),
+                        // color: const Color.fromARGB(255, 231, 225, 225),
                         borderRadius: BorderRadius.circular(16),
                       ),
                       child: Stack(

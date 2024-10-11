@@ -6,6 +6,7 @@ import 'package:bricksnmix/Screens/cart/my_cart.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
+import 'package:bricksnmix/utils/config.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -24,7 +25,7 @@ class _OrderSummaryState extends State<OrderSummary> {
 
   @override
   Widget build(BuildContext context) {
-    String SERVER_URL = dotenv.env['SERVER_URL']!;
+    String SERVER_URL = ApiConfig.baseUrl;
     return Scaffold(
         appBar: AppBar(
           title: const Text(

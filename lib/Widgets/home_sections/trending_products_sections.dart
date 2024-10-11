@@ -5,8 +5,8 @@ import 'package:bricksnmix/Screens/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
+import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
 
 class TrendingProductsSections extends StatelessWidget {
@@ -14,7 +14,7 @@ class TrendingProductsSections extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    String SERVER_URL = dotenv.env['SERVER_URL']!;
+    String SERVER_URL = ApiConfig.baseUrl;
 
     Trendingproductscontroller trendingproductscontroller =
         Get.put(Trendingproductscontroller());

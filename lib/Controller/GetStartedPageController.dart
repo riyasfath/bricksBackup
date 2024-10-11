@@ -1,4 +1,4 @@
-import 'package:bricksnmix/Screens/login.dart';
+import 'package:bricksnmix/Screens/auth/login.dart';
 import 'package:get/get.dart';
 
 class Getstartedpagecontroller extends GetxController {

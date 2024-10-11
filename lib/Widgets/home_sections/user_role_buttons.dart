@@ -1,6 +1,6 @@
 import 'package:bricksnmix/Screens/Seller/seller_home_page.dart';
 import 'package:bricksnmix/Screens/Seller/seller_login_page.dart';
-import 'package:bricksnmix/Screens/login.dart';
+import 'package:bricksnmix/Screens/auth/login.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -19,7 +19,6 @@ class UserRoleButtons extends StatelessWidget {
         SizedBox(
           width: width * 0.08,
         ),
-      
         InkWell(
           onTap: () {
             Get.to(() => const SellerLoginPage());
@@ -37,7 +36,7 @@ class UserRoleButtons extends StatelessWidget {
             ),
             child: AspectRatio(
               aspectRatio: 4 / 1,
-              child:  Center(
+              child: Center(
                 child: RichText(
                   text: TextSpan(
                     children: [
@@ -46,7 +45,7 @@ class UserRoleButtons extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
-                          color: Colors.black, 
+                          color: Colors.black,
                         ),
                       ),
                       TextSpan(
@@ -54,7 +53,7 @@ class UserRoleButtons extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
-                          color:Appcolors.forestGreen, 
+                          color: Appcolors.forestGreen,
                         ),
                       ),
                     ],
@@ -67,7 +66,6 @@ class UserRoleButtons extends StatelessWidget {
         SizedBox(
           width: width * 0.04,
         ),
-       
         InkWell(
           onTap: () {
             Get.to(() => const Login());
@@ -116,4 +114,3 @@ class UserRoleButtons extends StatelessWidget {
     );
   }
 }
-

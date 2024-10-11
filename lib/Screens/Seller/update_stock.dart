@@ -2,8 +2,8 @@ import 'package:bricksnmix/Controller/seller/stockController.dart';
 import 'package:bricksnmix/Widgets/Base_App_Bar.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
+import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
 
 class UpdateStockScreen extends StatefulWidget {
@@ -14,7 +14,7 @@ class UpdateStockScreen extends StatefulWidget {
 }
 
 class _UpdateStockScreenState extends State<UpdateStockScreen> {
-  String SERVER_URL = dotenv.env['SERVER_URL']!;
+  String SERVER_URL = ApiConfig.baseUrl;
   final StockController stockController = Get.put(StockController());
   List<TextEditingController> stockQuantityControllers = [];
   List<String> selectedStockStatuses = [];

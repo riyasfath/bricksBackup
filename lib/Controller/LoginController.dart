@@ -19,6 +19,8 @@ class LoginController extends GetxController {
   RxBool isLoggedIn = false.obs;
   RxBool checkingIsLoggedIn = false.obs;
   RxBool isLoading = false.obs;
+  RxInt cartCount = 0.obs;
+  RxBool isCartProductAvailable = false.obs;
 
   @override
   void onInit() {
@@ -48,11 +50,13 @@ class LoginController extends GetxController {
 
       if (res != null && res.username.isNotEmpty) {
         username = res.username;
+        res.cartCount != null ? cartCount.value = res.cartCount : 0;
+        cartCount.value == 0 ? isCartProductAvailable(false) : isCartProductAvailable(true);
       } else {
         username = 'hellowwwww';
       }
       print("---------------------login success ----------");
-      print(res);
+      print(cartCount);
 
       if (res != null) {
         isLogin();

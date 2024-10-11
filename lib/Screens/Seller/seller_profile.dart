@@ -2,7 +2,6 @@ import 'package:bricksnmix/Controller/HomeController.dart';
 import 'package:bricksnmix/Controller/seller/sellerSignupController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/seller_logout.dart';
 import 'package:bricksnmix/Screens/Seller/seller_signup_page.dart';
-import 'package:bricksnmix/Screens/login.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';

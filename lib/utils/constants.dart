@@ -1,7 +1,7 @@
-import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:bricksnmix/utils/config.dart';
 
 class ApiConstants {
-  static String SERVER_URL = dotenv.env['SERVER_URL']!;
+  static String SERVER_URL = ApiConfig.baseUrl;
 
   static String userSignInEndpoint = '$SERVER_URL/accounts/api/v2/login/';
   static String customerSignupEndpoint =

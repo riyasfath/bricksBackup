@@ -102,11 +102,10 @@
 
 import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/LoginController.dart';
+import 'package:bricksnmix/Screens/auth/login.dart';
 import 'package:bricksnmix/Screens/cart/empty_cart.dart';
 import 'package:bricksnmix/Screens/cart/my_cart.dart';
-import 'package:bricksnmix/Screens/cart/user_cart.dart';
 
-import 'package:bricksnmix/Screens/login.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -179,63 +178,65 @@ class _AppbarWidgettState extends State<AppbarWidgett> {
             builder: (controller) {
               final CartController cartController = Get.find<CartController>();
 
-              return Stack(children: [
-                InkWell(
-                  onTap: () {
-                    if (controller.checkingIsLoggedIn.isTrue) {
-                      // Get.to(() => const UserCart());
-                      Get.to(() => MyCart());
-                      // if (cartController.cartList.isEmpty) {
-                      //   Get.to(() => const EmptyCart());
-                      // } else {
-                      //   Get.to(() => const UserCart());
-                      // }
-                    } else {
-                      Get.to(() => const Login());
-                    }
-                  },
-                  child: const Icon(
-                    Icons.shopping_cart,
-                    color: Appcolors.black,
+              return Stack(
+                children: [
+                  InkWell(
+                    onTap: () {
+                      if (controller.checkingIsLoggedIn.isTrue) {
+                        // Get.to(() => const UserCart());
+                        Get.to(() => const MyCart());
+                        // if (cartController.cartList.isEmpty) {
+                        //   Get.to(() => const EmptyCart());
+                        // } else {
+                        //   Get.to(() => const UserCart());
+                        // }
+                      } else {
+                        Get.to(() => const Login());
+                      }
+                    },
+                    child: const Icon(
+                      Icons.shopping_cart,
+                      color: Appcolors.black,
+                    ),
                   ),
-                ),
-                Positioned(
-                  right: 0,
-                  top: 0,
-                  child: Obx(() {
-                    if (cartController.cartList.isNotEmpty) {
-                      return GestureDetector(
-                        onTap: () {
-                          // Navigate to the cart page when the badge is tapped
-                          if (controller.checkingIsLoggedIn.isTrue) {
-                            // Get.to(() => const UserCart());
-                            Get.to(() => MyCart());
-                          } else {
-                            Get.to(() => const Login());
-                          }
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.all(4),
-                          decoration: BoxDecoration(
-                            color: Colors.red, // Badge background color
-                            shape: BoxShape.circle,
-                          ),
-                          child: Text(
-                            cartController.cartList.length.toString(),
-                            style: const TextStyle(
-                              color: Colors.white, // Badge text color
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold,
+                  Positioned(
+                    right: 0,
+                    top: 0,
+                    child: Obx(
+                      () {
+                        if (cartController.cartList.isNotEmpty) {
+                          return GestureDetector(
+                            onTap: () {
+                              if (controller.checkingIsLoggedIn.isTrue) {
+                                Get.to(() => const MyCart());
+                              } else {
+                                Get.to(() => const Login());
+                              }
+                            },
+                            child: Container(
+                              padding: const EdgeInsets.all(4),
+                              decoration: const BoxDecoration(
+                                color: Appcolors.red, 
+                                shape: BoxShape.circle,
+                              ),
+                              child: Text(
+                                cartController.cartList.length.toString(),
+                                style: const TextStyle(
+                                  color: Appcolors.white,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
                             ),
-                          ),
-                        ),
-                      );
-                    } else {
-                      return const SizedBox();
-                    }
-                  }),
-                )
-              ]);
+                          );
+                        } else {
+                          return const SizedBox();
+                        }
+                      },
+                    ),
+                  )
+                ],
+              );
             },
           ),
         ],

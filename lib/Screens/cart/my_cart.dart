@@ -7,8 +7,8 @@ import 'package:bricksnmix/Screens/cart/empty_cart.dart';
 import 'package:bricksnmix/Screens/product_details_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
+import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
 
@@ -19,7 +19,6 @@ class MyCart extends StatefulWidget {
 }
 
 class _MyCartState extends State<MyCart> {
-  String SERVER_URL = dotenv.env['SERVER_URL']!;
   List<TextEditingController> quantityControllers = [];
   List<bool> buttonVisibility = [];
   final CartController cartController = Get.put(CartController());
@@ -58,6 +57,7 @@ class _MyCartState extends State<MyCart> {
 
   @override
   Widget build(BuildContext context) {
+    String SERVER_URL = ApiConfig.baseUrl;
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
     var height = screenSize.height;
@@ -89,6 +89,7 @@ class _MyCartState extends State<MyCart> {
               initializeControllers();
 
               if (controller.cartList.isEmpty) {
+                controller.onInit();
                 return const EmptyCart();
               } else {
                 return ListView.separated(
@@ -114,12 +115,9 @@ class _MyCartState extends State<MyCart> {
                             borderRadius: BorderRadius.circular(
                               16.0,
                             ),
-                            child: cartItem.productImages.isNotEmpty &&
-                                    Uri.tryParse(cartItem.productImages)
-                                            ?.isAbsolute ==
-                                        true
+                            child: cartItem.productImages.isNotEmpty
                                 ? Image.network(
-                                    '$SERVER_URL/${cartItem.productImages}',
+                                    '$SERVER_URL${cartItem.productImages}',
                                     height: 100,
                                     width: 100,
                                     fit: BoxFit.cover,

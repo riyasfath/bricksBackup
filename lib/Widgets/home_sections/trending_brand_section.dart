@@ -2,8 +2,8 @@ import 'dart:io';
 import 'package:bricksnmix/Controller/home_controller/TrendingBrandController.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/assets.dart';
+import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
 
 class TrendingBrandSection extends StatelessWidget {
@@ -13,12 +13,12 @@ class TrendingBrandSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    String SERVER_URL = dotenv.env['SERVER_URL']!;
+    String SERVER_URL = ApiConfig.baseUrl;
     double containerHeight = 100;
     double avatarSize = ResponsiveInfo.isMobile(context) ? 66 : 70;
     double textFontSize = ResponsiveInfo.isMobile(context) ? 10 : 12;
 
-    final TrendingBrandController trendingBrandController = Get.find();
+    final TrendingBrandController trendingBrandController = Get.put(TrendingBrandController());
 
     return SafeArea(
       child: SizedBox(

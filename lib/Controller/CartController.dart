@@ -15,6 +15,11 @@ class CartController extends GetxController {
   var cartList = <CartModel>[].obs;
   var quantity = 5.obs;
   var totalStock = 50.obs;
+  RxInt updatedQuantity = 0.obs;
+  RxInt cartLength = 0.obs;
+
+  // cartItems.sort((a, b) => a.productId.compareTo(b.productId));
+  // cartItems.sort((a, b) => b.addedAt.compareTo(a.addedAt));
 
   get http => true;
 
@@ -38,6 +43,7 @@ class CartController extends GetxController {
 
   @override
   void onInit() {
+    print("cart controller is being called ---");
     getCartProduct();
     super.onInit();
   }
@@ -66,6 +72,7 @@ class CartController extends GetxController {
       cartDataLoading(true);
       List<CartModel> cartItems = await CartServices.getCart();
       if (cartItems != null && cartItems.isNotEmpty) {
+        cartItems.sort((a, b) => a.productId.compareTo(b.productId));
         cartList.value = cartItems;
       } else {
         cartList.clear();
@@ -73,6 +80,7 @@ class CartController extends GetxController {
     } catch (e) {
       print(e);
     } finally {
+      update();
       cartDataLoading(false);
     }
   }
@@ -109,12 +117,21 @@ class CartController extends GetxController {
     }
 
     try {
+      // int index = cartList.indexWhere((item) => item.productId == productId);
+      // if (index != -1) {
+      //   cartList[index].quantity = newQuantity; // Update quantity locally
+      //   print('Updated local cart item: ${cartList[index]}');
+      //   update(); // Notify listeners to update UI
+      // }
+
       var result = await CartServices.updateCart(productId, newQuantity);
 
       if (result == null) {
         showCustomSnackbar('Item quantity increased');
-        update();
-        getCartProduct();
+        cartList[1].quantity = newQuantity;
+
+        await getCartProduct();
+        cartList.refresh();
       } else {
         showFailureSnackbar('Error', result);
       }

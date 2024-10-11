@@ -1,11 +1,11 @@
 import 'package:bricksnmix/Controller/home_controller/BannerController.dart';
 import 'package:bricksnmix/domain/bannerModel.dart';
 import 'package:bricksnmix/generated/assets.dart';
+import 'package:bricksnmix/utils/config.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class BannerSection extends StatefulWidget {
@@ -25,7 +25,7 @@ class _BannerSectionState extends State<BannerSection> {
   void initState() {
     super.initState();
 
-    final String baseUrl = dotenv.env['SERVER_URL']!;
+    String SERVER_URL = ApiConfig.baseUrl;
 
     bannerImg = widget.productList
         .map((product) {
@@ -35,7 +35,7 @@ class _BannerSectionState extends State<BannerSection> {
               if (Uri.tryParse(imageUrl)?.isAbsolute == true) {
                 return imageUrl;
               } else {
-                return '$baseUrl$imageUrl';
+                return '$SERVER_URL$imageUrl';
               }
             }
           }

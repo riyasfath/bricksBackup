@@ -9,6 +9,7 @@ class CartModel {
   String productImages;
   double deliveryCharge;
   int minOrderQuantity;
+  // DateTime addedAt; 
 
   CartModel({
     required this.productId,
@@ -19,6 +20,7 @@ class CartModel {
     required this.productImages,
     required this.deliveryCharge,
     required this.minOrderQuantity,
+    // required this.addedAt,
   });
 
   factory CartModel.fromRawJson(String str) =>
@@ -35,6 +37,7 @@ class CartModel {
         productImages: json["product_images"] ?? '',
         deliveryCharge: json["delivery_charge"]?.toDouble() ?? 0.0,
         minOrderQuantity: json["min_order_quantity"] ?? 0,
+        // addedAt: json["added_at"] ?? 0,
       );
 
   Map<String, dynamic> toJson() => {
@@ -46,5 +49,6 @@ class CartModel {
         "product_images": productImages,
         "delivery_charge": deliveryCharge,
         "min_order_quantity": minOrderQuantity,
+        // "added_at": addedAt,
       };
 }

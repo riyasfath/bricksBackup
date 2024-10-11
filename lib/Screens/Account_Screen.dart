@@ -1,6 +1,6 @@
 import 'package:bricksnmix/Controller/CreateAccountController.dart';
 import 'package:bricksnmix/Custom_Widget/GoogleCustomwidget.dart';
-import 'package:bricksnmix/Screens/login.dart';
+import 'package:bricksnmix/Screens/auth/login.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

@@ -4,11 +4,11 @@ import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/ProfileController.dart';
-import 'package:bricksnmix/Screens/login.dart';
+import 'package:bricksnmix/Screens/auth/login.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
+import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
@@ -19,7 +19,7 @@ class ProductDetailsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    String SERVER_URL = dotenv.env['SERVER_URL']!;
+    String SERVER_URL = ApiConfig.baseUrl;
     ProductDetailsController productDetailsController =
         Get.put(ProductDetailsController());
     ProfileController profileController = Get.put(ProfileController());

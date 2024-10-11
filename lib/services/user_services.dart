@@ -33,6 +33,7 @@ class UserService {
         final String accessToken = data['access'];
         final String username = data['user_name'];
         final String userType = data['user_type'];
+        final int cartCount= data['total_items'];
 
         await storeToken(accessToken);
 
@@ -40,6 +41,7 @@ class UserService {
           username: username,
           accessToken: accessToken,
           userType: userType,
+          cartCount: cartCount,
         );
       } else {
         return null;
