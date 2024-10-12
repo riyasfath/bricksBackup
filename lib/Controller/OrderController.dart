@@ -1,9 +1,9 @@
-import 'package:bricksnmix/domain/addressModel.dart';
+import 'package:bricksnmix/domain/orderModel.dart';
 import 'package:bricksnmix/services/order_services.dart';
 import 'package:get/get.dart';
 
 class OrderController extends GetxController {
-  var allOrderList = <AddressModel>[].obs;
+  var allOrderList = <OrdersModel>[].obs;
   RxBool isLoading = false.obs;
 
   @override
@@ -15,7 +15,7 @@ class OrderController extends GetxController {
   Future<void> getAllOrder() async {
     try {
       isLoading(true);
-      List<AddressModel> addressItems = await OrderServices.getAllOrder();
+      List<OrdersModel> addressItems = await OrderServices.getAllOrder();
       if (addressItems != null && addressItems.isNotEmpty) {
         allOrderList.value = addressItems;
       } else {

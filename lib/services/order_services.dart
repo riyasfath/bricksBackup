@@ -1,4 +1,4 @@
-import 'package:bricksnmix/domain/addressModel.dart';
+import 'package:bricksnmix/domain/orderModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/utils/config.dart';
 import 'package:bricksnmix/utils/constants.dart';
@@ -7,7 +7,7 @@ import 'package:dio/dio.dart';
 class OrderServices {
   static String SERVER_URL = ApiConfig.baseUrl;
 
-  static Future<List<AddressModel>> getAllOrder() async {
+  static Future<List<OrdersModel>> getAllOrder() async {
     final dio = Dio();
     final token = await getToken();
 
@@ -32,8 +32,8 @@ class OrderServices {
       List<dynamic> allOrderJson = jsonData["Data"];
 
       if (jsonData["Status"] == "1") {
-        List<AddressModel> OrderList =
-            allOrderJson.map((json) => AddressModel.fromJson(json)).toList();
+        List<OrdersModel> OrderList =
+            allOrderJson.map((json) => OrdersModel.fromJson(json)).toList();
 
         return OrderList;
       } else {
