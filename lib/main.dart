@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Screens/splash.dart';
+import 'package:bricksnmix/utils/connectivity_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
@@ -9,6 +10,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load(fileName: "assets/.env");
   Get.put(LoginController());
+  // Get.put(ConnectivityService());
 
   runApp(const MyApp());
 }
