@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Const/DottedLine_arrow.dart';
 import 'package:bricksnmix/Controller/OrderController.dart';
 import 'package:bricksnmix/Screens/order/order_details.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -139,7 +140,9 @@ class _AllOrdersPageState extends State<AllOrdersPage> {
                               ],
                             ),
                           ),
-                          // Delivery To
+                          SizedBox(width: width * 0.01),
+                          DottedLineWithArrow(width: 60),
+                          SizedBox(width: width * 0.01),
                           Container(
                             padding: EdgeInsets.symmetric(
                               horizontal: width * 0.03,
