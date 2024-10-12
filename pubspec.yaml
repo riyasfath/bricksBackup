@@ -58,6 +58,7 @@ dependencies:
   fluttertoast: ^8.2.8
   flutter_svg: ^2.0.10+1
   url_launcher: ^6.1.10
+  timeline_tile: ^2.0.0
   # carousel_slider_plus:
 
 dev_dependencies:

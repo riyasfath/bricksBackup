@@ -1,6 +1,6 @@
 import 'package:bricksnmix/Const/DottedLine_arrow.dart';
 import 'package:bricksnmix/Controller/OrderController.dart';
-import 'package:bricksnmix/Screens/order/order_details.dart';
+import 'package:bricksnmix/Screens/OrderInfo/order_details.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/utils/config.dart';
@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class AllOrdersPage extends StatefulWidget {
+  const AllOrdersPage({super.key});
   @override
   State<AllOrdersPage> createState() => _AllOrdersPageState();
 }
@@ -54,7 +55,7 @@ class _AllOrdersPageState extends State<AllOrdersPage> {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => OrderDetailsPage(),
+                    builder: (context) => const CustomerOrderDetails(),
                   ),
                 );
               },
