@@ -111,13 +111,17 @@ class _MyCartState extends State<MyCart> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           // -----------Product Image------------- //
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(
-                              16.0,
-                            ),
-                            child: cartItem.productImages.isNotEmpty
+                          SizedBox(
+                            height: 100,
+                            width: 100,
+                            child: controller.cartList[index].productImages !=
+                                        null &&
+                                    Uri.tryParse(controller
+                                                .cartList[index].productImages!)
+                                            ?.isAbsolute ==
+                                        false
                                 ? Image.network(
-                                    '$SERVER_URL${cartItem.productImages}',
+                                    '$SERVER_URL${controller.cartList[index].productImages}',
                                     height: 100,
                                     width: 100,
                                     fit: BoxFit.cover,
