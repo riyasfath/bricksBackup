@@ -9,7 +9,10 @@ class CategoryService {
   static String SERVER_URL = ApiConfig.baseUrl;
 
   static Future<List<HomeCategoryModel>> fetchCategories() async {
-    final dio = Dio();
+    Dio dio = Dio(BaseOptions(
+      connectTimeout: const Duration(seconds: 10), 
+      receiveTimeout: const Duration(seconds: 10), 
+    ));
 
     try {
       final response = await dio.get(

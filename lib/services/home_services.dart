@@ -8,6 +8,7 @@ import 'package:dio/dio.dart';
 
 class HomeServices {
   static String SERVER_URL = ApiConfig.baseUrl;
+  final ApiConstants _apiConstants = ApiConstants();
 
   static Future<List<ProductModel>> getTrendingProducts() async {
     final dio = Dio();

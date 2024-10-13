@@ -43,4 +43,79 @@ class OrderServices {
       throw Exception('Failed to load Order');
     }
   }
+
+  static Future<List<OrdersModel>> getPendingOrder() async {
+    final dio = Dio();
+    final token = await getToken();
+
+    if (token == null) {
+      print('No token found');
+      return [];
+    }
+
+    final options = Options(
+      headers: {
+        'Authorization': 'Token $token',
+      },
+    );
+
+    final response = await dio.get(
+      ApiConstants.getAllOrdersEndpoint,
+      options: options,
+    );
+
+    if (response.statusCode == 200) {
+      Map<String, dynamic> jsonData = response.data;
+      List<dynamic> pendingOrderJson = jsonData["Data"];
+
+      if (jsonData["Status"] == "1") {
+        List<OrdersModel> pendingOrderList =
+            pendingOrderJson.map((json) => OrdersModel.fromJson(json)).toList();
+
+        return pendingOrderList;
+      } else {
+        throw Exception('Error: ${jsonData["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load Pending Order');
+    }
+  }
+
+  static Future<List<OrdersModel>> getDeliveredOrder() async {
+    final dio = Dio();
+    final token = await getToken();
+
+    if (token == null) {
+      print('No token found');
+      return [];
+    }
+
+    final options = Options(
+      headers: {
+        'Authorization': 'Token $token',
+      },
+    );
+
+    final response = await dio.get(
+      ApiConstants.getAllOrdersEndpoint,
+      options: options,
+    );
+
+    if (response.statusCode == 200) {
+      Map<String, dynamic> jsonData = response.data;
+      List<dynamic> deliveredOrderJson = jsonData["Data"];
+
+      if (jsonData["Status"] == "1") {
+        List<OrdersModel> deliveredOrderList = deliveredOrderJson
+            .map((json) => OrdersModel.fromJson(json))
+            .toList();
+
+        return deliveredOrderList;
+      } else {
+        throw Exception('Error: ${jsonData["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load Delivered Order');
+    }
+  }
 }

@@ -18,7 +18,7 @@ class _AllOrdersPageState extends State<AllOrdersPage> {
   @override
   void initState() {
     super.initState();
-    orderController.getAllOrder();
+    orderController.getAllOrders();
   }
 
   @override
