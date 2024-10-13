@@ -6,10 +6,10 @@ class CartModel {
   int quantity;
   double pricePerItem;
   double totalPrice;
-  String productImages;
+  String? productImages;
   double deliveryCharge;
   int minOrderQuantity;
-  // DateTime addedAt; 
+  // DateTime addedAt;
 
   CartModel({
     required this.productId,
@@ -34,7 +34,7 @@ class CartModel {
         quantity: json["quantity"] ?? 0,
         pricePerItem: json["price_per_item"]?.toDouble() ?? 0.0,
         totalPrice: json["total_price"]?.toDouble() ?? 0.0,
-        productImages: json["product_images"] ?? '',
+        productImages: json["product_images"],
         deliveryCharge: json["delivery_charge"]?.toDouble() ?? 0.0,
         minOrderQuantity: json["min_order_quantity"] ?? 0,
         // addedAt: json["added_at"] ?? 0,
