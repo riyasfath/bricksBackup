@@ -59,6 +59,8 @@ dependencies:
   flutter_svg: ^2.0.10+1
   url_launcher: ^6.1.10
   timeline_tile: ^2.0.0
+  internet_connection_checker_plus: ^2.5.2
+  internet_connection_checker: ^1.0.0+1
   # carousel_slider_plus:
 
 dev_dependencies:
