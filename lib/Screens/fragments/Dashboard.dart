@@ -85,9 +85,6 @@ class _DashboardState extends State<Dashboard> {
                       height: ResponsiveInfo.isMobile(context) ? 10 : 20,
                     ),
                     CategorySection(),
-                    SizedBox(
-                      height: height * 0.01,
-                    ),
                     GetBuilder(
                       init: TrendingBrandController(),
                       builder: (controller) {
