@@ -1,257 +1,286 @@
+import 'package:bricksnmix/Const/DottedLine_arrow.dart';
+import 'package:bricksnmix/Controller/OrderController.dart';
 import 'package:bricksnmix/generated/appColors.dart';
+import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 
-class Pending extends StatelessWidget {
-  final Map<String, dynamic> item = {
-    'imageUrl': 'assets/homecategory/cementbag.png',
-    'name': 'Cement Bags',
-    'price': '280',
-    'quantity': 1,
-  };
+import '../../utils/config.dart';
 
+class Pending extends StatefulWidget {
+  @override
+  State<Pending> createState() => _PendingState();
+}
+
+class _PendingState extends State<Pending> {
+  final OrderController orderController = Get.put(OrderController());
   @override
   Widget build(BuildContext context) {
+    String SERVER_URL = ApiConfig.baseUrl;
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
     var height = screenSize.height;
+
+    @override
+    void initState() {
+      super.initState();
+      orderController.getPendingOrders();
+    }
 
     return Padding(
       padding: EdgeInsets.symmetric(
         horizontal: width * 0.05,
         vertical: height * 0.02,
       ),
-      child: ListView.separated(
-        itemBuilder: (context, index) {
-          return Container(
-            width: width, // responsive full width
-            decoration: BoxDecoration(
-              border: Border.all(color: Appcolors.grey),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Padding(
-              padding: EdgeInsets.all(width * 0.03), // responsive padding
-              child: Column(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "Order ID",
-                            style: TextStyle(
-                              color: Appcolors.grey,
-                              fontSize: width * 0.03, // responsive font size
-                            ),
-                          ),
-                          SizedBox(height: height * 0.005),
-                          Text(
-                            "#7812657",
-                            style: TextStyle(
-                              color: Appcolors.black,
-                              fontSize: width * 0.04, // responsive font size
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ],
-                      ),
-                      Container(
-                        height: height * 0.035,
-                        width: width * 0.3,
-                        decoration: BoxDecoration(
-                          color: Appcolors.lightGreen,
-                          borderRadius: BorderRadius.circular(18),
-                        ),
-                        child: Center(
-                          child: Text(
-                            "On Deliver",
-                            style: TextStyle(
-                              color: Appcolors.forestGreen,
-                              fontWeight: FontWeight.bold,
-                              fontSize: width * 0.03, // responsive font size
-                            ),
-                          ),
-                        ),
-                      )
-                    ],
-                  ),
-                  SizedBox(height: height * 0.01),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      // Malang, Indonesia (Rounded Rectangle)
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: width * 0.03,
-                          vertical: height * 0.01,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: Appcolors.grey),
-                        ),
-                        child: Row(
-                          children: [
-                            Icon(Icons.local_shipping, size: width * 0.04),
-                            SizedBox(width: width * 0.02),
-                            Text(
-                              'Malang, Indonesia',
-                              style: TextStyle(
-                                fontSize: width * 0.03,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      // Emir's House, Indonesia (With Black Border)
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: width * 0.03,
-                          vertical: height * 0.01,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: Appcolors.grey),
-                        ),
-                        child: Row(
-                          children: [
-                            Icon(Icons.location_on, size: width * 0.04),
-                            SizedBox(width: width * 0.02),
-                            Text(
-                              "Emir's House",
-                              style: TextStyle(
-                                fontSize: width * 0.03,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: height * 0.01),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: width * 0.03,
-                          vertical: height * 0.01,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: Appcolors.grey),
-                        ),
-                        child: Row(
-                          children: [
-                            Text(
-                              'Estimated arrival: ',
-                              style: TextStyle(fontSize: width * 0.03),
-                            ),
-                            Text(
-                              '28 May 2024',
-                              style: TextStyle(
-                                fontSize: width * 0.03,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: height * 0.02),
+      child: Obx(() {
+        if (orderController.isPendingLoading.value) {
+          return Center(child: CircularProgressIndicator());
+        }
 
-                  // Single Product Display
-                  Container(
-                    width: width, // responsive width
-                    decoration: BoxDecoration(
-                      border: Border.all(color: Colors.grey),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Padding(
-                      padding:
-                          EdgeInsets.all(width * 0.03), // responsive padding
-                      child: Row(
-                        children: [
-                          Container(
-                            width: width * 0.2, // responsive image size
-                            height: width * 0.2,
-                            decoration: BoxDecoration(
-                              color: Appcolors.grey,
-                              borderRadius: BorderRadius.circular(16),
+        if (orderController.pendingOrderList.isEmpty) {
+          return Center(child: Text("No Pending Orders"));
+        }
+
+        return ListView.separated(
+          itemBuilder: (context, index) {
+            var order = orderController.pendingOrderList[index];
+            return Container(
+              width: width,
+              decoration: BoxDecoration(
+                border: Border.all(color: Appcolors.grey),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Padding(
+                padding: EdgeInsets.all(width * 0.03),
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "Order ID",
+                              style: TextStyle(
+                                color: Appcolors.grey,
+                                fontSize: width * 0.03,
+                              ),
                             ),
-                            child: Image.asset(
-                              item['imageUrl'],
-                              width: width * 0.15,
-                              height: width * 0.15,
+                            SizedBox(height: height * 0.005),
+                            Text(
+                              order.orderNumber,
+                              style: TextStyle(
+                                color: Appcolors.black,
+                                fontSize: width * 0.04,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        ),
+                        Container(
+                          height: height * 0.035,
+                          width: width * 0.3,
+                          decoration: BoxDecoration(
+                            color: Appcolors.lightGreen,
+                            borderRadius: BorderRadius.circular(18),
+                          ),
+                          child: Center(
+                            child: Text(
+                              order.status,
+                              style: TextStyle(
+                                color: Appcolors.forestGreen,
+                                fontWeight: FontWeight.bold,
+                                fontSize: width * 0.03,
+                              ),
                             ),
                           ),
-                          SizedBox(width: width * 0.05),
-                          // Product Details
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                        )
+                      ],
+                    ),
+                    SizedBox(height: height * 0.01),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: width * 0.03,
+                            vertical: height * 0.01,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(20),
+                            border: Border.all(color: Appcolors.grey),
+                          ),
+                          child: Row(
                             children: [
+                              Icon(Icons.local_shipping, size: width * 0.04),
+                              SizedBox(width: width * 0.02),
                               Text(
-                                item['name'],
+                                order.deliveryFrom,
                                 style: TextStyle(
-                                  fontSize:
-                                      width * 0.04, // responsive font size
+                                  fontSize: width * 0.03,
                                   fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              SizedBox(height: height * 0.01),
-                              Text(
-                                '₹ ${item['price']}',
-                                style: TextStyle(
-                                  fontSize:
-                                      width * 0.04, // responsive font size
-                                  color: Appcolors.black,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              SizedBox(height: height * 0.01),
-                              RichText(
-                                text: TextSpan(
-                                  children: [
-                                    TextSpan(
-                                      text: 'Quantity: ',
-                                      style: TextStyle(
-                                        fontSize: width *
-                                            0.03, // responsive font size
-                                        color: Colors.grey,
-                                      ),
-                                    ),
-                                    TextSpan(
-                                      text: '${item['quantity']}',
-                                      style: TextStyle(
-                                        color: Appcolors.black,
-                                        fontSize: width *
-                                            0.04, // responsive font size
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ],
                                 ),
                               ),
                             ],
                           ),
-                        ],
+                        ),
+                        SizedBox(width: width * 0.01),
+                        DottedLineWithArrow(width: 60),
+                        SizedBox(width: width * 0.01),
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: width * 0.03,
+                            vertical: height * 0.01,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(20),
+                            border: Border.all(color: Appcolors.grey),
+                          ),
+                          child: Row(
+                            children: [
+                              Icon(Icons.location_on, size: width * 0.04),
+                              SizedBox(width: width * 0.02),
+                              Text(
+                                order.deliveryTo,
+                                style: TextStyle(
+                                  fontSize: width * 0.03,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: height * 0.01),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: width * 0.03,
+                            vertical: height * 0.01,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(20),
+                            border: Border.all(color: Appcolors.grey),
+                          ),
+                          child: Row(
+                            children: [
+                              Text(
+                                'Estimated arrival: ',
+                                style: TextStyle(fontSize: width * 0.03),
+                              ),
+                              Text(
+                                order.deliveryDate,
+                                style: TextStyle(
+                                  fontSize: width * 0.03,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: height * 0.02),
+                    Container(
+                      width: width,
+                      decoration: BoxDecoration(
+                        border: Border.all(color: Colors.grey),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Padding(
+                        padding: EdgeInsets.all(width * 0.03),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: width * 0.2,
+                              height: width * 0.2,
+                              decoration: BoxDecoration(
+                                color: Appcolors.grey,
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: order.productImages[0].imageUrl != null &&
+                                      Uri.tryParse(order
+                                                  .productImages[0].imageUrl!)
+                                              ?.isAbsolute ==
+                                          false
+                                  ? Image.network(
+                                      '$SERVER_URL${order.productImages[0].imageUrl}',
+                                      fit: BoxFit.cover,
+                                      errorBuilder: (context, error,
+                                              stackTrace) =>
+                                          Image.asset(Assets.noImageAvailable),
+                                    )
+                                  : Image.asset(
+                                      Assets.noImageAvailable,
+                                    ),
+                            ),
+                            SizedBox(width: width * 0.05),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  order.name,
+                                  style: TextStyle(
+                                    fontSize: width * 0.04,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                SizedBox(height: height * 0.01),
+                                Text(
+                                  order.price != null
+                                      ? "\$ ${order.price}"
+                                      : "0",
+                                  style: TextStyle(
+                                    fontSize: width * 0.04,
+                                    color: Appcolors.black,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                SizedBox(height: height * 0.01),
+                                RichText(
+                                  text: TextSpan(
+                                    children: [
+                                      TextSpan(
+                                        text: 'Quantity: ',
+                                        style: TextStyle(
+                                          fontSize: width * 0.03,
+                                          color: Colors.grey,
+                                        ),
+                                      ),
+                                      TextSpan(
+                                        text: '${order.quantity}',
+                                        style: TextStyle(
+                                          color: Appcolors.black,
+                                          fontSize: width * 0.04,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          );
-        },
-        separatorBuilder: (context, index) => SizedBox(height: height * 0.02),
-        itemCount: 3,
-      ),
+            );
+          },
+          separatorBuilder: (context, index) => SizedBox(height: height * 0.02),
+          itemCount: orderController.pendingOrderList.length,
+        );
+      }),
     );
   }
 }

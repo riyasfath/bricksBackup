@@ -124,8 +124,11 @@ class CategorySection extends StatelessWidget {
                                     ),
                                     const SizedBox(height: 5),
                                     Text(
-                                      category.name,
-                                      maxLines: 2,
+                                      category.name.length > 7
+                                          ? '${category.name.substring(0, 7)}..'
+                                          : category.name,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
                                         fontSize:
                                             ResponsiveInfo.isMobile(context)

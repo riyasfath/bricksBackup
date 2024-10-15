@@ -26,6 +26,11 @@ class ProductDetailsPage extends StatelessWidget {
     CartController cartController = Get.put(CartController());
     LoginController loginController = Get.put(LoginController());
     PageController _pageController = PageController();
+
+    var screeenSize = MediaQuery.of(context).size;
+    var width = screeenSize.width;
+    var height = screeenSize.height;
+
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -55,12 +60,16 @@ class ProductDetailsPage extends StatelessWidget {
           await productDetailsController.getSingleProduct(prodId);
         },
         child: Padding(
-          padding: const EdgeInsets.only(
-            // top: 15,
-            left: 15,
-            right: 15,
-            bottom: 30,
+          padding: EdgeInsets.symmetric(
+            horizontal: width * 0.05, // Responsive padding
+            vertical: height * 0.03,
           ),
+          // padding: const EdgeInsets.only(
+          //   // top: 15,
+          //   left: 15,
+          //   right: 15,
+          //   bottom: 30,
+          // ),
           child: GetBuilder(
             init: ProductDetailsController(),
             builder: (controller) {
@@ -90,7 +99,8 @@ class ProductDetailsPage extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     SizedBox(
-                                      height: 200,
+                                      //height: 200,
+                                      height: height * 0.25,
                                       child: PageView.builder(
                                         controller: _pageController,
                                         itemCount: controller.productList[0]
@@ -115,9 +125,10 @@ class ProductDetailsPage extends StatelessWidget {
                                         },
                                       ),
                                     ),
-                                    const SizedBox(
-                                      height: 15,
-                                    ),
+                                    // const SizedBox(
+                                    //   height: 15,
+                                    // ),
+                                    SizedBox(height: height * 0.02),
                                     Center(
                                       child: SmoothPageIndicator(
                                         controller: _pageController,
@@ -131,7 +142,8 @@ class ProductDetailsPage extends StatelessWidget {
                                         ),
                                       ),
                                     ),
-                                    const SizedBox(height: 16),
+                                    // const SizedBox(height: 16),
+                                    SizedBox(height: height * 0.02),
                                     Row(
                                       children: [
                                         Flexible(
@@ -201,7 +213,8 @@ class ProductDetailsPage extends StatelessWidget {
                                         // const Spacer(),
                                       ],
                                     ),
-                                    const SizedBox(height: 8),
+                                    // const SizedBox(height: 8),
+                                    SizedBox(height: height * 0.01),
                                     Row(
                                       children: [
                                         Text(
@@ -224,7 +237,8 @@ class ProductDetailsPage extends StatelessWidget {
                                         ),
                                       ],
                                     ),
-                                    const SizedBox(height: 4),
+                                    // const SizedBox(height: 4),
+                                    SizedBox(height: height * 0.01),
                                     Row(
                                       children: [
                                         Container(
@@ -254,7 +268,8 @@ class ProductDetailsPage extends StatelessWidget {
                                         ),
                                       ],
                                     ),
-                                    const SizedBox(height: 16),
+                                    // const SizedBox(height: 16),
+                                    SizedBox(height: height * 0.02),
                                     const Text(
                                       'Description',
                                       style: TextStyle(
@@ -262,9 +277,10 @@ class ProductDetailsPage extends StatelessWidget {
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),
-                                    const SizedBox(height: 8),
+                                    // const SizedBox(height: 8),
+                                    SizedBox(height: height * 0.01),
                                     Container(
-                                      padding: const EdgeInsets.all(8),
+                                      padding: EdgeInsets.all(width * 0.02),
                                       decoration: BoxDecoration(
                                         color: Appcolors.pastelOrange,
                                         borderRadius: BorderRadius.circular(8),
@@ -277,7 +293,8 @@ class ProductDetailsPage extends StatelessWidget {
                                         ),
                                       ),
                                     ),
-                                    const SizedBox(height: 16),
+                                    // const SizedBox(height: 16),
+                                    SizedBox(height: height * 0.02),
                                     const Text(
                                       'Reviews (374)',
                                       style: TextStyle(
@@ -299,7 +316,8 @@ class ProductDetailsPage extends StatelessWidget {
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),
-                                    const SizedBox(height: 16),
+                                    // const SizedBox(height: 16),
+                                    SizedBox(height: height * 0.02),
                                   ],
                                 ),
                               ),
@@ -319,9 +337,10 @@ class ProductDetailsPage extends StatelessWidget {
                                 }
                               },
                               style: ElevatedButton.styleFrom(
-                                side: const BorderSide(
+                                side: BorderSide(
                                   color: Appcolors.forestGreen,
-                                  width: 2,
+                                  // width: 2,
+                                  width: width * 0.005,
                                 ),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(10),
@@ -336,7 +355,8 @@ class ProductDetailsPage extends StatelessWidget {
                               ),
                             ),
                           ),
-                          const SizedBox(width: 16),
+                          // const SizedBox(width: 16),
+                          SizedBox(width: width * 0.04),
                           Expanded(
                             child: ElevatedButton(
                               onPressed: () {},

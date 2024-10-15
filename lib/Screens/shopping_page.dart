@@ -91,6 +91,7 @@ class _ShoppingPageState extends State<ShoppingPage> {
         title: Column(
           children: [
             Container(
+              width: width * 0.85,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(15),
                 color: Appcolors.cyan,
@@ -118,7 +119,7 @@ class _ShoppingPageState extends State<ShoppingPage> {
         ),
       ),
       body: Padding(
-        padding: const EdgeInsets.all(8.0),
+        padding: EdgeInsets.all(width * 0.02),
         child: Column(
           children: [
             SingleChildScrollView(
@@ -151,16 +152,16 @@ class _ShoppingPageState extends State<ShoppingPage> {
               init: HomeCategoryController(),
               builder: (controller) {
                 if (controller.isProductLoading.isTrue) {
-                  return const Padding(
-                    padding: EdgeInsets.only(top: 150),
-                    child: Center(
+                  return Padding(
+                    padding: EdgeInsets.only(top: height * 0.2), //150
+                    child: const Center(
                       child: CircularProgressIndicator(),
                     ),
                   );
                 } else if (controller.productList.isEmpty) {
-                  return const Padding(
-                    padding: EdgeInsets.only(top: 150),
-                    child: Center(
+                  return Padding(
+                    padding: EdgeInsets.only(top: height * 0.2),
+                    child: const Center(
                       child: Text(
                         "No products found !!!",
                         style: TextStyle(
@@ -175,10 +176,13 @@ class _ShoppingPageState extends State<ShoppingPage> {
                   return Expanded(
                     child: GridView.builder(
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
+                        // crossAxisCount: 2,
+                        crossAxisCount: width > 600 ? 3 : 2,
                         childAspectRatio: (width / (height / 1.5)),
-                        crossAxisSpacing: 6.0,
-                        mainAxisSpacing: 6.0,
+                        crossAxisSpacing: width * 0.02,
+                        mainAxisSpacing: width * 0.02,
+                        // crossAxisSpacing: 6.0,
+                        // mainAxisSpacing: 6.0,
                       ),
                       itemCount: homeCategoryController.productList.isNotEmpty
                           ? homeCategoryController.productList.length
@@ -229,6 +233,10 @@ class _ShoppingPageState extends State<ShoppingPage> {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10),
         ),
+        padding: EdgeInsets.symmetric(
+          horizontal: MediaQuery.of(context).size.width * 0.03,
+          vertical: MediaQuery.of(context).size.height * 0.01,
+        ), // Responsive padding for filter buttons
       ),
       child: Text(
         text,

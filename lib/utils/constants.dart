@@ -64,8 +64,11 @@ class ApiConstants {
       '$SERVER_URL/accounts/categories/';
   static String getProductByCategoryEndpoint(int categoryId) =>
       '$SERVER_URL/accounts/customer-categories/$categoryId/';
-  
+
   // Orders
-  static String getAllOrdersEndpoint =
-      '$SERVER_URL/accounts/all-orders/';
+  static String getAllOrdersEndpoint = '$SERVER_URL/accounts/all-orders/';
+  static String getPendingOrdersEndpoint =
+      '$SERVER_URL/accounts/pending-orders/';
+  static String getDeliveredOrdersEndpoint =
+      '$SERVER_URL/accounts/delivered-orders/';
 }

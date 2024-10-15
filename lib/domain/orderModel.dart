@@ -2,6 +2,7 @@ class OrdersModel {
   int id;
   String orderNumber;
   String status;
+  bool isApproved;
   String deliveryFrom;
   String deliveryTo;
   String deliveryDate;
@@ -14,6 +15,7 @@ class OrdersModel {
     required this.id,
     required this.orderNumber,
     required this.status,
+    required this.isApproved,
     required this.deliveryFrom,
     required this.deliveryTo,
     required this.deliveryDate,
@@ -28,6 +30,7 @@ class OrdersModel {
       id: json['id'] ?? 0,
       orderNumber: json['order_number'] ?? '',
       status: json['status'] ?? '',
+      isApproved: json['is_approved'],
       deliveryFrom: json['delivery_from'] ?? '',
       deliveryTo: json['delivery_to'] ?? '',
       deliveryDate: json['delivery_date'] ?? '',
@@ -46,6 +49,7 @@ class OrdersModel {
       'id': id,
       'order_number': orderNumber,
       'status': status,
+      'is_approved': isApproved,
       'delivery_from': deliveryFrom,
       'delivery_to': deliveryTo,
       'delivery_date': deliveryDate,

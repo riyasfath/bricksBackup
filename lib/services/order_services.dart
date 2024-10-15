@@ -60,7 +60,7 @@ class OrderServices {
     );
 
     final response = await dio.get(
-      ApiConstants.getAllOrdersEndpoint,
+      ApiConstants.getPendingOrdersEndpoint,
       options: options,
     );
 
@@ -97,7 +97,7 @@ class OrderServices {
     );
 
     final response = await dio.get(
-      ApiConstants.getAllOrdersEndpoint,
+      ApiConstants.getDeliveredOrdersEndpoint,
       options: options,
     );
 
