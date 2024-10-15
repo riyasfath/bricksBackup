@@ -3,10 +3,12 @@ import 'package:bricksnmix/Controller/home_controller/BannerController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingBrandController.dart';
 import 'package:bricksnmix/Widgets/Appbar_widget.dart';
 import 'package:bricksnmix/Widgets/home_sections/app_bar_widget.dart';
+import 'package:bricksnmix/Widgets/home_sections/cart_location_bar.dart';
 import 'package:bricksnmix/Widgets/home_sections/category_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/fast_moving_items_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/nearest_suppliers.dart';
 import 'package:bricksnmix/Widgets/home_sections/banner_section.dart';
+import 'package:bricksnmix/Widgets/home_sections/search_bar_widget.dart';
 import 'package:bricksnmix/Widgets/home_sections/todays_bulk_details_sections.dart';
 import 'package:bricksnmix/Widgets/home_sections/todays_special_offer_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/trending_brand_section.dart';
@@ -63,7 +65,10 @@ class _DashboardState extends State<Dashboard> {
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      
+                      const CartLocationBar(),
+                      SizedBox(height: height * 0.01),
+                      const SearchBarWidget(),
+                      SizedBox(height: height * 0.01),
                       const NearestSuppliers(),
                       GetBuilder(
                         init: BannerController(),

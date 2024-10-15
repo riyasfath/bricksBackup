@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Screens/splash.dart';
 import 'package:bricksnmix/utils/internet_checker/internet_checker_app.dart';
@@ -10,6 +11,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load(fileName: "assets/.env");
   Get.put(LoginController());
+  Get.put(CartController());
   // Get.put(ConnectivityService());
 
   runApp(
