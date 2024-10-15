@@ -104,4 +104,8 @@ class Assets {
   static const String tickImg = 'assets/images/tick_img.png';
   static const String homeCallIcon = 'assets/images/home_call_icon.png';
   static const String homeSigninIcon = 'assets/images/home_signin_icon.png';
+  static const String accBalanceImg = 'assets/images/acc_balance_img.png';
+  static const String settingsImg = 'assets/images/settings_img.png';
+  static const String supportImg = 'assets/images/support_img.png';
+  static const String whatsappImg = 'assets/images/whatsapp_img.png';
 }
