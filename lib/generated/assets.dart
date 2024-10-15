@@ -102,4 +102,6 @@ class Assets {
       'assets/images/credit_or_debit_img.png';
   static const String netBankingImg = 'assets/images/net_banking_Img.png';
   static const String tickImg = 'assets/images/tick_img.png';
+  static const String homeCallIcon = 'assets/images/home_call_icon.png';
+  static const String homeSigninIcon = 'assets/images/home_signin_icon.png';
 }

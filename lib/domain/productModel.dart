@@ -41,7 +41,7 @@ class ProductModel {
       vendor: json['vendor'],
       category: json['category'],
       subcategory: json['subcategory'],
-      brand: json['brand'],
+      brand: json['brand'] ?? 0,
       name: json['name'],
       price: json['price'].toDouble(),
       offerPercent: json['offer_percent'].toDouble(),

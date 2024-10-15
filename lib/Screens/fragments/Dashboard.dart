@@ -44,7 +44,12 @@ class _DashboardState extends State<Dashboard> {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(12.0),
+          padding: const EdgeInsets.only(
+            left: 12.0,
+            right: 12.0,
+            top: 2,
+            bottom: 2,
+          ),
           child: Column(
             children: [
               const Expanded(
@@ -58,6 +63,7 @@ class _DashboardState extends State<Dashboard> {
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      
                       const NearestSuppliers(),
                       GetBuilder(
                         init: BannerController(),

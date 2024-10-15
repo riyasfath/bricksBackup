@@ -17,9 +17,6 @@ class NearestSuppliers extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(
-            width: width * 0.08,
-          ),
           const Text(
             "Nearest Suppliers",
             maxLines: 1,
@@ -55,8 +52,7 @@ class NearestSuppliers extends StatelessWidget {
                           child: Center(
                             child: Image.asset(
                               Assets.nearestSuppliersTestImg,
-                              width:
-                                  ResponsiveInfo.isMobile(context) ? 50 : 60,
+                              width: ResponsiveInfo.isMobile(context) ? 50 : 60,
                               height:
                                   ResponsiveInfo.isMobile(context) ? 50 : 60,
                             ),
