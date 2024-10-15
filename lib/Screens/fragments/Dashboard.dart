@@ -2,6 +2,7 @@ import 'package:bricksnmix/Controller/HomeController.dart';
 import 'package:bricksnmix/Controller/home_controller/BannerController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingBrandController.dart';
 import 'package:bricksnmix/Widgets/Appbar_widget.dart';
+import 'package:bricksnmix/Widgets/home_sections/app_bar_widget.dart';
 import 'package:bricksnmix/Widgets/home_sections/category_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/fast_moving_items_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/nearest_suppliers.dart';
@@ -42,89 +43,83 @@ class _DashboardState extends State<Dashboard> {
 
     return Scaffold(
       body: SafeArea(
-        child: Column(
-          children: [
-            const Expanded(
-              flex: 1,
-              child: AppbarWidgett(),
-            ),
-            Expanded(
-              flex: 6,
-              child: SingleChildScrollView(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // const UserRoleButtons(),
-                    // SizedBox(
-                    //   height: height * 0.02,
-                    // ),
-                    const NearestSuppliers(),
-                    GetBuilder(
-                      init: BannerController(),
-                      builder: (controller) {
-                        return Obx(
-                          () => controller.isLoading.isTrue
-                              ? const SizedBox(
-                                  height: 180,
-                                  width: double.infinity,
-                                  child: Center(
-                                    child: CircularProgressIndicator(
-                                      color:
-                                          Appcolors.circularprogressindicator,
+        child: Padding(
+          padding: const EdgeInsets.all(12.0),
+          child: Column(
+            children: [
+              const Expanded(
+                flex: 1,
+                child: AppBarWidget(),
+              ),
+              Expanded(
+                flex: 6,
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const NearestSuppliers(),
+                      GetBuilder(
+                        init: BannerController(),
+                        builder: (controller) {
+                          return Obx(
+                            () => controller.isLoading.isTrue
+                                ? const SizedBox(
+                                    height: 180,
+                                    width: double.infinity,
+                                    child: Center(
+                                      child: CircularProgressIndicator(
+                                        color:
+                                            Appcolors.circularprogressindicator,
+                                      ),
                                     ),
+                                  )
+                                : BannerSection(
+                                    productList: controller.productList,
                                   ),
-                                )
-                              : BannerSection(
-                                  productList: controller.productList,
-                                ),
-                        );
-                      },
-                    ),
-                    SizedBox(
-                      height: ResponsiveInfo.isMobile(context) ? 10 : 20,
-                    ),
-                    CategorySection(),
-                    GetBuilder(
-                      init: TrendingBrandController(),
-                      builder: (controller) {
-                        return Obx(
-                          () => controller.isLoading.isTrue
-                              ? SizedBox(
-                                  height: 200,
-                                  child: Center(
-                                    child: LoadingAnimationWidget
-                                        .staggeredDotsWave(
-                                      color:
-                                          Appcolors.circularprogressindicator,
-                                      size: 35,
+                          );
+                        },
+                      ),
+                      SizedBox(height: height * 0.01),
+                      CategorySection(),
+                      GetBuilder(
+                        init: TrendingBrandController(),
+                        builder: (controller) {
+                          return Obx(
+                            () => controller.isLoading.isTrue
+                                ? SizedBox(
+                                    height: 200,
+                                    child: Center(
+                                      child: LoadingAnimationWidget
+                                          .staggeredDotsWave(
+                                        color:
+                                            Appcolors.circularprogressindicator,
+                                        size: 35,
+                                      ),
                                     ),
+                                  )
+                                : TrendingBrandSection(
+                                    productList: controller.productList,
                                   ),
-                                )
-                              : TrendingBrandSection(
-                                  productList: controller.productList,
-                                ),
-                        );
-                      },
-                    ),
-                    SizedBox(height: height * 0.01),
-                    const TrendingProductsSections(),
-                    TodaysBulkDetailsSections(),
-                    Image.asset(
-                      Assets.homecategoryHirenow,
-                      width: double.infinity,
-                      height: MediaQuery.of(context).size.width / 1.95,
-                    ),
-                    const TodaysSpecialOfferSection(),
-                    Image.asset(
-                      Assets.homecategoryRewardpoints,
-                      width: double.infinity,
-                      height: MediaQuery.of(context).size.width / 1.97,
-                    ),
-                    Padding(
-                      padding: EdgeInsets.all(
-                          ResponsiveInfo.isMobile(context) ? 8 : 12),
-                      child: Text(
+                          );
+                        },
+                      ),
+                      SizedBox(height: height * 0.01),
+                      const TrendingProductsSections(),
+                      SizedBox(height: height * 0.01),
+                      TodaysBulkDetailsSections(),
+                      Image.asset(
+                        Assets.homecategoryHirenow,
+                        width: double.infinity,
+                        height: MediaQuery.of(context).size.width / 1.95,
+                      ),
+                      const TodaysSpecialOfferSection(),
+                      Image.asset(
+                        Assets.homecategoryRewardpoints,
+                        width: double.infinity,
+                        height: MediaQuery.of(context).size.width / 1.97,
+                      ),
+                      Text(
                         "Fast Moving Items",
                         maxLines: 1,
                         style: TextStyle(
@@ -133,17 +128,17 @@ class _DashboardState extends State<Dashboard> {
                           color: Colors.black,
                         ),
                       ),
-                    ),
-                    const FastMovingItemsSection(),
-                    Image.asset(
-                      Assets.homecategoryLastposter,
-                      width: double.infinity,
-                    ),
-                  ],
+                      const FastMovingItemsSection(),
+                      Image.asset(
+                        Assets.homecategoryLastposter,
+                        width: double.infinity,
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

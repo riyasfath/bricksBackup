@@ -20,32 +20,24 @@ class TodaysBulkDetailsSections extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
-                padding:
-                    EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 8 : 12),
-                child: Text(
-                  "Today’s Bulk Deals",
-                  maxLines: 1,
-                  style: TextStyle(
-                    fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
-                    fontWeight: FontWeight.bold,
-                  ),
-                  textAlign: TextAlign.center,
+              Text(
+                "Today’s Bulk Deals",
+                maxLines: 1,
+                style: TextStyle(
+                  fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
+                  fontWeight: FontWeight.bold,
                 ),
+                textAlign: TextAlign.center,
               ),
               InkWell(
                 onTap: () {
                   bulkdealscontroller.scrollToRight();
                 },
-                child: Padding(
-                  padding:
-                      EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 8 : 12),
-                  child: Image.asset(
-                    'assets/homecategory/blackarrow.png',
-                    width: 30,
-                    height: 30,
-                    fit: BoxFit.fill,
-                  ),
+                child: Image.asset(
+                  'assets/homecategory/blackarrow.png',
+                  width: 30,
+                  height: 30,
+                  fit: BoxFit.fill,
                 ),
               ),
             ],

@@ -28,18 +28,14 @@ class TrendingBrandSection extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding:
-                  EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 8 : 12),
-              child: Text(
-                "Trending Brands",
-                maxLines: 1,
-                style: TextStyle(
-                  fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
-                  fontWeight: FontWeight.bold,
-                ),
-                textAlign: TextAlign.start,
+            Text(
+              "Trending Brands",
+              maxLines: 1,
+              style: TextStyle(
+                fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
+                fontWeight: FontWeight.bold,
               ),
+              textAlign: TextAlign.start,
             ),
             Obx(
               () => trendingBrandController.isLoading.isTrue
