@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Screens/auth/login.dart';
 import 'package:flutter/material.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -71,7 +72,12 @@ class _AppBarWidgetState extends State<AppBarWidget> {
               // Sign in Button
               InkWell(
                 onTap: () {
-                  print("Signin button pressed");
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => Login(),
+                    ),
+                  );
                 },
                 child: Container(
                   height: height * 0.05,
