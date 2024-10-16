@@ -2,8 +2,8 @@ import 'package:bricksnmix/Bindings/profile_binding.dart';
 import 'package:bricksnmix/Controller/HomeController.dart';
 import 'package:bricksnmix/Controller/ProfileController.dart';
 import 'package:bricksnmix/Screens/fragments/Dashboard.dart';
+import 'package:bricksnmix/Screens/fragments/ProfilePage.dart';
 import 'package:bricksnmix/Screens/fragments/categories.dart';
-import 'package:bricksnmix/Screens/fragments/profile.dart';
 import 'package:bricksnmix/Screens/fragments/user_orders.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -26,7 +26,8 @@ class _HomeScreenState extends State<HomeScreen> {
     const Dashboard(),
     const CategoriesScreen(),
     const UserOrders(),
-    const Profile(),
+    //const Profile(),
+    ProfilePage(),
   ];
 
   @override

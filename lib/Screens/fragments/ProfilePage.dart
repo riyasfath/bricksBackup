@@ -1,0 +1,300 @@
+import 'package:bricksnmix/generated/appColors.dart';
+import 'package:flutter/material.dart';
+
+class ProfilePage extends StatefulWidget {
+  @override
+  State<ProfilePage> createState() => _ProfilePageState();
+}
+
+class _ProfilePageState extends State<ProfilePage> {
+  @override
+  Widget build(BuildContext context) {
+    var screenSize = MediaQuery.of(context).size;
+    var width = screenSize.width;
+    var height = screenSize.height;
+
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: SafeArea(
+        child: ListView(
+          padding: EdgeInsets.all(width * 0.04),
+          children: [
+            Column(
+              children: [
+                SizedBox(height: height * 0.02),
+                Center(
+                  child: Container(
+                    width: width * 0.3,
+                    height: width * 0.3,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: Appcolors.forestGreen,
+                        width: 4.0,
+                      ),
+                    ),
+                    child: CircleAvatar(
+                      backgroundImage: NetworkImage(
+                          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmSRxIG6iRu_clkGk8_1QwzHKAUzgItuvyfw&s"),
+                      radius: (width * 0.3) / 2,
+                    ),
+                  ),
+                ),
+                SizedBox(height: height * 0.02),
+                Text(
+                  'Name',
+                  style: TextStyle(
+                    fontSize: width * 0.05,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black,
+                  ),
+                ),
+                // SizedBox(height: height * 0.01),
+                Text(
+                  '9876543210',
+                  style: TextStyle(
+                      fontSize: width * 0.04,
+                      color: Appcolors.black,
+                      fontWeight: FontWeight.bold),
+                ),
+              ],
+            ),
+            SizedBox(height: height * 0.02),
+            Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(10.0),
+                border: Border.all(
+                  color: Colors.green,
+                  width: 1,
+                ),
+                // boxShadow: [
+                //   BoxShadow(
+                //     color: Colors.black.withOpacity(0.2),
+                //     spreadRadius: 2,
+                //     blurRadius: 8,
+                //     offset: Offset(0, 4),
+                //   ),
+                // ],
+              ),
+              child: Column(
+                children: [
+                  buildListTile(
+                    iconData: Icons.payment,
+                    title: 'Payments',
+                    subtitle: 'Transaction history',
+                    color: Colors.orange,
+                    context: context,
+                    targetPage: PaymentsPage(),
+                  ),
+                  buildListTile(
+                    iconData: Icons.wifi_off,
+                    title: 'Offline policies',
+                    subtitle: 'Access your policies without internet',
+                    color: Colors.lightBlueAccent,
+                    context: context,
+                    targetPage: OfflinePoliciesPage(),
+                  ),
+                  buildListTile(
+                    iconData: Icons.person_add,
+                    title: 'Add address',
+                    subtitle: 'Add your address',
+                    color: Colors.green,
+                    context: context,
+                    targetPage: AddAddressPage(),
+                  ),
+                  buildListTile(
+                    iconData: Icons.message,
+                    title: 'Communication preferences',
+                    subtitle: 'Choose how we communicate with you',
+                    color: Colors.blueAccent,
+                    context: context,
+                    targetPage: CommunicationPreferencesPage(),
+                  ),
+                  buildListTile(
+                    iconData: Icons.language,
+                    title: 'Visit our website',
+                    subtitle: 'Website',
+                    color: Colors.red,
+                    context: context,
+                    targetPage: VisitWebsitePage(),
+                  ),
+                  buildListTile(
+                    iconData: Icons.star_rate_outlined,
+                    title: 'Rate us',
+                    subtitle: 'How did you like Bricksnmix app',
+                    color: Colors.amber,
+                    context: context,
+                    targetPage: RateUsPage(),
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(height: height * 0.02),
+            Column(
+              children: [
+                buildListTile(
+                  iconData: Icons.info_outline,
+                  title: 'Legal info',
+                  color: Color(0xFFDAD6C7),
+                  context: context,
+                  targetPage: LegalInfoPage(),
+                ),
+                buildListTile(
+                  iconData: Icons.person_search_rounded,
+                  title: 'About',
+                  color: Colors.black,
+                  context: context,
+                  targetPage: AboutPage(),
+                ),
+                buildListTile(
+                  iconData: Icons.logout,
+                  title: 'Logout',
+                  color: const Color.fromARGB(255, 234, 50, 212),
+                  context: context,
+                  targetPage: LogoutPage(),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget buildListTile({
+    required IconData iconData,
+    required String title,
+    String? subtitle,
+    required Color color,
+    required BuildContext context,
+    required Widget targetPage,
+  }) {
+    return ListTile(
+      leading: CircleAvatar(
+        backgroundColor: color.withOpacity(0.2),
+        child: Icon(
+          iconData,
+          color: color,
+        ),
+      ),
+      title: Text(
+        title,
+        style: TextStyle(
+          fontSize: 15.0,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+      subtitle: subtitle != null
+          ? Text(
+              subtitle,
+              style: TextStyle(
+                fontSize: 12.0,
+                color: Colors.grey,
+              ),
+            )
+          : null,
+      trailing: Icon(
+        Icons.arrow_forward_ios,
+        color: Colors.green,
+      ),
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => targetPage),
+        );
+      },
+    );
+  }
+}
+
+// Your existing pages remain unchanged
+class PaymentsPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Payments')),
+      body: Center(child: Text('Payments Page')),
+    );
+  }
+}
+
+class OfflinePoliciesPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Offline Policies')),
+      body: Center(child: Text('Offline Policies Page')),
+    );
+  }
+}
+
+class AddAddressPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Add Address')),
+      body: Center(child: Text('Add Address Page')),
+    );
+  }
+}
+
+class CommunicationPreferencesPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Communication Preferences')),
+      body: Center(child: Text('Communication Preferences Page')),
+    );
+  }
+}
+
+class VisitWebsitePage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Visit Website')),
+      body: Center(child: Text('Visit Website Page')),
+    );
+  }
+}
+
+class RateUsPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Rate Us')),
+      body: Center(child: Text('Rate Us Page')),
+    );
+  }
+}
+
+class LegalInfoPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Legal Info')),
+      body: Center(child: Text('Legal Info Page')),
+    );
+  }
+}
+
+class AboutPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('About')),
+      body: Center(child: Text('About Page')),
+    );
+  }
+}
+
+class LogoutPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Logout')),
+      body: Center(child: Text('Logout Page')),
+    );
+  }
+}
