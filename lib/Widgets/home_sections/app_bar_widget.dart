@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
+import 'package:flutter/services.dart';
 
 class AppBarWidget extends StatefulWidget {
   final Function(bool)? onExpandToggle; // Callback for toggling expansion
@@ -15,6 +16,8 @@ class _AppBarWidgetState extends State<AppBarWidget> {
   bool isExpanded = false;
 
   void toggleContainer() {
+    HapticFeedback.vibrate();
+
     setState(() {
       isExpanded = !isExpanded;
     });
