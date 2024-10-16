@@ -241,9 +241,10 @@ class _ProfileState extends State<Profile> {
                         title: Text(
                           arrmenus[index],
                           style: TextStyle(
-                              fontSize:
-                                  ResponsiveInfo.isMobile(context) ? 15 : 17,
-                              color: Appcolors.black),
+                            fontSize:
+                                ResponsiveInfo.isMobile(context) ? 15 : 17,
+                            color: Appcolors.black,
+                          ),
                         ),
                       ),
                       onTap: () async {
@@ -252,7 +253,7 @@ class _ProfileState extends State<Profile> {
                             () => const EditProfile(),
                             binding: ProfileBinding(),
                           );
-                        } 
+                        }
                         // else if (index == 2) {
                         //   final Uri url = Uri.parse(
                         //       'https://docs.flutter.io/flutter/services/UrlLauncher-class.html');

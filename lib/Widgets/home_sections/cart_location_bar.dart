@@ -53,8 +53,9 @@ class _CartLocationBarState extends State<CartLocationBar> {
               ],
             ),
           ),
-          SizedBox(
+          Container(
             width: width * 0.12,
+            alignment: Alignment.centerRight,
             child: GetBuilder(
               init: LoginController(),
               builder: (controller) {

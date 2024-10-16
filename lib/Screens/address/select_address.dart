@@ -32,10 +32,11 @@ class SelectAddress extends StatelessWidget {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
-            Get.to(
-              () => const OrderSummary(),
-              binding: OrderSummaryBinding(),
-            );
+            Get.back();
+            // Get.to(
+            //   () => const OrderSummary(),
+            //   binding: OrderSummaryBinding(),
+            // );
           },
         ),
       ),

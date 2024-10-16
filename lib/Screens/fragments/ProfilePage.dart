@@ -1,14 +1,41 @@
+import 'package:bricksnmix/Bindings/profile_binding.dart';
+import 'package:bricksnmix/Controller/LoginController.dart';
+import 'package:bricksnmix/Custom_Widget/popups/logout_popup.dart';
+import 'package:bricksnmix/Screens/address/select_address.dart';
+import 'package:bricksnmix/Screens/auth/edit_profile.dart';
+import 'package:bricksnmix/Screens/auth/login.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:get/get.dart';
 
 class ProfilePage extends StatefulWidget {
+  const ProfilePage({super.key});
+
   @override
   State<ProfilePage> createState() => _ProfilePageState();
 }
 
 class _ProfilePageState extends State<ProfilePage> {
+  final FlutterSecureStorage storage = const FlutterSecureStorage();
+  bool isLoggedIn = false;
+
+  @override
+  void initState() {
+    super.initState();
+    checkLoginStatus();
+  }
+
+  Future<void> checkLoginStatus() async {
+    String? token = await storage.read(key: 'jwt_token');
+    setState(() {
+      isLoggedIn = token != null;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
+    Get.lazyPut(() => LoginController());
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
     var height = screenSize.height;
@@ -34,7 +61,7 @@ class _ProfilePageState extends State<ProfilePage> {
                       ),
                     ),
                     child: CircleAvatar(
-                      backgroundImage: NetworkImage(
+                      backgroundImage: const NetworkImage(
                           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmSRxIG6iRu_clkGk8_1QwzHKAUzgItuvyfw&s"),
                       radius: (width * 0.3) / 2,
                     ),
@@ -53,32 +80,42 @@ class _ProfilePageState extends State<ProfilePage> {
                 Text(
                   '9876543210',
                   style: TextStyle(
-                      fontSize: width * 0.04,
-                      color: Appcolors.black,
-                      fontWeight: FontWeight.bold),
+                    fontSize: width * 0.04,
+                    color: Appcolors.black,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
             SizedBox(height: height * 0.02),
             Container(
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: Appcolors.pureWhite,
                 borderRadius: BorderRadius.circular(10.0),
                 border: Border.all(
-                  color: Colors.green,
+                  color: Appcolors.forestGreen,
                   width: 1,
                 ),
-                // boxShadow: [
-                //   BoxShadow(
-                //     color: Colors.black.withOpacity(0.2),
-                //     spreadRadius: 2,
-                //     blurRadius: 8,
-                //     offset: Offset(0, 4),
-                //   ),
-                // ],
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.2),
+                    spreadRadius: 2,
+                    blurRadius: 8,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
               ),
               child: Column(
                 children: [
+                  buildListTile(
+                    iconData: Icons.edit_document,
+                    title: 'Edit Profile',
+                    subtitle: 'Edit User Profile',
+                    color: Colors.red,
+                    context: context,
+                    targetPage: PaymentsPage(),
+                    fieldName: 'edit_profile',
+                  ),
                   buildListTile(
                     iconData: Icons.payment,
                     title: 'Payments',
@@ -96,13 +133,13 @@ class _ProfilePageState extends State<ProfilePage> {
                     targetPage: OfflinePoliciesPage(),
                   ),
                   buildListTile(
-                    iconData: Icons.person_add,
-                    title: 'Add address',
-                    subtitle: 'Add your address',
-                    color: Colors.green,
-                    context: context,
-                    targetPage: AddAddressPage(),
-                  ),
+                      iconData: Icons.person_add,
+                      title: 'Add address',
+                      subtitle: 'Add your address',
+                      color: Colors.green,
+                      context: context,
+                      targetPage: AddAddressPage(),
+                      fieldName: 'address'),
                   buildListTile(
                     iconData: Icons.message,
                     title: 'Communication preferences',
@@ -136,7 +173,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 buildListTile(
                   iconData: Icons.info_outline,
                   title: 'Legal info',
-                  color: Color(0xFFDAD6C7),
+                  color: const Color(0xFFDAD6C7),
                   context: context,
                   targetPage: LegalInfoPage(),
                 ),
@@ -147,12 +184,21 @@ class _ProfilePageState extends State<ProfilePage> {
                   context: context,
                   targetPage: AboutPage(),
                 ),
-                buildListTile(
-                  iconData: Icons.logout,
-                  title: 'Logout',
-                  color: const Color.fromARGB(255, 234, 50, 212),
-                  context: context,
-                  targetPage: LogoutPage(),
+                Obx(
+                  () {
+                    final LoginController controller =
+                        Get.find<LoginController>();
+                    return buildListTile(
+                      iconData: Icons.logout,
+                      title: controller.checkingIsLoggedIn.value
+                          ? 'Logout'
+                          : 'Login',
+                      color: const Color.fromARGB(255, 234, 50, 212),
+                      context: context,
+                      targetPage: const Login(),
+                      fieldName: 'auth',
+                    );
+                  },
                 ),
               ],
             ),
@@ -169,7 +215,9 @@ class _ProfilePageState extends State<ProfilePage> {
     required Color color,
     required BuildContext context,
     required Widget targetPage,
+    String? fieldName,
   }) {
+    final LoginController controller = Get.find<LoginController>();
     return ListTile(
       leading: CircleAvatar(
         backgroundColor: color.withOpacity(0.2),
@@ -180,7 +228,7 @@ class _ProfilePageState extends State<ProfilePage> {
       ),
       title: Text(
         title,
-        style: TextStyle(
+        style: const TextStyle(
           fontSize: 15.0,
           fontWeight: FontWeight.bold,
         ),
@@ -188,21 +236,37 @@ class _ProfilePageState extends State<ProfilePage> {
       subtitle: subtitle != null
           ? Text(
               subtitle,
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 12.0,
                 color: Colors.grey,
               ),
             )
           : null,
-      trailing: Icon(
+      trailing: const Icon(
         Icons.arrow_forward_ios,
         color: Colors.green,
       ),
       onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => targetPage),
-        );
+        if (fieldName == 'auth') {
+          if (controller.checkingIsLoggedIn.value) {
+            showLogoutDialog(
+              context,
+              onConfirmLogout: () {
+                controller.isLogout();
+              },
+            );
+          } else {
+            Get.to(() => const Login());
+          }
+        } else if (fieldName == 'edit_profile') {
+          Get.to(
+            () => const EditProfile(),
+            binding: ProfileBinding(),
+          );
+        } else if (fieldName == 'address') {
+          Get.to(() => const SelectAddress());
+        }
+        // Get.to(() => targetPage);
       },
     );
   }
