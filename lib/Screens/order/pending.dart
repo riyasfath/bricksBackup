@@ -9,6 +9,8 @@ import 'package:get/get_core/src/get_main.dart';
 import '../../utils/config.dart';
 
 class Pending extends StatefulWidget {
+  const Pending({super.key});
+
   @override
   State<Pending> createState() => _PendingState();
 }
@@ -35,11 +37,11 @@ class _PendingState extends State<Pending> {
       ),
       child: Obx(() {
         if (orderController.isPendingLoading.value) {
-          return Center(child: CircularProgressIndicator());
+          return const Center(child: CircularProgressIndicator());
         }
 
         if (orderController.pendingOrderList.isEmpty) {
-          return Center(child: Text("No Pending Orders"));
+          return const Center(child: Text("No Pending Orders"));
         }
 
         return ListView.separated(
@@ -128,7 +130,7 @@ class _PendingState extends State<Pending> {
                           ),
                         ),
                         SizedBox(width: width * 0.01),
-                        DottedLineWithArrow(width: 60),
+                        const DottedLineWithArrow(width: 60),
                         SizedBox(width: width * 0.01),
                         Container(
                           padding: EdgeInsets.symmetric(
@@ -206,9 +208,8 @@ class _PendingState extends State<Pending> {
                                 color: Appcolors.grey,
                                 borderRadius: BorderRadius.circular(16),
                               ),
-                              child: order.productImages[0].imageUrl != null &&
-                                      Uri.tryParse(order
-                                                  .productImages[0].imageUrl!)
+                              child: Uri.tryParse(order
+                                                  .productImages[0].imageUrl)
                                               ?.isAbsolute ==
                                           false
                                   ? Image.network(

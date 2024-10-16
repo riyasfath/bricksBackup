@@ -74,8 +74,7 @@ class SellerServices {
 
         List<SubCategoryModel> allSubcategories = [];
         for (CategoryModel category in categoryList) {
-          if (category.subcategories != null &&
-              category.subcategories.isNotEmpty) {
+          if (category.subcategories.isNotEmpty) {
             allSubcategories.addAll(category.subcategories);
           }
         }

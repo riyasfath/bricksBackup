@@ -12,7 +12,7 @@ import 'package:image_picker/image_picker.dart';
 
 class EditProduct extends StatefulWidget {
   final int productId;
-  const EditProduct({Key? key, required this.productId}) : super(key: key);
+  const EditProduct({super.key, required this.productId});
 
   @override
   State<EditProduct> createState() => _AddProductState();
@@ -105,7 +105,7 @@ class _AddProductState extends State<EditProduct> {
   }
 
   Future<void> pickImage() async {
-    final List<XFile>? selectedImages = await picker.pickMultiImage();
+    final List<XFile> selectedImages = await picker.pickMultiImage();
     if (selectedImages != null) {
       setState(() {
         imageFileList.addAll(selectedImages);

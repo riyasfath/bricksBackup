@@ -209,12 +209,12 @@ class _SellerSignupPageState extends State<SellerSignupPage> {
                   },
                   decoration: InputDecoration(
                     contentPadding:
-                        EdgeInsets.symmetric(vertical: 16.0, horizontal: 10.0),
+                        const EdgeInsets.symmetric(vertical: 16.0, horizontal: 10.0),
                     border: InputBorder.none,
                     filled: true,
                     fillColor: Appcolors.white,
                     hintText: "Enter The Confirm Password",
-                    hintStyle: TextStyle(fontSize: 13),
+                    hintStyle: const TextStyle(fontSize: 13),
                     suffixIcon: IconButton(
                       icon: Icon(
                         confirmPasswordVisible

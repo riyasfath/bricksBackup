@@ -7,7 +7,7 @@ class PriceDetailItem extends StatelessWidget {
   final String value;
   final bool isBold;
 
-  PriceDetailItem({required this.title, required this.value, this.isBold = false});
+  const PriceDetailItem({super.key, required this.title, required this.value, this.isBold = false});
 
   @override
   Widget build(BuildContext context) {

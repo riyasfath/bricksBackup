@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class DottedLineWithArrow extends StatelessWidget {
   final double width; // Width parameter for the dotted line
 
-  const DottedLineWithArrow({Key? key, required this.width}) : super(key: key);
+  const DottedLineWithArrow({super.key, required this.width});
 
   @override
   Widget build(BuildContext context) {

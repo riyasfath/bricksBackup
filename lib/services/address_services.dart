@@ -201,7 +201,7 @@ class AddressServices {
       } else {
         throw Exception('Failed to load Address');
       }
-    } on DioException catch (e) {
+    } on DioException {
       throw Exception('Failed to load Address');
     } catch (e) {
       throw Exception(e);

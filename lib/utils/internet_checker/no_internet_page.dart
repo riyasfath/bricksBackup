@@ -31,7 +31,7 @@ class NoInternetPage extends StatelessWidget {
                 ),
               ),
               ElevatedButton(
-                style: ButtonStyle(backgroundColor: MaterialStateProperty.all(Colors.green)),
+                style: ButtonStyle(backgroundColor: WidgetStateProperty.all(Colors.green)),
                 onPressed: () {},
                 child: const Text(
                   "Refresh",

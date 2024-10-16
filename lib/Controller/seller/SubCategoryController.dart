@@ -1,5 +1,4 @@
 import 'package:bricksnmix/domain/SubCategoryModel.dart';
-import 'package:bricksnmix/domain/categoryModel.dart';
 import 'package:bricksnmix/services/seller_services.dart';
 import 'package:get/get.dart';
 

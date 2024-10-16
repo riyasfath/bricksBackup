@@ -20,7 +20,7 @@ class OrderController extends GetxController {
     try {
       isLoading(true);
       List<OrdersModel> orderItems = await OrderServices.getAllOrder();
-      if (orderItems != null && orderItems.isNotEmpty) {
+      if (orderItems.isNotEmpty) {
         allOrderList.value = orderItems;
       } else {
         allOrderList.clear();
@@ -37,7 +37,7 @@ class OrderController extends GetxController {
       isPendingLoading(true);
       List<OrdersModel> pedndingOrderItems =
           await OrderServices.getPendingOrder();
-      if (pedndingOrderItems != null && pedndingOrderItems.isNotEmpty) {
+      if (pedndingOrderItems.isNotEmpty) {
         pendingOrderList.value = pedndingOrderItems;
       } else {
         pendingOrderList.clear();
@@ -54,7 +54,7 @@ class OrderController extends GetxController {
       isDeliveredLoading(true);
       List<OrdersModel> deliveredOrderItems =
           await OrderServices.getDeliveredOrder();
-      if (deliveredOrderItems != null && deliveredOrderItems.isNotEmpty) {
+      if (deliveredOrderItems.isNotEmpty) {
         deliveredOrderList.value = deliveredOrderItems;
       } else {
         deliveredOrderList.clear();

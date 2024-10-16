@@ -21,20 +21,20 @@ class CustomTextFormfield extends StatelessWidget {
       child: Container(
         width: double.infinity,
         decoration: BoxDecoration(
-            borderRadius: BorderRadius.all(Radius.circular(5)),
-            color: Color.fromARGB(255, 235, 234, 234),
+            borderRadius: const BorderRadius.all(Radius.circular(5)),
+            color: const Color.fromARGB(255, 235, 234, 234),
             border: Border.all(
-              color: Color.fromARGB(255, 246, 231, 231),
+              color: const Color.fromARGB(255, 246, 231, 231),
             )),
         child: TextFormField(
           obscureText: isobscure,
           controller: controller,
           
           decoration: InputDecoration(
-            contentPadding: EdgeInsets.only(left: 10, top: 10),
+            contentPadding: const EdgeInsets.only(left: 10, top: 10),
             border: InputBorder.none,
             hintText: labelText,
-            hintStyle: TextStyle(fontSize: 13),
+            hintStyle: const TextStyle(fontSize: 13),
           ),
         ),
       ),

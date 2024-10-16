@@ -17,7 +17,7 @@ class BannerController extends GetxController {
       isLoading(true);
       List<BannerModel> products = await HomeServices.getBanner();
 
-      if (products != null && products.isNotEmpty) {
+      if (products.isNotEmpty) {
         productList.value = products;
       }
     } catch (e) {

@@ -96,14 +96,14 @@ class SingleCartItem extends StatelessWidget {
                     ),
                     const Row(
                       children: [
-                        const Icon(Icons.star, color: Appcolors.yellow),
-                        const SizedBox(width: 4),
-                        const Text(
+                        Icon(Icons.star, color: Appcolors.yellow),
+                        SizedBox(width: 4),
+                        Text(
                           '4.9',
                           style: TextStyle(fontSize: 18),
                         ),
-                        const SizedBox(width: 4),
-                        const Text(
+                        SizedBox(width: 4),
+                        Text(
                           '(374 Reviews)',
                           style: TextStyle(
                             fontSize: 18,
@@ -167,7 +167,7 @@ class SingleCartItem extends StatelessWidget {
                           color: Appcolors.cobaltBlue,
                           borderRadius: BorderRadius.circular(7)),
                       child: const Padding(
-                        padding: const EdgeInsets.only(
+                        padding: EdgeInsets.only(
                           left: 10,
                           right: 10,
                           top: 5,

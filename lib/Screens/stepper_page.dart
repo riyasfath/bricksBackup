@@ -7,6 +7,8 @@ import 'package:get/get.dart';
 class StepperPage extends StatelessWidget {
   final StepperController _stepperController = Get.put(StepperController());
 
+  StepperPage({super.key});
+
   // Function to get the app bar title based on the current step
   String _getAppBarTitle(int currentStep) {
     switch (currentStep) {

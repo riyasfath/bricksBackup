@@ -52,7 +52,7 @@ class Addresscontroller extends GetxController {
       if (errorMessage == null) {
         showCustomSnackbar('New Address Created');
 
-        Get.to(() =>  SelectAddress());
+        Get.to(() =>  const SelectAddress());
         getAddresses();
       } else {
         showFailureSnackbar('Error', errorMessage);
@@ -68,7 +68,7 @@ class Addresscontroller extends GetxController {
     try {
       getAddressLoading(true);
       List<AddressModel> addressItems = await AddressServices.getAddress();
-      if (addressItems != null && addressItems.isNotEmpty) {
+      if (addressItems.isNotEmpty) {
         addressList.value = addressItems;
       } else {
         addressList.clear();
@@ -116,7 +116,7 @@ class Addresscontroller extends GetxController {
       if (errorMessage == null) {
         showCustomSnackbar('Delivery Address Seleted');
 
-        Get.to(() => SelectAddress());
+        Get.to(() => const SelectAddress());
         getAddresses();
       } else {
         showFailureSnackbar('Error', errorMessage);

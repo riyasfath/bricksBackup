@@ -25,7 +25,7 @@ class ProductDetailsController extends GetxController {
       isLoading(true);
       List<ProductModel> products = await HomeServices.getSingleProduct(prodId);
 
-      if (products != null && products.isNotEmpty) {
+      if (products.isNotEmpty) {
         productList.value = products;
       }
     } catch (e) {

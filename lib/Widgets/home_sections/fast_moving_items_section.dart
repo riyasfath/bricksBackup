@@ -108,19 +108,12 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                                                 child: SizedBox(
                                                   height: 90,
                                                   width: 90,
-                                                  child: fastmovingItemsController
-                                                                  .productList[
-                                                                      index]
-                                                                  .productImages[
-                                                                      0]
-                                                                  .imageUrl !=
-                                                              null &&
-                                                          Uri.tryParse(fastmovingItemsController
+                                                  child: Uri.tryParse(fastmovingItemsController
                                                                       .productList[
                                                                           index]
                                                                       .productImages[
                                                                           0]
-                                                                      .imageUrl!)
+                                                                      .imageUrl)
                                                                   ?.isAbsolute ==
                                                               false
                                                       ? Image.network(

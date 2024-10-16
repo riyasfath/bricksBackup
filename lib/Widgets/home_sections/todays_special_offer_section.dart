@@ -142,14 +142,9 @@ class TodaysSpecialOfferSection extends StatelessWidget {
                                                     child: product.productImages
                                                                 .isNotEmpty &&
                                                             product
-                                                                    .productImages[
-                                                                        0]
-                                                                    .imageUrl !=
-                                                                null &&
-                                                            product
                                                                 .productImages[
                                                                     0]
-                                                                .imageUrl!
+                                                                .imageUrl
                                                                 .isNotEmpty
                                                         ? Image.network(
                                                             '$SERVER_URL${product.productImages[0].imageUrl}',

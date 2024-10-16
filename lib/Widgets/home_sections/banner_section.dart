@@ -85,7 +85,7 @@ class _BannerSectionState extends State<BannerSection> {
                             BoxShadow(
                               color: Colors.black.withOpacity(0.3),
                               blurRadius: 2.4,
-                              offset: Offset(0, 2),
+                              offset: const Offset(0, 2),
                               spreadRadius: 1.2,
                             )
                           ],
@@ -110,7 +110,7 @@ class _BannerSectionState extends State<BannerSection> {
                                 errorBuilder: (context, error, stackTrace) {
                                   print(
                                       'Error loading image from assets: $error');
-                                  return Icon(Icons.error);
+                                  return const Icon(Icons.error);
                                 },
                               ),
                       ),

@@ -103,7 +103,6 @@
 import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Screens/auth/login.dart';
-import 'package:bricksnmix/Screens/cart/empty_cart.dart';
 import 'package:bricksnmix/Screens/cart/my_cart.dart';
 
 import 'package:bricksnmix/generated/appColors.dart';

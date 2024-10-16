@@ -6,7 +6,7 @@ import '../generated/appColors.dart';
 import '../generated/assets.dart';
 
 class SaleReportSeller extends StatefulWidget {
-   SaleReportSeller() ;
+   const SaleReportSeller({super.key}) ;
 
   @override
   _SaleReportSellerState createState() => _SaleReportSellerState();
@@ -46,12 +46,12 @@ class _SaleReportSellerState extends State<SaleReportSeller> {
   }
 
   Widget _buildProfileSection() {
-    return  Row(
+    return  const Row(
 
 
       children: [
 
-        Expanded(child: Row(
+        Expanded(flex: 2,child: Row(
           children: [
 
             Expanded(child: CircleAvatar(
@@ -76,9 +76,9 @@ class _SaleReportSellerState extends State<SaleReportSeller> {
 
 
           ],
-        ),flex: 2,),
+        ),),
 
-        Expanded(child: Icon(Icons.headphones),flex: 1,)
+        Expanded(flex: 1,child: Icon(Icons.headphones),)
 
 
 
@@ -90,10 +90,10 @@ class _SaleReportSellerState extends State<SaleReportSeller> {
   Widget _buildSalesChart() {
     return Column(
       children: [
-        Align(
+        const Align(
             alignment: Alignment.centerLeft,
             child: Text("Today's Sales",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 18),)),
-        SizedBox(height: 15,),
+        const SizedBox(height: 15,),
         Container(
           height: 200,
           padding: const EdgeInsets.all(8.0),
@@ -103,8 +103,8 @@ class _SaleReportSellerState extends State<SaleReportSeller> {
           ),
           child: LineChart(
             LineChartData(
-              gridData: FlGridData(show: true),
-              titlesData: FlTitlesData(
+              gridData: const FlGridData(show: true),
+              titlesData: const FlTitlesData(
                 leftTitles: AxisTitles(
                   sideTitles: SideTitles(
                     showTitles: false,
@@ -126,19 +126,19 @@ class _SaleReportSellerState extends State<SaleReportSeller> {
               lineBarsData: [
                 LineChartBarData(
                   spots: [
-                    FlSpot(0, 3),
-                    FlSpot(1, 1),
-                    FlSpot(2, 4),
-                    FlSpot(3, 3),
-                    FlSpot(4, 2),
-                    FlSpot(5, 5),
-                    FlSpot(6, 4),
+                    const FlSpot(0, 3),
+                    const FlSpot(1, 1),
+                    const FlSpot(2, 4),
+                    const FlSpot(3, 3),
+                    const FlSpot(4, 2),
+                    const FlSpot(5, 5),
+                    const FlSpot(6, 4),
                   ],
                   isCurved: true,
                   color: Appcolors.orange,
                   barWidth: 4,
                   belowBarData: BarAreaData(show: false),
-                  dotData: FlDotData(show: false),
+                  dotData: const FlDotData(show: false),
                 ),
               ],
             ),
@@ -151,10 +151,10 @@ class _SaleReportSellerState extends State<SaleReportSeller> {
   Widget _buildShortcuts() {
     return Column(
       children: [
-        Align(
+        const Align(
             alignment: Alignment.centerLeft,
             child: Text("Shortcuts",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 18),)),
-        SizedBox(height: 15,),
+        const SizedBox(height: 15,),
         GridView.count(
           shrinkWrap: true,
           crossAxisCount: 2,
@@ -206,12 +206,12 @@ class _SaleReportSellerState extends State<SaleReportSeller> {
             children: [
               Row(
                 children: [
-                  Expanded(child: Text(
+                  const Expanded(flex: 1,child: Text(
                     "Today's Orders",
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                  ),flex: 1,),
+                  ),),
 
-                  Expanded(child: Stack(
+                  Expanded(flex: 1,child: Stack(
 
                     children: [
                       Align(
@@ -219,7 +219,7 @@ class _SaleReportSellerState extends State<SaleReportSeller> {
                         child: Image.asset(Assets.homecategoryArrow,width: ResponsiveInfo.isMobile(context)?20:25,height: ResponsiveInfo.isMobile(context)?20:25,),
                       )
                     ],
-                  ),flex: 1,)
+                  ),)
 
                 ],
               )

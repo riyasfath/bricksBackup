@@ -26,7 +26,7 @@ class OrderSummaryController extends GetxController {
       getSelectedAddressLoading(true);
       List<AddressModel> addressItems =
           await OrderSummaryServices.getSelectedAddress();
-      if (addressItems != null && addressItems.isNotEmpty) {
+      if (addressItems.isNotEmpty) {
         addressList.value = addressItems;
       } else {
         addressList.clear();

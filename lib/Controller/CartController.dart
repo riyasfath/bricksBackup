@@ -71,7 +71,7 @@ class CartController extends GetxController {
     try {
       cartDataLoading(true);
       List<CartModel> cartItems = await CartServices.getCart();
-      if (cartItems != null && cartItems.isNotEmpty) {
+      if (cartItems.isNotEmpty) {
         cartItems.sort((a, b) => a.productId.compareTo(b.productId));
         cartList.value = cartItems;
       } else {

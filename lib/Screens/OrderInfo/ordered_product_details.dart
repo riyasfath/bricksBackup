@@ -55,15 +55,15 @@ class OrderedProductDetails extends StatelessWidget {
                   const SizedBox(height: 16),
                   const Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: const [
-                      Text(
+                    children: [
+                      const Text(
                         'Assigned',
                         style: TextStyle(
                           fontSize: 14,
                           color: Appcolors.grey,
                         ),
                       ),
-                      Text(
+                      const Text(
                         'Price',
                         style: TextStyle(
                           fontSize: 14,
@@ -75,15 +75,15 @@ class OrderedProductDetails extends StatelessWidget {
                   const SizedBox(height: 5),
                   const Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: const [
-                      Text(
+                    children: [
+                      const Text(
                         'Seller Name',
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      Text(
+                      const Text(
                         '₹100/-',
                         style: TextStyle(
                           fontSize: 16,

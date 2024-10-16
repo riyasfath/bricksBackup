@@ -192,10 +192,10 @@ class _StockPageState extends State<StockPage> {
                 ),
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: 15,
             ),
-            Text(
+            const Text(
               "Insights",
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
             ),
@@ -204,15 +204,15 @@ class _StockPageState extends State<StockPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  const Text(
                     "Sales Performance",
                     style: TextStyle(fontWeight: FontWeight.w500, fontSize: 24),
                   ),
-                  Text(
+                  const Text(
                     "+20%",
                     style: TextStyle(fontSize: 32, fontWeight: FontWeight.w600),
                   ),
-                  Row(
+                  const Row(
                     children: [
                       Text(
                         "Monthly",
@@ -233,7 +233,7 @@ class _StockPageState extends State<StockPage> {
                       )
                     ],
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 10,
                   ),
                   Container(
@@ -245,8 +245,8 @@ class _StockPageState extends State<StockPage> {
                     ),
                     child: LineChart(
                       LineChartData(
-                        gridData: FlGridData(show: true),
-                        titlesData: FlTitlesData(
+                        gridData: const FlGridData(show: true),
+                        titlesData: const FlTitlesData(
                           leftTitles: AxisTitles(
                             sideTitles: SideTitles(
                               showTitles: false,
@@ -269,19 +269,19 @@ class _StockPageState extends State<StockPage> {
                         lineBarsData: [
                           LineChartBarData(
                             spots: [
-                              FlSpot(0, 3),
-                              FlSpot(1, 1),
-                              FlSpot(2, 4),
-                              FlSpot(3, 3),
-                              FlSpot(4, 2),
-                              FlSpot(5, 5),
-                              FlSpot(6, 4),
+                              const FlSpot(0, 3),
+                              const FlSpot(1, 1),
+                              const FlSpot(2, 4),
+                              const FlSpot(3, 3),
+                              const FlSpot(4, 2),
+                              const FlSpot(5, 5),
+                              const FlSpot(6, 4),
                             ],
                             isCurved: true,
                             color: Colors.orange,
                             barWidth: 4,
                             belowBarData: BarAreaData(show: false),
-                            dotData: FlDotData(show: false),
+                            dotData: const FlDotData(show: false),
                           ),
                         ],
                       ),

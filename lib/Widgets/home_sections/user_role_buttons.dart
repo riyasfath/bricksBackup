@@ -38,7 +38,7 @@ class UserRoleButtons extends StatelessWidget {
               aspectRatio: 4 / 1,
               child: Center(
                 child: RichText(
-                  text: TextSpan(
+                  text: const TextSpan(
                     children: [
                       TextSpan(
                         text: "Be a ",
@@ -85,7 +85,7 @@ class UserRoleButtons extends StatelessWidget {
               aspectRatio: 4 / 1,
               child: Center(
                 child: RichText(
-                  text: TextSpan(
+                  text: const TextSpan(
                     children: [
                       TextSpan(
                         text: 'Customer ',

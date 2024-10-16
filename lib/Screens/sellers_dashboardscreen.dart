@@ -58,7 +58,7 @@ class _SellersDashboardscreenState extends State<SellersDashboardscreen> {
         onPressed: () {
           print("1111");
         },
-        shape: CircleBorder(),
+        shape: const CircleBorder(),
         backgroundColor: Appcolors.darkGreen,
         tooltip: 'Increment',
         child: const Icon(Icons.add, color: Appcolors.pureWhite, size: 32),
@@ -87,7 +87,7 @@ class _SellersDashboardscreenState extends State<SellersDashboardscreen> {
                 onTap: () {
                   Get.to(() => SellerProfile());
                 },
-                child: CircleAvatar(
+                child: const CircleAvatar(
                   radius: 30,
                   // backgroundImage: Image.asset(Assets.logo),
                 ),

@@ -27,7 +27,7 @@ class TodaySpecialOfferController extends GetxController {
       isLoading(true);
       List<ProductModel> products = await HomeServices.getOfferProducts();
 
-      if (products != null && products.isNotEmpty) {
+      if (products.isNotEmpty) {
         productList.value = products;
       }
     } catch (e) {

@@ -1,5 +1,4 @@
 import 'package:bricksnmix/Controller/BulkDealsController.dart';
-import 'package:bricksnmix/Screens/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

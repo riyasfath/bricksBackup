@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class OrderInfo extends StatelessWidget {
-   OrderInfo() ;
+   const OrderInfo({super.key}) ;
 
    @override
    Widget build(BuildContext context) {
@@ -12,14 +12,14 @@ class OrderInfo extends StatelessWidget {
          child: Column(
            crossAxisAlignment: CrossAxisAlignment.start,
            children: [
-             Row(
+             const Row(
                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                children: [
                  Text('Order Id: 12347576585AF'),
                  Text("sub Total:\$ 5.00",style: TextStyle(fontWeight: FontWeight.bold),),
                ],
              ),
-             SizedBox(height: 8),
+             const SizedBox(height: 8),
              Row(
                children: [
                  Image.asset(
@@ -27,8 +27,8 @@ class OrderInfo extends StatelessWidget {
                    width: 60,
                    height: 60,
                  ),
-                 SizedBox(width: 16),
-                 Column(
+                 const SizedBox(width: 16),
+                 const Column(
                    crossAxisAlignment: CrossAxisAlignment.start,
                    children: [
                      Text(
@@ -46,38 +46,38 @@ class OrderInfo extends StatelessWidget {
                  ),
                ],
              ),
-             SizedBox(height: 16),
-             Row(
+             const SizedBox(height: 16),
+             const Row(
                children: [
                  Text('Expected Delivery:',style: TextStyle(fontWeight: FontWeight.bold),),
                  SizedBox(width: 10,),
                  Text("14th April 2024")
                ],
              ),
-             SizedBox(height: 8),
-             Text(
+             const SizedBox(height: 8),
+             const Text(
                'Adam Johns\nHouse Name\nPlace, District, State\n682352\n9876543210',
                style: TextStyle(height: 1.5),
              ),
-             Divider(),
-             SizedBox(height: 8),
-             Text('Mode of Payment: COD',style: TextStyle(fontWeight: FontWeight.bold),),
-             Divider(),
+             const Divider(),
+             const SizedBox(height: 8),
+             const Text('Mode of Payment: COD',style: TextStyle(fontWeight: FontWeight.bold),),
+             const Divider(),
              Row(
                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                children: [
                  ElevatedButton.icon(
-                   icon: Icon(Icons.contact_support,color: Colors.blue,),
-                   label: Text('Contact Us',style:TextStyle(color: Colors.blue),),
+                   icon: const Icon(Icons.contact_support,color: Colors.blue,),
+                   label: const Text('Contact Us',style:TextStyle(color: Colors.blue),),
                    onPressed: () {
                      // Handle contact us button press
                    },
                  ),
                  ElevatedButton(
-                   style: ElevatedButton.styleFrom(backgroundColor: Color(0xff05BF02),
+                   style: ElevatedButton.styleFrom(backgroundColor: const Color(0xff05BF02),
                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),
                    
-                   child: Text('Cancel',style: TextStyle(color: Colors.white),),
+                   child: const Text('Cancel',style: TextStyle(color: Colors.white),),
                    
                    onPressed: () {
                      // Handle cancel button press

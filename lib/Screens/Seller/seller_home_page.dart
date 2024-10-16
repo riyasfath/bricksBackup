@@ -131,8 +131,8 @@ class _SellersHomepageState extends State<SellersHomepage> {
                               style: ElevatedButton.styleFrom(
                                   backgroundColor:
                                       Appcolors.forestGreen, // Button color
-                                  padding: EdgeInsets.symmetric(vertical: 20.0),
-                                  textStyle: TextStyle(fontSize: 18),
+                                  padding: const EdgeInsets.symmetric(vertical: 20.0),
+                                  textStyle: const TextStyle(fontSize: 18),
                                   shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(10))),
                               child: const Text(

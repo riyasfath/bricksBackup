@@ -44,7 +44,7 @@ class _UserOrdersState extends State<UserOrders> {
         ),
         body: TabBarView(
           children: [
-            AllOrdersPage(),
+            const AllOrdersPage(),
             Pending(),
             Delivered(),
           ],

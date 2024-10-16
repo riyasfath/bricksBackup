@@ -15,7 +15,7 @@ class _SliderpState extends State<Sliderp> {
 
   ];
   late List<Widget>_Pages;
-  int _activepages = 0;
+  final int _activepages = 0;
  @override
  void initState(){
   super.initState();
@@ -50,11 +50,11 @@ class _SliderpState extends State<Sliderp> {
           left: 0,
           right: 0,
            child: Container(
-            color: Color.fromARGB(0, 172, 38, 38),
+            color: const Color.fromARGB(0, 172, 38, 38),
             child:Row(children: List<Widget>.generate(
               _Pages.length,
-              (index)=>Padding(
-                padding: const EdgeInsets.only(left:100),
+              (index)=>const Padding(
+                padding: EdgeInsets.only(left:100),
                 child: CircleAvatar(
                   radius:4 ,
                   backgroundColor:Colors.amber,
@@ -71,7 +71,7 @@ class _SliderpState extends State<Sliderp> {
 
 class ImagePlaceorder extends StatelessWidget {
    
-   ImagePlaceorder({super.key, this.imagepath});
+   const ImagePlaceorder({super.key, this.imagepath});
    final String?  imagepath;
  
 

@@ -87,10 +87,8 @@ class AddProductController extends GetxController {
   Future<void> pickImage() async {
     final pickedFiles =
         await ImagePicker().pickMultiImage(); // Allow picking multiple images
-    if (pickedFiles != null) {
-      imageFileList.value = pickedFiles.map((e) => File(e.path)).toList();
+    imageFileList.value = pickedFiles.map((e) => File(e.path)).toList();
     }
-  }
 
   void removeImage(int index) {
     imageFileList.removeAt(index);

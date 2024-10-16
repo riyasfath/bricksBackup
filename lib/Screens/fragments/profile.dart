@@ -3,12 +3,10 @@ import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/logout_popup.dart';
 import 'package:bricksnmix/Screens/auth/edit_profile.dart';
 import 'package:bricksnmix/Screens/auth/login.dart';
-import 'package:bricksnmix/Widgets/Base_App_Bar.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get/get.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../../designs/ResponsiveInfo.dart';
 
 class Profile extends StatefulWidget {

@@ -32,7 +32,7 @@ class _DashboardState extends State<Dashboard> {
 
   Future<List<String>> fetchPhoneNumbers() async {
     // Simulate an API call
-    await Future.delayed(Duration(seconds: 2));
+    await Future.delayed(const Duration(seconds: 2));
     return ['+1234567890', '+0987654321', '+1122334455'];
   }
 

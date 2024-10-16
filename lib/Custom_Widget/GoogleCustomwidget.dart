@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class Googlecustomwidgett extends StatelessWidget {
   final Widget Image;
-  Googlecustomwidgett({super.key, required this.Image});
+  const Googlecustomwidgett({super.key, required this.Image});
 
   @override
   Widget build(BuildContext context) {
@@ -12,10 +12,10 @@ class Googlecustomwidgett extends StatelessWidget {
         width: 80,
         height: 40,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.all(Radius.circular(5)),
-          color: Color.fromARGB(255, 237, 231, 231),
+          borderRadius: const BorderRadius.all(Radius.circular(5)),
+          color: const Color.fromARGB(255, 237, 231, 231),
           border: Border.all(
-            color: Color.fromARGB(255, 246, 231, 231),
+            color: const Color.fromARGB(255, 246, 231, 231),
           ),
         ),
         child: Image,

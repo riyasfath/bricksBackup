@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 class InternetCheckerApp extends StatefulWidget {
   final Widget child;
 
-  InternetCheckerApp({required this.child});
+  const InternetCheckerApp({super.key, required this.child});
 
   @override
   _InternetCheckerAppState createState() => _InternetCheckerAppState();

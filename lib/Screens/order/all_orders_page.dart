@@ -142,7 +142,7 @@ class _AllOrdersPageState extends State<AllOrdersPage> {
                             ),
                           ),
                           SizedBox(width: width * 0.01),
-                          DottedLineWithArrow(width: 60),
+                          const DottedLineWithArrow(width: 60),
                           SizedBox(width: width * 0.01),
                           Container(
                             padding: EdgeInsets.symmetric(
@@ -220,10 +220,8 @@ class _AllOrdersPageState extends State<AllOrdersPage> {
                                   color: Appcolors.grey,
                                   borderRadius: BorderRadius.circular(16),
                                 ),
-                                child: order.productImages[0].imageUrl !=
-                                            null &&
-                                        Uri.tryParse(order
-                                                    .productImages[0].imageUrl!)
+                                child: Uri.tryParse(order
+                                                    .productImages[0].imageUrl)
                                                 ?.isAbsolute ==
                                             false
                                     ? Image.network(

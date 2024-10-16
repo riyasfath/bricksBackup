@@ -25,7 +25,7 @@ class ProductDetailsPage extends StatelessWidget {
     ProfileController profileController = Get.put(ProfileController());
     CartController cartController = Get.put(CartController());
     LoginController loginController = Get.put(LoginController());
-    PageController _pageController = PageController();
+    PageController pageController = PageController();
 
     var screeenSize = MediaQuery.of(context).size;
     var width = screeenSize.width;
@@ -102,7 +102,7 @@ class ProductDetailsPage extends StatelessWidget {
                                       //height: 200,
                                       height: height * 0.25,
                                       child: PageView.builder(
-                                        controller: _pageController,
+                                        controller: pageController,
                                         itemCount: controller.productList[0]
                                             .productImages.length,
                                         itemBuilder: (context, index) {
@@ -131,7 +131,7 @@ class ProductDetailsPage extends StatelessWidget {
                                     SizedBox(height: height * 0.02),
                                     Center(
                                       child: SmoothPageIndicator(
-                                        controller: _pageController,
+                                        controller: pageController,
                                         count: controller.productList[0]
                                             .productImages.length,
                                         effect: const ExpandingDotsEffect(
@@ -252,7 +252,7 @@ class ProductDetailsPage extends StatelessWidget {
                                                 BorderRadius.circular(4),
                                           ),
                                           child: Text(
-                                            "${controller.productList[0].offerPercent}\ %",
+                                            "${controller.productList[0].offerPercent} %",
                                             style: const TextStyle(
                                               color: Appcolors.pureWhite,
                                             ),

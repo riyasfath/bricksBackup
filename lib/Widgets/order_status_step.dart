@@ -5,7 +5,7 @@ class OrderStatusStep extends StatelessWidget {
   final String title;
   final bool isActive;
 
-  OrderStatusStep({required this.title, required this.isActive});
+  const OrderStatusStep({super.key, required this.title, required this.isActive});
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +16,7 @@ class OrderStatusStep extends StatelessWidget {
           backgroundColor: isActive ? Colors.blue : Colors.grey,
           child: isActive ? Icon(Icons.check, color: Colors.white,size: ResponsiveInfo.isMobile(context)?11:16,) : null,
         ),
-        SizedBox(height: 4),
+        const SizedBox(height: 4),
         Text(title),
       ],
     );

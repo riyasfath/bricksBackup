@@ -22,7 +22,7 @@ class StockController extends GetxController {
       isLoading(true);
       List<SellerProductModel> stock = await SellerProductServices.getSellerProduct();
 
-      if (stock != null && stock.isNotEmpty) {
+      if (stock.isNotEmpty) {
         stockList.value = stock ?? [];
         isUpdatingList.assignAll(List.filled(stockList.length, false));
       }

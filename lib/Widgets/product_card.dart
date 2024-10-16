@@ -86,11 +86,6 @@ class _ProductCardState extends State<ProductCard> {
                                           .productImages
                                           .isNotEmpty &&
                                       homeCategoryController
-                                              .productList[widget.index]
-                                              .productImages[0]
-                                              .imageUrl !=
-                                          null &&
-                                      homeCategoryController
                                           .productList[widget.index]
                                           .productImages[0]
                                           .imageUrl

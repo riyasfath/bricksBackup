@@ -28,7 +28,7 @@ class _CustomerOrderDetailsState extends State<CustomerOrderDetails> {
         ),
       ),
       body: const Padding(
-        padding: const EdgeInsets.all(8.0),
+        padding: EdgeInsets.all(8.0),
         child: Column(
           children: [
             OrderTrackingTimeline(

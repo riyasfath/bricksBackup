@@ -8,6 +8,8 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 
 class Delivered extends StatefulWidget {
+  const Delivered({super.key});
+
   @override
   State<Delivered> createState() => _DeliveredState();
 }
@@ -122,7 +124,7 @@ class _DeliveredState extends State<Delivered> {
                           ),
                         ),
                         SizedBox(width: width * 0.01),
-                        DottedLineWithArrow(width: 60),
+                        const DottedLineWithArrow(width: 60),
                         SizedBox(width: width * 0.01),
                         Container(
                           padding: EdgeInsets.symmetric(
@@ -200,9 +202,8 @@ class _DeliveredState extends State<Delivered> {
                                 color: Appcolors.grey,
                                 borderRadius: BorderRadius.circular(16),
                               ),
-                              child: order.productImages[0].imageUrl != null &&
-                                      Uri.tryParse(order
-                                                  .productImages[0].imageUrl!)
+                              child: Uri.tryParse(order
+                                                  .productImages[0].imageUrl)
                                               ?.isAbsolute ==
                                           false
                                   ? Image.network(

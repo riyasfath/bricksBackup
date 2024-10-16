@@ -17,7 +17,7 @@ class FastmovingItemsController extends GetxController {
       isLoading(true);
       List<ProductModel> products = await HomeServices.getFastMovingProducts();
 
-      if (products != null && products.isNotEmpty) {
+      if (products.isNotEmpty) {
         productList.value = products;
 
       }

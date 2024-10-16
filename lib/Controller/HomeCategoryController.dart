@@ -38,7 +38,7 @@ class HomeCategoryController extends GetxController {
 
       List<ProductModel> products =
           await CategoryService.getSingleCategory(categoryId);
-      if (products != null && products.isNotEmpty) {
+      if (products.isNotEmpty) {
         productList.value = products;
       } else {
         productList.clear();

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 //   runApp(MaterialApp(home: PriceDetails(),));
 // }
 class PriceDetails extends StatelessWidget {
-   PriceDetails();
+   const PriceDetails({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -15,16 +15,16 @@ class PriceDetails extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
+            const Text(
               'Price Details',
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
-            Divider(),
+            const Divider(),
             PriceDetailItem(title: 'Original Price', value: '\$3.20'),
             PriceDetailItem(title: 'Offer Price', value: '\$2.50'),
             PriceDetailItem(title: 'Quantity', value: '2'),
             PriceDetailItem(title: 'Delivery Charge', value: 'Free'),
-            Divider(),
+            const Divider(),
             PriceDetailItem(title: 'SUB TOTAL', value: '\$5.00', isBold: true),
           ],
         ),

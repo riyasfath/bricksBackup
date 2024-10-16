@@ -19,7 +19,7 @@ class EditAddressController extends GetxController {
       getAddressLoading(true);
       List<AddressModel> addressItems =
           await AddressServices.getAddressById(addressId);
-      if (addressItems != null && addressItems.isNotEmpty) {
+      if (addressItems.isNotEmpty) {
         addressList.value = addressItems;
       } else {
         addressList.clear();
@@ -59,7 +59,7 @@ class EditAddressController extends GetxController {
       if (errorMessage == null) {
         addresscontroller.onInit();
         showCustomSnackbar('Address Updated Successfully');
-        Get.off(() =>  SelectAddress());
+        Get.off(() =>  const SelectAddress());
         // Get.to(() => const SelectAddress());
       } else {
         showFailureSnackbar('Error', errorMessage);

@@ -148,19 +148,12 @@ class TrendingProductsSections extends StatelessWidget {
                                                   child: SizedBox(
                                                     height: 90,
                                                     width: 90,
-                                                    child: controller
-                                                                    .productList[
-                                                                        i]
-                                                                    .productImages[
-                                                                        0]
-                                                                    .imageUrl !=
-                                                                null &&
-                                                            Uri.tryParse(controller
+                                                    child: Uri.tryParse(controller
                                                                         .productList[
                                                                             i]
                                                                         .productImages[
                                                                             0]
-                                                                        .imageUrl!)
+                                                                        .imageUrl)
                                                                     ?.isAbsolute ==
                                                                 false
                                                         ? Image.network(

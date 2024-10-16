@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'package:bricksnmix/domain/bannerModel.dart';
 import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/domain/trendingBrandModel.dart';

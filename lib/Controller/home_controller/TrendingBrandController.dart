@@ -17,7 +17,7 @@ class TrendingBrandController extends GetxController {
       isLoading(true);
       List<TrendingBrandModel> products = await HomeServices.getBrands();
 
-      if (products != null && products.isNotEmpty) {
+      if (products.isNotEmpty) {
         productList.value = products;
       }
     } catch (e) {

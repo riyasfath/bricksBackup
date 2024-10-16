@@ -1,9 +1,7 @@
-import 'dart:developer';
 
 import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Custom_Widget/GoogleCustomwidget.dart';
 import 'package:bricksnmix/Screens/Seller/seller_signup_page.dart';
-import 'package:bricksnmix/Screens/sellers_dashboardscreen.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
