@@ -13,6 +13,8 @@ import 'package:bricksnmix/Widgets/home_sections/todays_bulk_details_sections.da
 import 'package:bricksnmix/Widgets/home_sections/todays_special_offer_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/trending_brand_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/trending_products_sections.dart';
+import 'package:bricksnmix/utils/call_and_message/call_service.dart';
+import 'package:bricksnmix/utils/call_and_message/whatsapp_service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
@@ -33,7 +35,8 @@ class _DashboardState extends State<Dashboard> {
   Future<List<String>> fetchPhoneNumbers() async {
     // Simulate an API call
     await Future.delayed(const Duration(seconds: 2));
-    return ['+1234567890', '+0987654321', '+1122334455'];
+    return ['+918848032490', '+918848032490', '+918848032490', '+918848032490'];
+    // return ['+919746070811', '+918113859613', '+918714340081', '+919846801315'];
   }
 
   List<String> titles = [
@@ -86,7 +89,6 @@ class _DashboardState extends State<Dashboard> {
                 children: [
                   const SizedBox(height: 15),
                   AppBarWidget(onExpandToggle: toggleExpandedContainer),
-
                   Expanded(
                     flex: 6,
                     child: Stack(
@@ -241,8 +243,12 @@ class _DashboardState extends State<Dashboard> {
                                           return GestureDetector(
                                             onTap: () {
                                               // Handle onClick functionality here
-                                              print(
-                                                  'Container $index clicked!');
+                                              if (index != 3) {
+                                                launchDialer(
+                                                    phoneNumbers[index]);
+                                              } else {
+                                                whatsapp(phoneNumbers[3]);
+                                              }
                                             },
                                             child: Container(
                                               padding:
@@ -283,17 +289,18 @@ class _DashboardState extends State<Dashboard> {
                                                           ),
                                                         ),
                                                         if (index != 3)
-                                                        Text(
-                                                          phoneNumbers[index],
-                                                          style:
-                                                              const TextStyle(
-                                                            color: Appcolors
-                                                                .forestGreen,
-                                                            fontSize: 14,
-                                                            fontWeight:
-                                                                FontWeight.bold,
+                                                          Text(
+                                                            phoneNumbers[index],
+                                                            style:
+                                                                const TextStyle(
+                                                              color: Appcolors
+                                                                  .forestGreen,
+                                                              fontSize: 14,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .bold,
+                                                            ),
                                                           ),
-                                                        ),
                                                       ],
                                                     ),
                                                   ),
