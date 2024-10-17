@@ -1,7 +1,7 @@
 import 'package:bricksnmix/Controller/HomeController.dart';
 import 'package:bricksnmix/Controller/home_controller/BannerController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingBrandController.dart';
-import 'package:bricksnmix/Widgets/Appbar_widget.dart';
+import 'package:bricksnmix/Controller/searchController.dart';
 import 'package:bricksnmix/Widgets/home_sections/app_bar_widget.dart';
 import 'package:bricksnmix/Widgets/home_sections/cart_location_bar.dart';
 import 'package:bricksnmix/Widgets/home_sections/category_section.dart';
@@ -31,6 +31,7 @@ class Dashboard extends StatefulWidget {
 
 class _DashboardState extends State<Dashboard> {
   bool isContainerExpanded = false;
+  late HomeSearchController searchController;
 
   Future<List<String>> fetchPhoneNumbers() async {
     // Simulate an API call
@@ -60,9 +61,15 @@ class _DashboardState extends State<Dashboard> {
     });
   }
 
+  // @override
+  // void initState() {
+  //   super.initState();
+  // }
   @override
   void initState() {
     super.initState();
+    searchController =
+        Get.put(HomeSearchController()); // Initialize SearchController
   }
 
   @override
@@ -100,7 +107,11 @@ class _DashboardState extends State<Dashboard> {
                             children: [
                               const CartLocationBar(),
                               SizedBox(height: height * 0.01),
-                              const SearchBarWidget(),
+                              // const SearchBarWidget(),
+                              SearchBarWidget(
+                                onSearch: (query) {},
+                              ),
+
                               SizedBox(height: height * 0.01),
                               const NearestSuppliers(),
                               GetBuilder(

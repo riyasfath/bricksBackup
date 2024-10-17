@@ -41,7 +41,6 @@ class _ProfilePageState extends State<ProfilePage> {
     var height = screenSize.height;
 
     return Scaffold(
-      backgroundColor: Colors.white,
       body: SafeArea(
         child: ListView(
           padding: EdgeInsets.all(width * 0.04),

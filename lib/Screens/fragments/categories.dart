@@ -21,6 +21,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
     var height = screenSize.height;
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: Appcolors.white,
         title: const Text(
           'Categories',
           style: TextStyle(fontWeight: FontWeight.w600),
@@ -45,7 +46,11 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                         hintText: 'Search',
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8.0),
-                          borderSide: BorderSide.none,
+                          //borderSide: BorderSide.none,
+                          borderSide: const BorderSide(
+                            color: Appcolors.grey, // Outline border color
+                            width: 1.5, // Border width
+                          ),
                         ),
                         filled: true,
                         fillColor: Appcolors.filltextfield,
@@ -89,107 +94,107 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
   }
 }
 
-class AdvertisementCard extends StatelessWidget {
-  const AdvertisementCard({super.key});
+// class AdvertisementCard extends StatelessWidget {
+//   const AdvertisementCard({super.key});
 
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.symmetric(
-        horizontal: ResponsiveInfo.isMobile(context) ? 18 : 20,
-      ),
-      padding: const EdgeInsets.all(10), // Apply padding of 10
-      decoration: BoxDecoration(
-        color: Appcolors.pinkcontainer,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'TMT Steel Bars',
-                style: TextStyle(
-                  color: Appcolors.black,
-                  fontSize: ResponsiveInfo.isMobile(context) ? 16 : 19,
-                ),
-              ),
-              Text(
-                'Fe 550 Grade',
-                style: TextStyle(
-                  color: Appcolors.textGrey,
-                  fontSize: ResponsiveInfo.isMobile(context) ? 12 : 14,
-                ),
-              ),
-              Text(
-                'Starting from',
-                style: TextStyle(
-                  color: Appcolors.pinktext,
-                  fontSize: ResponsiveInfo.isMobile(context) ? 12 : 13,
-                ),
-              ),
-              Text(
-                '\$6.70',
-                style: TextStyle(
-                  color: Appcolors.black,
-                  fontSize: ResponsiveInfo.isMobile(context) ? 16 : 19,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(width: 10),
-          Image.asset(
-            Assets.homecategoryMetalimage,
-            height: ResponsiveInfo.isMobile(context) ? 60 : 80,
-            width: ResponsiveInfo.isMobile(context) ? 100 : 130,
-          ),
-        ],
-      ),
-    );
-  }
-}
+//   @override
+//   Widget build(BuildContext context) {
+//     return Container(
+//       margin: EdgeInsets.symmetric(
+//         horizontal: ResponsiveInfo.isMobile(context) ? 18 : 20,
+//       ),
+//       padding: const EdgeInsets.all(10), // Apply padding of 10
+//       decoration: BoxDecoration(
+//         //color: Appcolors.pinkcontainer,
+//         borderRadius: BorderRadius.circular(8),
+//       ),
+//       child: Row(
+//         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+//         children: [
+//           Column(
+//             crossAxisAlignment: CrossAxisAlignment.start,
+//             children: [
+//               Text(
+//                 'TMT Steel Bars',
+//                 style: TextStyle(
+//                   color: Appcolors.black,
+//                   fontSize: ResponsiveInfo.isMobile(context) ? 16 : 19,
+//                 ),
+//               ),
+//               Text(
+//                 'Fe 550 Grade',
+//                 style: TextStyle(
+//                   color: Appcolors.textGrey,
+//                   fontSize: ResponsiveInfo.isMobile(context) ? 12 : 14,
+//                 ),
+//               ),
+//               Text(
+//                 'Starting from',
+//                 style: TextStyle(
+//                   color: Appcolors.pinktext,
+//                   fontSize: ResponsiveInfo.isMobile(context) ? 12 : 13,
+//                 ),
+//               ),
+//               Text(
+//                 '\$6.70',
+//                 style: TextStyle(
+//                   color: Appcolors.black,
+//                   fontSize: ResponsiveInfo.isMobile(context) ? 16 : 19,
+//                   fontWeight: FontWeight.w800,
+//                 ),
+//               ),
+//             ],
+//           ),
+//           const SizedBox(width: 10),
+//           Image.asset(
+//             Assets.homecategoryMetalimage,
+//             height: ResponsiveInfo.isMobile(context) ? 60 : 80,
+//             width: ResponsiveInfo.isMobile(context) ? 100 : 130,
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+// }
 
-class TabBarSection extends StatelessWidget {
-  const TabBarSection({super.key});
+// class TabBarSection extends StatelessWidget {
+//   const TabBarSection({super.key});
 
-  @override
-  Widget build(BuildContext context) {
-    return DefaultTabController(
-      length: 3,
-      child: Expanded(
-        child: Padding(
-          padding:
-              const EdgeInsets.all(10), // Apply padding of 10 to TabBar section
-          child: Column(
-            children: [
-              const TabBar(
-                labelColor: Appcolors.tabbarblue,
-                unselectedLabelColor: Appcolors.grey,
-                tabs: [
-                  Tab(text: 'Masonry'),
-                  Tab(text: 'Concrete Ready'),
-                  Tab(text: 'Plaster & Mortar'),
-                ],
-              ),
-              Expanded(
-                child: TabBarView(
-                  children: [
-                    //CategoryList(),
-                    Container(), // Placeholder for Concrete Ready tab
-                    Container(), // Placeholder for Plaster & Mortar tab
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
+//   @override
+//   Widget build(BuildContext context) {
+//     return DefaultTabController(
+//       length: 3,
+//       child: Expanded(
+//         child: Padding(
+//           padding:
+//               const EdgeInsets.all(10), // Apply padding of 10 to TabBar section
+//           child: Column(
+//             children: [
+//               const TabBar(
+//                 labelColor: Appcolors.tabbarblue,
+//                 unselectedLabelColor: Appcolors.grey,
+//                 tabs: [
+//                   Tab(text: 'Masonry'),
+//                   Tab(text: 'Concrete Ready'),
+//                   Tab(text: 'Plaster & Mortar'),
+//                 ],
+//               ),
+//               Expanded(
+//                 child: TabBarView(
+//                   children: [
+//                     //CategoryList(),
+//                     Container(), // Placeholder for Concrete Ready tab
+//                     Container(), // Placeholder for Plaster & Mortar tab
+//                   ],
+//                 ),
+//               ),
+//             ],
+//           ),
+//         ),
+//       ),
+//     );
+//   }
+// }
 //Category
 // class CategoryList extends StatelessWidget {
 //   final List<String> categories = [
@@ -264,7 +269,7 @@ class CategoryList extends StatelessWidget {
             child: Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: Appcolors.grey),
+                border: Border.all(color: Appcolors.white),
               ),
               child: ListTile(
                 title: Text(category.name),
