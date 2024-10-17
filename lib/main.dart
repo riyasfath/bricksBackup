@@ -28,6 +28,11 @@ class MyApp extends StatelessWidget {
       title: 'Bricksnmix',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
+        scaffoldBackgroundColor: Colors.white,
+        primaryColor: Colors.white,
+        appBarTheme: AppBarTheme(
+          backgroundColor: Colors.white,
+        ),
         fontFamily: GoogleFonts.montserrat().fontFamily,
         // colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,

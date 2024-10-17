@@ -1,41 +1,152 @@
+import 'package:bricksnmix/Controller/searchController.dart';
 import 'package:bricksnmix/generated/appColors.dart';
+import 'package:bricksnmix/generated/assets.dart';
+import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 
 class SearchBarWidget extends StatefulWidget {
-  const SearchBarWidget({super.key});
+  final Function(String) onSearch;
+
+  const SearchBarWidget({super.key, required this.onSearch});
 
   @override
   State<SearchBarWidget> createState() => _SearchBarWidgetState();
 }
 
 class _SearchBarWidgetState extends State<SearchBarWidget> {
-  String query = '';
+  @override
+  Widget build(BuildContext context) {
+    var screenSize = MediaQuery.of(context).size;
+    var width = screenSize.width;
+    var height = screenSize.height;
 
-  void onQueryChanged(String newQuery) {
-    setState(() {
-      query = newQuery;
-    });
+    return GestureDetector(
+      onTap: () {
+        Get.to(() => SearchScreen());
+      },
+      child: Container(
+        width: width * 0.9,
+        height: height * 0.06,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(
+            width: 1,
+            color: Appcolors.grey,
+            style: BorderStyle.solid,
+          ),
+        ),
+        child: TextField(
+          onChanged: widget.onSearch,
+          enabled: false,
+          decoration: const InputDecoration(
+            hintText: 'Search',
+            prefixIcon: Icon(Icons.search),
+            border: InputBorder.none,
+          ),
+        ),
+      ),
+    );
   }
+}
+
+class SearchScreen extends StatefulWidget {
+  const SearchScreen({super.key});
+
+  @override
+  State<SearchScreen> createState() => _SearchScreenState();
+}
+
+class _SearchScreenState extends State<SearchScreen> {
+  final HomeSearchController searchController = Get.put(HomeSearchController());
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          width: 1,
-          color: Appcolors.grey,
-          style: BorderStyle.solid,
+    var screenSize = MediaQuery.of(context).size;
+    var width = screenSize.width;
+    var height = screenSize.height;
+
+    String SERVER_URL = ApiConfig.baseUrl;
+    return Scaffold(
+      appBar: AppBar(
+        title: Container(
+          width: width * 0.85,
+          height: height * 0.05,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(
+              width: 1,
+              color: Appcolors.grey,
+              style: BorderStyle.solid,
+            ),
+          ),
+          child: TextField(
+            autofocus: true,
+            onChanged: (query) {
+              searchController.searchProducts(query);
+            },
+            decoration: const InputDecoration(
+              hintText: 'Search for products',
+              prefixIcon: Icon(Icons.search),
+              border: InputBorder.none,
+            ),
+          ),
         ),
       ),
-      child: TextField(
-        onChanged: onQueryChanged,
-        decoration: const InputDecoration(
-          hintText: 'Search',
-          prefixIcon: Icon(Icons.search),
-          border: InputBorder.none
-        ),
-      ),
+      body: Obx(() {
+        if (searchController.isLoading.value) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        if (searchController.errorMessage.isNotEmpty) {
+          return Center(child: Text(searchController.errorMessage.value));
+        }
+        if (searchController.products.isEmpty) {
+          return const Center(child: Text('No products found'));
+        } else {
+          return ListView.builder(
+            itemCount: searchController.products.length,
+            itemBuilder: (context, index) {
+              final product = searchController.products[index];
+              return ListTile(
+                leading: SizedBox(
+                  height: height * 0.08,
+                  width: width * 0.15,
+                  child: Uri.tryParse(product.productImages[0].imageUrl)
+                              ?.isAbsolute ==
+                          false
+                      ? Image.network(
+                          '$SERVER_URL${product.productImages[0].imageUrl}',
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) =>
+                              Image.asset(Assets.noImageAvailable),
+                        )
+                      : Image.asset(
+                          Assets.noImageAvailable,
+                        ),
+                ),
+                title: Text(
+                  product.name,
+                  style: TextStyle(
+                    color: Appcolors.black,
+                    fontWeight: FontWeight.bold,
+                    fontSize: width * 0.04,
+                  ),
+                ),
+                subtitle: Text(
+                  'Price: ${product.price.toString()}',
+                  style: TextStyle(
+                    fontSize: width * 0.035,
+                  ),
+                ),
+                onTap: () {
+                  // print('Tapped on product: ${product.name}');
+                },
+              );
+            },
+          );
+        }
+      }),
     );
   }
 }
