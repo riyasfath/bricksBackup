@@ -1,12 +1,12 @@
 import 'dart:convert';
 
 class TrendingBrandModel {
-  // String id;
+  int id;
   String brandName;
   String? image;
 
   TrendingBrandModel({
-    // required this.id,
+    required this.id,
     required this.brandName,
     required this.image,
   });
@@ -18,13 +18,13 @@ class TrendingBrandModel {
 
   factory TrendingBrandModel.fromJson(Map<String, dynamic> json) =>
       TrendingBrandModel(
-        // id: json["id"],
+        id: json["id"],
         brandName: json["brandname"] ?? '',
         image: json["image"],
       );
 
   Map<String, dynamic> toJson() => {
-        // "id": id,
+        "id": id,
         "brandName": brandName,
         "image": image,
       };

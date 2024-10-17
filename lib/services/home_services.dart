@@ -136,4 +136,26 @@ class HomeServices {
       throw Exception('Failed to load products');
     }
   }
+
+  static Future<List<ProductModel>> getProductByBrandId(int brandId) async {
+    final dio = Dio();
+    final response =
+        await dio.get(ApiConstants.getProductByBrandIdEndpoint(brandId));
+
+    if (response.statusCode == 200) {
+      final jsonResponse = response.data;
+
+      if (jsonResponse["Status"] == "1") {
+        List<ProductModel> brandProducts = (jsonResponse["Data"] as List)
+            .map((json) => ProductModel.fromJson(json))
+            .toList();
+
+        return brandProducts;
+      } else {
+        throw Exception('Error: ${jsonResponse["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load products');
+    }
+  }
 }
