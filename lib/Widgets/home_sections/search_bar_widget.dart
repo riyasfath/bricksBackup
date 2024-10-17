@@ -4,7 +4,6 @@ import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 class SearchBarWidget extends StatefulWidget {
   final Function(String) onSearch;
@@ -24,7 +23,7 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
 
     return GestureDetector(
       onTap: () {
-        Get.to(() => SearchScreen());
+        Get.to(() => const SearchScreen());
       },
       child: Container(
         width: width * 0.9,
@@ -41,7 +40,7 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
           onChanged: widget.onSearch,
           enabled: false,
           decoration: const InputDecoration(
-            hintText: 'Search',
+            hintText: 'Search for Products',
             prefixIcon: Icon(Icons.search),
             border: InputBorder.none,
           ),
