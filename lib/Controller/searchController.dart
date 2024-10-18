@@ -9,7 +9,7 @@ class HomeSearchController extends GetxController {
 
   Future<void> searchProducts(String query) async {
     if (query.isEmpty) {
-      products.clear(); // Clear results if the query is empty
+      products.clear(); 
       return;
     }
 
@@ -18,7 +18,7 @@ class HomeSearchController extends GetxController {
     try {
       final response = await SearchService.searchProducts(query);
       products.value = response;
-      errorMessage.value = ''; // Clear error message
+      errorMessage.value = ''; 
     } catch (error) {
       errorMessage.value = 'Failed to fetch products: $error';
     } finally {

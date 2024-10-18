@@ -74,4 +74,8 @@ class ApiConstants {
 
   // Services
   static String searchProductsEndpoint = '$SERVER_URL/accounts/search-product/';
+  static String searchCategoriesEndpoint =
+      '$SERVER_URL/accounts/search-product/';
+  static String searchShoppingCategoriesEndpoint =
+      '$SERVER_URL/accounts/search-product/';
 }

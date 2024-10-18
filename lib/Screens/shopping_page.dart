@@ -1,4 +1,6 @@
 import 'package:bricksnmix/Controller/HomeCategoryController.dart';
+import 'package:bricksnmix/Screens/search/category_search_page.dart';
+import 'package:bricksnmix/Screens/search/shopping_search_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../Widgets/product_card.dart';
@@ -107,6 +109,13 @@ class _ShoppingPageState extends State<ShoppingPage> {
                   fillColor: Appcolors.filltextfield,
                   suffixIcon: const Icon(Icons.search),
                 ),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => const ShoppingSerachPage()),
+                  );
+                },
               ),
             ),
           ],
