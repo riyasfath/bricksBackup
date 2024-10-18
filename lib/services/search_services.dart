@@ -9,26 +9,12 @@ class SearchService {
 
   static Future<List<SearchModel>> searchProducts(String query) async {
     final dio = Dio();
-    final token = await getToken();
-
-    if (token == null) {
-      print('No token found');
-      return [];
-    }
-
-    final options = Options(
-      headers: {
-        'Authorization': 'Token $token',
-        'Content-Type': 'application/json',
-      },
-    );
 
     final data = {"search_word": query};
 
     try {
       final response = await dio.post(
         ApiConstants.searchProductsEndpoint,
-        options: options,
         data: data,
       );
 

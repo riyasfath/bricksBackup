@@ -1,9 +1,7 @@
-import 'package:bricksnmix/Bindings/order_summary_binding.dart';
 import 'package:bricksnmix/Controller/AddressController.dart';
 import 'package:bricksnmix/Controller/edit_address_contoller.dart';
 import 'package:bricksnmix/Custom_Widget/popups/address_delete_popup.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/failure_snackbar.dart';
-import 'package:bricksnmix/Screens/OrderFlow/order_summary.dart';
 import 'package:bricksnmix/Screens/address/add_address.dart';
 import 'package:bricksnmix/Screens/address/edit_address.dart';
 import 'package:bricksnmix/generated/appColors.dart';
