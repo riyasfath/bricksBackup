@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/failure_snackbar.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/success_snackbar.dart';
 import 'package:bricksnmix/domain/cartModel.dart';
@@ -8,6 +9,8 @@ import 'package:bricksnmix/services/cart_services.dart';
 import 'package:get/get.dart';
 
 class CartController extends GetxController {
+  final LoginController loginController = Get.find();
+
   RxBool currentStatus = false.obs;
   RxBool isLoading = false.obs;
   RxBool cartDataLoading = false.obs;
@@ -17,6 +20,7 @@ class CartController extends GetxController {
   var totalStock = 50.obs;
   RxInt updatedQuantity = 0.obs;
   RxInt cartLength = 0.obs;
+  var cartTotalProduct = 0.obs;
 
   // cartItems.sort((a, b) => a.productId.compareTo(b.productId));
   // cartItems.sort((a, b) => b.addedAt.compareTo(a.addedAt));
@@ -27,6 +31,14 @@ class CartController extends GetxController {
 
   void clearCart() {
     cartList.clear();
+  }
+
+  void increaseCartCount() {
+    loginController.cartCount++;
+  }
+
+  void decreaseCartCount() {
+    if (cartCount > 0) loginController.cartCount--;
   }
 
   void changeStatus() {
@@ -55,6 +67,7 @@ class CartController extends GetxController {
 
       if (errorMessage == null) {
         showCustomSnackbar('Item Added to Cart');
+        increaseCartCount();
         getCartProduct();
       } else {
         showFailureSnackbar('Error', errorMessage);
@@ -82,7 +95,6 @@ class CartController extends GetxController {
     } catch (e) {
       print(e);
     } finally {
-      update();
       cartDataLoading(false);
     }
   }
@@ -100,6 +112,7 @@ class CartController extends GetxController {
 
       if (result == null) {
         showCustomSnackbar('Item removed from cart');
+        decreaseCartCount();
         update();
         getCartProduct();
       } else {

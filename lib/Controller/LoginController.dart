@@ -51,7 +51,9 @@ class LoginController extends GetxController {
       if (res != null && res.username.isNotEmpty) {
         username = res.username;
         res.cartCount != null ? cartCount.value = res.cartCount : 0;
-        cartCount.value == 0 ? isCartProductAvailable(false) : isCartProductAvailable(true);
+        cartCount.value == 0
+            ? isCartProductAvailable(false)
+            : isCartProductAvailable(true);
       } else {
         username = 'hellowwwww';
       }
@@ -89,7 +91,7 @@ class LoginController extends GetxController {
   }
 
   Future<void> logout() async {
-      final CartController cartController = Get.find<CartController>();
+    final CartController cartController = Get.find<CartController>();
 
     isLoading(true);
     errorMessage.value = '';

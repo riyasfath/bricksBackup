@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Bindings/profile_binding.dart';
 import 'package:bricksnmix/Controller/HomeController.dart';
+import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Controller/ProfileController.dart';
 import 'package:bricksnmix/Screens/cart/my_cart.dart';
 import 'package:bricksnmix/Screens/fragments/Dashboard.dart';
@@ -36,8 +37,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    HomeController homeController = Get.put(HomeController());
-
     return WillPopScope(
       onWillPop: () async {
         if (_selectedIndex != 0) {
@@ -97,22 +96,78 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       label: 'Categories',
                     ),
+
+                    // ----- cart ---
+
                     BottomNavigationBarItem(
-                      icon: ColorFiltered(
-                        colorFilter: ColorFilter.mode(
-                          (_selectedIndex == 2)
-                              ? Appcolors.forestGreen
-                              : Appcolors.black26,
-                          BlendMode.srcIn,
-                        ),
-                        child: Image.asset(
-                          Assets.iconsCart,
-                          width: ResponsiveInfo.isMobile(context) ? 30 : 40,
-                          height: ResponsiveInfo.isMobile(context) ? 30 : 40,
-                        ),
+                      icon: Stack(
+                        children: [
+                          // Cart icon with ColorFiltered
+                          ColorFiltered(
+                            colorFilter: ColorFilter.mode(
+                              (_selectedIndex == 2)
+                                  ? Appcolors.forestGreen
+                                  : Appcolors.black26,
+                              BlendMode.srcIn,
+                            ),
+                            child: Image.asset(
+                              Assets.iconsCart,
+                              width: ResponsiveInfo.isMobile(context) ? 30 : 40,
+                              height:
+                                  ResponsiveInfo.isMobile(context) ? 30 : 40,
+                            ),
+                          ),
+                          // Cart count badge
+                          Positioned(
+                            right: 0, // Adjust the position as needed
+                            top: 0, // Adjust the position as needed
+                            child: Obx(() {
+                              final LoginController loginController =
+                                  Get.find();
+                              return loginController.cartCount > 0
+                                  ? Container(
+                                      padding: const EdgeInsets.all(
+                                          4), 
+                                      decoration: const BoxDecoration(
+                                        color: Colors
+                                            .red, // Background color for the count badge
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: Text(
+                                        '${loginController.cartCount}', // Display cart count
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 12, // Adjust font size
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    )
+                                  : const SizedBox(); // Hide badge if cart count is 0
+                            }),
+                          ),
+                        ],
                       ),
                       label: 'Cart',
                     ),
+
+                    // ---- end ----
+
+                    // BottomNavigationBarItem(
+                    //   icon: ColorFiltered(
+                    //     colorFilter: ColorFilter.mode(
+                    //       (_selectedIndex == 2)
+                    //           ? Appcolors.forestGreen
+                    //           : Appcolors.black26,
+                    //       BlendMode.srcIn,
+                    //     ),
+                    //     child: Image.asset(
+                    //       Assets.iconsCart,
+                    //       width: ResponsiveInfo.isMobile(context) ? 30 : 40,
+                    //       height: ResponsiveInfo.isMobile(context) ? 30 : 40,
+                    //     ),
+                    //   ),
+                    //   label: 'Cart',
+                    // ),
                     BottomNavigationBarItem(
                       icon: ColorFiltered(
                         colorFilter: ColorFilter.mode(
