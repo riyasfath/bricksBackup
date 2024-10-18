@@ -20,7 +20,7 @@ class CartController extends GetxController {
   var totalStock = 50.obs;
   RxInt updatedQuantity = 0.obs;
   RxInt cartLength = 0.obs;
-  var cartTotalProduct = 0.obs;
+  var isAddedToCart = false.obs;
 
   // cartItems.sort((a, b) => a.productId.compareTo(b.productId));
   // cartItems.sort((a, b) => b.addedAt.compareTo(a.addedAt));
@@ -67,6 +67,7 @@ class CartController extends GetxController {
 
       if (errorMessage == null) {
         showCustomSnackbar('Item Added to Cart');
+        isAddedToCart.value = true;
         increaseCartCount();
         getCartProduct();
       } else {
@@ -154,4 +155,6 @@ class CartController extends GetxController {
       showFailureSnackbar('Error', 'Failed to Update Quantity');
     }
   }
+
+  void goToCart() {}
 }

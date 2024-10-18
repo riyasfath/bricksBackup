@@ -53,77 +53,77 @@ class _CartLocationBarState extends State<CartLocationBar> {
               ],
             ),
           ),
-          Container(
-            width: width * 0.12,
-            alignment: Alignment.centerRight,
-            child: GetBuilder(
-              init: LoginController(),
-              builder: (controller) {
-                final CartController cartController =
-                    Get.find<CartController>();
+          // Container(
+          //   width: width * 0.12,
+          //   alignment: Alignment.centerRight,
+          //   child: GetBuilder(
+          //     init: LoginController(),
+          //     builder: (controller) {
+          //       final CartController cartController =
+          //           Get.find<CartController>();
 
-                return Stack(
-                  children: [
-                    InkWell(
-                      onTap: () {
-                        if (controller.checkingIsLoggedIn.isTrue) {
-                          // Get.to(() => const UserCart());
-                          Get.to(() => const MyCart());
-                          // if (cartController.cartList.isEmpty) {
-                          //   Get.to(() => const EmptyCart());
-                          // } else {
-                          //   Get.to(() => const UserCart());
-                          // }
-                        } else {
-                          Get.to(() => const Login());
-                        }
-                      },
-                      child: const Icon(
-                        Icons.shopping_cart,
-                        color: Appcolors.black,
-                      ),
-                    ),
-                    Positioned(
-                      right: 0,
-                      top: 0,
-                      child: Obx(
-                        () {
-                          if (cartController.cartList.isNotEmpty) {
-                            return GestureDetector(
-                              onTap: () {
-                                if (controller.checkingIsLoggedIn.isTrue) {
-                                  Get.to(() => const MyCart());
-                                } else {
-                                  Get.to(() => const Login());
-                                }
-                              },
-                              child: Container(
-                                padding: const EdgeInsets.all(4),
-                                decoration: const BoxDecoration(
-                                  color: Appcolors.red,
-                                  shape: BoxShape.circle,
-                                ),
-                                child: Text(
-                                  cartController.cartList.length.toString(),
-                                  style: const TextStyle(
-                                    color: Appcolors.white,
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                            );
-                          } else {
-                            return const SizedBox();
-                          }
-                        },
-                      ),
-                    )
-                  ],
-                );
-              },
-            ),
-          )
+          //       return Stack(
+          //         children: [
+          //           InkWell(
+          //             onTap: () {
+          //               if (controller.checkingIsLoggedIn.isTrue) {
+          //                 // Get.to(() => const UserCart());
+          //                 Get.to(() => const MyCart());
+          //                 // if (cartController.cartList.isEmpty) {
+          //                 //   Get.to(() => const EmptyCart());
+          //                 // } else {
+          //                 //   Get.to(() => const UserCart());
+          //                 // }
+          //               } else {
+          //                 Get.to(() => const Login());
+          //               }
+          //             },
+          //             child: const Icon(
+          //               Icons.shopping_cart,
+          //               color: Appcolors.black,
+          //             ),
+          //           ),
+          //           Positioned(
+          //             right: 0,
+          //             top: 0,
+          //             child: Obx(
+          //               () {
+          //                 if (cartController.cartList.isNotEmpty) {
+          //                   return GestureDetector(
+          //                     onTap: () {
+          //                       if (controller.checkingIsLoggedIn.isTrue) {
+          //                         Get.to(() => const MyCart());
+          //                       } else {
+          //                         Get.to(() => const Login());
+          //                       }
+          //                     },
+          //                     child: Container(
+          //                       padding: const EdgeInsets.all(4),
+          //                       decoration: const BoxDecoration(
+          //                         color: Appcolors.red,
+          //                         shape: BoxShape.circle,
+          //                       ),
+          //                       child: Text(
+          //                         cartController.cartList.length.toString(),
+          //                         style: const TextStyle(
+          //                           color: Appcolors.white,
+          //                           fontSize: 12,
+          //                           fontWeight: FontWeight.bold,
+          //                         ),
+          //                       ),
+          //                     ),
+          //                   );
+          //                 } else {
+          //                   return const SizedBox();
+          //                 }
+          //               },
+          //             ),
+          //           )
+          //         ],
+          //       );
+          //     },
+          //   ),
+          // )
         ],
       ),
     );
