@@ -1,31 +1,31 @@
 import 'package:flutter/material.dart';
 
-
-class WishlistScreen extends StatelessWidget {
+class WishlistMainScreen extends StatelessWidget {
+  WishlistMainScreen({super.key});
   final List<Hotel> hotels = [
     Hotel(
       name: 'Omah Manis',
       location: 'Bantul, Yogyakarta',
       price: 215000,
-      imageUrl: 'assets/welcom.png', 
+      imageUrl: 'assets/welcom.png',
     ),
     Hotel(
       name: 'Rinjani Villa',
       location: 'Sembalun, Lombok',
       price: 500000,
-      imageUrl: 'assets/welcom.png', 
+      imageUrl: 'assets/welcom.png',
     ),
     Hotel(
       name: 'Double Tree Villa',
       location: 'Batu, Malang',
       price: 375000,
-      imageUrl: 'assets/welcom.png', 
+      imageUrl: 'assets/welcom.png',
     ),
     Hotel(
       name: 'Blue Sky Hotel',
       location: 'Mandalika, Lombok Tengah',
       price: 284000,
-      imageUrl: 'assets/welcom.png', 
+      imageUrl: 'assets/welcom.png',
     ),
   ];
 
@@ -38,22 +38,17 @@ class WishlistScreen extends StatelessWidget {
         actions: [
           IconButton(
             icon: Icon(Icons.search),
-            onPressed: () {
-              
-            },
+            onPressed: () {},
           ),
         ],
       ),
       body: ListView.builder(
         itemCount: hotels.length,
-        
         itemBuilder: (context, index) {
           final hotel = hotels[index];
           return HotelCard(hotel: hotel);
         },
-        
       ),
-      
     );
   }
 }
@@ -82,20 +77,22 @@ class HotelCard extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(10.0),
       child: Container(
-       
         height: 150,
         width: 330,
         decoration: BoxDecoration(
-           color: Colors.white,
-         // border: Border.all(color: Colors.black),
-          borderRadius: BorderRadius.circular(10)
-        ),
+            color: Colors.white,
+            // border: Border.all(color: Colors.black),
+            borderRadius: BorderRadius.circular(10)),
         child: Padding(
           padding: const EdgeInsets.all(5.0),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Image.asset("assets/welcom.png",width: 50,height: 50,),
+              Image.asset(
+                "assets/welcom.png",
+                width: 50,
+                height: 50,
+              ),
               // Image.network(
               //  // hotel.imageUrl,
               //   width: 80,
@@ -109,12 +106,13 @@ class HotelCard extends StatelessWidget {
                   children: [
                     Text(
                       hotel.name,
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                      style:
+                          TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                     ),
                     SizedBox(height: 5),
                     Text(hotel.location),
                     SizedBox(height: 5),
-                   // Text('IDR ${hotel.price.toString()}'),
+                    // Text('IDR ${hotel.price.toString()}'),
                   ],
                 ),
               ),
@@ -127,13 +125,16 @@ class HotelCard extends StatelessWidget {
                     },
                   ),
                   ElevatedButton(
-                     style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.green,),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.green,
+                    ),
                     onPressed: () {
                       // Handle book action
                     },
-                    child: Text('Add to cart',style: TextStyle(color:Colors.white),),
-                  
+                    child: Text(
+                      'Add to cart',
+                      style: TextStyle(color: Colors.white),
+                    ),
                   )
                 ],
               ),

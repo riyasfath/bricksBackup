@@ -7,6 +7,7 @@ import 'package:bricksnmix/Screens/fragments/ProfilePage.dart';
 import 'package:bricksnmix/Screens/fragments/categories.dart';
 import 'package:bricksnmix/Screens/fragments/user_orders.dart';
 import 'package:bricksnmix/Screens/testing_screen.dart';
+import 'package:bricksnmix/Screens/wishlist/wishlist_main_screen.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
@@ -29,7 +30,7 @@ class _HomeScreenState extends State<HomeScreen> {
     const CategoriesScreen(),
     const MyCart(),
     const UserOrders(),
-    const TestingScreen(),
+    WishlistMainScreen(),
     const ProfilePage(),
   ];
 
@@ -128,7 +129,6 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       label: 'Orders',
                     ),
-
                     BottomNavigationBarItem(
                       icon: ColorFiltered(
                         colorFilter: ColorFilter.mode(
@@ -145,7 +145,6 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       label: 'Wishlist',
                     ),
-
                     BottomNavigationBarItem(
                       icon: ColorFiltered(
                         colorFilter: ColorFilter.mode(
