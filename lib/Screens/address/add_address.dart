@@ -52,9 +52,7 @@ class _AddAddressState extends State<AddAddress> {
   @override
   Widget build(BuildContext context) {
     Addresscontroller addresscontroller = Get.put(Addresscontroller());
-    var screenSize = MediaQuery.of(context).size;
-    var width = screenSize.width;
-    var height = screenSize.height;
+    
     final anFormKey = GlobalKey<FormState>();
     return Scaffold(
       appBar: AppBar(
@@ -87,8 +85,8 @@ class _AddAddressState extends State<AddAddress> {
                     return null;
                   },
                 ),
-                SizedBox(
-                  height: height * 0.020,
+                const SizedBox(
+                  height: 15,
                 ),
                 AddressTextFormField(
                   controller: phoneController!,
@@ -116,8 +114,8 @@ class _AddAddressState extends State<AddAddress> {
                     return null;
                   },
                 ),
-                SizedBox(
-                  height: height * 0.020,
+                const SizedBox(
+                  height: 15,
                 ),
                 AddressTextFormField(
                   controller: houseNameController!,
@@ -129,8 +127,8 @@ class _AddAddressState extends State<AddAddress> {
                     return null;
                   },
                 ),
-                SizedBox(
-                  height: height * 0.020,
+                const SizedBox(
+                  height: 15,
                 ),
                 Row(
                   children: [
@@ -167,8 +165,8 @@ class _AddAddressState extends State<AddAddress> {
                     ),
                   ],
                 ),
-                SizedBox(
-                  height: height * 0.020,
+                const SizedBox(
+                  height: 15,
                 ),
                 AddressTextFormField(
                   controller: stateController!,
@@ -180,8 +178,8 @@ class _AddAddressState extends State<AddAddress> {
                     return null;
                   },
                 ),
-                SizedBox(
-                  height: height * 0.020,
+                const SizedBox(
+                  height: 15,
                 ),
                 AddressTextFormField(
                   controller: landmarkController!,
@@ -193,8 +191,8 @@ class _AddAddressState extends State<AddAddress> {
                     return null;
                   },
                 ),
-                SizedBox(
-                  height: height * 0.025,
+                const SizedBox(
+                  height: 20,
                 ),
                 SizedBox(
                   width: double.infinity,

@@ -263,9 +263,12 @@ class _ProfilePageState extends State<ProfilePage> {
             binding: ProfileBinding(),
           );
         } else if (fieldName == 'address') {
-          Get.to(() => const SelectAddress());
+          if (controller.checkingIsLoggedIn.isTrue) {
+            Get.to(() => const SelectAddress());
+          } else {
+            Get.to(() => const Login());
+          }
         }
-        // Get.to(() => targetPage);
       },
     );
   }
