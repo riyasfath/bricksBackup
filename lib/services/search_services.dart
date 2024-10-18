@@ -48,4 +48,95 @@ class SearchService {
       throw Exception('Error fetching search results: $e');
     }
   }
+
+// category - CategoryModel
+  static Future<List<SearchModel>> searchCategories(String query) async {
+    final dio = Dio();
+    final token = await getToken();
+
+    if (token == null) {
+      print('No token found');
+      return [];
+    }
+
+    final options = Options(
+      headers: {
+        'Authorization': 'Token $token',
+        'Content-Type': 'application/json',
+      },
+    );
+
+    final data = {"search_word": query};
+
+    try {
+      final response = await dio.post(
+        ApiConstants.searchCategoriesEndpoint,
+        options: options,
+        data: data,
+      );
+
+      if (response.statusCode == 200) {
+        Map<String, dynamic> jsonData = response.data;
+        List<dynamic> categoryJson = jsonData["Data"];
+
+        if (jsonData["Status"] == "1") {
+          return categoryJson
+              .map((json) => SearchModel.fromJson(json))
+              .toList();
+        } else {
+          throw Exception('Error: ${jsonData["message"]}');
+        }
+      } else {
+        throw Exception('Failed to load category search results');
+      }
+    } catch (e) {
+      throw Exception('Error fetching search results: $e');
+    }
+  }
+
+// category - ShoppingModel
+  static Future<List<SearchModel>> searchShoppingCategories(
+      String query) async {
+    final dio = Dio();
+    final token = await getToken();
+
+    if (token == null) {
+      print('No token found');
+      return [];
+    }
+
+    final options = Options(
+      headers: {
+        'Authorization': 'Token $token',
+        'Content-Type': 'application/json',
+      },
+    );
+
+    final data = {"search_word": query};
+
+    try {
+      final response = await dio.post(
+        ApiConstants.searchShoppingCategoriesEndpoint,
+        options: options,
+        data: data,
+      );
+
+      if (response.statusCode == 200) {
+        Map<String, dynamic> jsonData = response.data;
+        List<dynamic> categoryJson = jsonData["Data"];
+
+        if (jsonData["Status"] == "1") {
+          return categoryJson
+              .map((json) => SearchModel.fromJson(json))
+              .toList();
+        } else {
+          throw Exception('Error: ${jsonData["message"]}');
+        }
+      } else {
+        throw Exception('Failed to load category search results');
+      }
+    } catch (e) {
+      throw Exception('Error fetching search results: $e');
+    }
+  }
 }

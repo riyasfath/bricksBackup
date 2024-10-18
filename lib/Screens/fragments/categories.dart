@@ -1,10 +1,9 @@
 import 'package:bricksnmix/Controller/HomeCategoryController.dart';
+import 'package:bricksnmix/Screens/search/category_search_page.dart';
 import 'package:bricksnmix/Screens/shopping_page.dart';
-import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../generated/assets.dart';
 
 class CategoriesScreen extends StatefulWidget {
   const CategoriesScreen({super.key});
@@ -39,25 +38,41 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   SizedBox(
-                    // width: 320,
-                    width: width * 0.76,
-                    child: TextFormField(
-                      decoration: InputDecoration(
-                        hintText: 'Search',
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8.0),
-                          //borderSide: BorderSide.none,
-                          borderSide: const BorderSide(
-                            color: Appcolors.grey, // Outline border color
-                            width: 1.5, // Border width
+                      // width: 320,
+                      width: width * 0.76,
+                      child: TextFormField(
+                        decoration: InputDecoration(
+                          hintText: 'Search',
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(8.0),
+                            borderSide: const BorderSide(
+                              color: Appcolors
+                                  .grey, // Grey border color when not focused
+                              width: 1.5, // Border width when not focused
+                            ),
+                          ),
+                          filled: true,
+                          fillColor: Appcolors.filltextfield,
+                          suffixIcon: const Icon(Icons.search),
+                          // Border when the TextFormField is tapped/focused
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(8.0),
+                            borderSide: const BorderSide(
+                              color: Appcolors.grey,
+                              style: BorderStyle.solid,
+                              width: 1.0,
+                            ),
                           ),
                         ),
-                        filled: true,
-                        fillColor: Appcolors.filltextfield,
-                        suffixIcon: const Icon(Icons.search),
-                      ),
-                    ),
-                  ),
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) =>
+                                    const CategorySearchPage()),
+                          );
+                        },
+                      )),
                   const SizedBox(width: 10),
                   Container(
                     decoration: BoxDecoration(
@@ -283,13 +298,6 @@ class CategoryList extends StatelessWidget {
                       builder: (context) => const ShoppingPage(),
                     ),
                   );
-
-                  // Navigator.push(
-                  //   context,
-                  //   MaterialPageRoute(
-                  //     builder: (context) => const ShoppingPage(),
-                  //   ),
-                  // );
                 },
               ),
             ),
