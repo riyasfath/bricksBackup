@@ -68,6 +68,8 @@ class Assets {
   static const String iconsEditprofile = 'assets/icons/editprofile.png';
   static const String iconsFaq = 'assets/icons/faq.png';
   static const String iconsHome = 'assets/icons/home.png';
+  static const String iconsCart = 'assets/icons/shopping_cart.png';
+  static const String iconsWishlist = 'assets/icons/wishlist.png';
   static const String iconsLogout = 'assets/icons/logout.png';
   static const String iconsProfile = 'assets/icons/profile.png';
   static const String iconsSettings = 'assets/icons/settings.png';

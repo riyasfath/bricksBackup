@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Screens/Home.dart';
+import 'package:bricksnmix/Screens/fragments/Dashboard.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';

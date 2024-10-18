@@ -43,7 +43,6 @@ class CartController extends GetxController {
 
   @override
   void onInit() {
-    print("cart controller is being called ---");
     getCartProduct();
     super.onInit();
   }
@@ -71,6 +70,9 @@ class CartController extends GetxController {
     try {
       cartDataLoading(true);
       List<CartModel> cartItems = await CartServices.getCart();
+      // print("----- cart items----");
+      // print(cartItems);
+      // print("---- end -----");
       if (cartItems.isNotEmpty) {
         cartItems.sort((a, b) => a.productId.compareTo(b.productId));
         cartList.value = cartItems;

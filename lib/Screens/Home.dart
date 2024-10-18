@@ -1,10 +1,12 @@
 import 'package:bricksnmix/Bindings/profile_binding.dart';
 import 'package:bricksnmix/Controller/HomeController.dart';
 import 'package:bricksnmix/Controller/ProfileController.dart';
+import 'package:bricksnmix/Screens/cart/my_cart.dart';
 import 'package:bricksnmix/Screens/fragments/Dashboard.dart';
 import 'package:bricksnmix/Screens/fragments/ProfilePage.dart';
 import 'package:bricksnmix/Screens/fragments/categories.dart';
 import 'package:bricksnmix/Screens/fragments/user_orders.dart';
+import 'package:bricksnmix/Screens/testing_screen.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
@@ -15,7 +17,7 @@ class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
   @override
-  _HomeScreenState createState() => _HomeScreenState();
+  State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
@@ -25,9 +27,10 @@ class _HomeScreenState extends State<HomeScreen> {
   static final List<Widget> _widgetOptions = <Widget>[
     const Dashboard(),
     const CategoriesScreen(),
+    const MyCart(),
     const UserOrders(),
-    //const Profile(),
-    ProfilePage(),
+    const TestingScreen(),
+    const ProfilePage(),
   ];
 
   @override
@@ -102,6 +105,22 @@ class _HomeScreenState extends State<HomeScreen> {
                           BlendMode.srcIn,
                         ),
                         child: Image.asset(
+                          Assets.iconsCart,
+                          width: ResponsiveInfo.isMobile(context) ? 30 : 40,
+                          height: ResponsiveInfo.isMobile(context) ? 30 : 40,
+                        ),
+                      ),
+                      label: 'Cart',
+                    ),
+                    BottomNavigationBarItem(
+                      icon: ColorFiltered(
+                        colorFilter: ColorFilter.mode(
+                          (_selectedIndex == 3)
+                              ? Appcolors.forestGreen
+                              : Appcolors.black26,
+                          BlendMode.srcIn,
+                        ),
+                        child: Image.asset(
                           Assets.iconsBox,
                           width: ResponsiveInfo.isMobile(context) ? 30 : 40,
                           height: ResponsiveInfo.isMobile(context) ? 30 : 40,
@@ -109,10 +128,28 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       label: 'Orders',
                     ),
+
                     BottomNavigationBarItem(
                       icon: ColorFiltered(
                         colorFilter: ColorFilter.mode(
-                          (_selectedIndex == 3)
+                          (_selectedIndex == 4)
+                              ? Appcolors.forestGreen
+                              : Appcolors.black26,
+                          BlendMode.srcIn,
+                        ),
+                        child: Image.asset(
+                          Assets.iconsWishlist,
+                          width: ResponsiveInfo.isMobile(context) ? 30 : 40,
+                          height: ResponsiveInfo.isMobile(context) ? 30 : 40,
+                        ),
+                      ),
+                      label: 'Wishlist',
+                    ),
+
+                    BottomNavigationBarItem(
+                      icon: ColorFiltered(
+                        colorFilter: ColorFilter.mode(
+                          (_selectedIndex == 5)
                               ? Appcolors.forestGreen
                               : Appcolors.black26,
                           BlendMode.srcIn,

@@ -1,8 +1,10 @@
 import 'package:bricksnmix/Controller/CartController.dart';
+import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/cart_delete_popup.dart';
 import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/Screens/OrderFlow/order_summary.dart';
+import 'package:bricksnmix/Screens/auth/login.dart';
 import 'package:bricksnmix/Screens/cart/empty_cart.dart';
 import 'package:bricksnmix/Screens/product_details_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -61,20 +63,16 @@ class _MyCartState extends State<MyCart> {
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
     var height = screenSize.height;
+    final LoginController loginController = Get.find<LoginController>();
 
     return Scaffold(
       appBar: AppBar(
         title: const Text(
           'My Cart',
-          style: TextStyle(fontWeight: FontWeight.normal, fontSize: 18),
+          style: TextStyle(fontWeight: FontWeight.w600),
         ),
-        centerTitle: true,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-            Get.off(() => const HomeScreen());
-          },
-        ),
+        centerTitle: false,
+        
       ),
       backgroundColor: Colors.white,
       body: GetBuilder<CartController>(
@@ -88,7 +86,10 @@ class _MyCartState extends State<MyCart> {
 
               initializeControllers();
 
-              if (controller.cartList.isEmpty) {
+              if (loginController.checkingIsLoggedIn.isFalse) {
+                Future.microtask(() => Get.to(() => const Login()));
+                return const SizedBox();
+              } else if (controller.cartList.isEmpty) {
                 controller.onInit();
                 return const EmptyCart();
               } else {
