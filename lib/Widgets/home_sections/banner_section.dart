@@ -4,7 +4,6 @@ import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/utils/config.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
@@ -52,7 +51,7 @@ class _BannerSectionState extends State<BannerSection> {
         Obx(
           () => bannerController.isLoading.isTrue
               ? const SizedBox(
-                  height: 180,
+                  height: 130,
                   width: double.infinity,
                   child: Center(
                     child: CircularProgressIndicator(),
@@ -76,7 +75,7 @@ class _BannerSectionState extends State<BannerSection> {
                   items: bannerImg.map((imageUrl) {
                     return Center(
                       child: Container(
-                        height: 180,
+                        height: 130,
                         width: double.infinity,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(17.8),
@@ -118,7 +117,7 @@ class _BannerSectionState extends State<BannerSection> {
                   }).toList(),
                 ),
         ),
-        const SizedBox(height: 16),
+        // const SizedBox(height: 8),
         if (bannerImg.isNotEmpty)
           AnimatedSmoothIndicator(
             activeIndex: AdsCurrentIndex,

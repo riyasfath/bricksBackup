@@ -120,7 +120,7 @@ class _DashboardState extends State<Dashboard> {
                                   return Obx(
                                     () => controller.isLoading.isTrue
                                         ? const SizedBox(
-                                            height: 180,
+                                            height: 130,
                                             width: double.infinity,
                                             child: Center(
                                               child: CircularProgressIndicator(
