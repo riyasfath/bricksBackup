@@ -2,7 +2,7 @@ import 'package:bricksnmix/Controller/OrderSummaryController.dart';
 import 'package:bricksnmix/Screens/OrderFlow/payment_screen.dart';
 import 'package:bricksnmix/Screens/address/add_address.dart';
 import 'package:bricksnmix/Screens/address/select_address.dart';
-import 'package:bricksnmix/Screens/cart/my_cart.dart';
+import 'package:bricksnmix/Screens/cart/user_cart.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';

@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
-import 'package:bricksnmix/Controller/ProfileController.dart';
 import 'package:bricksnmix/Screens/auth/login.dart';
+import 'package:bricksnmix/Screens/cart/user_cart.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/utils/config.dart';
@@ -22,10 +22,11 @@ class ProductDetailsPage extends StatelessWidget {
     String SERVER_URL = ApiConfig.baseUrl;
     ProductDetailsController productDetailsController =
         Get.put(ProductDetailsController());
-    ProfileController profileController = Get.put(ProfileController());
     CartController cartController = Get.put(CartController());
     LoginController loginController = Get.put(LoginController());
     PageController pageController = PageController();
+
+    cartController.addedToCartChange();
 
     var screeenSize = MediaQuery.of(context).size;
     var width = screeenSize.width;
@@ -331,7 +332,11 @@ class ProductDetailsPage extends StatelessWidget {
                             child: OutlinedButton(
                               onPressed: () {
                                 if (loginController.checkingIsLoggedIn.value) {
-                                  cartController.addToCart(prodId);
+                                  if (cartController.isAddedToCart.isTrue) {
+                                    Get.to(() => const MyCart());
+                                  } else {
+                                    cartController.addToCart(prodId);
+                                  }
                                 } else {
                                   Get.to(() => const Login());
                                 }
@@ -346,9 +351,11 @@ class ProductDetailsPage extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(10),
                                 ),
                               ),
-                              child: const Text(
-                                'Add to Cart',
-                                style: TextStyle(
+                              child: Text(
+                                cartController.isAddedToCart.isTrue
+                                    ? 'Go to Cart'
+                                    : 'Add to Cart',
+                                style: const TextStyle(
                                   color: Appcolors.forestGreen,
                                   fontSize: 18,
                                 ),

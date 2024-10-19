@@ -1,13 +1,11 @@
 import 'package:bricksnmix/Bindings/profile_binding.dart';
-import 'package:bricksnmix/Controller/HomeController.dart';
 import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Controller/ProfileController.dart';
-import 'package:bricksnmix/Screens/cart/my_cart.dart';
+import 'package:bricksnmix/Screens/cart/user_cart.dart';
 import 'package:bricksnmix/Screens/fragments/Dashboard.dart';
 import 'package:bricksnmix/Screens/fragments/ProfilePage.dart';
 import 'package:bricksnmix/Screens/fragments/categories.dart';
 import 'package:bricksnmix/Screens/fragments/user_orders.dart';
-import 'package:bricksnmix/Screens/testing_screen.dart';
 import 'package:bricksnmix/Screens/wishlist/wishlist_main_screen.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';

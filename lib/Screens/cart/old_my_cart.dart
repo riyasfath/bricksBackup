@@ -72,7 +72,6 @@ class _MyCartState extends State<MyCart> {
           style: TextStyle(fontWeight: FontWeight.w600),
         ),
         centerTitle: false,
-        
       ),
       backgroundColor: Colors.white,
       body: GetBuilder<CartController>(
@@ -247,37 +246,38 @@ class _MyCartState extends State<MyCart> {
                                       ),
                                     ),
                                     Visibility(
-                                        visible: cartItem.quantity <
-                                            cartItem.minOrderQuantity,
-                                        child: Container(
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 3, vertical: 2),
-                                          decoration: BoxDecoration(
-                                            color: Appcolors.redWithOpacity,
-                                            borderRadius:
-                                                BorderRadius.circular(4),
-                                          ),
-                                          child: const Row(
-                                            children: [
-                                              Icon(
-                                                Icons.warning,
+                                      visible: cartItem.quantity <
+                                          cartItem.minOrderQuantity,
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 3, vertical: 2),
+                                        decoration: BoxDecoration(
+                                          color: Appcolors.redWithOpacity,
+                                          borderRadius:
+                                              BorderRadius.circular(4),
+                                        ),
+                                        child: const Row(
+                                          children: [
+                                            Icon(
+                                              Icons.warning,
+                                              color: Appcolors.red,
+                                              size: 15,
+                                            ),
+                                            SizedBox(
+                                              width: 4,
+                                            ),
+                                            Text(
+                                              'D.charges apply',
+                                              style: TextStyle(
+                                                fontSize: 10,
+                                                fontWeight: FontWeight.bold,
                                                 color: Appcolors.red,
-                                                size: 15,
                                               ),
-                                              SizedBox(
-                                                width: 4,
-                                              ),
-                                              Text(
-                                                'D.charges apply',
-                                                style: TextStyle(
-                                                  fontSize: 10,
-                                                  fontWeight: FontWeight.bold,
-                                                  color: Appcolors.red,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        )),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
                                     const SizedBox(width: 16),
                                     Container(
                                       padding: const EdgeInsets.symmetric(

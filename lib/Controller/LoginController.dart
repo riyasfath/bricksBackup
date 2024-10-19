@@ -101,6 +101,7 @@ class LoginController extends GetxController {
     if (result == null) {
       isLoggedIn(false);
       cartController.clearCart();
+      cartCount.value = 0;
       Get.snackbar(
         'Success',
         'You have been logged out successfully',

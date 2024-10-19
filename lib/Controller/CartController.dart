@@ -29,6 +29,10 @@ class CartController extends GetxController {
 
   final CartServices _cartService = CartServices();
 
+  void addedToCartChange() {
+    isAddedToCart(false);
+  }
+
   void clearCart() {
     cartList.clear();
   }
@@ -88,7 +92,7 @@ class CartController extends GetxController {
       // print(cartItems);
       // print("---- end -----");
       if (cartItems.isNotEmpty) {
-        cartItems.sort((a, b) => a.productId.compareTo(b.productId));
+        cartItems.sort((a, b) => a.createdAt.compareTo(b.createdAt));
         cartList.value = cartItems;
       } else {
         cartList.clear();

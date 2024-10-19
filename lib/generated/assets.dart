@@ -110,4 +110,5 @@ class Assets {
   static const String settingsImg = 'assets/images/settings_img.png';
   static const String supportImg = 'assets/images/support_img.png';
   static const String whatsappImg = 'assets/images/whatsapp_img.png';
+  static const String cartSampleImg = 'assets/cart_sample_img.png';
 }
