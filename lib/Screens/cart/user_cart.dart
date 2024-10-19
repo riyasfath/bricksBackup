@@ -1,9 +1,9 @@
 import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
-import 'package:bricksnmix/Custom_Widget/popups/cart_delete_popup.dart';
 import 'package:bricksnmix/Screens/OrderFlow/order_summary.dart';
 import 'package:bricksnmix/Screens/auth/login.dart';
+import 'package:bricksnmix/Screens/cart/delete_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/cart/empty_cart.dart';
 import 'package:bricksnmix/Screens/product_details_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -143,14 +143,14 @@ class _MyCartState extends State<MyCart> {
                                               Assets.noImageAvailable,
                                               height: 100,
                                               width: 100,
-                                              fit: BoxFit.cover,
+                                              fit: BoxFit.fill,
                                             ),
                                           )
                                         : Image.asset(
                                             Assets.noImageAvailable,
                                             height: 100,
                                             width: 100,
-                                            fit: BoxFit.cover,
+                                            fit: BoxFit.fill,
                                           ),
                               ),
                               SizedBox(
@@ -362,10 +362,11 @@ class _MyCartState extends State<MyCart> {
                                   children: [
                                     InkWell(
                                       onTap: () {
-                                        showDeleteCartDialog(
-                                          context,
-                                          controller.cartList[index].productId,
-                                        );
+                                        showDeleteBottomSheet(context, cartItem);
+                                        // showDeleteCartDialog(
+                                        //   context,
+                                        //   controller.cartList[index].productId,
+                                        // );
                                       },
                                       child: const Icon(
                                         Icons.close,
