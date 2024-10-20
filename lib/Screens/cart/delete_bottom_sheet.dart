@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Controller/CartController.dart';
+import 'package:bricksnmix/Controller/WishlistController.dart';
 import 'package:bricksnmix/domain/cartModel.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -12,8 +13,10 @@ void showDeleteBottomSheet(BuildContext context, CartModel cartItem) {
   var width = screenSize.width;
   var height = screenSize.height;
   Get.lazyPut(() => CartController());
+  Get.lazyPut(() => WishlistController());
 
   final CartController cartController = Get.find<CartController>();
+  final WishlistController wishlistController = Get.find<WishlistController>();
   showModalBottomSheet<void>(
     context: context,
     builder: (BuildContext context) {
@@ -152,7 +155,7 @@ void showDeleteBottomSheet(BuildContext context, CartModel cartItem) {
                   ),
                   InkWell(
                     onTap: () {
-                      print("wishlist button pressed");
+                      wishlistController.addToWishlist(cartItem.productId);
                     },
                     child: Container(
                       height: height * 0.052,

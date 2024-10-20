@@ -345,14 +345,16 @@ class _MyCartState extends State<MyCart> {
                               ),
                               SizedBox(
                                 height: double.infinity,
-                                width: width * 0.01,
+                                width: width * 0.02,
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
                                     InkWell(
                                       onTap: () {
                                         showDeleteBottomSheet(
-                                            context, cartItem);
+                                          context,
+                                          cartItem,
+                                        );
                                         // showDeleteCartDialog(
                                         //   context,
                                         //   controller.cartList[index].productId,
