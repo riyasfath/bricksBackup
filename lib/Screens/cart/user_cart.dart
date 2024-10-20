@@ -99,7 +99,7 @@ class _MyCartState extends State<MyCart> {
                       var cartItem = controller.cartList[index];
                       return Container(
                         width: double.infinity,
-                        height: height * 0.18,
+                        height: height * 0.16,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(8),
                           border: Border.all(color: Appcolors.grey),
@@ -111,8 +111,10 @@ class _MyCartState extends State<MyCart> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               SizedBox(
-                                height: double.infinity,
-                                width: width * 0.3,
+                                // color: Colors.red,
+                                height: height * 0.2,
+                                width: width * 0.36,
+
                                 child:
                                     controller.cartList[index].productImages !=
                                                 null &&
@@ -144,7 +146,7 @@ class _MyCartState extends State<MyCart> {
                               ),
                               SizedBox(
                                 height: double.infinity,
-                                width: width * 0.47,
+                                width: width * 0.40,
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.start,
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -261,7 +263,7 @@ class _MyCartState extends State<MyCart> {
                                       children: [
                                         SizedBox(
                                           height: height * 0.035,
-                                          width: width * 0.15,
+                                          width: width * 0.14,
                                           child: TextField(
                                             controller:
                                                 quantityControllers[index],
@@ -286,7 +288,7 @@ class _MyCartState extends State<MyCart> {
                                             },
                                           ),
                                         ),
-                                        SizedBox(width: width * 0.02),
+                                        SizedBox(width: width * 0.015),
                                         SizedBox(
                                           height: 30, // Set a consistent height
                                           child: buttonVisibility[index]
@@ -296,7 +298,7 @@ class _MyCartState extends State<MyCart> {
                                                     backgroundColor:
                                                         Appcolors.forestGreen,
                                                     minimumSize:
-                                                        const Size(40, 30),
+                                                        const Size(30, 20),
                                                   ),
                                                   onPressed: () {
                                                     int newQuantity = int.parse(
@@ -339,11 +341,11 @@ class _MyCartState extends State<MyCart> {
                                 ),
                               ),
                               SizedBox(
-                                width: width * 0.07,
+                                width: width * 0.09,
                               ),
                               SizedBox(
                                 height: double.infinity,
-                                width: width * 0.02,
+                                width: width * 0.01,
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
