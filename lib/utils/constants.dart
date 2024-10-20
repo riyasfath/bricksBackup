@@ -83,4 +83,7 @@ class ApiConstants {
 
   // Wishlist
   static String addToWishlistEndpoint = '$SERVER_URL/accounts/api/wishlist/';
+  // static String deleteProductFromWishlistEndpoint(int productId) =>
+  //     '$SERVER_URL/accounts/api/wishlist/$productId/';
+  static String deleteProductFromWishlistEndpoint = '$SERVER_URL/accounts/api/wishlist/97/';
 }

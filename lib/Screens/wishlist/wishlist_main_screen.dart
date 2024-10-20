@@ -1,4 +1,8 @@
+import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Controller/WishlistController.dart';
+import 'package:bricksnmix/Custom_Widget/popups/wishlist_delete_popup.dart';
+import 'package:bricksnmix/Screens/auth/login.dart';
+import 'package:bricksnmix/Screens/wishlist/empty_wishlist.dart';
 import 'package:bricksnmix/domain/wishlistModel.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -11,6 +15,7 @@ class WishlistMainScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final LoginController loginController = Get.find<LoginController>();
     return Scaffold(
       backgroundColor: const Color.fromARGB(255, 175, 211, 176),
       appBar: AppBar(
@@ -27,6 +32,13 @@ class WishlistMainScreen extends StatelessWidget {
             () {
               if (controller.wishlistDataLoading.isTrue) {
                 return const Center(child: CircularProgressIndicator());
+              }
+              if (loginController.checkingIsLoggedIn.isFalse) {
+                Future.microtask(() => Get.to(() => const Login()));
+                return const SizedBox();
+              } else if (controller.wishlistList.isEmpty) {
+                controller.onInit();
+                return const EmptyWishlist();
               } else {
                 return ListView.builder(
                   itemCount: controller.wishlistList.length,
@@ -145,7 +157,7 @@ class WishlistCard extends StatelessWidget {
                   IconButton(
                     icon: const Icon(Icons.delete),
                     onPressed: () {
-                      print("delete button pressed");
+                      showDeleteWishlistDialog(context, wishlistItem.productId);
                     },
                   ),
                 ],

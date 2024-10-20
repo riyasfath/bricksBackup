@@ -1,6 +1,7 @@
 import 'package:bricksnmix/Custom_Widget/snackbar/failure_snackbar.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/success_snackbar.dart';
 import 'package:bricksnmix/domain/wishlistModel.dart';
+import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/services/wishlist_services.dart';
 import 'package:get/get.dart';
 
@@ -49,6 +50,29 @@ class WishlistController extends GetxController {
       print(e);
     } finally {
       wishlistDataLoading(false);
+    }
+  }
+
+  Future<void> deleteWishlist(productId) async {
+    final token = await getToken();
+
+    if (token == null) {
+      print('No token found');
+      return;
+    }
+
+    try {
+      var result = await WishlistServices.deleteFromWishlist(productId);
+
+      if (result == null) {
+        showCustomSnackbar('Item removed from wishlist');
+        update();
+        getWishlistProduct();
+      } else {
+        showFailureSnackbar('Error', 'failed to Delete');
+      }
+    } catch (e) {
+      showFailureSnackbar('Error', 'failed to Delete');
     }
   }
 }

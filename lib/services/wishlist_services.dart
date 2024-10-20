@@ -81,4 +81,36 @@ class WishlistServices {
       throw Exception('Failed to load wishlist items');
     }
   }
+
+  static Future<String?> deleteFromWishlist(int pProductId) async {
+    try {
+      final dio = Dio();
+      final token = await getToken();
+
+      if (token == null) {
+        return 'No Token Found';
+      }
+
+      final options = Options(
+        headers: {
+          'Authorization': 'Token $token',
+        },
+      );
+
+      final response = await dio.delete(
+        ApiConstants.deleteProductFromWishlistEndpoint,
+        options: options,
+      );
+
+      if (response.statusCode == 204) {
+        return null;
+      } else {
+        return formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
 }
