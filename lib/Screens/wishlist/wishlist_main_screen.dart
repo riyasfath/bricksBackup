@@ -1,35 +1,13 @@
+import 'package:bricksnmix/Controller/WishlistController.dart';
+import 'package:bricksnmix/domain/wishlistModel.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
+import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class WishlistMainScreen extends StatelessWidget {
-  WishlistMainScreen({super.key});
-  final List<Hotel> hotels = [
-    Hotel(
-      name: 'Omah Manis',
-      location: 'Bantul, Yogyakarta',
-      price: 215000,
-      imageUrl: 'assets/welcom.png',
-    ),
-    Hotel(
-      name: 'Rinjani Villa',
-      location: 'Sembalun, Lombok',
-      price: 500000,
-      imageUrl: 'assets/welcom.png',
-    ),
-    Hotel(
-      name: 'Double Tree Villa',
-      location: 'Batu, Malang',
-      price: 375000,
-      imageUrl: 'assets/welcom.png',
-    ),
-    Hotel(
-      name: 'Blue Sky Hotel',
-      location: 'Mandalika, Lombok Tengah',
-      price: 284000,
-      imageUrl: 'assets/welcom.png',
-    ),
-  ];
+  const WishlistMainScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -42,45 +20,45 @@ class WishlistMainScreen extends StatelessWidget {
         ),
         centerTitle: false,
       ),
-      body: ListView.builder(
-        itemCount: hotels.length,
-        itemBuilder: (context, index) {
-          final hotel = hotels[index];
-          return HotelCard(hotel: hotel);
+      body: GetBuilder<WishlistController>(
+        init: WishlistController(),
+        builder: (controller) {
+          return Obx(
+            () {
+              if (controller.wishlistDataLoading.isTrue) {
+                return const Center(child: CircularProgressIndicator());
+              } else {
+                return ListView.builder(
+                  itemCount: controller.wishlistList.length,
+                  itemBuilder: (context, index) {
+                    var wishlistItem = controller.wishlistList[index];
+                    return WishlistCard(wishlistItem: wishlistItem);
+                  },
+                );
+              }
+            },
+          );
         },
       ),
     );
   }
 }
 
-class Hotel {
-  final String name;
-  final String location;
-  final int price;
-  final String imageUrl;
+class WishlistCard extends StatelessWidget {
+  final WishlistModel wishlistItem;
 
-  Hotel({
-    required this.name,
-    required this.location,
-    required this.price,
-    required this.imageUrl,
-  });
-}
-
-class HotelCard extends StatelessWidget {
-  final Hotel hotel;
-
-  const HotelCard({super.key, required this.hotel});
+  const WishlistCard({super.key, required this.wishlistItem});
 
   @override
   Widget build(BuildContext context) {
+    String SERVER_URL = ApiConfig.baseUrl;
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
     var height = screenSize.height;
     return Padding(
       padding: const EdgeInsets.all(10.0),
       child: Container(
-        height: height * 0.19,
+        height: height * 0.16,
         width: double.infinity,
         decoration: BoxDecoration(
           color: Appcolors.pureWhite,
@@ -91,20 +69,31 @@ class HotelCard extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Image.asset(
-              //   "assets/welcom.png",
-              //   width: 50,
-              //   height: 50,
-              // ),
               SizedBox(
-                height: double.infinity,
-                width: width * 0.35,
-                child: Image.asset(
-                  Assets.cartSampleImg,
-                  height: 100,
-                  width: 100,
-                  fit: BoxFit.fill,
-                ),
+                height: height * 0.2,
+                width: width * 0.42,
+                child: wishlistItem.productImages != null &&
+                        Uri.tryParse(wishlistItem.productImages!)?.isAbsolute ==
+                            false
+                    ? Image.network(
+                        '$SERVER_URL${wishlistItem.productImages}',
+                        height: 100,
+                        width: 100,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) =>
+                            Image.asset(
+                          Assets.noImageAvailable,
+                          height: 100,
+                          width: 100,
+                          fit: BoxFit.fill,
+                        ),
+                      )
+                    : Image.asset(
+                        Assets.noImageAvailable,
+                        height: 100,
+                        width: 100,
+                        fit: BoxFit.fill,
+                      ),
               ),
               SizedBox(width: width * 0.01),
               Expanded(
@@ -112,7 +101,7 @@ class HotelCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      hotel.name,
+                      wishlistItem.productName,
                       style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -120,14 +109,12 @@ class HotelCard extends StatelessWidget {
                     ),
                     SizedBox(height: height * 0.01),
                     Text(
-                      hotel.location,
+                      wishlistItem.pricePerItem.toString(),
                       style: const TextStyle(
                         fontSize: 14,
                       ),
                     ),
-                    SizedBox(height: height * 0.02),
-                    // Text('IDR ${hotel.price.toString()}'),
-
+                    SizedBox(height: height * 0.01),
                     InkWell(
                       onTap: () {
                         print("add to cart button pressed");

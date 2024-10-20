@@ -37,7 +37,7 @@ class CartModel {
         productImages: json["product_images"],
         deliveryCharge: json["delivery_charge"]?.toDouble() ?? 0.0,
         minOrderQuantity: json["min_order_quantity"] ?? 0,
-        createdAt: json["created_at"] ?? 0,
+        createdAt: json["created_at"] ?? '',
       );
 
   Map<String, dynamic> toJson() => {

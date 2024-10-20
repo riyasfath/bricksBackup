@@ -1,3 +1,4 @@
+import 'package:bricksnmix/domain/wishlistModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/utils/config.dart';
 import 'package:bricksnmix/utils/constants.dart';
@@ -41,6 +42,43 @@ class WishlistServices {
       return formatErrorMessages(e.response?.data);
     } catch (e) {
       return 'An unexpected error occurred';
+    }
+  }
+
+  static Future<List<WishlistModel>> getWishlistProducts() async {
+    final dio = Dio();
+    final token = await getToken();
+
+    if (token == null) {
+      print('No token found');
+      return [];
+    }
+
+    final options = Options(
+      headers: {
+        'Authorization': 'Token $token',
+      },
+    );
+
+    final response = await dio.get(
+      ApiConstants.addToWishlistEndpoint,
+      options: options,
+    );
+
+    if (response.statusCode == 200) {
+      Map<String, dynamic> jsonData = response.data;
+      List<dynamic> wishlistJson = jsonData["items"];
+
+      if (jsonData["Status"] == "1") {
+        List<WishlistModel> wishlistList =
+            wishlistJson.map((json) => WishlistModel.fromJson(json)).toList();
+
+        return wishlistList;
+      } else {
+        throw Exception('Error: ${jsonData["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load wishlist items');
     }
   }
 }
