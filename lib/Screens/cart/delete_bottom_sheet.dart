@@ -127,8 +127,8 @@ void showDeleteBottomSheet(BuildContext context, CartModel cartItem) {
                     onTap: () async {
                       Get.back();
                       await Future.delayed(const Duration(milliseconds: 200));
-
                       await cartController.deleteCart(cartItem.productId);
+                      Get.back();
                     },
                     child: Container(
                       height: height * 0.052,
@@ -154,15 +154,17 @@ void showDeleteBottomSheet(BuildContext context, CartModel cartItem) {
                     ),
                   ),
                   InkWell(
-                    onTap: () {
+                    onTap: () async {
+                      await Future.delayed(const Duration(milliseconds: 200));
                       wishlistController.addToWishlist(cartItem.productId);
+                      Get.back();
                     },
                     child: Container(
                       height: height * 0.052,
                       width: width * 0.43,
                       decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(5),
-                          color: Appcolors.forestGreen),
+                          color: Appcolors.forestGreen,),
                       child: const Center(
                         child: Text(
                           "MOVE TO WISHLIST",

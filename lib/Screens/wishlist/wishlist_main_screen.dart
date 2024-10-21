@@ -16,6 +16,9 @@ class WishlistMainScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final LoginController loginController = Get.find<LoginController>();
+    final WishlistController wishlistController = Get.put(WishlistController());
+    wishlistController.onInit();
+
     return Scaffold(
       backgroundColor: const Color.fromARGB(255, 175, 211, 176),
       appBar: AppBar(

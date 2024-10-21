@@ -98,7 +98,7 @@ class WishlistServices {
       );
 
       final response = await dio.delete(
-        ApiConstants.deleteProductFromWishlistEndpoint,
+        ApiConstants.deleteProductFromWishlistEndpoint(pProductId),
         options: options,
       );
 
