@@ -1,0 +1,266 @@
+import 'package:bricksnmix/generated/appColors.dart';
+import 'package:flutter/material.dart';
+
+class OrderProductDetailsPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    var screeenSize = MediaQuery.of(context).size;
+    var width = screeenSize.width;
+    var height = screeenSize.height;
+    return Padding(
+      padding: EdgeInsets.all(width * 0.04),
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _buildOrderInfo(width),
+            SizedBox(height: width * 0.05),
+            _buildPriceDetails(width),
+            SizedBox(height: width * 0.02),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildOrderInfo(double width) {
+    return Container(
+      padding: EdgeInsets.all(width * 0.03),
+      decoration: BoxDecoration(
+        border: Border.all(color: Appcolors.grey!),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              RichText(
+                text: TextSpan(
+                  text: 'Order ID: ',
+                  style: TextStyle(
+                      color: Appcolors.black, fontWeight: FontWeight.bold),
+                  children: [
+                    TextSpan(
+                      text: '12347576585AF',
+                    )
+                  ],
+                ),
+              ),
+              Text(
+                "Sub Total: \$5.00",
+                style: TextStyle(
+                  color: Appcolors.black,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+          Divider(color: Appcolors.grey),
+          SizedBox(height: width * 0.02),
+          Row(
+            children: [
+              Image.network(
+                'https://media.istockphoto.com/id/1405293210/photo/red-hibiscus-flower-macro-photography.jpg?s=612x612&w=0&k=20&c=t-xWBsEwjExTvJugGnml83VIbJxgrBwmplarhugAtD8=',
+                width: 80,
+                height: 80,
+              ),
+              SizedBox(width: width * 0.03),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text("Cement Bags",
+                      style: TextStyle(
+                          fontSize: width * 0.04, fontWeight: FontWeight.bold)),
+                  Text(
+                    "25 KG",
+                    style: TextStyle(
+                        fontWeight: FontWeight.bold, color: Appcolors.grey),
+                  ),
+                  Text(
+                    "Quantity - 2",
+                    style: TextStyle(
+                        fontWeight: FontWeight.bold, color: Appcolors.grey),
+                  ),
+                  Text("\$2.50",
+                      style: TextStyle(
+                          color: Appcolors.black, fontWeight: FontWeight.bold)),
+                ],
+              ),
+            ],
+          ),
+          Divider(color: Appcolors.grey),
+          Row(
+            children: [
+              Text(
+                "Expected Delivery: ",
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              Text(
+                "14th April 2024",
+                style: TextStyle(
+                    fontWeight: FontWeight.bold, color: Appcolors.grey),
+              ),
+            ],
+          ),
+          Divider(color: Appcolors.grey),
+          SizedBox(height: width * 0.02),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(
+                Icons.location_on,
+                color: Appcolors.black,
+                size: width * 0.06, // Responsive icon size
+              ),
+              SizedBox(width: width * 0.03),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Adam Johns',
+                    style: TextStyle(
+                        fontWeight: FontWeight.bold, color: Appcolors.grey),
+                  ),
+                  Text(
+                    'House Name',
+                    style: TextStyle(
+                        fontWeight: FontWeight.bold, color: Appcolors.grey),
+                  ),
+                  Text(
+                    'Place, District, State',
+                    style: TextStyle(
+                        fontWeight: FontWeight.bold, color: Appcolors.grey),
+                  ),
+                  Text(
+                    '682352',
+                    style: TextStyle(
+                        fontWeight: FontWeight.bold, color: Appcolors.grey),
+                  ),
+                  Text(
+                    '9876543210',
+                    style: TextStyle(
+                        fontWeight: FontWeight.bold, color: Appcolors.grey),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          Divider(color: Appcolors.grey),
+          Text(
+            "Mode of Payment: COD",
+            style: TextStyle(fontWeight: FontWeight.bold),
+          ),
+          Divider(color: Appcolors.grey),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () {},
+                  style: ElevatedButton.styleFrom(
+                    side: BorderSide(
+                      color: Appcolors.lightblue,
+                      width: width * 0.005,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      Icon(
+                        Icons.headphones,
+                        color: Appcolors.lightblue,
+                      ),
+                      const Text(
+                        'Contact Us',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: Appcolors.lightblue,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              SizedBox(width: width * 0.04),
+              Expanded(
+                child: ElevatedButton(
+                  onPressed: () {},
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Appcolors.forestGreen,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  child: const Text(
+                    'Cancel',
+                    style: TextStyle(
+                        color: Appcolors.pureWhite,
+                        fontWeight: FontWeight.bold),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPriceDetails(double width) {
+    return Container(
+      padding: EdgeInsets.all(width * 0.03),
+      decoration: BoxDecoration(
+        border: Border.all(color: Appcolors.grey!),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Price Details",
+            style: TextStyle(fontWeight: FontWeight.bold),
+          ),
+          Divider(color: Appcolors.grey),
+          _buildPriceDetailRow("Original Price", "\$3.20", width),
+          _buildPriceDetailRow("Offer Price", "\$2.50", width),
+          _buildPriceDetailRow("Quantity", "2", width),
+          _buildPriceDetailRow("Delivery Charge", "Free", width),
+          Divider(color: Appcolors.grey),
+          _buildPriceDetailRow("SUB TOTAL", "\$5.00", width, isBold: true),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPriceDetailRow(String title, String value, double width,
+      {bool isBold = false}) {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: width * 0.01),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            title,
+            style: TextStyle(
+              fontWeight: isBold ? FontWeight.bold : FontWeight.normal,
+              fontSize: width * 0.04,
+            ),
+          ),
+          Text(
+            value,
+            style: TextStyle(
+              fontWeight: isBold ? FontWeight.bold : FontWeight.normal,
+              fontSize: width * 0.04,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

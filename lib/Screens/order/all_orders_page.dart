@@ -1,6 +1,6 @@
 import 'package:bricksnmix/Const/DottedLine_arrow.dart';
 import 'package:bricksnmix/Controller/OrderController.dart';
-import 'package:bricksnmix/Screens/OrderInfo/order_details.dart';
+import 'package:bricksnmix/Screens/orderTrack/orders_details.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/utils/config.dart';
@@ -55,7 +55,7 @@ class _AllOrdersPageState extends State<AllOrdersPage> {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const CustomerOrderDetails(),
+                    builder: (context) => OrderDetailScreen(),
                   ),
                 );
               },
@@ -220,10 +220,10 @@ class _AllOrdersPageState extends State<AllOrdersPage> {
                                   color: Appcolors.grey,
                                   borderRadius: BorderRadius.circular(16),
                                 ),
-                                child: Uri.tryParse(order
-                                                    .productImages[0].imageUrl)
-                                                ?.isAbsolute ==
-                                            false
+                                child: Uri.tryParse(
+                                                order.productImages[0].imageUrl)
+                                            ?.isAbsolute ==
+                                        false
                                     ? Image.network(
                                         '$SERVER_URL${order.productImages[0].imageUrl}',
                                         fit: BoxFit.cover,
