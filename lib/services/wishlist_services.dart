@@ -102,7 +102,7 @@ class WishlistServices {
         options: options,
       );
 
-      if (response.statusCode == 204) {
+      if (response.statusCode == 200) {
         return null;
       } else {
         return formatErrorMessages(response.data);

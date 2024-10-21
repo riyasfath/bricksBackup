@@ -64,10 +64,6 @@ class WishlistController extends GetxController {
     try {
       var result = await WishlistServices.deleteFromWishlist(productId);
 
-      print("------------------- result -----");
-      print(result);
-      print("-------- end -------------");
-
       if (result == null) {
         showCustomSnackbar('Item removed from wishlist');
         update();

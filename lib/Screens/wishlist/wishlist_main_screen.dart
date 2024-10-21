@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Controller/WishlistController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/wishlist_delete_popup.dart';
@@ -66,6 +67,7 @@ class WishlistCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final CartController cartController = Get.put(CartController());
     String SERVER_URL = ApiConfig.baseUrl;
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
@@ -132,7 +134,7 @@ class WishlistCard extends StatelessWidget {
                     SizedBox(height: height * 0.01),
                     InkWell(
                       onTap: () {
-                        print("add to cart button pressed");
+                        cartController.addToCart(wishlistItem.productId);
                       },
                       child: Container(
                         height: height * 0.053,
