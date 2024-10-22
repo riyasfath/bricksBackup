@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Controller/HomeController.dart';
 import 'package:bricksnmix/Controller/home_controller/BannerController.dart';
+import 'package:bricksnmix/Controller/home_controller/ConnectOptionController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingBrandController.dart';
 import 'package:bricksnmix/Controller/searchController.dart';
 import 'package:bricksnmix/Widgets/home_sections/app_bar_widget.dart';
@@ -13,6 +14,7 @@ import 'package:bricksnmix/Widgets/home_sections/todays_bulk_details_sections.da
 import 'package:bricksnmix/Widgets/home_sections/todays_special_offer_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/trending_brand_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/trending_products_sections.dart';
+import 'package:bricksnmix/domain/connect_option_model.dart';
 import 'package:bricksnmix/utils/call_and_message/call_service.dart';
 import 'package:bricksnmix/utils/call_and_message/whatsapp_service.dart';
 import 'package:flutter/material.dart';
@@ -225,113 +227,100 @@ class _DashboardState extends State<Dashboard> {
                                     bottomLeft: Radius.circular(15.0),
                                   ),
                                 ),
-                                child: FutureBuilder<List<String>>(
-                                  future:
-                                      fetchPhoneNumbers(), // Fetch the phone numbers from the API
-                                  builder: (context, snapshot) {
-                                    if (snapshot.connectionState ==
-                                        ConnectionState.waiting) {
-                                      return const Center(
-                                        child: CircularProgressIndicator(),
-                                      );
-                                    } else if (snapshot.hasError) {
-                                      return const Center(
-                                        child: Text(
-                                            'Error fetching phone numbers'),
-                                      );
-                                    } else if (!snapshot.hasData ||
-                                        snapshot.data!.isEmpty) {
-                                      return const Center(
-                                        child: Text('No phone numbers found'),
-                                      );
-                                    } else {
-                                      // Phone numbers from the API
-                                      List<String> phoneNumbers =
-                                          snapshot.data!;
-
-                                      return ListView.separated(
-                                        itemBuilder: (context, index) {
-                                          return GestureDetector(
-                                            onTap: () {
-                                              // Handle onClick functionality here
-                                              if (index != 3) {
-                                                launchDialer(
-                                                    phoneNumbers[index]);
-                                              } else {
-                                                whatsapp(phoneNumbers[3]);
-                                              }
-                                            },
-                                            child: Container(
-                                              padding:
-                                                  const EdgeInsets.all(8.0),
-                                              height: height * 0.11,
-                                              width: width,
-                                              child: Row(
-                                                children: [
-                                                  // Image
-                                                  Image.asset(
-                                                    images[index],
-                                                    height: 50,
-                                                    width: 50,
-                                                  ),
-                                                  const SizedBox(width: 10),
-                                                  Expanded(
-                                                    child: Column(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .center,
-                                                      children: [
-                                                        Flexible(
-                                                          child: Text(
-                                                            titles[index],
-                                                            style:
-                                                                const TextStyle(
-                                                              color: Appcolors
-                                                                  .black,
-                                                              fontSize: 14,
-                                                            ),
-                                                            maxLines: 2,
-                                                            overflow:
-                                                                TextOverflow
-                                                                    .ellipsis,
+                                child: Obx(() {
+                                  final connectOptionController = Get.put(ConnectOptionController());
+                                  if (connectOptionController.isLoading.value) {
+                                    return const Center(
+                                      child: CircularProgressIndicator(),
+                                    );
+                                  } else if (connectOptionController
+                                      .connectDataList.isEmpty) {
+                                    return const Center(
+                                      child: Text('No contact details found'),
+                                    );
+                                  } else {
+                                    return ListView.separated(
+                                      itemBuilder: (context, index) {
+                                        ContactModel contact =
+                                            connectOptionController
+                                                .connectDataList[index];
+                                        return GestureDetector(
+                                          onTap: () {
+                                            // Handle onClick functionality here
+                                            if (index != 3) {
+                                              launchDialer(contact.phoneNumber);
+                                            } else {
+                                              whatsapp(contact.phoneNumber);
+                                            }
+                                          },
+                                          child: Container(
+                                            padding: const EdgeInsets.all(8.0),
+                                            height: height * 0.11,
+                                            width: width,
+                                            child: Row(
+                                              children: [
+                                                // Image
+                                                Image.asset(
+                                                  images[index],
+                                                  height: 50,
+                                                  width: 50,
+                                                ),
+                                                const SizedBox(width: 10),
+                                                Expanded(
+                                                  child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .center,
+                                                    children: [
+                                                      Flexible(
+                                                        child: Text(
+                                                          titles
+                                                              [index], // Assuming ContactModel has a name property
+                                                          style:
+                                                              const TextStyle(
+                                                            color:
+                                                                Appcolors.black,
+                                                            fontSize: 14,
                                                           ),
+                                                          maxLines: 2,
+                                                          overflow: TextOverflow
+                                                              .ellipsis,
                                                         ),
-                                                        if (index != 3)
-                                                          Text(
-                                                            phoneNumbers[index],
-                                                            style:
-                                                                const TextStyle(
-                                                              color: Appcolors
-                                                                  .forestGreen,
-                                                              fontSize: 14,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .bold,
-                                                            ),
-                                                          ),
-                                                      ],
-                                                    ),
+                                                      ),
+                                                      Text(
+                                                        contact
+                                                            .phoneNumber, // Phone number from the model
+                                                        style: const TextStyle(
+                                                          color: Appcolors
+                                                              .forestGreen,
+                                                          fontSize: 14,
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                        ),
+                                                      ),
+                                                    ],
                                                   ),
-                                                ],
-                                              ),
+                                                ),
+                                              ],
                                             ),
-                                          );
-                                        },
-                                        separatorBuilder: (context, index) =>
-                                            const SizedBox(
-                                          height: 1,
-                                          child: Divider(
-                                            color: Colors.grey,
                                           ),
+                                        );
+                                      },
+                                      separatorBuilder: (context, index) =>
+                                          const SizedBox(
+                                        height: 1,
+                                        child: Divider(
+                                          color: Colors.grey,
                                         ),
-                                        itemCount: images.length,
-                                      );
-                                    }
-                                  },
-                                ),
+                                      ),
+                                      itemCount: connectOptionController
+                                          .connectDataList.length,
+                                    );
+                                  }
+                                }),
                               ),
                             ),
                           ),

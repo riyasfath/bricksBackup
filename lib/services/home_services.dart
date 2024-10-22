@@ -1,4 +1,5 @@
 import 'package:bricksnmix/domain/bannerModel.dart';
+import 'package:bricksnmix/domain/connect_option_model.dart';
 import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/domain/trendingBrandModel.dart';
 import 'package:bricksnmix/utils/config.dart';
@@ -7,7 +8,6 @@ import 'package:dio/dio.dart';
 
 class HomeServices {
   static String SERVER_URL = ApiConfig.baseUrl;
-  final ApiConstants _apiConstants = ApiConstants();
 
   static Future<List<ProductModel>> getTrendingProducts() async {
     final dio = Dio();
@@ -156,6 +156,30 @@ class HomeServices {
       }
     } else {
       throw Exception('Failed to load products');
+    }
+  }
+
+  static Future<List<ContactModel>> getContactDetails() async {
+    final dio = Dio();
+
+    final response = await dio.get(
+      ApiConstants.homePageContactDetailsEndpoint,
+    );
+
+    if (response.statusCode == 200) {
+      Map<String, dynamic> jsonData = response.data;
+      List<dynamic> contactJson = jsonData["Data"];
+
+      if (jsonData["Status"] == "1") {
+        List<ContactModel> contactList =
+            contactJson.map((json) => ContactModel.fromJson(json)).toList();
+
+        return contactList;
+      } else {
+        throw Exception('Error: ${jsonData["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load contact items');
     }
   }
 }

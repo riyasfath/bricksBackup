@@ -29,7 +29,7 @@ class _HomeScreenState extends State<HomeScreen> {
     const CategoriesScreen(),
     const MyCart(),
     const UserOrders(),
-    WishlistMainScreen(),
+    const WishlistMainScreen(),
     const ProfilePage(),
   ];
 
