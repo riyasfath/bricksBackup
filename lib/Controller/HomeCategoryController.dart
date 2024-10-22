@@ -50,4 +50,27 @@ class HomeCategoryController extends GetxController {
       update();
     }
   }
+
+  void sortProducts(int filterIndex) {
+    switch (filterIndex) {
+      case 0: // "Top Rated"
+        productList.sort((a, b) => (double.tryParse(b.productRating) ?? 0)
+            .compareTo(double.tryParse(a.productRating) ?? 0));
+        break;
+      case 1: // "Offers"
+        productList.sort(
+            (a, b) => (b.offerPercent ?? 0).compareTo(a.offerPercent ?? 0));
+        break;
+      case 2: // "Price: Low"
+        productList.sort((a, b) => a.price.compareTo(b.price));
+        break;
+      case 3: // "Price: High"
+        productList.sort((a, b) => b.price.compareTo(a.price));
+
+        break;
+      default:
+        break;
+    }
+    update();
+  }
 }

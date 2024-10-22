@@ -9,12 +9,12 @@ import 'package:get/get.dart';
 
 class ProductCard extends StatefulWidget {
   final int index;
-  final VoidCallback toggleWishlist;
+  // final VoidCallback toggleWishlist;
 
   const ProductCard({
     super.key,
     required this.index,
-    required this.toggleWishlist,
+    // required this.toggleWishlist,
   });
 
   @override
@@ -149,7 +149,7 @@ class _ProductCardState extends State<ProductCard> {
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             Text(
-                              '\$${homeCategoryController.productList[widget.index].offerPercent}',
+                              '\$${homeCategoryController.productList[widget.index].price}',
                               style: TextStyle(
                                 fontSize: width * 0.04,
                                 fontWeight: FontWeight.bold,
