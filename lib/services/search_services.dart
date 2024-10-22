@@ -38,26 +38,12 @@ class SearchService {
 // category - CategoryModel
   static Future<List<SearchModel>> searchCategories(String query) async {
     final dio = Dio();
-    final token = await getToken();
-
-    if (token == null) {
-      print('No token found');
-      return [];
-    }
-
-    final options = Options(
-      headers: {
-        'Authorization': 'Token $token',
-        'Content-Type': 'application/json',
-      },
-    );
 
     final data = {"search_word": query};
 
     try {
       final response = await dio.post(
         ApiConstants.searchCategoriesEndpoint,
-        options: options,
         data: data,
       );
 
@@ -84,26 +70,12 @@ class SearchService {
   static Future<List<SearchModel>> searchShoppingCategories(
       String query) async {
     final dio = Dio();
-    final token = await getToken();
-
-    if (token == null) {
-      print('No token found');
-      return [];
-    }
-
-    final options = Options(
-      headers: {
-        'Authorization': 'Token $token',
-        'Content-Type': 'application/json',
-      },
-    );
 
     final data = {"search_word": query};
 
     try {
       final response = await dio.post(
         ApiConstants.searchShoppingCategoriesEndpoint,
-        options: options,
         data: data,
       );
 
