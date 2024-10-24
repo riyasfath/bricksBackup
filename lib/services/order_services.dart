@@ -44,6 +44,40 @@ class OrderServices {
     }
   }
 
+  // Fetch order by ID
+  static Future<OrdersModel?> getOrderById(int orderId) async {
+    final dio = Dio();
+    final token = await getToken();
+
+    if (token == null) {
+      print('No token found');
+      return null;
+    }
+
+    final options = Options(
+      headers: {
+        'Authorization': 'Token $token',
+      },
+    );
+
+    final response = await dio.get(
+      ApiConstants.getOrderByIdEndpoint(orderId),
+      options: options,
+    );
+
+    if (response.statusCode == 200) {
+      Map<String, dynamic> jsonData = response.data;
+
+      if (jsonData["Status"] == "1") {
+        return OrdersModel.fromJson(jsonData["Data"]);
+      } else {
+        throw Exception('Error: ${jsonData["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load order');
+    }
+  }
+
   static Future<List<OrdersModel>> getPendingOrder() async {
     final dio = Dio();
     final token = await getToken();

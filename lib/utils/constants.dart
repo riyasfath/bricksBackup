@@ -71,6 +71,8 @@ class ApiConstants {
       '$SERVER_URL/accounts/pending-orders/';
   static String getDeliveredOrdersEndpoint =
       '$SERVER_URL/accounts/delivered-orders/';
+  static String getOrderByIdEndpoint(int orderId) =>
+      '$SERVER_URL/accounts/all-orders/$orderId';
 
   // Services
   static String searchProductsEndpoint = '$SERVER_URL/accounts/search-product/';

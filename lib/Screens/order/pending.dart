@@ -208,10 +208,10 @@ class _PendingState extends State<Pending> {
                                 color: Appcolors.grey,
                                 borderRadius: BorderRadius.circular(16),
                               ),
-                              child: Uri.tryParse(order
-                                                  .productImages[0].imageUrl)
-                                              ?.isAbsolute ==
-                                          false
+                              child: Uri.tryParse(
+                                              order.productImages[0].imageUrl)
+                                          ?.isAbsolute ==
+                                      false
                                   ? Image.network(
                                       '$SERVER_URL${order.productImages[0].imageUrl}',
                                       fit: BoxFit.cover,
