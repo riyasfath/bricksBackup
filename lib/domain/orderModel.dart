@@ -9,6 +9,8 @@ class OrdersModel {
   int quantity;
   String name;
   double price;
+  double actualPrice;
+  double deliveryCharge;
   List<ProductImage> productImages;
 
   OrdersModel({
@@ -22,6 +24,8 @@ class OrdersModel {
     required this.quantity,
     required this.name,
     required this.price,
+    required this.actualPrice,
+    required this.deliveryCharge,
     required this.productImages,
   });
 
@@ -30,13 +34,15 @@ class OrdersModel {
       id: json['id'] ?? 0,
       orderNumber: json['order_number'] ?? '',
       status: json['status'] ?? '',
-      isApproved: json['is_approved'],
+      isApproved: json['is_approved'] ?? false,
       deliveryFrom: json['delivery_from'] ?? '',
       deliveryTo: json['delivery_to'] ?? '',
       deliveryDate: json['delivery_date'] ?? '',
       quantity: json['quantity'] ?? 0,
       name: json['name'] ?? '',
-      price: (json['price'] ?? 0.0).toDouble(),
+      price: (json['price'] as num?)?.toDouble() ?? 0.0,
+      actualPrice: (json['actual_price'] as num?)?.toDouble() ?? 0.0,
+      deliveryCharge: (json['delivery_charge'] as num?)?.toDouble() ?? 0.0,
       productImages: (json['product_images'] as List?)
               ?.map((imageJson) => ProductImage.fromJson(imageJson))
               .toList() ??
@@ -56,6 +62,8 @@ class OrdersModel {
       'quantity': quantity,
       'name': name,
       'price': price,
+      'actual_price': actualPrice,
+      'delivery_charge': deliveryCharge,
       'product_images': productImages.map((image) => image.toJson()).toList(),
     };
   }
