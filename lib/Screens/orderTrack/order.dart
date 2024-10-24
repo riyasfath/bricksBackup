@@ -9,7 +9,7 @@ class OrderTrack extends StatefulWidget {
 }
 
 class _OrderTrackState extends State<OrderTrack> {
-  int currentStep = 0;
+  int currentStep = 1;
 
   @override
   Widget build(BuildContext context) {

@@ -1,6 +1,5 @@
 import 'package:bricksnmix/Const/DottedLine_arrow.dart';
 import 'package:bricksnmix/Controller/OrderController.dart';
-import 'package:bricksnmix/Screens/orderTrack/order_product_details.dart';
 import 'package:bricksnmix/Screens/orderTrack/orders_details.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -56,9 +55,7 @@ class _AllOrdersPageState extends State<AllOrdersPage> {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) =>
-                        // OrderDetailScreen(orderId: order.id), // api
-                        OrderDetailScreen(order: order), // UI checking
+                    builder: (context) => OrderDetailScreen(order: order),
                   ),
                 );
               },
