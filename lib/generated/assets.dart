@@ -3,6 +3,7 @@ class Assets {
   Assets._();
 
   static const String assetsBox = 'assets/box.png';
+  static const String assetslogo = 'assets/logo.png';
   static const String assetsBricksnmixlogo = 'assets/bricksnmixlogo.jpg';
   static const String assetsBricksnmixlogoRemovebgPreview =
       'assets/bricksnmixlogo-removebg-preview.png';
