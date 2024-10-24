@@ -110,7 +110,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     iconData: Icons.edit_document,
                     title: 'Edit Profile',
                     subtitle: 'Edit User Profile',
-                    color: Colors.red,
+                    color: Appcolors.red,
                     context: context,
                     targetPage: PaymentsPage(),
                     fieldName: 'edit_profile',
@@ -119,7 +119,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     iconData: Icons.payment,
                     title: 'Payments',
                     subtitle: 'Transaction history',
-                    color: Colors.orange,
+                    color: Appcolors.orange,
                     context: context,
                     targetPage: PaymentsPage(),
                   ),
@@ -127,7 +127,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     iconData: Icons.wifi_off,
                     title: 'Offline policies',
                     subtitle: 'Access your policies without internet',
-                    color: Colors.lightBlueAccent,
+                    color: Appcolors.lightBlueAccent,
                     context: context,
                     targetPage: OfflinePoliciesPage(),
                   ),
@@ -135,7 +135,7 @@ class _ProfilePageState extends State<ProfilePage> {
                       iconData: Icons.person_add,
                       title: 'Add address',
                       subtitle: 'Add your address',
-                      color: Colors.green,
+                      color: Appcolors.green,
                       context: context,
                       targetPage: AddAddressPage(),
                       fieldName: 'address'),
@@ -143,15 +143,23 @@ class _ProfilePageState extends State<ProfilePage> {
                     iconData: Icons.message,
                     title: 'Communication preferences',
                     subtitle: 'Choose how we communicate with you',
-                    color: Colors.blueAccent,
+                    color: Appcolors.blueAccent,
                     context: context,
                     targetPage: CommunicationPreferencesPage(),
+                  ),
+                  buildListTile(
+                    iconData: Icons.web_stories,
+                    title: 'Sell on bricksnmix',
+                    subtitle: 'Website',
+                    color: Appcolors.purple,
+                    context: context,
+                    targetPage: Sellonbricksnmix(),
                   ),
                   buildListTile(
                     iconData: Icons.language,
                     title: 'Visit our website',
                     subtitle: 'Website',
-                    color: Colors.red,
+                    color: Appcolors.red,
                     context: context,
                     targetPage: VisitWebsitePage(),
                   ),
@@ -159,7 +167,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     iconData: Icons.star_rate_outlined,
                     title: 'Rate us',
                     subtitle: 'How did you like Bricksnmix app',
-                    color: Colors.amber,
+                    color: Appcolors.amber,
                     context: context,
                     targetPage: RateUsPage(),
                   ),
@@ -311,6 +319,16 @@ class CommunicationPreferencesPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text('Communication Preferences')),
       body: Center(child: Text('Communication Preferences Page')),
+    );
+  }
+}
+
+class Sellonbricksnmix extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Sellonbricksnmix')),
+      body: Center(child: Text('Sellonbricksnmix')),
     );
   }
 }

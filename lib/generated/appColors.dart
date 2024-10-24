@@ -6,6 +6,10 @@ class Appcolors {
   static const lightblue = Colors.lightBlue;
   static const lightgreen = Colors.lightGreen;
   static const yellowaccent = Colors.yellowAccent;
+  static const blueAccent = Colors.blueAccent;
+  static const green = Colors.green;
+  static const lightBlueAccent = Colors.lightBlueAccent;
+  static const purple = Colors.purple;
 
   static const salecolor = Color(0xff9FDDFF);
   static const saletextcolor = Color(0xff3881A9);

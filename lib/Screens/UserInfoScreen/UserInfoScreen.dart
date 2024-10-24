@@ -4,7 +4,7 @@ import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
 
 class UserInfoScreen extends StatefulWidget {
-  const UserInfoScreen({Key? key}) : super(key: key);
+  const UserInfoScreen({super.key});
 
   @override
   _UserInfoScreenState createState() => _UserInfoScreenState();
@@ -23,11 +23,9 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
     var height = screenSize.height;
 
     return Scaffold(
-      backgroundColor: Appcolors.white,
-      resizeToAvoidBottomInset: true, // This helps in avoiding overflow issues
+      resizeToAvoidBottomInset: true,
       body: Center(
         child: SingleChildScrollView(
-          // Added SingleChildScrollView
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: width * 0.06),
             child: Column(
@@ -76,7 +74,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                         controller: _emailController,
                         decoration: InputDecoration(
                           filled: true,
-                          fillColor: Appcolors.grey,
+                          fillColor: Appcolors.filltextfield,
                           border: const OutlineInputBorder(
                             borderRadius: BorderRadius.all(
                               Radius.circular(10),
@@ -109,7 +107,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                         controller: _phoneController,
                         decoration: const InputDecoration(
                           filled: true,
-                          fillColor: Appcolors.grey,
+                          fillColor: Appcolors.filltextfield,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.all(
                               Radius.circular(10),
