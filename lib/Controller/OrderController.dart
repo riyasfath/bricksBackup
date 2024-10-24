@@ -6,9 +6,11 @@ class OrderController extends GetxController {
   var allOrderList = <OrdersModel>[].obs;
   var pendingOrderList = <OrdersModel>[].obs;
   var deliveredOrderList = <OrdersModel>[].obs;
+  var selectedOrder = Rxn<OrdersModel>();
   RxBool isLoading = false.obs;
   RxBool isPendingLoading = false.obs;
   RxBool isDeliveredLoading = false.obs;
+  RxBool isOrderLoading = false.obs;
 
   @override
   void onInit() {
@@ -35,10 +37,10 @@ class OrderController extends GetxController {
   Future<void> getPendingOrders() async {
     try {
       isPendingLoading(true);
-      List<OrdersModel> pedndingOrderItems =
+      List<OrdersModel> pendingOrderItems =
           await OrderServices.getPendingOrder();
-      if (pedndingOrderItems.isNotEmpty) {
-        pendingOrderList.value = pedndingOrderItems;
+      if (pendingOrderItems.isNotEmpty) {
+        pendingOrderList.value = pendingOrderItems;
       } else {
         pendingOrderList.clear();
       }
@@ -63,6 +65,24 @@ class OrderController extends GetxController {
       print(e);
     } finally {
       isDeliveredLoading(false);
+    }
+  }
+
+  // Fetch order by ID
+  Future<void> getOrderById(int orderId) async {
+    try {
+      isOrderLoading(true);
+      OrdersModel? order = await OrderServices.getOrderById(orderId);
+      if (order != null) {
+        selectedOrder.value = order;
+      } else {
+        selectedOrder.value = null;
+      }
+    } catch (e) {
+      print('Error fetching order by ID: $e');
+      selectedOrder.value = null;
+    } finally {
+      isOrderLoading(false);
     }
   }
 }
