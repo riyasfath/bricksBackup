@@ -1,10 +1,9 @@
 import 'package:bricksnmix/Controller/GetStartedPageController.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
+import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
-import '../generated/assets.dart';
 
 // class GetStartedPage extends StatefulWidget {
 //   const GetStartedPage({super.key});
@@ -57,7 +56,7 @@ class GetStartedPage extends StatelessWidget {
                         BlendMode.srcIn,
                       ),
                       child: Image.asset(
-                          Assets.assetsOrangebg,
+                        Assets.assetsOrangebg,
                         width: double.infinity,
                         height: double.infinity,
                         fit: BoxFit.fill,
