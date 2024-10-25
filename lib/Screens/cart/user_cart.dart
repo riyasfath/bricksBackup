@@ -26,6 +26,8 @@ class _MyCartState extends State<MyCart> {
   final ProductDetailsController productDetailsController =
       Get.put(ProductDetailsController());
 
+  
+
   void initializeControllers() {
     if (quantityControllers.length != cartController.cartList.length) {
       quantityControllers.clear();
@@ -383,6 +385,7 @@ class _MyCartState extends State<MyCart> {
           },
         ),
       ),
+      // bottom
       bottomNavigationBar: Obx(
         () {
           return cartController.cartList.isEmpty
@@ -420,6 +423,7 @@ class _MyCartState extends State<MyCart> {
                 );
         },
       ),
+      //end
     );
   }
 }

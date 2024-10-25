@@ -88,9 +88,6 @@ class CartController extends GetxController {
     try {
       cartDataLoading(true);
       List<CartModel> cartItems = await CartServices.getCart();
-      // print("----- cart items----");
-      // print(cartItems);
-      // print("---- end -----");
       if (cartItems.isNotEmpty) {
         cartItems.sort((a, b) => a.createdAt.compareTo(b.createdAt));
         cartList.value = cartItems;
@@ -148,7 +145,7 @@ class CartController extends GetxController {
 
       if (result == null) {
         showCustomSnackbar('Item quantity increased');
-        cartList[1].quantity = newQuantity;
+        cartList[0].quantity = newQuantity;
 
         await getCartProduct();
         cartList.refresh();

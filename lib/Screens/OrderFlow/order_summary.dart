@@ -248,25 +248,9 @@ class _OrderSummaryState extends State<OrderSummary> {
                             )
                           ],
                         ),
+
                         const SizedBox(
-                          height: 15,
-                        ),
-                        Row(
-                          children: [
-                            Text(
-                              "Expected Delivery Date : 14th April 2024",
-                              style: TextStyle(
-                                color: Appcolors.black,
-                                fontSize:
-                                    ResponsiveInfo.isMobile(context) ? 15 : 18,
-                                fontWeight: FontWeight.w500,
-                              ),
-                              maxLines: 1,
-                            ),
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 15,
+                          height: 10,
                         ),
                         GetBuilder(
                           init: OrderSummaryController(),
@@ -686,11 +670,15 @@ class _OrderSummaryState extends State<OrderSummary> {
                             height: ResponsiveInfo.isMobile(context) ? 50 : 60,
                             decoration: BoxDecoration(
                               border: Border.all(
-                                color: isLoading ? Appcolors.buttonDisableColor : Appcolors.forestGreen, 
+                                color: isLoading
+                                    ? Appcolors.buttonDisableColor
+                                    : Appcolors.forestGreen,
                               ),
                               borderRadius:
                                   const BorderRadius.all(Radius.circular(10)),
-                              color: isLoading ? Appcolors.buttonDisableColor : Appcolors.forestGreen, 
+                              color: isLoading
+                                  ? Appcolors.buttonDisableColor
+                                  : Appcolors.forestGreen,
                             ),
                             child: Stack(
                               children: [
