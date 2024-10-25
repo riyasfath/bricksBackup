@@ -74,7 +74,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                         controller: _emailController,
                         decoration: InputDecoration(
                           filled: true,
-                          fillColor: Appcolors.filltextfield,
+                          fillColor: Appcolors.usertextdield,
                           border: const OutlineInputBorder(
                             borderRadius: BorderRadius.all(
                               Radius.circular(10),
@@ -86,7 +86,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                           if (value == null || value.isEmpty) {
                             return 'Please enter your email';
                           }
-                          if (!RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(value)) {
+                          if (!RegExp(r'^[^@]+@gmail\.com$').hasMatch(value)) {
                             return 'Please enter a valid email';
                           }
                           return null;
@@ -107,7 +107,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                         controller: _phoneController,
                         decoration: const InputDecoration(
                           filled: true,
-                          fillColor: Appcolors.filltextfield,
+                          fillColor: Appcolors.usertextdield,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.all(
                               Radius.circular(10),
