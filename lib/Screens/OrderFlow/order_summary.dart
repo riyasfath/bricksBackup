@@ -1,5 +1,5 @@
 import 'package:bricksnmix/Controller/OrderSummaryController.dart';
-import 'package:bricksnmix/Screens/OrderFlow/payment_screen.dart';
+import 'package:bricksnmix/Screens/OrderFlow/order_requested_page.dart';
 import 'package:bricksnmix/Screens/address/add_address.dart';
 import 'package:bricksnmix/Screens/address/select_address.dart';
 import 'package:bricksnmix/Screens/cart/user_cart.dart';
@@ -19,6 +19,7 @@ class OrderSummary extends StatefulWidget {
 }
 
 class _OrderSummaryState extends State<OrderSummary> {
+  bool isLoading = false;
   final OrderSummaryController orderSummaryController =
       Get.put(OrderSummaryController());
 
@@ -26,21 +27,22 @@ class _OrderSummaryState extends State<OrderSummary> {
   Widget build(BuildContext context) {
     String SERVER_URL = ApiConfig.baseUrl;
     return Scaffold(
-        appBar: AppBar(
-          title: const Text(
-            'Order Summary',
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-          ),
-          centerTitle: true,
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back),
-            onPressed: () {
-              // Get.back();
-              Get.to(() => const MyCart());
-            },
-          ),
+      appBar: AppBar(
+        title: const Text(
+          'Order Summary',
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
         ),
-        body: Obx(() {
+        centerTitle: true,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () {
+            // Get.back();
+            Get.to(() => const MyCart());
+          },
+        ),
+      ),
+      body: Obx(
+        () {
           return orderSummaryController.getSelectedAddressLoading.isTrue &&
                   orderSummaryController.getOrderSummaryLoading.isTrue
               ? const Center(child: CircularProgressIndicator())
@@ -658,41 +660,59 @@ class _OrderSummaryState extends State<OrderSummary> {
                         ),
                         GestureDetector(
                           onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => PaymentScreen(
-                                  totalPrice:
-                                      orderSummaryController.totalPrice.value,
-                                ),
-                              ),
-                            );
+                            // Navigator.push(
+                            //   context,
+                            //   MaterialPageRoute(
+                            //     builder: (context) => PaymentScreen(
+                            //       totalPrice:
+                            //           orderSummaryController.totalPrice.value,
+                            //     ),
+                            //   ),
+                            // );
+                            setState(() {
+                              isLoading = true;
+                            });
+
+                            Future.delayed(const Duration(seconds: 3), () {
+                              setState(() {
+                                isLoading = false;
+                              });
+
+                              Get.to(() => const OrderRequestedPage());
+                            });
                           },
                           child: Container(
                             width: double.infinity,
                             height: ResponsiveInfo.isMobile(context) ? 50 : 60,
                             decoration: BoxDecoration(
                               border: Border.all(
-                                color: Appcolors.forestGreen,
+                                color: isLoading ? Appcolors.buttonDisableColor : Appcolors.forestGreen, 
                               ),
                               borderRadius:
                                   const BorderRadius.all(Radius.circular(10)),
-                              color: Appcolors.forestGreen,
+                              color: isLoading ? Appcolors.buttonDisableColor : Appcolors.forestGreen, 
                             ),
                             child: Stack(
                               children: [
                                 Align(
                                   alignment: FractionalOffset.center,
-                                  child: Text(
-                                    "Continue",
-                                    style: TextStyle(
-                                      fontSize: ResponsiveInfo.isMobile(context)
-                                          ? 17
-                                          : 17,
-                                      color: Appcolors.pureWhite,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
+                                  child: isLoading
+                                      ? const CircularProgressIndicator(
+                                          valueColor:
+                                              AlwaysStoppedAnimation<Color>(
+                                                  Appcolors.navyBlue),
+                                        )
+                                      : Text(
+                                          "Continue",
+                                          style: TextStyle(
+                                            fontSize:
+                                                ResponsiveInfo.isMobile(context)
+                                                    ? 17
+                                                    : 17,
+                                            color: Appcolors.pureWhite,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
                                 )
                               ],
                             ),
@@ -702,6 +722,8 @@ class _OrderSummaryState extends State<OrderSummary> {
                     ),
                   ),
                 );
-        }));
+        },
+      ),
+    );
   }
 }
