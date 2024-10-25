@@ -5,11 +5,11 @@ class OrderTrack extends StatefulWidget {
   const OrderTrack({super.key});
 
   @override
-  _OrderTrackState createState() => _OrderTrackState();
+  State<OrderTrack> createState() => _OrderTrackState();
 }
 
 class _OrderTrackState extends State<OrderTrack> {
-  int _currentStep = 0;
+  int currentStep = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +26,7 @@ class _OrderTrackState extends State<OrderTrack> {
               children: _buildStepIndicators(),
             ),
           ),
-          SizedBox(height: 8),
+          const SizedBox(height: 8),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: _buildStepLabels(),
@@ -40,57 +40,63 @@ class _OrderTrackState extends State<OrderTrack> {
   List<Widget> _buildStepIndicators() {
     List<String> steps = ['Processing', 'Picking', 'Shipping', 'Delivered'];
 
-    return List.generate(steps.length, (index) {
-      bool isActive = _currentStep >= index;
+    return List.generate(
+      steps.length,
+      (index) {
+        bool isActive = currentStep >= index;
 
-      return Expanded(
-        child: Row(
-          children: [
-            Container(
-              height: 30,
-              width: 30,
-              decoration: BoxDecoration(
-                color: isActive ? Appcolors.lightblue : Appcolors.grey,
-                shape: BoxShape.circle,
-              ),
-              child: Center(
-                child: Icon(
-                  isActive ? Icons.check : Icons.circle,
-                  color: Appcolors.white,
-                  size: 20,
-                ),
-              ),
-            ),
-            if (index != steps.length - 1)
-              Expanded(
-                child: Container(
-                  height: 2,
+        return Expanded(
+          child: Row(
+            children: [
+              Container(
+                height: 30,
+                width: 30,
+                decoration: BoxDecoration(
                   color: isActive ? Appcolors.lightblue : Appcolors.grey,
+                  shape: BoxShape.circle,
+                ),
+                child: Center(
+                  child: Icon(
+                    isActive ? Icons.check : Icons.circle,
+                    color: Appcolors.white,
+                    size: 20,
+                  ),
                 ),
               ),
-          ],
-        ),
-      );
-    });
+              if (index != steps.length - 1)
+                Expanded(
+                  child: Container(
+                    height: 2,
+                    color: isActive ? Appcolors.lightblue : Appcolors.grey,
+                  ),
+                ),
+            ],
+          ),
+        );
+      },
+    );
   }
 
   // Method to build the step labels (texts)
   List<Widget> _buildStepLabels() {
     List<String> steps = ['Processing', 'Picking', 'Shipping', 'Delivered'];
 
-    return List.generate(steps.length, (index) {
-      bool isActive = _currentStep >= index;
+    return List.generate(
+      steps.length,
+      (index) {
+        bool isActive = currentStep >= index;
 
-      return Expanded(
-        child: Text(
-          steps[index],
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            color: isActive ? Appcolors.lightblue : Appcolors.grey,
-            fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
+        return Expanded(
+          child: Text(
+            steps[index],
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: isActive ? Appcolors.lightblue : Appcolors.grey,
+              fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
+            ),
           ),
-        ),
-      );
-    });
+        );
+      },
+    );
   }
 }

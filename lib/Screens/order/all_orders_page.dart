@@ -57,8 +57,8 @@ class _AllOrdersPageState extends State<AllOrdersPage> {
                   context,
                   MaterialPageRoute(
                     builder: (context) =>
-                        OrderDetailScreen(orderId: order.id), // api
-                    //OrderDetailScreen(), // UI checking
+                        // OrderDetailScreen(orderId: order.id), // api
+                        OrderDetailScreen(order: order), // UI checking
                   ),
                 );
               },
