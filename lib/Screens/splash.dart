@@ -47,8 +47,8 @@ class _SplashState extends State<Splash> {
         const Duration(seconds: 3),
         () => Navigator.pushReplacement(
           context,
-          //MaterialPageRoute(builder: (context) => const HomeScreen()),
-          MaterialPageRoute(builder: (context) => const UserInfoScreen()),
+          MaterialPageRoute(builder: (context) => const HomeScreen()),
+          // MaterialPageRoute(builder: (context) => const UserInfoScreen()),
         ),
       );
     }

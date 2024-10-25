@@ -1,15 +1,23 @@
+import 'package:bricksnmix/domain/orderModel.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 
 class OrderTrack extends StatefulWidget {
-  const OrderTrack({super.key});
+  final OrdersModel order;
+  const OrderTrack({super.key, required this.order});
 
   @override
   State<OrderTrack> createState() => _OrderTrackState();
 }
 
 class _OrderTrackState extends State<OrderTrack> {
-  int currentStep = 1;
+  late int currentStep;
+
+  @override
+  void initState() {
+    super.initState();
+    currentStep = int.parse(widget.order.orderStatus);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +46,7 @@ class _OrderTrackState extends State<OrderTrack> {
 
   // Method to build the step indicators (circles and connecting lines)
   List<Widget> _buildStepIndicators() {
-    List<String> steps = ['Processing', 'Picking', 'Shipping', 'Delivered'];
+    List<String> steps = ['Order Confirmed', 'Shipping', 'Delivered'];
 
     return List.generate(
       steps.length,
@@ -50,7 +58,7 @@ class _OrderTrackState extends State<OrderTrack> {
             children: [
               Container(
                 height: 30,
-                width: 30,
+                width: 40,
                 decoration: BoxDecoration(
                   color: isActive ? Appcolors.lightblue : Appcolors.grey,
                   shape: BoxShape.circle,
@@ -79,7 +87,7 @@ class _OrderTrackState extends State<OrderTrack> {
 
   // Method to build the step labels (texts)
   List<Widget> _buildStepLabels() {
-    List<String> steps = ['Processing', 'Picking', 'Shipping', 'Delivered'];
+    List<String> steps = ['Order Confirmed', 'Shipping', 'Delivered'];
 
     return List.generate(
       steps.length,

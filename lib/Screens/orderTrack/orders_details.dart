@@ -41,7 +41,9 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
               child: SingleChildScrollView(
                 child: Column(
                   children: [
-                    const OrderTrack(),
+                    OrderTrack(
+                      order: widget.order,
+                    ),
                     OrderProductDetailsPage(
                       order: widget.order,
                     ),

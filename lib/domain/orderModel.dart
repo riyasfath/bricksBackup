@@ -15,6 +15,7 @@ class OrdersModel {
   String paymentMethod;
   List<ProductImage> productImages;
   List<Address> address;
+  String orderStatus;
 
   OrdersModel({
     required this.id,
@@ -33,6 +34,7 @@ class OrdersModel {
     required this.paymentMethod,
     required this.productImages,
     required this.address,
+    required this.orderStatus,
   });
 
   factory OrdersModel.fromJson(Map<String, dynamic> json) {
@@ -59,6 +61,7 @@ class OrdersModel {
               ?.map((addressJson) => Address.fromJson(addressJson))
               .toList() ??
           [],
+      orderStatus: json['order_status'] ?? '',
     );
   }
 
@@ -80,6 +83,7 @@ class OrdersModel {
       'payment_type': paymentMethod,
       'product_images': productImages.map((image) => image.toJson()).toList(),
       'address': address.map((addr) => addr.toJson()).toList(),
+      'order_status': orderStatus,
     };
   }
 }

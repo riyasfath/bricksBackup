@@ -15,7 +15,6 @@ class OrderSummaryController extends GetxController {
 
   @override
   void onInit() {
-    print("-------------- oninit function called---------------");
     getAddresses();
     getOrderSummary();
     super.onInit();
