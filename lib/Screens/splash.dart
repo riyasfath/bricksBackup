@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:bricksnmix/Screens/UserInfoScreen/UserInfoScreen.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/Widgets/no_internet_screen.dart';
 import 'package:flutter/material.dart';
 import '../generated/appColors.dart';

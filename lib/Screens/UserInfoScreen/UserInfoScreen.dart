@@ -74,7 +74,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                         controller: _emailController,
                         decoration: InputDecoration(
                           filled: true,
-                          fillColor: Appcolors.usertextdield,
+                          fillColor: Appcolors.usertextfield,
                           border: const OutlineInputBorder(
                             borderRadius: BorderRadius.all(
                               Radius.circular(10),
@@ -107,7 +107,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                         controller: _phoneController,
                         decoration: const InputDecoration(
                           filled: true,
-                          fillColor: Appcolors.usertextdield,
+                          fillColor: Appcolors.usertextfield,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.all(
                               Radius.circular(10),
