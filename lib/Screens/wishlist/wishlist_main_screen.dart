@@ -86,39 +86,53 @@ class WishlistCard extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
-                height: height * 0.2,
-                width: width * 0.42,
-                child: wishlistItem.productImages != null &&
-                        Uri.tryParse(wishlistItem.productImages!)?.isAbsolute ==
-                            false
-                    ? Image.network(
-                        '$SERVER_URL${wishlistItem.productImages}',
-                        height: 100,
-                        width: 100,
-                        fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) =>
-                            Image.asset(
+              Center(
+                child: SizedBox(
+                  height: height * 0.13,
+                  width: width * 0.40,
+                  // height: 110,
+                  // width: 150,
+                  child: wishlistItem.productImages != null &&
+                          Uri.tryParse(wishlistItem.productImages!)
+                                  ?.isAbsolute ==
+                              false
+                      ? Image.network(
+                          '$SERVER_URL${wishlistItem.productImages}',
+                          height: 100,
+                          width: 100,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) =>
+                              Image.asset(
+                            Assets.noImageAvailable,
+                            height: 100,
+                            width: 100,
+                            fit: BoxFit.fill,
+                          ),
+                        )
+                      : Image.asset(
                           Assets.noImageAvailable,
                           height: 100,
                           width: 100,
                           fit: BoxFit.fill,
                         ),
-                      )
-                    : Image.asset(
-                        Assets.noImageAvailable,
-                        height: 100,
-                        width: 100,
-                        fit: BoxFit.fill,
-                      ),
+                ),
               ),
               SizedBox(width: width * 0.01),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    // Text(
+                    //   wishlistItem.productName,
+                    //   style: const TextStyle(
+                    //     fontSize: 18,
+                    //     fontWeight: FontWeight.bold,
+                    //   ),
+                    // ),
                     Text(
-                      wishlistItem.productName,
+                      wishlistItem.productName.length > 7
+                          ? '${wishlistItem.productName.substring(0, 7)}..'
+                          : wishlistItem.productName,
                       style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,

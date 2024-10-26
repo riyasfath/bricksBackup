@@ -2,6 +2,7 @@ import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
+import 'package:hive/hive.dart';
 
 class UserInfoScreen extends StatefulWidget {
   const UserInfoScreen({super.key});
@@ -17,7 +18,6 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // Get the screen size
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
     var height = screenSize.height;
@@ -74,7 +74,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                         controller: _emailController,
                         decoration: InputDecoration(
                           filled: true,
-                          fillColor: Appcolors.usertextdield,
+                          fillColor: Appcolors.usertextfield,
                           border: const OutlineInputBorder(
                             borderRadius: BorderRadius.all(
                               Radius.circular(10),
@@ -107,7 +107,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                         controller: _phoneController,
                         decoration: const InputDecoration(
                           filled: true,
-                          fillColor: Appcolors.usertextdield,
+                          fillColor: Appcolors.usertextfield,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.all(
                               Radius.circular(10),
@@ -132,10 +132,15 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                         width: double.infinity,
                         height: height * 0.07,
                         child: ElevatedButton(
-                          onPressed: () {
+                          onPressed: () async {
                             if (_formKey.currentState!.validate()) {
-                              Navigator.of(context).push(MaterialPageRoute(
-                                  builder: (context) => HomeScreen()));
+                              var box = await Hive.openBox('userBox');
+                              box.put('email', _emailController.text);
+                              box.put('phone', _phoneController.text);
+                              Navigator.of(context).pushReplacement(
+                                  MaterialPageRoute(
+                                      builder: (context) =>
+                                          const HomeScreen()));
                             } else {
                               ScaffoldMessenger.of(context).showSnackBar(
                                   const SnackBar(content: Text("Invalid")));

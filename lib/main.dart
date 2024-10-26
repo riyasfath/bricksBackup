@@ -6,10 +6,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load(fileName: "assets/.env");
+
+  // Initialize Hive
+  await Hive.initFlutter();
+  var box = await Hive.openBox('userBox');
+
   Get.put(LoginController());
   Get.put(CartController());
   // Get.put(ConnectivityService());

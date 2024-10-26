@@ -13,7 +13,7 @@ class Appcolors {
   static const pinkrose = Color.fromARGB(255, 234, 50, 212);
   static const legal = Color(0xFFDAD6C7);
 
-  static const usertextdield = Color.fromARGB(255, 225, 225, 225);
+  static const usertextfield = Color.fromARGB(255, 225, 225, 225);
 
   static const salecolor = Color(0xff9FDDFF);
   static const saletextcolor = Color(0xff3881A9);

@@ -1,11 +1,12 @@
 import 'dart:async';
-import 'package:bricksnmix/Screens/UserInfoScreen/UserInfoScreen.dart';
-import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:bricksnmix/Screens/Home.dart';
+import 'package:bricksnmix/Screens/UserInfoScreen/getStartedPage.dart';
 import 'package:bricksnmix/Widgets/no_internet_screen.dart';
+import 'package:bricksnmix/generated/appColors.dart';
+import 'package:bricksnmix/generated/assets.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
-import '../generated/appColors.dart';
-import '../generated/assets.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
 class Splash extends StatefulWidget {
   const Splash({super.key});
@@ -18,20 +19,14 @@ class _SplashState extends State<Splash> {
   @override
   void initState() {
     super.initState();
-    checkDataConnction();
-    // Timer(
-    //   const Duration(seconds: 3),
-    //   () => Navigator.pushReplacement(
-    //     context,
-    //     MaterialPageRoute(
-    //       builder: (context) => const HomeScreen(),
-    //     ),
-    //   ),
-    // );
+    checkDataConnection();
   }
 
-  void checkDataConnction() async {
+  void checkDataConnection() async {
     final connectionResult = await Connectivity().checkConnectivity();
+    var box = await Hive.openBox('userBox');
+    String? email = box.get('email');
+    String? phone = box.get('phone');
 
     if (connectionResult == ConnectivityResult.none) {
       Timer(
@@ -42,14 +37,21 @@ class _SplashState extends State<Splash> {
         ),
       );
     } else {
-      // Data connection available, proceed
       Timer(
         const Duration(seconds: 3),
-        () => Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (context) => const HomeScreen()),
-          // MaterialPageRoute(builder: (context) => const UserInfoScreen()),
-        ),
+        () {
+          if (email == null || phone == null) {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (context) => const GetStartedPage()),
+            );
+          } else {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (context) => const HomeScreen()),
+            );
+          }
+        },
       );
     }
   }
