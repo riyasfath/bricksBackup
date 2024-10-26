@@ -28,7 +28,7 @@ class WishlistServices {
       };
 
       final response = await dio.post(
-        ApiConstants.addToWishlistEndpoint,
+        ApiConstants.addToWishlistFromCartEndpoint,
         options: options,
         data: data,
       );

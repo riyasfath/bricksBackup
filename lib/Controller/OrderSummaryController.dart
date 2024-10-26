@@ -40,34 +40,28 @@ class OrderSummaryController extends GetxController {
 
   Future<void> getOrderSummary() async {
     try {
-      getOrderSummaryLoading(true); // Indicate loading state
+      getOrderSummaryLoading(true);
 
-      // Call the modified API function
       OrderSummaryResponse orderSummaryResponse =
           await OrderSummaryServices.getOrderSummary();
 
-      // Check if there are any products
       if (orderSummaryResponse.products.isNotEmpty) {
-        // Populate the order summary list with products
         orderSummaryList.value = orderSummaryResponse.products;
 
-        // Store the additional fields
-        deliveryCharge.value = orderSummaryResponse
-            .deliveryCharge; // You might need to declare these variables
-        actualPrices.value =
-            orderSummaryResponse.actualPrices; // Similar for these variables
+        deliveryCharge.value = orderSummaryResponse.deliveryCharge;
+        actualPrices.value = orderSummaryResponse.actualPrices;
         offerPrice.value = orderSummaryResponse.offerPrice;
         totalPrice.value = orderSummaryResponse.totalPrice;
 
         print(orderSummaryResponse.products);
       } else {
-        orderSummaryList.clear(); // Clear if no products are present
+        orderSummaryList.clear();
       }
     } catch (e) {
-      print(e); // Handle any exceptions
+      print(e);
     } finally {
-      getOrderSummaryLoading(false); // Indicate loading has finished
-      update(); // Update the UI
+      getOrderSummaryLoading(false);
+      update();
     }
   }
 }

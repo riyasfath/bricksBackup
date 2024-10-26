@@ -36,8 +36,8 @@ class _OrderSummaryState extends State<OrderSummary> {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
-            // Get.back();
-            Get.to(() => const MyCart());
+            Get.back();
+            // Get.to(() => const MyCart());
           },
         ),
       ),
