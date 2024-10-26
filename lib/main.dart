@@ -21,7 +21,7 @@ void main() async {
   // Get.put(ConnectivityService());
 
   runApp(
-    InternetCheckerApp(child: const MyApp()),
+    const InternetCheckerApp(child: MyApp()),
   );
 }
 
@@ -36,7 +36,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         scaffoldBackgroundColor: Colors.white,
         primaryColor: Colors.white,
-        appBarTheme: AppBarTheme(
+        appBarTheme: const AppBarTheme(
           backgroundColor: Colors.white,
         ),
         fontFamily: GoogleFonts.montserrat().fontFamily,
