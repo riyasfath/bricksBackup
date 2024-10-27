@@ -33,7 +33,7 @@ class UserService {
         final String accessToken = data['access'];
         final String username = data['user_name'];
         final String userType = data['user_type'];
-        final int cartCount= data['total_items'];
+        final int cartCount = data['total_items'];
 
         await storeToken(accessToken);
 
@@ -229,6 +229,35 @@ class UserService {
       );
 
       if (response.statusCode == 200) {
+        return null;
+      } else {
+        return formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
+
+  static Future<String?> temporaryUserRegister(
+    String pEmail,
+    String pPhoneNumber,
+  ) async {
+    final dio = Dio();
+
+    try {
+      var data = {
+        'email': pEmail,
+        'mobile_number': pPhoneNumber,
+      };
+
+      final response = await dio.post(
+        ApiConstants.userTempRegisterEndpoint,
+        data: data,
+      );
+
+      if (response.statusCode == 201) {
         return null;
       } else {
         return formatErrorMessages(response.data);

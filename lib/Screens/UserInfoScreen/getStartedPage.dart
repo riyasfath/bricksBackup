@@ -1,5 +1,4 @@
 import 'package:bricksnmix/Controller/GetStartedPageController.dart';
-import 'package:bricksnmix/Screens/UserInfoScreen/UserInfoScreen.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';

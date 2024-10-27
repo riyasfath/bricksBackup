@@ -4,6 +4,7 @@ class ApiConstants {
   static String SERVER_URL = ApiConfig.baseUrl;
 
   static String userSignInEndpoint = '$SERVER_URL/accounts/api/v2/login/';
+  static String userTempRegisterEndpoint = '$SERVER_URL/accounts/api/temporary-user-register/';
   static String customerSignupEndpoint =
       '$SERVER_URL/accounts/customer-signup/';
   static String sellerSignupEndpoint = '$SERVER_URL/accounts/seller-signup/';

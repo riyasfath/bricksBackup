@@ -1,7 +1,8 @@
-import 'package:bricksnmix/Screens/Home.dart';
+import 'package:bricksnmix/Controller/GetStartedPageController.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 
 class UserInfoScreen extends StatefulWidget {
@@ -12,6 +13,8 @@ class UserInfoScreen extends StatefulWidget {
 }
 
 class _UserInfoScreenState extends State<UserInfoScreen> {
+  final Getstartedpagecontroller getstartedpagecontroller =
+      Get.put(Getstartedpagecontroller());
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
@@ -72,10 +75,10 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                       TextFormField(
                         cursorColor: Appcolors.black,
                         controller: _emailController,
-                        decoration: InputDecoration(
+                        decoration: const InputDecoration(
                           filled: true,
                           fillColor: Appcolors.usertextfield,
-                          border: const OutlineInputBorder(
+                          border: OutlineInputBorder(
                             borderRadius: BorderRadius.all(
                               Radius.circular(10),
                             ),
@@ -131,35 +134,43 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                       SizedBox(
                         width: double.infinity,
                         height: height * 0.07,
-                        child: ElevatedButton(
-                          onPressed: () async {
-                            if (_formKey.currentState!.validate()) {
-                              var box = await Hive.openBox('userBox');
-                              box.put('email', _emailController.text);
-                              box.put('phone', _phoneController.text);
-                              Navigator.of(context).pushReplacement(
-                                  MaterialPageRoute(
-                                      builder: (context) =>
-                                          const HomeScreen()));
-                            } else {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(content: Text("Invalid")));
-                            }
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Appcolors.forestGreen,
-                            minimumSize: const Size(100, 30),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
+                        child: Obx(
+                          () => ElevatedButton(
+                            onPressed: () async {
+                              if (_formKey.currentState!.validate()) {
+                                var box = await Hive.openBox('userBox');
+                                box.put('email', _emailController.text);
+                                box.put('phone', _phoneController.text);
+
+                                getstartedpagecontroller.tempUserRegister(
+                                  _emailController.text,
+                                  _phoneController.text,
+                                );
+                              } else {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(content: Text("Invalid")),
+                                );
+                              }
+                            },
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Appcolors.forestGreen,
+                              foregroundColor: Appcolors.white,
+                              minimumSize: const Size(100, 30),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
                             ),
-                          ),
-                          child: const Text(
-                            'Explore Bricksnmix',
-                            style: TextStyle(
-                              fontSize: 16,
-                              color: Appcolors.white,
-                              fontWeight: FontWeight.bold,
-                            ),
+                            child: getstartedpagecontroller
+                                    .exploreButtonLoading.isTrue
+                                ? const CircularProgressIndicator()
+                                : const Text(
+                                    'Explore Bricksnmix',
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      color: Appcolors.white,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
                           ),
                         ),
                       ),
