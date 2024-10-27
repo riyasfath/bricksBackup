@@ -6,20 +6,11 @@ import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-// class GetStartedPage extends StatefulWidget {
-//   const GetStartedPage({super.key});
-
-//   @override
-//   State<GetStartedPage> createState() => _GetStartedPageState();
-// }
-
 class GetStartedPage extends StatelessWidget {
   const GetStartedPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    Getstartedpagecontroller getstartedpagecontroller =
-        Get.put(Getstartedpagecontroller());
     return Scaffold(
       body: Column(
         children: [
@@ -109,8 +100,7 @@ class GetStartedPage extends StatelessWidget {
                               children: [
                                 InkWell(
                                   onTap: () {
-                                    //getstartedpagecontroller.onButtonPressed();
-                                    Get.off(() => UserInfoScreen());
+                                    controller.onButtonPressed();
                                   },
                                   child: Container(
                                     height: 50,
@@ -119,15 +109,22 @@ class GetStartedPage extends StatelessWidget {
                                       color: Appcolors.white,
                                       borderRadius: BorderRadius.circular(10),
                                     ),
-                                    child: const Center(
-                                      child: Text(
-                                        "Get Started",
-                                        style: TextStyle(
-                                          color: Appcolors.forestGreen,
-                                          fontSize: 17,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
+                                    child: Center(
+                                      child: Obx(() {
+                                        return controller.buttonLoading.isTrue
+                                            ? const CircularProgressIndicator()
+                                            : Text(
+                                                "Get Started",
+                                                style: TextStyle(
+                                                  color: controller
+                                                          .buttonLoading.isTrue
+                                                      ? Appcolors.white
+                                                      : Appcolors.forestGreen,
+                                                  fontSize: 17,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                              );
+                                      }),
                                     ),
                                   ),
                                 ),
@@ -147,7 +144,7 @@ class GetStartedPage extends StatelessWidget {
                         ),
                         const Center(
                           child: Text(
-                            "BUILDNMIX",
+                            "BricknMix",
                             style: TextStyle(
                               fontSize: 12,
                               color: Appcolors.pureWhite,

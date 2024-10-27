@@ -1,4 +1,4 @@
-import 'package:bricksnmix/Screens/auth/login.dart';
+import 'package:bricksnmix/Screens/UserInfoScreen/UserInfoScreen.dart';
 import 'package:get/get.dart';
 
 class Getstartedpagecontroller extends GetxController {
@@ -11,6 +11,6 @@ class Getstartedpagecontroller extends GetxController {
       buttonLoading(false);
     });
 
-    Get.offAll(() => const Login());
+    Get.offAll(() => const UserInfoScreen());
   }
 }
