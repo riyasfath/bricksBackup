@@ -20,7 +20,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
     var height = screenSize.height;
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Appcolors.white,
+        backgroundColor: Appcolors.pureWhite,
         title: const Text(
           'Categories',
           style: TextStyle(fontWeight: FontWeight.w600),
@@ -46,15 +46,13 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8.0),
                             borderSide: const BorderSide(
-                              color: Appcolors
-                                  .grey, // Grey border color when not focused
-                              width: 1.5, // Border width when not focused
+                              color: Appcolors.grey,
+                              width: 1.5,
                             ),
                           ),
                           filled: true,
                           fillColor: Appcolors.filltextfield,
                           suffixIcon: const Icon(Icons.search),
-                          // Border when the TextFormField is tapped/focused
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8.0),
                             borderSide: const BorderSide(

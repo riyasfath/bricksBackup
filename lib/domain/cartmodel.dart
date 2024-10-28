@@ -1,14 +1,35 @@
 import 'dart:convert';
+import 'package:hive/hive.dart';
 
+// part 'cartmodel.g.dart';
+
+// @HiveType(typeId: 0)
 class CartModel {
+  // @HiveField(0)
   int productId;
+
+  // @HiveField(1)
   String productName;
+
+  // @HiveField(2)
   int quantity;
+
+  // @HiveField(3)
   double pricePerItem;
+
+  // @HiveField(4)
   double totalPrice;
+
+  // @HiveField(5)
   String? productImages;
+
+  // @HiveField(6)
   double deliveryCharge;
+
+  // @HiveField(7)
   int minOrderQuantity;
+
+  // @HiveField(8)
   String createdAt;
 
   CartModel({
