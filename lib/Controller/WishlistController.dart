@@ -1,7 +1,9 @@
 import 'package:bricksnmix/Custom_Widget/snackbar/failure_snackbar.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/success_snackbar.dart';
+import 'package:bricksnmix/domain/Hive/wishlist_item.dart';
 import 'package:bricksnmix/domain/wishlistModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
+import 'package:bricksnmix/services/hive_wishlist_services.dart';
 import 'package:bricksnmix/services/wishlist_services.dart';
 import 'package:get/get.dart';
 
@@ -9,6 +11,7 @@ class WishlistController extends GetxController {
   RxBool addWishlistLoading = false.obs;
   RxBool wishlistDataLoading = false.obs;
   var wishlistList = <WishlistModel>[].obs;
+  var hiveWishlistList = <WishlistItems>[].obs;
 
   @override
   void onInit() {
@@ -68,6 +71,75 @@ class WishlistController extends GetxController {
         showCustomSnackbar('Item removed from wishlist');
         update();
         getWishlistProduct();
+      } else {
+        showFailureSnackbar('Error', 'failed to Delete');
+      }
+    } catch (e) {
+      showFailureSnackbar('Error', 'failed to Delete');
+    }
+  }
+
+  // ---- WISHLIST -----
+
+  void getAllHiveWishlistItems() async {
+    try {
+      wishlistDataLoading(true);
+      List<WishlistItems> wishlistItems =
+          await HiveWishlistServices.getAllWishlistItems();
+
+      if (wishlistItems.isNotEmpty) {
+        wishlistItems.sort((a, b) => a.createdAt.compareTo(b.createdAt));
+        hiveWishlistList.value = wishlistItems;
+      } else {
+        hiveWishlistList.clear();
+      }
+      update();
+    } catch (e) {
+      print(e);
+    } finally {
+      wishlistDataLoading(false);
+    }
+  }
+
+  Future<void> addHiveWishlistItems(
+    int productId,
+    String productName,
+    double productPrice,
+    int quantity,
+  ) async {
+    try {
+      addWishlistLoading(true);
+
+      final newWishlistItem = WishlistItems(
+        productId: productId,
+        productName: productName,
+        productPrice: productPrice,
+        quantity: quantity,
+      );
+
+      String? errorMessage =
+          await HiveWishlistServices.saveWishlistItems(newWishlistItem);
+
+      if (errorMessage == null) {
+        showCustomSnackbar('Item Added to Wishlist');
+      } else {
+        showFailureSnackbar('Error', errorMessage);
+      }
+    } catch (e) {
+      showFailureSnackbar('Error', 'Failed To Add Product To The Wishlist');
+    } finally {
+      addWishlistLoading(false);
+    }
+  }
+
+  Future<void> deleteHiveWishlist(int productId) async {
+    try {
+      var result = await HiveWishlistServices.deleteFromHiveWishlist(productId);
+
+      if (result == null) {
+        showCustomSnackbar('Item removed from cart');
+        update();
+        getAllHiveWishlistItems();
       } else {
         showFailureSnackbar('Error', 'failed to Delete');
       }

@@ -5,7 +5,7 @@ part 'wishlist_item.g.dart';
 @HiveType(typeId: 0)
 class WishlistItems extends HiveObject {
   @HiveField(0)
-  String productId;
+  int productId;
 
   @HiveField(1)
   String productName;
@@ -17,13 +17,13 @@ class WishlistItems extends HiveObject {
   int quantity;
 
   @HiveField(4)
-  String createdAt;
+  DateTime createdAt;
 
   WishlistItems({
     required this.productId,
     required this.productName,
     required this.productPrice,
     required this.quantity,
-    required this.createdAt,
-  });
+    DateTime? createdAt,
+  }) : createdAt = createdAt ?? DateTime.now();
 }

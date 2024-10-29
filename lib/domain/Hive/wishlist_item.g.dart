@@ -17,11 +17,11 @@ class WishlistItemsAdapter extends TypeAdapter<WishlistItems> {
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return WishlistItems(
-      productId: fields[0] as String,
+      productId: fields[0] as int,
       productName: fields[1] as String,
       productPrice: fields[2] as double,
       quantity: fields[3] as int,
-      createdAt: fields[4] as String,
+      createdAt: fields[4] as DateTime,
     );
   }
 
