@@ -124,8 +124,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   Get.find();
                               return loginController.cartCount > 0
                                   ? Container(
-                                      padding: const EdgeInsets.all(
-                                          4), 
+                                      padding: const EdgeInsets.all(4),
                                       decoration: const BoxDecoration(
                                         color: Colors
                                             .red, // Background color for the count badge

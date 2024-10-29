@@ -143,7 +143,7 @@ class GetStartedPage extends StatelessWidget {
                         ),
                         const Center(
                           child: Text(
-                            "BricknMix",
+                            "BRICKSNMIX",
                             style: TextStyle(
                               fontSize: 12,
                               color: Appcolors.pureWhite,
