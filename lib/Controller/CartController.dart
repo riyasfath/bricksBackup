@@ -1,11 +1,11 @@
-import 'dart:convert';
-
 import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/failure_snackbar.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/success_snackbar.dart';
+import 'package:bricksnmix/domain/Hive/cart_item.dart';
 import 'package:bricksnmix/domain/cartModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/services/cart_services.dart';
+import 'package:bricksnmix/services/hive_cart_services.dart';
 import 'package:get/get.dart';
 
 class CartController extends GetxController {
@@ -16,6 +16,7 @@ class CartController extends GetxController {
   RxBool cartDataLoading = false.obs;
   var cartCount = 1.obs;
   var cartList = <CartModel>[].obs;
+  var hiveCartList = <CartItem>[].obs;
   var quantity = 5.obs;
   var totalStock = 50.obs;
   RxInt updatedQuantity = 0.obs;
@@ -158,4 +159,93 @@ class CartController extends GetxController {
   }
 
   void goToCart() {}
+
+  // --------- HIVE -------
+
+  void getAllHiveCartItems() async {
+    try {
+      cartDataLoading(true);
+      List<CartItem> cartItems = await HiveCartServices.getAllCartItems();
+
+      if (cartItems.isNotEmpty) {
+        cartItems.sort((a, b) => a.createdAt.compareTo(b.createdAt));
+        hiveCartList.value = cartItems;
+      } else {
+        hiveCartList.clear();
+      }
+      update();
+    } catch (e) {
+      print(e);
+    } finally {
+      cartDataLoading(false);
+    }
+  }
+
+  Future<void> addHiveCartItems(
+    int productId,
+    String productName,
+    double productPrice,
+    int quantity,
+  ) async {
+    try {
+      isLoading(true);
+
+      final newCartItem = CartItem(
+        productId: productId,
+        productName: productName,
+        productPrice: productPrice,
+        quantity: quantity,
+      );
+
+      String? errorMessage = await HiveCartServices.saveCartItems(newCartItem);
+
+      if (errorMessage == null) {
+        showCustomSnackbar('Item Added to Cart');
+        isAddedToCart.value = true;
+        increaseCartCount();
+        getAllHiveCartItems();
+      } else {
+        showFailureSnackbar('Error', errorMessage);
+      }
+    } catch (e) {
+      showFailureSnackbar('Error', 'Failed To Add Product To The Cart');
+    } finally {
+      isLoading(false);
+    }
+  }
+
+  Future<void> updateHiveCartQuantity(int productId, int newQuantity) async {
+    try {
+      var result =
+          await HiveCartServices.updateHiveCart(productId, newQuantity);
+
+      if (result == null) {
+        showCustomSnackbar('Item quantity increased');
+
+        getAllHiveCartItems();
+        cartList.refresh();
+      } else {
+        showFailureSnackbar('Error', result);
+      }
+    } catch (e) {
+      showFailureSnackbar('Error', 'Failed to Update Quantity');
+    }
+  }
+
+  Future<void> deleteHiveCart(int productId) async {
+    try {
+      var result = await HiveCartServices.deleteFromHiveCart(productId);
+
+      if (result == null) {
+        showCustomSnackbar('Item removed from cart');
+        decreaseCartCount();
+        update();
+        getAllHiveCartItems();
+      } else {
+        showFailureSnackbar('Error', 'failed to Delete');
+      }
+    } catch (e) {
+      showFailureSnackbar('Error', 'failed to Delete');
+    }
+  }
 }
