@@ -17,6 +17,9 @@ class CartItem extends HiveObject {
   int quantity;
 
   @HiveField(4)
+  String productImages;
+
+  @HiveField(5)
   DateTime createdAt;
 
   CartItem({
@@ -24,6 +27,7 @@ class CartItem extends HiveObject {
     required this.productName,
     required this.productPrice,
     required this.quantity,
+    required this.productImages,
     DateTime? createdAt,
   }) : createdAt = createdAt ?? DateTime.now();
 }

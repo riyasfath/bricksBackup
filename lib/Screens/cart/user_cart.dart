@@ -6,6 +6,8 @@ import 'package:bricksnmix/Screens/auth/login.dart';
 import 'package:bricksnmix/Screens/cart/delete_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/cart/empty_cart.dart';
 import 'package:bricksnmix/Screens/product_details_page.dart';
+import 'package:bricksnmix/domain/Hive/cart_item.dart';
+import 'package:bricksnmix/domain/cartModel.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/utils/config.dart';
@@ -91,16 +93,17 @@ class _MyCartState extends State<MyCart> {
                     return const Center(child: CircularProgressIndicator());
                   }
                   initializeControllers();
-                  if (loginController.checkingIsLoggedIn.isFalse) {
-                    Future.microtask(() => Get.to(() => const Login()));
-                    return const SizedBox();
-                  } else if (controller.cartList.isEmpty) {
+                  if (controller.cartList.isEmpty) {
                     controller.onInit();
                     return const EmptyCart();
                   } else {
                     return ListView.separated(
                       itemBuilder: (context, index) {
-                        var cartItem = controller.cartList[index];
+                        // var cartItem = controller.cartList[index];
+                        dynamic cartItem =
+                            loginController.checkingIsLoggedIn.isTrue
+                                ? controller.cartList[index]
+                                : controller.hiveCartList[index];
                         return Container(
                           width: double.infinity,
                           height: height * 0.16,
@@ -119,16 +122,12 @@ class _MyCartState extends State<MyCart> {
                                   height: height * 0.2,
                                   width: width * 0.36,
 
-                                  child: controller.cartList[index]
-                                                  .productImages !=
-                                              null &&
-                                          Uri.tryParse(controller
-                                                      .cartList[index]
-                                                      .productImages!)
+                                  child: cartItem.productImages != null &&
+                                          Uri.tryParse(cartItem.productImages!)
                                                   ?.isAbsolute ==
                                               false
                                       ? Image.network(
-                                          '$SERVER_URL${controller.cartList[index].productImages}',
+                                          '$SERVER_URL${cartItem.productImages}',
                                           height: 100,
                                           width: 100,
                                           fit: BoxFit.cover,
@@ -349,8 +348,7 @@ class _MyCartState extends State<MyCart> {
                                                       ),
                                                     ),
                                                   )
-                                                : const SizedBox
-                                                    .shrink(), // Leave space for the button
+                                                : const SizedBox.shrink(),
                                           ),
                                         ],
                                       )
@@ -372,10 +370,6 @@ class _MyCartState extends State<MyCart> {
                                             context,
                                             cartItem,
                                           );
-                                          // showDeleteCartDialog(
-                                          //   context,
-                                          //   controller.cartList[index].productId,
-                                          // );
                                         },
                                         child: const Icon(
                                           Icons.close,

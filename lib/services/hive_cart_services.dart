@@ -11,6 +11,7 @@ class HiveCartServices {
         productName: hiveCartItems.productName,
         productPrice: hiveCartItems.productPrice,
         quantity: hiveCartItems.quantity,
+        productImages: hiveCartItems.productImages,
       );
 
       await _cartBox.add(cartItem);
@@ -28,6 +29,7 @@ class HiveCartServices {
         productName: cartItem.productName,
         productPrice: cartItem.productPrice,
         quantity: cartItem.quantity,
+        productImages: cartItem.productImages,
         createdAt: cartItem.createdAt,
       );
     }).toList();

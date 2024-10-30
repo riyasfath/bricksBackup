@@ -327,7 +327,12 @@ class ProductDetailsPage extends StatelessWidget {
                                       cartController.addToCart(prodId);
                                     }
                                   } else {
-                                    Get.to(() => const Login());
+                                    // Get.to(() => const Login());
+                                    if (cartController.isAddedToCart.isTrue) {
+                                      Get.to(() => const MyCart());
+                                    } else {
+                                      cartController.addToCart(prodId);
+                                    }
                                   }
                                 },
                                 style: ElevatedButton.styleFrom(

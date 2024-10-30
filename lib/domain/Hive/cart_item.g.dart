@@ -21,7 +21,8 @@ class CartItemAdapter extends TypeAdapter<CartItem> {
       productName: fields[1] as String,
       productPrice: fields[2] as double,
       quantity: fields[3] as int,
-      createdAt: fields[4] as DateTime,
+      productImages: fields[4] as String,
+      createdAt: fields[5] as DateTime,
     );
   }
 

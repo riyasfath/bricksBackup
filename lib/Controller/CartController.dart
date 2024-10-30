@@ -186,6 +186,7 @@ class CartController extends GetxController {
     String productName,
     double productPrice,
     int quantity,
+    String productImages,
   ) async {
     try {
       isLoading(true);
@@ -195,6 +196,7 @@ class CartController extends GetxController {
         productName: productName,
         productPrice: productPrice,
         quantity: quantity,
+        productImages: productImages,
       );
 
       String? errorMessage = await HiveCartServices.saveCartItems(newCartItem);
