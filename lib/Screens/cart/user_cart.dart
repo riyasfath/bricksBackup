@@ -2,12 +2,11 @@ import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Screens/OrderFlow/order_summary.dart';
-import 'package:bricksnmix/Screens/auth/login.dart';
 import 'package:bricksnmix/Screens/cart/delete_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/cart/empty_cart.dart';
 import 'package:bricksnmix/Screens/product_details_page.dart';
 import 'package:bricksnmix/domain/Hive/cart_item.dart';
-import 'package:bricksnmix/domain/cartModel.dart';
+import 'package:bricksnmix/domain/cartmodel.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/utils/config.dart';
@@ -25,17 +24,26 @@ class _MyCartState extends State<MyCart> {
   List<TextEditingController> quantityControllers = [];
   List<bool> buttonVisibility = [];
   final CartController cartController = Get.put(CartController());
+  final LoginController loginController = Get.find<LoginController>();
   final ProductDetailsController productDetailsController =
       Get.put(ProductDetailsController());
 
   void initializeControllers() {
-    if (quantityControllers.length != cartController.cartList.length) {
+    final currentCartList = loginController.checkingIsLoggedIn.isTrue
+        ? cartController.cartList
+        : cartController.hiveCartList;
+
+    if (quantityControllers.length != currentCartList.length) {
       quantityControllers.clear();
       buttonVisibility.clear();
 
-      for (var i = 0; i < cartController.cartList.length; i++) {
+      for (var i = 0; i < currentCartList.length; i++) {
+        var quantity = currentCartList[i] is CartModel
+            ? (currentCartList[i] as CartModel).quantity
+            : (currentCartList[i] as CartItem).quantity;
+
         var controller = TextEditingController(
-          text: cartController.cartList[i].quantity.toString(),
+          text: quantity.toString(),
         );
 
         controller.addListener(() {
@@ -93,7 +101,7 @@ class _MyCartState extends State<MyCart> {
                     return const Center(child: CircularProgressIndicator());
                   }
                   initializeControllers();
-                  if (controller.cartList.isEmpty) {
+                  if (controller.hiveCartList.isEmpty) {
                     controller.onInit();
                     return const EmptyCart();
                   } else {
@@ -191,83 +199,83 @@ class _MyCartState extends State<MyCart> {
                                       SizedBox(
                                         height: height * 0.01,
                                       ),
-                                      Row(
-                                        children: [
-                                          Visibility(
-                                            visible: cartItem.quantity >=
-                                                cartItem.minOrderQuantity,
-                                            child: Container(
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                      horizontal: 3,
-                                                      vertical: 2),
-                                              decoration: BoxDecoration(
-                                                color:
-                                                    Appcolors.greeyWithOpacity,
-                                                borderRadius:
-                                                    BorderRadius.circular(4),
-                                              ),
-                                              child: const Row(
-                                                children: [
-                                                  Icon(
-                                                    Icons.local_shipping,
-                                                    color:
-                                                        Appcolors.forestGreen,
-                                                    size: 15,
-                                                  ),
-                                                  SizedBox(width: 4),
-                                                  Text(
-                                                    'Free Shipping',
-                                                    style: TextStyle(
-                                                      fontSize: 10,
-                                                      fontWeight:
-                                                          FontWeight.bold,
-                                                      color:
-                                                          Appcolors.forestGreen,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                          ),
-                                          Visibility(
-                                            visible: cartItem.quantity <
-                                                cartItem.minOrderQuantity,
-                                            child: Container(
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                      horizontal: 3,
-                                                      vertical: 2),
-                                              decoration: BoxDecoration(
-                                                color: Appcolors.redWithOpacity,
-                                                borderRadius:
-                                                    BorderRadius.circular(4),
-                                              ),
-                                              child: const Row(
-                                                children: [
-                                                  Icon(
-                                                    Icons.warning,
-                                                    color: Appcolors.red,
-                                                    size: 15,
-                                                  ),
-                                                  SizedBox(
-                                                    width: 4,
-                                                  ),
-                                                  Text(
-                                                    'D.charges apply',
-                                                    style: TextStyle(
-                                                      fontSize: 10,
-                                                      fontWeight:
-                                                          FontWeight.bold,
-                                                      color: Appcolors.red,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
+                                      // Row(
+                                      //   children: [
+                                      //     Visibility(
+                                      //       visible: cartItem.quantity >=
+                                      //           cartItem.minOrderQuantity,
+                                      //       child: Container(
+                                      //         padding:
+                                      //             const EdgeInsets.symmetric(
+                                      //                 horizontal: 3,
+                                      //                 vertical: 2),
+                                      //         decoration: BoxDecoration(
+                                      //           color:
+                                      //               Appcolors.greeyWithOpacity,
+                                      //           borderRadius:
+                                      //               BorderRadius.circular(4),
+                                      //         ),
+                                      //         child: const Row(
+                                      //           children: [
+                                      //             Icon(
+                                      //               Icons.local_shipping,
+                                      //               color:
+                                      //                   Appcolors.forestGreen,
+                                      //               size: 15,
+                                      //             ),
+                                      //             SizedBox(width: 4),
+                                      //             Text(
+                                      //               'Free Shipping',
+                                      //               style: TextStyle(
+                                      //                 fontSize: 10,
+                                      //                 fontWeight:
+                                      //                     FontWeight.bold,
+                                      //                 color:
+                                      //                     Appcolors.forestGreen,
+                                      //               ),
+                                      //             ),
+                                      //           ],
+                                      //         ),
+                                      //       ),
+                                      //     ),
+                                      //     Visibility(
+                                      //       visible: cartItem.quantity <
+                                      //           cartItem.minOrderQuantity,
+                                      //       child: Container(
+                                      //         padding:
+                                      //             const EdgeInsets.symmetric(
+                                      //                 horizontal: 3,
+                                      //                 vertical: 2),
+                                      //         decoration: BoxDecoration(
+                                      //           color: Appcolors.redWithOpacity,
+                                      //           borderRadius:
+                                      //               BorderRadius.circular(4),
+                                      //         ),
+                                      //         child: const Row(
+                                      //           children: [
+                                      //             Icon(
+                                      //               Icons.warning,
+                                      //               color: Appcolors.red,
+                                      //               size: 15,
+                                      //             ),
+                                      //             SizedBox(
+                                      //               width: 4,
+                                      //             ),
+                                      //             Text(
+                                      //               'D.charges apply',
+                                      //               style: TextStyle(
+                                      //                 fontSize: 10,
+                                      //                 fontWeight:
+                                      //                     FontWeight.bold,
+                                      //                 color: Appcolors.red,
+                                      //               ),
+                                      //             ),
+                                      //           ],
+                                      //         ),
+                                      //       ),
+                                      //     ),
+                                      //   ],
+                                      // ),
                                       SizedBox(
                                         height: height * 0.01,
                                       ),
@@ -386,7 +394,9 @@ class _MyCartState extends State<MyCart> {
                       },
                       separatorBuilder: (context, index) =>
                           const SizedBox(height: 16),
-                      itemCount: controller.cartList.length,
+                      itemCount: loginController.checkingIsLoggedIn.isTrue
+                          ? controller.cartList.length
+                          : controller.hiveCartList.length,
                     );
                   }
                 },

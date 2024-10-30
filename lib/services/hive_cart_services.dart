@@ -9,7 +9,7 @@ class HiveCartServices {
       final cartItem = CartItem(
         productId: hiveCartItems.productId,
         productName: hiveCartItems.productName,
-        productPrice: hiveCartItems.productPrice,
+        totalPrice: hiveCartItems.totalPrice,
         quantity: hiveCartItems.quantity,
         productImages: hiveCartItems.productImages,
       );
@@ -27,7 +27,7 @@ class HiveCartServices {
       return CartItem(
         productId: cartItem.productId,
         productName: cartItem.productName,
-        productPrice: cartItem.productPrice,
+        totalPrice: cartItem.totalPrice,
         quantity: cartItem.quantity,
         productImages: cartItem.productImages,
         createdAt: cartItem.createdAt,

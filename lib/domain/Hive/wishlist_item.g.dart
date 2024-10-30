@@ -8,7 +8,7 @@ part of 'wishlist_item.dart';
 
 class WishlistItemsAdapter extends TypeAdapter<WishlistItems> {
   @override
-  final int typeId = 0;
+  final int typeId = 1;
 
   @override
   WishlistItems read(BinaryReader reader) {
@@ -21,7 +21,7 @@ class WishlistItemsAdapter extends TypeAdapter<WishlistItems> {
       productName: fields[1] as String,
       productPrice: fields[2] as double,
       quantity: fields[3] as int,
-      createdAt: fields[4] as DateTime,
+      createdAt: fields[4] as DateTime?,
     );
   }
 

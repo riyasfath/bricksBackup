@@ -17,9 +17,12 @@ void main() async {
 
   // Initialize Hive
   await Hive.initFlutter();
+  Hive.registerAdapter(CartItemAdapter());
+  Hive.registerAdapter(WishlistItemsAdapter());
+
   var box = await Hive.openBox('userBox');
-  await Hive.openBox<CartItem>('cartBox'); 
-  await Hive.openBox<WishlistItems>('wishlistBox'); 
+  await Hive.openBox<CartItem>('cartBox');
+  await Hive.openBox<WishlistItems>('wishlistBox');
 
   Get.put(LoginController());
   Get.put(CartController());

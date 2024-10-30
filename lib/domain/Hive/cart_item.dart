@@ -11,7 +11,7 @@ class CartItem extends HiveObject {
   String productName;
 
   @HiveField(2)
-  double productPrice;
+  double totalPrice;
 
   @HiveField(3)
   int quantity;
@@ -25,7 +25,7 @@ class CartItem extends HiveObject {
   CartItem({
     required this.productId,
     required this.productName,
-    required this.productPrice,
+    required this.totalPrice,
     required this.quantity,
     required this.productImages,
     DateTime? createdAt,

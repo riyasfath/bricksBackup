@@ -2,7 +2,7 @@ import 'package:hive/hive.dart';
 
 part 'wishlist_item.g.dart';
 
-@HiveType(typeId: 0)
+@HiveType(typeId: 1)
 class WishlistItems extends HiveObject {
   @HiveField(0)
   int productId;

@@ -60,7 +60,10 @@ class CartController extends GetxController {
 
   @override
   void onInit() {
-    getCartProduct();
+    loginController.checkingIsLoggedIn.isTrue
+        ? getCartProduct()
+        : getAllHiveCartItems();
+    // getAllHiveCartItems();
     super.onInit();
   }
 
@@ -163,21 +166,26 @@ class CartController extends GetxController {
   // --------- HIVE -------
 
   void getAllHiveCartItems() async {
+    print("----- getAllHiveCartItems function called -----");
     try {
       cartDataLoading(true);
       List<CartItem> cartItems = await HiveCartServices.getAllCartItems();
 
+      print("length ==> ${cartItems.length}");
+
       if (cartItems.isNotEmpty) {
         cartItems.sort((a, b) => a.createdAt.compareTo(b.createdAt));
         hiveCartList.value = cartItems;
+        print(hiveCartList);
       } else {
         hiveCartList.clear();
       }
-      update();
+      // update();
     } catch (e) {
       print(e);
     } finally {
       cartDataLoading(false);
+      update();
     }
   }
 
@@ -194,7 +202,7 @@ class CartController extends GetxController {
       final newCartItem = CartItem(
         productId: productId,
         productName: productName,
-        productPrice: productPrice,
+        totalPrice: productPrice,
         quantity: quantity,
         productImages: productImages,
       );

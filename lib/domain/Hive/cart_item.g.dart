@@ -19,26 +19,28 @@ class CartItemAdapter extends TypeAdapter<CartItem> {
     return CartItem(
       productId: fields[0] as int,
       productName: fields[1] as String,
-      productPrice: fields[2] as double,
+      totalPrice: fields[2] as double,
       quantity: fields[3] as int,
       productImages: fields[4] as String,
-      createdAt: fields[5] as DateTime,
+      createdAt: fields[5] as DateTime?,
     );
   }
 
   @override
   void write(BinaryWriter writer, CartItem obj) {
     writer
-      ..writeByte(5)
+      ..writeByte(6)
       ..writeByte(0)
       ..write(obj.productId)
       ..writeByte(1)
       ..write(obj.productName)
       ..writeByte(2)
-      ..write(obj.productPrice)
+      ..write(obj.totalPrice)
       ..writeByte(3)
       ..write(obj.quantity)
       ..writeByte(4)
+      ..write(obj.productImages)
+      ..writeByte(5)
       ..write(obj.createdAt);
   }
 
