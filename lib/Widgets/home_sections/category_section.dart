@@ -27,7 +27,8 @@ class CategorySection extends StatelessWidget {
       }
 
       const int columns = 5;
-      const int rows = 2;
+      // const int rows = 2;
+      int rows = (homeCategoryController.categories.length <= columns) ? 1 : 2;
 
       return SingleChildScrollView(
         scrollDirection: Axis.horizontal,
@@ -51,7 +52,8 @@ class CategorySection extends StatelessWidget {
                         padding: EdgeInsets.zero,
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: columns,
                           childAspectRatio: 0.85,
                         ),

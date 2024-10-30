@@ -11,7 +11,7 @@ class ApiConstants {
   static String logoutEndpoint = '$SERVER_URL/accounts/api/v2/logout/';
 
   static String getSingleProductEndpoint =
-      '$SERVER_URL/accounts/getProductDetails/';
+      '$SERVER_URL/accounts/getAllProducts/';
   static String trendingProductsEndpoint =
       '$SERVER_URL/accounts/trending-products/';
   static String fastMovingProductsEndpoint =
