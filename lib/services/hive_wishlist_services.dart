@@ -11,11 +11,13 @@ class HiveWishlistServices {
       final wishlistItems = WishlistItems(
         productId: hiveWishlistItems.productId,
         productName: hiveWishlistItems.productName,
-        productPrice: hiveWishlistItems.productPrice,
+        pricePerItem: hiveWishlistItems.pricePerItem,
         quantity: hiveWishlistItems.quantity,
+        productImages: hiveWishlistItems.productImages,
       );
 
       await _wishlistBox.add(wishlistItems);
+      print("--- added to wishlist-----");
       return null;
     } catch (e) {
       print("Error adding Wishlist item: $e");
@@ -28,9 +30,10 @@ class HiveWishlistServices {
       return WishlistItems(
         productId: wishlistItems.productId,
         productName: wishlistItems.productName,
-        productPrice: wishlistItems.productPrice,
+        pricePerItem: wishlistItems.pricePerItem,
         quantity: wishlistItems.quantity,
         createdAt: wishlistItems.createdAt,
+        productImages: wishlistItems.productImages,
       );
     }).toList();
 

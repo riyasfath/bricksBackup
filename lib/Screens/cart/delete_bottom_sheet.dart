@@ -13,6 +13,7 @@ void showDeleteBottomSheet(
   String productName,
   double totalPrice,
   int productId,
+  int quantity,
 ) {
   String SERVER_URL = ApiConfig.baseUrl;
   var screenSize = MediaQuery.of(context).size;
@@ -165,7 +166,16 @@ void showDeleteBottomSheet(
                   InkWell(
                     onTap: () async {
                       await Future.delayed(const Duration(milliseconds: 200));
-                      wishlistController.addToWishlist(productId);
+                      loginController.checkingIsLoggedIn.isTrue
+                          ? wishlistController.addToWishlist(productId)
+                          : wishlistController.addHiveWishlistItems(
+                              productId,
+                              productName,
+                              totalPrice,
+                              quantity,
+                              productImages,
+                            );
+
                       Get.back();
                     },
                     child: Container(

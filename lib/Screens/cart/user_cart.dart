@@ -156,7 +156,9 @@ class _MyCartState extends State<MyCart> {
                                             fit: BoxFit.fill,
                                           ),
                                   ),
-                                  SizedBox(width: width * 0.02,),
+                                  SizedBox(
+                                    width: width * 0.02,
+                                  ),
                                   SizedBox(
                                     height: double.infinity,
                                     width: width * 0.40,
@@ -388,6 +390,7 @@ class _MyCartState extends State<MyCart> {
                                               cartItem.productName,
                                               cartItem.totalPrice,
                                               cartItem.productId,
+                                              cartItem.quantity,
                                             );
                                           },
                                           child: const Icon(

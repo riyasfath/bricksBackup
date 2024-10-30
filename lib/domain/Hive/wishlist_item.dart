@@ -11,19 +11,23 @@ class WishlistItems extends HiveObject {
   String productName;
 
   @HiveField(2)
-  double productPrice;
+  double pricePerItem;
 
   @HiveField(3)
   int quantity;
 
   @HiveField(4)
+  String productImages;
+
+  @HiveField(5)
   DateTime createdAt;
 
   WishlistItems({
     required this.productId,
     required this.productName,
-    required this.productPrice,
+    required this.pricePerItem,
     required this.quantity,
+    required this.productImages,
     DateTime? createdAt,
   }) : createdAt = createdAt ?? DateTime.now();
 }

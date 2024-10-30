@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Controller/WishlistController.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -6,6 +7,7 @@ void showDeleteWishlistDialog(BuildContext context, productId) {
   Get.lazyPut(() => WishlistController());
 
   final WishlistController wishlistController = Get.find<WishlistController>();
+  final LoginController loginController = Get.put(LoginController());
 
   showGeneralDialog(
     context: context,
@@ -52,8 +54,9 @@ void showDeleteWishlistDialog(BuildContext context, productId) {
                   Get.back();
                   await Future.delayed(const Duration(milliseconds: 200));
 
-                  await wishlistController.deleteWishlist(productId);
-                  // Optionally, navigate to another page or update the UI
+                  loginController.checkingIsLoggedIn.isTrue
+                      ? await wishlistController.deleteWishlist(productId)
+                      : await wishlistController.deleteHiveWishlist(productId);
                 },
                 child: const Text(
                   "Delete",

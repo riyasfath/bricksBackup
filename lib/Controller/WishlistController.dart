@@ -1,3 +1,5 @@
+import 'package:bricksnmix/Controller/CartController.dart';
+import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/failure_snackbar.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/success_snackbar.dart';
 import 'package:bricksnmix/domain/Hive/wishlist_item.dart';
@@ -8,6 +10,8 @@ import 'package:bricksnmix/services/wishlist_services.dart';
 import 'package:get/get.dart';
 
 class WishlistController extends GetxController {
+  final LoginController loginController = Get.find();
+  final CartController cartController = Get.find();
   RxBool addWishlistLoading = false.obs;
   RxBool wishlistDataLoading = false.obs;
   var wishlistList = <WishlistModel>[].obs;
@@ -15,7 +19,9 @@ class WishlistController extends GetxController {
 
   @override
   void onInit() {
-    getWishlistProduct();
+    loginController.checkingIsLoggedIn.isTrue
+        ? getWishlistProduct()
+        : getAllHiveWishlistItems();
     super.onInit();
   }
 
@@ -106,6 +112,7 @@ class WishlistController extends GetxController {
     String productName,
     double productPrice,
     int quantity,
+    String productImages,
   ) async {
     try {
       addWishlistLoading(true);
@@ -113,8 +120,9 @@ class WishlistController extends GetxController {
       final newWishlistItem = WishlistItems(
         productId: productId,
         productName: productName,
-        productPrice: productPrice,
+        pricePerItem: productPrice,
         quantity: quantity,
+        productImages: productImages,
       );
 
       String? errorMessage =
@@ -122,6 +130,7 @@ class WishlistController extends GetxController {
 
       if (errorMessage == null) {
         showCustomSnackbar('Item Added to Wishlist');
+        cartController.deleteHiveCart(productId);
       } else {
         showFailureSnackbar('Error', errorMessage);
       }

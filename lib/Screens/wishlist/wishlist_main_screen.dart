@@ -4,6 +4,7 @@ import 'package:bricksnmix/Controller/WishlistController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/wishlist_delete_popup.dart';
 import 'package:bricksnmix/Screens/auth/login.dart';
 import 'package:bricksnmix/Screens/wishlist/empty_wishlist.dart';
+import 'package:bricksnmix/domain/Hive/wishlist_item.dart';
 import 'package:bricksnmix/domain/wishlistModel.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -37,18 +38,26 @@ class WishlistMainScreen extends StatelessWidget {
               if (controller.wishlistDataLoading.isTrue) {
                 return const Center(child: CircularProgressIndicator());
               }
-              if (loginController.checkingIsLoggedIn.isFalse) {
-                Future.microtask(() => Get.to(() => const Login()));
-                return const SizedBox();
-              } else if (controller.wishlistList.isEmpty) {
+              if (controller.hiveWishlistList.isEmpty) {
                 controller.onInit();
                 return const EmptyWishlist();
               } else {
                 return ListView.builder(
-                  itemCount: controller.wishlistList.length,
+                  itemCount: loginController.checkingIsLoggedIn.isTrue
+                      ? controller.wishlistList.length
+                      : controller.hiveWishlistList.length,
                   itemBuilder: (context, index) {
-                    var wishlistItem = controller.wishlistList[index];
-                    return WishlistCard(wishlistItem: wishlistItem);
+                    dynamic wishlistItem =
+                        loginController.checkingIsLoggedIn.isTrue
+                            ? controller.wishlistList[index]
+                            : controller.hiveWishlistList[index];
+                    return WishlistCard(
+                      productImages: wishlistItem.productImages,
+                      productName: wishlistItem.productName,
+                      pricePerItem: wishlistItem.pricePerItem,
+                      productId: wishlistItem.productId,
+                      quantity: wishlistItem.quantity,
+                    );
                   },
                 );
               }
@@ -61,13 +70,25 @@ class WishlistMainScreen extends StatelessWidget {
 }
 
 class WishlistCard extends StatelessWidget {
-  final WishlistModel wishlistItem;
+  String productImages;
+  String productName;
+  double pricePerItem;
+  int productId;
+  int quantity;
 
-  const WishlistCard({super.key, required this.wishlistItem});
+  WishlistCard({
+    super.key,
+    required this.productImages,
+    required this.productName,
+    required this.pricePerItem,
+    required this.productId,
+    required this.quantity,
+  });
 
   @override
   Widget build(BuildContext context) {
     final CartController cartController = Get.put(CartController());
+    final LoginController loginController = Get.put(LoginController());
     String SERVER_URL = ApiConfig.baseUrl;
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
@@ -92,12 +113,9 @@ class WishlistCard extends StatelessWidget {
                   width: width * 0.40,
                   // height: 110,
                   // width: 150,
-                  child: wishlistItem.productImages != null &&
-                          Uri.tryParse(wishlistItem.productImages!)
-                                  ?.isAbsolute ==
-                              false
+                  child: Uri.tryParse(productImages)?.isAbsolute == false
                       ? Image.network(
-                          '$SERVER_URL${wishlistItem.productImages}',
+                          '$SERVER_URL$productImages',
                           height: 100,
                           width: 100,
                           fit: BoxFit.cover,
@@ -117,22 +135,15 @@ class WishlistCard extends StatelessWidget {
                         ),
                 ),
               ),
-              SizedBox(width: width * 0.01),
+              SizedBox(width: width * 0.02),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Text(
-                    //   wishlistItem.productName,
-                    //   style: const TextStyle(
-                    //     fontSize: 18,
-                    //     fontWeight: FontWeight.bold,
-                    //   ),
-                    // ),
                     Text(
-                      wishlistItem.productName.length > 7
-                          ? '${wishlistItem.productName.substring(0, 7)}..'
-                          : wishlistItem.productName,
+                      productName.length > 7
+                          ? '${productName.substring(0, 7)}..'
+                          : productName,
                       style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -140,7 +151,7 @@ class WishlistCard extends StatelessWidget {
                     ),
                     SizedBox(height: height * 0.01),
                     Text(
-                      wishlistItem.pricePerItem.toString(),
+                      pricePerItem.toString(),
                       style: const TextStyle(
                         fontSize: 14,
                       ),
@@ -148,7 +159,15 @@ class WishlistCard extends StatelessWidget {
                     SizedBox(height: height * 0.01),
                     InkWell(
                       onTap: () {
-                        cartController.addToCart(wishlistItem.productId);
+                        loginController.checkingIsLoggedIn.isTrue
+                            ? cartController.addToCart(productId)
+                            : cartController.addHiveCartItems(
+                                productId,
+                                productName,
+                                pricePerItem,
+                                quantity,
+                                productImages,
+                              );
                       },
                       child: Container(
                         height: height * 0.053,
@@ -176,7 +195,7 @@ class WishlistCard extends StatelessWidget {
                   IconButton(
                     icon: const Icon(Icons.delete),
                     onPressed: () {
-                      showDeleteWishlistDialog(context, wishlistItem.productId);
+                      showDeleteWishlistDialog(context, productId);
                     },
                   ),
                 ],
