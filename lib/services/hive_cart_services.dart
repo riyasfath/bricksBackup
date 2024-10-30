@@ -6,15 +6,26 @@ class HiveCartServices {
 
   static Future<String?> saveCartItems(CartItem hiveCartItems) async {
     try {
-      final cartItem = CartItem(
-        productId: hiveCartItems.productId,
-        productName: hiveCartItems.productName,
-        totalPrice: hiveCartItems.totalPrice,
-        quantity: hiveCartItems.quantity,
-        productImages: hiveCartItems.productImages,
-      );
+      final existingItems = _cartBox.values
+          .where((item) => item.productId == hiveCartItems.productId)
+          .toList();
 
-      await _cartBox.add(cartItem);
+      if (existingItems.isNotEmpty) {
+        final existingItem = existingItems.first;
+        existingItem.quantity += hiveCartItems.quantity;
+        await existingItem.save();
+      } else {
+        final cartItem = CartItem(
+          productId: hiveCartItems.productId,
+          productName: hiveCartItems.productName,
+          totalPrice: hiveCartItems.totalPrice,
+          quantity: hiveCartItems.quantity,
+          productImages: hiveCartItems.productImages,
+        );
+
+        await _cartBox.add(cartItem);
+      }
+
       return null;
     } catch (e) {
       print("Error adding cart item: $e");

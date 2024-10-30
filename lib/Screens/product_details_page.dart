@@ -428,8 +428,9 @@ class ProductDetailsPage extends StatelessWidget {
                                         controller
                                             .productList[0].minOrderQuantity, // quantity
                                         controller
-                                            .productList[0].productImages[0]
-                                            .toString(),
+                                                .productList[0]
+                                                .productImages[0]
+                                                .imageUrl,
                                       );
                                     }
                                   }

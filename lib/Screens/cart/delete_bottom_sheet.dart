@@ -1,13 +1,19 @@
 import 'package:bricksnmix/Controller/CartController.dart';
+import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Controller/WishlistController.dart';
-import 'package:bricksnmix/domain/cartModel.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-void showDeleteBottomSheet(BuildContext context, CartModel cartItem) {
+void showDeleteBottomSheet(
+  BuildContext context,
+  String productImages,
+  String productName,
+  double totalPrice,
+  int productId,
+) {
   String SERVER_URL = ApiConfig.baseUrl;
   var screenSize = MediaQuery.of(context).size;
   var width = screenSize.width;
@@ -17,6 +23,7 @@ void showDeleteBottomSheet(BuildContext context, CartModel cartItem) {
 
   final CartController cartController = Get.find<CartController>();
   final WishlistController wishlistController = Get.find<WishlistController>();
+  final LoginController loginController = Get.find<LoginController>();
   showModalBottomSheet<void>(
     context: context,
     builder: (BuildContext context) {
@@ -66,13 +73,10 @@ void showDeleteBottomSheet(BuildContext context, CartModel cartItem) {
                   children: [
                     SizedBox(
                       height: double.infinity,
-                      width: width * 0.35,
-                      child: cartItem.productImages != null &&
-                              Uri.tryParse(cartItem.productImages!)
-                                      ?.isAbsolute ==
-                                  false
+                      width: width * 0.33,
+                      child: Uri.tryParse(productImages)?.isAbsolute == false
                           ? Image.network(
-                              '$SERVER_URL${cartItem.productImages}',
+                              '$SERVER_URL$productImages',
                               height: 100,
                               width: 100,
                               fit: BoxFit.cover,
@@ -91,11 +95,14 @@ void showDeleteBottomSheet(BuildContext context, CartModel cartItem) {
                               fit: BoxFit.fill,
                             ),
                     ),
+                    SizedBox(
+                      width: width * 0.02,
+                    ),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          cartItem.productName,
+                          productName,
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 18,
@@ -105,7 +112,7 @@ void showDeleteBottomSheet(BuildContext context, CartModel cartItem) {
                           height: height * 0.01,
                         ),
                         Text(
-                          "💲${cartItem.totalPrice.toStringAsFixed(2)}",
+                          "💲${totalPrice.toStringAsFixed(2)}",
                           style: const TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
@@ -127,7 +134,9 @@ void showDeleteBottomSheet(BuildContext context, CartModel cartItem) {
                     onTap: () async {
                       Get.back();
                       await Future.delayed(const Duration(milliseconds: 200));
-                      await cartController.deleteCart(cartItem.productId);
+                      loginController.checkingIsLoggedIn.isTrue
+                          ? await cartController.deleteCart(productId)
+                          : await cartController.deleteHiveCart(productId);
                       Get.back();
                     },
                     child: Container(
@@ -156,15 +165,16 @@ void showDeleteBottomSheet(BuildContext context, CartModel cartItem) {
                   InkWell(
                     onTap: () async {
                       await Future.delayed(const Duration(milliseconds: 200));
-                      wishlistController.addToWishlist(cartItem.productId);
+                      wishlistController.addToWishlist(productId);
                       Get.back();
                     },
                     child: Container(
                       height: height * 0.052,
                       width: width * 0.43,
                       decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(5),
-                          color: Appcolors.forestGreen,),
+                        borderRadius: BorderRadius.circular(5),
+                        color: Appcolors.forestGreen,
+                      ),
                       child: const Center(
                         child: Text(
                           "MOVE TO WISHLIST",
