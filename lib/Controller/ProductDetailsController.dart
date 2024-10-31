@@ -13,6 +13,11 @@ class ProductDetailsController extends GetxController {
   RxBool isFavourite = false.obs;
   RxBool isMinimumQuantityLoading = false.obs;
   var minimumQuantityList = <MinimumQuantityModel>[].obs;
+  var selectedIndex = (-1).obs;
+
+  void changeIndex() {
+    selectedIndex = (-1).obs;
+  }
 
   // void changeStatus() {
   //   isFavourite.value = !isFavourite.value;

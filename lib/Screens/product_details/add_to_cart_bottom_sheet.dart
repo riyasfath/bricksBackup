@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/LoginController.dart';
+import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Screens/cart/old_my_cart.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
@@ -15,6 +16,12 @@ void showAddtoCartBottomSheet(
 ) {
   CartController cartController = Get.put(CartController());
   LoginController loginController = Get.put(LoginController());
+  ProductDetailsController productDetailsController =
+      Get.put(ProductDetailsController());
+  productDetailsController.changeIndex();
+
+  int selectedQuantity = 0;
+
   Get.bottomSheet(
     Builder(
       builder: (context) {
@@ -58,35 +65,77 @@ void showAddtoCartBottomSheet(
                 ],
               ),
               SizedBox(height: height * 0.02),
-              Wrap(
-                spacing: width * 0.04,
-                runSpacing: height * 0.01,
-                children: [10, 20, 30, 40, 50].map((qty) {
-                  return Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: width * 0.04,
-                      vertical: height * 0.015,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Appcolors.forestGreen.withOpacity(0.1),
-                      border: Border.all(color: Appcolors.forestGreen),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Text(
-                      '$qty',
-                      style: TextStyle(
-                        fontSize: width * 0.045,
-                        color: Appcolors.forestGreen,
+              Obx(
+                () => productDetailsController.isMinimumQuantityLoading.isTrue
+                    ? const CircularProgressIndicator()
+                    : SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          children: [
+                            for (int i = 1;
+                                i <=
+                                    productDetailsController
+                                        .minimumQuantityList[0].quantityCount;
+                                i++) ...[
+                              Material(
+                                color: Colors.transparent,
+                                child: InkWell(
+                                  splashColor:
+                                      Appcolors.forestGreen.withOpacity(0.3),
+                                  highlightColor:
+                                      Appcolors.forestGreen.withOpacity(0.1),
+                                  onTap: () {
+                                    productDetailsController
+                                        .selectedIndex.value = i;
+                                    selectedQuantity = productDetailsController
+                                        .minimumQuantityList[0]
+                                        .getQuantityByIndex(i);
+                                  },
+                                  child: Ink(
+                                    decoration: BoxDecoration(
+                                      color: productDetailsController
+                                                  .selectedIndex.value ==
+                                              i
+                                          ? Appcolors.forestGreen
+                                              .withOpacity(0.6)
+                                          : Appcolors.forestGreen
+                                              .withOpacity(0.1),
+                                      border: Border.all(
+                                          color: Appcolors.forestGreen),
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    child: Container(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: width * 0.05,
+                                        vertical: height * 0.015,
+                                      ),
+                                      child: Text(
+                                        "${productDetailsController.minimumQuantityList[0].getQuantityByIndex(i)}",
+                                        style: TextStyle(
+                                          fontSize: width * 0.04,
+                                          color: Appcolors.black,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              if (i <
+                                  productDetailsController
+                                      .minimumQuantityList[0].quantityCount)
+                                SizedBox(
+                                  width: width * 0.035,
+                                ),
+                            ],
+                          ],
+                        ),
                       ),
-                    ),
-                  );
-                }).toList(),
               ),
               SizedBox(height: height * 0.02),
               Text(
                 'Quantity is less than the minimum quantity. Delivery charge applied.',
                 style: TextStyle(
-                  fontSize: width * 0.03, // Adjusted font size
+                  fontSize: width * 0.03,
                   color: Colors.red,
                 ),
               ),
@@ -103,13 +152,18 @@ void showAddtoCartBottomSheet(
                     if (cartController.isAddedToCart.isTrue) {
                       Get.to(() => const MyCart());
                     } else {
-                      cartController.addHiveCartItems(
-                        prodId,
-                        prodName,
-                        prodPrice,
-                        prodQuantity,
-                        prodImage,
-                      );
+                      if (selectedQuantity == 0) {
+                        null;
+                      } else {
+                        cartController.addHiveCartItems(
+                          prodId,
+                          prodName,
+                          prodPrice,
+                          selectedQuantity,
+                          prodImage,
+                        );
+                        Get.back();
+                      }
                     }
                   }
                 },
