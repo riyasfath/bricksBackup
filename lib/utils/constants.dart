@@ -22,6 +22,8 @@ class ApiConstants {
   static String bannersEndpoint = '$SERVER_URL/accounts/banners/';
   static String trendingBrandsEndpoint =
       '$SERVER_URL/accounts/getTrendingBrands/';
+  static String getMinimumQuantityEndpoint =
+      '$SERVER_URL/accounts/api/product-minimum-quantity/';
 
   static String getProductsEndpoint = '$SERVER_URL/accounts/product/';
   static String deleteProductByIdEndpoint(int productId) =>

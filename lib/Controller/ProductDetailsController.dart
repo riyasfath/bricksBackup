@@ -1,5 +1,5 @@
 import 'package:bricksnmix/Custom_Widget/snackbar/failure_snackbar.dart';
-import 'package:bricksnmix/Custom_Widget/snackbar/success_snackbar.dart';
+import 'package:bricksnmix/domain/minimumQuantityModel.dart';
 import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/services/home_services.dart';
 import 'package:bricksnmix/services/wishlist_services.dart';
@@ -11,6 +11,8 @@ class ProductDetailsController extends GetxController {
   RxBool isAddToWishlist = false.obs;
   var productList = <ProductModel>[].obs;
   RxBool isFavourite = false.obs;
+  RxBool isMinimumQuantityLoading = false.obs;
+  var minimumQuantityList = <MinimumQuantityModel>[].obs;
 
   // void changeStatus() {
   //   isFavourite.value = !isFavourite.value;
@@ -55,6 +57,22 @@ class ProductDetailsController extends GetxController {
       showFailureSnackbar('Error', 'Failed To Add Product To The Cart');
     } finally {
       isAddToWishlist(false);
+    }
+  }
+
+  Future<void> getMinimumQuantity(prodId) async {
+    try {
+      isMinimumQuantityLoading(true);
+      List<MinimumQuantityModel> minimumQuantity =
+          await HomeServices.getMinimumQuantityDetails(prodId);
+
+      if (minimumQuantity.isNotEmpty) {
+        minimumQuantityList.value = minimumQuantity;
+      }
+    } catch (e) {
+      print(e);
+    } finally {
+      isMinimumQuantityLoading(false);
     }
   }
 }
