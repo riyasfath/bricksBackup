@@ -5,13 +5,13 @@ import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Screens/auth/login.dart';
 import 'package:bricksnmix/Screens/cart/user_cart.dart';
+import 'package:bricksnmix/Screens/product_details/add_to_cart_bottom_sheet.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
-import 'package:http/http.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class ProductDetailsPage extends StatelessWidget {
@@ -382,7 +382,8 @@ class ProductDetailsPage extends StatelessWidget {
                                         isScrollControlled: true,
                                         shape: const RoundedRectangleBorder(
                                           borderRadius: BorderRadius.vertical(
-                                              top: Radius.circular(16)),
+                                            top: Radius.circular(16),
+                                          ),
                                         ),
                                         builder: (context) => Padding(
                                           padding: const EdgeInsets.all(16.0),
@@ -412,66 +413,74 @@ class ProductDetailsPage extends StatelessWidget {
                                                             .pop();
                                                       },
                                                       icon: const Icon(
-                                                          Icons.close,
-                                                          color:
-                                                              Appcolors.black),
+                                                        Icons.close,
+                                                        color: Appcolors.black,
+                                                      ),
                                                     ),
                                                   ],
                                                 ),
                                                 const Text(
                                                   'On orders shipped via Alibaba.com Logistics',
                                                   style: TextStyle(
-                                                      fontSize: 14,
-                                                      color: Appcolors.black),
+                                                    fontSize: 14,
+                                                    color: Appcolors.black,
+                                                  ),
                                                 ),
-                                                SizedBox(height: 16.0),
+                                                const SizedBox(height: 16.0),
                                                 const Row(
                                                   children: [
-                                                    Icon(Icons.local_offer,
-                                                        color: Colors.black),
+                                                    Icon(
+                                                      Icons.local_offer,
+                                                      color: Colors.black,
+                                                    ),
                                                     SizedBox(width: 8),
                                                     Expanded(
                                                       child: Text(
                                                         'Exclusive for first order',
                                                         style: TextStyle(
-                                                            fontSize: 16,
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .bold),
+                                                          fontSize: 16,
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                        ),
                                                       ),
                                                     ),
                                                   ],
                                                 ),
-                                                SizedBox(height: 16.0),
+                                                const SizedBox(height: 16.0),
                                                 const Text(
                                                   'A special offer for first-time Alibaba.com buyers',
                                                   style: TextStyle(
-                                                      fontSize: 14,
-                                                      color: Appcolors.black),
+                                                    fontSize: 14,
+                                                    color: Appcolors.black,
+                                                  ),
                                                 ),
-                                                SizedBox(height: 16.0),
+                                                const SizedBox(height: 16.0),
                                                 const Row(
                                                   children: [
-                                                    Icon(Icons.rule,
-                                                        color: Colors.black),
+                                                    Icon(
+                                                      Icons.rule,
+                                                      color: Colors.black,
+                                                    ),
                                                     SizedBox(width: 8),
                                                     Text(
                                                       'Detailed rules',
                                                       style: TextStyle(
-                                                          fontSize: 16,
-                                                          fontWeight:
-                                                              FontWeight.bold),
+                                                        fontSize: 16,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                      ),
                                                     ),
                                                   ],
                                                 ),
-                                                SizedBox(height: 16.0),
+                                                const SizedBox(height: 16.0),
                                                 const Text(
                                                   '• First order savings: Save up to US\$20 on shipping fees on orders shipped via Alibaba.com Logistics, exclusive for your first order. If your total shipping cost equals to or is less than the discount amount, then your order ships free.',
                                                   style: TextStyle(
-                                                      fontSize: 14,
-                                                      color: Appcolors.black),
+                                                    fontSize: 14,
+                                                    color: Appcolors.black,
+                                                  ),
                                                 ),
-                                                SizedBox(height: 16.0),
+                                                const SizedBox(height: 16.0),
                                               ],
                                             ),
                                           ),
@@ -485,45 +494,21 @@ class ProductDetailsPage extends StatelessWidget {
                             SizedBox(height: height * 0.001),
                             Row(
                               children: [
-                                // Expanded(
-                                //   child: OutlinedButton(
-                                //     onPressed: () {
-                                //       if (loginController
-                                //           .checkingIsLoggedIn.value) {
-                                //         if (cartController
-                                //             .isAddedToCart.isTrue) {
-                                //           Get.to(() => const MyCart());
-                                //         } else {
-                                //           cartController.addToCart(prodId);
-                                //         }
-                                //       } else {
-                                //         Get.to(() => const Login());
-                                //       }
-                                //     },
-                                //     style: ElevatedButton.styleFrom(
-                                //       side: BorderSide(
-                                //         color: Appcolors.forestGreen,
-                                //         width: width * 0.005,
-                                //       ),
-                                //       shape: RoundedRectangleBorder(
-                                //         borderRadius: BorderRadius.circular(10),
-                                //       ),
-                                //     ),
-                                //     child: Text(
-                                //       cartController.isAddedToCart.isTrue
-                                //           ? 'Go to Cart'
-                                //           : 'Add to Cart',
-                                //       style: const TextStyle(
-                                //         color: Appcolors.forestGreen,
-                                //         fontSize: 18,
-                                //       ),
-                                //     ),
-                                //   ),
-                                // ),
                                 Expanded(
                                   child: OutlinedButton(
                                     onPressed: () {
-                                      showQuantityBottomSheet();
+                                      cartController.isAddedToCart.isTrue
+                                          ? Get.to(() => const MyCart())
+                                          : showAddtoCartBottomSheet(
+                                              context,
+                                              controller.productList[0].id,
+                                              controller.productList[0].name,
+                                              controller.productList[0].price,
+                                              controller.productList[0]
+                                                  .minOrderQuantity,
+                                              controller.productList[0]
+                                                  .productImages[0].imageUrl,
+                                            );
                                     },
                                     style: ElevatedButton.styleFrom(
                                       side: BorderSide(
@@ -534,16 +519,17 @@ class ProductDetailsPage extends StatelessWidget {
                                         borderRadius: BorderRadius.circular(10),
                                       ),
                                     ),
-                                    child: const Text(
-                                      'Add to Cart',
-                                      style: TextStyle(
+                                    child: Text(
+                                      cartController.isAddedToCart.isTrue
+                                          ? 'Go to Cart'
+                                          : 'Add to Cart',
+                                      style: const TextStyle(
                                         color: Appcolors.forestGreen,
                                         fontSize: 18,
                                       ),
                                     ),
                                   ),
                                 ),
-
                                 SizedBox(width: width * 0.04),
                                 Expanded(
                                   child: ElevatedButton(
@@ -575,143 +561,6 @@ class ProductDetailsPage extends StatelessWidget {
             },
           ),
         ),
-      ),
-    );
-  }
-
-  void showQuantityBottomSheet() {
-    CartController cartController = Get.put(CartController());
-    LoginController loginController = Get.put(LoginController());
-    Get.bottomSheet(
-      Builder(
-        builder: (context) {
-          var screenSize = MediaQuery.of(context).size;
-          var width = screenSize.width;
-          var height = screenSize.height;
-
-          return Container(
-            padding: EdgeInsets.all(width * 0.04), // Adjusted padding
-            decoration: const BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(16),
-                topRight: Radius.circular(16),
-              ),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      "Select Quantity",
-                      style: TextStyle(
-                        fontSize: width * 0.04, // Adjusted font size
-                        fontWeight: FontWeight.bold,
-                        color: Appcolors.black,
-                      ),
-                    ),
-                    GestureDetector(
-                      onTap: () {
-                        Get.back();
-                      },
-                      child: Icon(
-                        Icons.close,
-                        color: Appcolors.grey,
-                        size: width * 0.06,
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: height * 0.02),
-                Wrap(
-                  spacing: width * 0.04,
-                  runSpacing: height * 0.01,
-                  children: [10, 20, 30, 40, 50].map((qty) {
-                    return Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: width * 0.04,
-                        vertical: height * 0.015,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Appcolors.forestGreen.withOpacity(0.1),
-                        border: Border.all(color: Appcolors.forestGreen),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Text(
-                        '$qty',
-                        style: TextStyle(
-                          fontSize: width * 0.045,
-                          color: Appcolors.forestGreen,
-                        ),
-                      ),
-                    );
-                  }).toList(),
-                ),
-                SizedBox(height: height * 0.02),
-                Text(
-                  'Quantity is less than the minimum quantity. Delivery charge applied.',
-                  style: TextStyle(
-                    fontSize: width * 0.03, // Adjusted font size
-                    color: Colors.red,
-                  ),
-                ),
-                SizedBox(height: height * 0.02),
-                // ElevatedButton(
-                //   onPressed: () {},
-                //   style: ElevatedButton.styleFrom(
-                //     backgroundColor: Appcolors.pureWhite,
-                //     side: BorderSide(
-                //       color: Appcolors.forestGreen,
-                //       width: width * 0.005,
-                //     ),
-                //     shape: RoundedRectangleBorder(
-                //       borderRadius: BorderRadius.circular(10),
-                //     ),
-                //   ),
-                //   child: const Text(
-                //     'Add to Cart',
-                //     style: TextStyle(
-                //       color: Appcolors.forestGreen,
-                //       fontSize: 18,
-                //     ),
-                //   ),
-                // ),
-                ElevatedButton(
-                  onPressed: () {
-                    if (loginController.checkingIsLoggedIn.value) {
-                      if (cartController.isAddedToCart.isTrue) {
-                        Get.to(() => const MyCart());
-                      } else {
-                        cartController.addToCart(prodId);
-                      }
-                    } else {
-                      Get.to(() => const Login());
-                    }
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Appcolors.pureWhite,
-                    side: BorderSide(
-                      color: Appcolors.forestGreen,
-                      width: width * 0.005,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                  child: const Text(
-                    'Add to Cart',
-                    style: TextStyle(
-                      color: Appcolors.forestGreen,
-                      fontSize: 18,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          );
-        },
       ),
     );
   }

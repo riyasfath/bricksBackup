@@ -1,12 +1,11 @@
 import 'dart:io';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/home_controller/FastMovingItemsController.dart';
-import 'package:bricksnmix/Screens/product_details_page.dart';
+import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
 
 class FastMovingItemsSection extends StatefulWidget {
