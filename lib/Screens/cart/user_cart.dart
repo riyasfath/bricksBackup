@@ -115,10 +115,8 @@ class _MyCartState extends State<MyCart> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 SizedBox(
-                                  // color: Colors.red,
                                   height: height * 0.2,
                                   width: width * 0.36,
-
                                   child: controller.cartList[index]
                                                   .productImages !=
                                               null &&
@@ -129,9 +127,11 @@ class _MyCartState extends State<MyCart> {
                                               false
                                       ? Image.network(
                                           '$SERVER_URL${controller.cartList[index].productImages}',
-                                          height: 100,
+                                          // height: 100,
+                                          // width: 100,
+                                          // fit: BoxFit.cover,
                                           width: 100,
-                                          fit: BoxFit.cover,
+                                          fit: BoxFit.fitHeight,
                                           errorBuilder:
                                               (context, error, stackTrace) =>
                                                   Image.asset(
@@ -272,88 +272,297 @@ class _MyCartState extends State<MyCart> {
                                       SizedBox(
                                         height: height * 0.01,
                                       ),
+
                                       Row(
                                         children: [
                                           SizedBox(
                                             height: height * 0.035,
-                                            width: width * 0.14,
+                                            width: width * 0.2,
                                             child: TextField(
-                                              controller:
-                                                  quantityControllers[index],
-                                              decoration: const InputDecoration(
-                                                border: OutlineInputBorder(),
-                                                isDense: true,
-                                                contentPadding:
-                                                    EdgeInsets.symmetric(
-                                                        vertical: 2.0),
-                                              ),
-                                              keyboardType:
-                                                  TextInputType.number,
+                                              controller: TextEditingController(
+                                                  text: cartItem.quantity
+                                                      .toString()),
                                               textAlign: TextAlign.center,
-                                              onChanged: (value) {
-                                                setState(() {
-                                                  buttonVisibility[index] =
-                                                      value.isNotEmpty &&
-                                                          int.tryParse(value) !=
-                                                              null &&
-                                                          int.parse(value) !=
-                                                              cartItem.quantity;
-                                                });
-                                              },
+                                              //readOnly: true,
+                                              decoration: InputDecoration(
+                                                border:
+                                                    const OutlineInputBorder(),
+                                                contentPadding:
+                                                    const EdgeInsets.symmetric(
+                                                        vertical: 2.0),
+                                                isDense: true,
+                                                suffixIcon: IconButton(
+                                                  icon: const Icon(
+                                                      Icons.arrow_drop_down),
+                                                  onPressed: () {
+                                                    showMenu(
+                                                      context: context,
+                                                      position:
+                                                          const RelativeRect
+                                                              .fromLTRB(
+                                                              100, 100, 0, 0),
+                                                      items: [
+                                                        const PopupMenuItem<
+                                                            int>(
+                                                          value: 1,
+                                                          child: Text(
+                                                            '1',
+                                                            style: TextStyle(
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .bold,
+                                                                color: Appcolors
+                                                                    .black),
+                                                          ),
+                                                        ),
+                                                        const PopupMenuItem<
+                                                            int>(
+                                                          value: 2,
+                                                          child: Text(
+                                                            '2',
+                                                            style: TextStyle(
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .bold,
+                                                                color: Appcolors
+                                                                    .black),
+                                                          ),
+                                                        ),
+                                                        const PopupMenuItem<
+                                                            int>(
+                                                          value: 3,
+                                                          child: Text(
+                                                            '3',
+                                                            style: TextStyle(
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .bold,
+                                                                color: Appcolors
+                                                                    .black),
+                                                          ),
+                                                        ),
+                                                        const PopupMenuItem<
+                                                            int>(
+                                                          value: -1,
+                                                          child: Text(
+                                                            'More',
+                                                            style: TextStyle(
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .bold,
+                                                                color: Appcolors
+                                                                    .black),
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ).then((value) {
+                                                      if (value != null) {
+                                                        if (value == -1) {
+                                                          showDialog(
+                                                            // ignore: use_build_context_synchronously
+                                                            context: context,
+                                                            builder:
+                                                                (BuildContext
+                                                                    context) {
+                                                              return AlertDialog(
+                                                                title:
+                                                                    const Text(
+                                                                  "Enter Quantity",
+                                                                  style:
+                                                                      TextStyle(
+                                                                    fontSize:
+                                                                        20,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .bold,
+                                                                    color: Appcolors
+                                                                        .black,
+                                                                  ),
+                                                                ),
+                                                                content:
+                                                                    TextField(
+                                                                  controller:
+                                                                      quantityControllers[
+                                                                          index],
+                                                                  keyboardType:
+                                                                      TextInputType
+                                                                          .number,
+                                                                  decoration:
+                                                                      const InputDecoration(
+                                                                    border:
+                                                                        OutlineInputBorder(),
+                                                                  ),
+                                                                ),
+                                                                actions: [
+                                                                  TextButton(
+                                                                    onPressed: () =>
+                                                                        Navigator.of(context)
+                                                                            .pop(),
+                                                                    child:
+                                                                        const Text(
+                                                                      'Cancel',
+                                                                      style:
+                                                                          TextStyle(
+                                                                        fontWeight:
+                                                                            FontWeight.bold,
+                                                                        color: Appcolors
+                                                                            .black,
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                  TextButton(
+                                                                    onPressed:
+                                                                        () {
+                                                                      int?
+                                                                          customQuantity =
+                                                                          int.tryParse(
+                                                                              quantityControllers[index].text);
+                                                                      if (customQuantity !=
+                                                                          null) {
+                                                                        controller
+                                                                            .updateCartQuantity(
+                                                                          controller
+                                                                              .cartList[index]
+                                                                              .productId,
+                                                                          customQuantity,
+                                                                        );
+
+                                                                        setState(
+                                                                            () {
+                                                                          buttonVisibility[index] =
+                                                                              false;
+                                                                          quantityControllers[index].text =
+                                                                              customQuantity.toString();
+                                                                        });
+
+                                                                        Navigator.of(context)
+                                                                            .pop();
+                                                                      }
+                                                                    },
+                                                                    child:
+                                                                        const Text(
+                                                                      'Update',
+                                                                      style: TextStyle(
+                                                                          fontWeight: FontWeight
+                                                                              .bold,
+                                                                          color:
+                                                                              Appcolors.black),
+                                                                    ),
+                                                                  ),
+                                                                ],
+                                                              );
+                                                            },
+                                                          );
+                                                        } else {
+                                                          controller
+                                                              .updateCartQuantity(
+                                                            controller
+                                                                .cartList[index]
+                                                                .productId,
+                                                            value,
+                                                          );
+
+                                                          setState(() {
+                                                            buttonVisibility[
+                                                                index] = false;
+                                                            quantityControllers[
+                                                                        index]
+                                                                    .text =
+                                                                value
+                                                                    .toString();
+                                                          });
+                                                        }
+                                                      }
+                                                    });
+                                                  },
+                                                ),
+                                              ),
                                             ),
                                           ),
-                                          SizedBox(width: width * 0.015),
-                                          SizedBox(
-                                            height:
-                                                30, // Set a consistent height
-                                            child: buttonVisibility[index]
-                                                ? ElevatedButton(
-                                                    style: ElevatedButton
-                                                        .styleFrom(
-                                                      backgroundColor:
-                                                          Appcolors.forestGreen,
-                                                      minimumSize:
-                                                          const Size(30, 20),
-                                                    ),
-                                                    onPressed: () {
-                                                      int newQuantity = int.parse(
-                                                          quantityControllers[
-                                                                  index]
-                                                              .text);
-                                                      controller
-                                                          .updateCartQuantity(
-                                                        controller
-                                                            .cartList[index]
-                                                            .productId,
-                                                        newQuantity,
-                                                      );
-
-                                                      setState(() {
-                                                        buttonVisibility[
-                                                            index] = false;
-                                                        quantityControllers[
-                                                                    index]
-                                                                .text =
-                                                            newQuantity
-                                                                .toString();
-                                                      });
-                                                    },
-                                                    child: const Text(
-                                                      'Update',
-                                                      style: TextStyle(
-                                                        color:
-                                                            Appcolors.pureWhite,
-                                                        fontSize: 12,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                      ),
-                                                    ),
-                                                  )
-                                                : const SizedBox
-                                                    .shrink(), // Leave space for the button
-                                          ),
                                         ],
-                                      )
+                                      ),
+                                      // Row(
+                                      //   children: [
+                                      //     SizedBox(
+                                      //       height: height * 0.035,
+                                      //       width: width * 0.14,
+                                      //       child: TextField(
+                                      //         controller:
+                                      //             quantityControllers[index],
+                                      //         decoration: const InputDecoration(
+                                      //           border: OutlineInputBorder(),
+                                      //           isDense: true,
+                                      //           contentPadding:
+                                      //               EdgeInsets.symmetric(
+                                      //                   vertical: 2.0),
+                                      //         ),
+                                      //         keyboardType:
+                                      //             TextInputType.number,
+                                      //         textAlign: TextAlign.center,
+                                      //         onChanged: (value) {
+                                      //           setState(() {
+                                      //             buttonVisibility[index] =
+                                      //                 value.isNotEmpty &&
+                                      //                     int.tryParse(value) !=
+                                      //                         null &&
+                                      //                     int.parse(value) !=
+                                      //                         cartItem.quantity;
+                                      //           });
+                                      //         },
+                                      //       ),
+                                      //     ),
+                                      //     SizedBox(width: width * 0.015),
+                                      //     SizedBox(
+                                      //       height:
+                                      //           30, // Set a consistent height
+                                      //       child: buttonVisibility[index]
+                                      //           ? ElevatedButton(
+                                      //               style: ElevatedButton
+                                      //                   .styleFrom(
+                                      //                 backgroundColor:
+                                      //                     Appcolors.forestGreen,
+                                      //                 minimumSize:
+                                      //                     const Size(30, 20),
+                                      //               ),
+                                      //               onPressed: () {
+                                      //                 int newQuantity = int.parse(
+                                      //                     quantityControllers[
+                                      //                             index]
+                                      //                         .text);
+                                      //                 controller
+                                      //                     .updateCartQuantity(
+                                      //                   controller
+                                      //                       .cartList[index]
+                                      //                       .productId,
+                                      //                   newQuantity,
+                                      //                 );
+
+                                      //                 setState(() {
+                                      //                   buttonVisibility[
+                                      //                       index] = false;
+                                      //                   quantityControllers[
+                                      //                               index]
+                                      //                           .text =
+                                      //                       newQuantity
+                                      //                           .toString();
+                                      //                 });
+                                      //               },
+                                      //               child: const Text(
+                                      //                 'Update',
+                                      //                 style: TextStyle(
+                                      //                   color:
+                                      //                       Appcolors.pureWhite,
+                                      //                   fontSize: 12,
+                                      //                   fontWeight:
+                                      //                       FontWeight.bold,
+                                      //                 ),
+                                      //               ),
+                                      //             )
+                                      //           : const SizedBox
+                                      //               .shrink(), // Leave space for the button
+                                      //     ),
+                                      //   ],
+                                      // )
                                     ],
                                   ),
                                 ),

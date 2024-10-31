@@ -75,7 +75,7 @@ class _BannerSectionState extends State<BannerSection> {
                   items: bannerImg.map((imageUrl) {
                     return Center(
                       child: Container(
-                        height: 130,
+                        height: 150,
                         width: double.infinity,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(17.8),

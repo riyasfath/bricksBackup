@@ -11,6 +11,7 @@ import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
+import 'package:http/http.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class ProductDetailsPage extends StatelessWidget {
@@ -44,7 +45,7 @@ class ProductDetailsPage extends StatelessWidget {
           Obx(() {
             return IconButton(
               icon: Icon(
-                Icons.favorite,
+                Icons.favorite_border,
                 color: productDetailsController.isFavourite.isTrue
                     ? Appcolors.red
                     : Appcolors.black,
@@ -96,7 +97,7 @@ class ProductDetailsPage extends StatelessWidget {
                                         CrossAxisAlignment.start,
                                     children: [
                                       SizedBox(
-                                        height: height * 0.25,
+                                        height: height * 0.35,
                                         child: PageView.builder(
                                           controller: pageController,
                                           itemCount: controller.productList[0]
@@ -110,7 +111,9 @@ class ProductDetailsPage extends StatelessWidget {
                                             return imageUrl.isNotEmpty
                                                 ? Image.network(
                                                     '$SERVER_URL$imageUrl',
-                                                    fit: BoxFit.cover,
+
+                                                    fit: BoxFit.fitHeight,
+                                                    // fit: BoxFit.cover,
                                                     errorBuilder: (context,
                                                             error,
                                                             stackTrace) =>
@@ -122,7 +125,6 @@ class ProductDetailsPage extends StatelessWidget {
                                           },
                                         ),
                                       ),
-
                                       SizedBox(height: height * 0.02),
                                       Center(
                                         child: SmoothPageIndicator(
@@ -141,18 +143,17 @@ class ProductDetailsPage extends StatelessWidget {
                                       SizedBox(height: height * 0.02),
                                       Row(
                                         children: [
-                                          Flexible(
+                                          Expanded(
                                             child: Text(
                                               controller.productList[0].name,
                                               style: const TextStyle(
-                                                fontSize: 18,
+                                                fontSize: 20,
                                                 fontWeight: FontWeight.bold,
                                               ),
                                               maxLines: 2,
                                               overflow: TextOverflow.visible,
                                             ),
                                           ),
-                                          const Spacer(),
                                           Container(
                                             padding: const EdgeInsets.symmetric(
                                                 horizontal: 8, vertical: 4),
@@ -169,6 +170,7 @@ class ProductDetailsPage extends StatelessWidget {
                                           ),
                                         ],
                                       ),
+                                      SizedBox(height: height * 0.001),
                                       Row(
                                         children: [
                                           RatingBar.builder(
@@ -186,11 +188,12 @@ class ProductDetailsPage extends StatelessWidget {
                                             allowHalfRating: true,
                                             itemCount: 5,
                                             ignoreGestures: true,
+                                            itemSize: 20,
                                             itemBuilder: (context, _) =>
                                                 const Icon(
                                               Icons.star,
                                               color: Appcolors.amber,
-                                              size: 2,
+                                              //size: 2,
                                             ),
                                             onRatingUpdate: (rating) {
                                               print(rating);
@@ -200,8 +203,9 @@ class ProductDetailsPage extends StatelessWidget {
                                           const Text(
                                             '(374 Reviews)',
                                             style: TextStyle(
-                                              fontSize: 18,
-                                              color: Appcolors.grey,
+                                              fontSize: 16,
+                                              color: Appcolors.textGrey,
+                                              fontWeight: FontWeight.bold,
                                             ),
                                           ),
                                         ],
@@ -213,7 +217,8 @@ class ProductDetailsPage extends StatelessWidget {
                                             "\$${controller.productList[0].actualPrice.toString()}",
                                             style: const TextStyle(
                                               fontSize: 18,
-                                              color: Appcolors.grey,
+                                              color: Appcolors.textGrey,
+                                              fontWeight: FontWeight.bold,
                                               decoration:
                                                   TextDecoration.lineThrough,
                                             ),
@@ -229,7 +234,6 @@ class ProductDetailsPage extends StatelessWidget {
                                           ),
                                         ],
                                       ),
-                                      // const SizedBox(height: 4),
                                       SizedBox(height: height * 0.01),
                                       Row(
                                         children: [
@@ -255,18 +259,19 @@ class ProductDetailsPage extends StatelessWidget {
                                             'Delivery in 2-3 Days',
                                             style: TextStyle(
                                               fontSize: 16,
-                                              color: Appcolors.grey,
+                                              color: Appcolors.textGrey,
+                                              fontWeight: FontWeight.bold,
                                             ),
                                           ),
                                         ],
                                       ),
-                                      SizedBox(height: height * 0.02),
+                                      SizedBox(height: height * 0.01),
                                       const Text(
                                         'Description',
                                         style: TextStyle(
-                                          fontSize: 18,
-                                          fontWeight: FontWeight.bold,
-                                        ),
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.bold,
+                                            color: Appcolors.black),
                                       ),
                                       SizedBox(height: height * 0.01),
                                       Container(
@@ -293,105 +298,21 @@ class ProductDetailsPage extends StatelessWidget {
                                         ),
                                       ),
                                       const Text(
-                                        'adfdd',
+                                        'Text..............',
                                         style: TextStyle(
                                           fontSize: 18,
                                           fontWeight: FontWeight.bold,
                                         ),
                                       ),
                                       const Text(
-                                        'Textt',
+                                        'Text..............',
                                         style: TextStyle(
                                           fontSize: 18,
                                           fontWeight: FontWeight.bold,
                                         ),
                                       ),
-                                      SizedBox(height: height * 0.02),
-                                      Container(
-                                        height: 30,
-                                        decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(8),
-                                          border: Border.all(
-                                            color: Appcolors.grey,
-                                            width: 2.0,
-                                          ),
-                                        ),
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            const Text(
-                                              'Product Highlights',
-                                              style: TextStyle(
-                                                fontWeight: FontWeight.bold,
-                                                fontSize: 12,
-                                                color: Appcolors.black,
-                                              ),
-                                            ),
-                                            IconButton(
-                                              icon: const Icon(
-                                                Icons.info_outline,
-                                                color: Appcolors.black,
-                                                size: 15,
-                                              ),
-                                              onPressed: () {
-                                                showModalBottomSheet(
-                                                  context: context,
-                                                  shape:
-                                                      const RoundedRectangleBorder(
-                                                    borderRadius:
-                                                        BorderRadius.vertical(
-                                                            top:
-                                                                Radius.circular(
-                                                                    16)),
-                                                  ),
-                                                  builder: (context) => Padding(
-                                                    padding:
-                                                        const EdgeInsets.all(
-                                                            16.0),
-                                                    child: Column(
-                                                      mainAxisSize:
-                                                          MainAxisSize.min,
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        const Text(
-                                                          'Product Information',
-                                                          style: TextStyle(
-                                                            fontSize: 18,
-                                                            fontWeight:
-                                                                FontWeight.bold,
-                                                            color:
-                                                                Appcolors.black,
-                                                          ),
-                                                        ),
-                                                        SizedBox(
-                                                            height:
-                                                                height * 0.02),
-                                                        const Text(
-                                                          'Here you can include legal information or detailed '
-                                                          'descriptions about the product. .',
-                                                          style: TextStyle(
-                                                              fontSize: 14,
-                                                              color: Appcolors
-                                                                  .grey),
-                                                        ),
-                                                        SizedBox(
-                                                            height:
-                                                                height * 0.02),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                );
-                                              },
-                                            ),
-                                          ],
-                                        ),
-                                      ),
                                       const Text(
-                                        'Text',
+                                        'Text...............',
                                         style: TextStyle(
                                           fontSize: 18,
                                           fontWeight: FontWeight.bold,
@@ -404,60 +325,245 @@ class ProductDetailsPage extends StatelessWidget {
                             ),
                           ),
                         ),
-                        Row(
+                        Column(
                           children: [
-                            Expanded(
-                              child: OutlinedButton(
-                                onPressed: () {
-                                  if (loginController
-                                      .checkingIsLoggedIn.value) {
-                                    if (cartController.isAddedToCart.isTrue) {
-                                      Get.to(() => const MyCart());
-                                    } else {
-                                      cartController.addToCart(prodId);
-                                    }
-                                  } else {
-                                    Get.to(() => const Login());
-                                  }
-                                },
-                                style: ElevatedButton.styleFrom(
-                                  side: BorderSide(
-                                    color: Appcolors.forestGreen,
-                                    width: width * 0.005,
+                            Container(
+                              decoration: BoxDecoration(
+                                color: Colors.orange.shade100,
+                                borderRadius: BorderRadius.circular(5),
+                              ),
+                              height: 30.0,
+                              width: double.infinity,
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 15.0, vertical: 0.01),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Row(
+                                    children: [
+                                      const Icon(
+                                        Icons.local_shipping,
+                                        color: Colors.orange,
+                                      ),
+                                      const SizedBox(width: 8.0),
+                                      RichText(
+                                        text: const TextSpan(
+                                          children: [
+                                            TextSpan(
+                                              text: 'Order now for ',
+                                              style: TextStyle(
+                                                color: Colors.black,
+                                                fontSize: 14.0,
+                                              ),
+                                            ),
+                                            TextSpan(
+                                              text: '50% off shipping!',
+                                              style: TextStyle(
+                                                color: Colors.black,
+                                                fontWeight: FontWeight.bold,
+                                                fontSize: 14.0,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(10),
+                                  IconButton(
+                                    icon: const Icon(
+                                      Icons.info_outline,
+                                      color: Appcolors.black,
+                                      size: 20,
+                                    ),
+                                    onPressed: () {
+                                      showModalBottomSheet(
+                                        context: context,
+                                        isScrollControlled: true,
+                                        shape: const RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.vertical(
+                                              top: Radius.circular(16)),
+                                        ),
+                                        builder: (context) => Padding(
+                                          padding: const EdgeInsets.all(16.0),
+                                          child: SingleChildScrollView(
+                                            child: Column(
+                                              mainAxisSize: MainAxisSize.min,
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .spaceBetween,
+                                                  children: [
+                                                    const Text(
+                                                      'FREE shipping',
+                                                      style: TextStyle(
+                                                        fontSize: 18,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        color: Colors.black,
+                                                      ),
+                                                    ),
+                                                    IconButton(
+                                                      onPressed: () {
+                                                        Navigator.of(context)
+                                                            .pop();
+                                                      },
+                                                      icon: const Icon(
+                                                          Icons.close,
+                                                          color:
+                                                              Appcolors.black),
+                                                    ),
+                                                  ],
+                                                ),
+                                                const Text(
+                                                  'On orders shipped via Alibaba.com Logistics',
+                                                  style: TextStyle(
+                                                      fontSize: 14,
+                                                      color: Appcolors.black),
+                                                ),
+                                                SizedBox(height: 16.0),
+                                                const Row(
+                                                  children: [
+                                                    Icon(Icons.local_offer,
+                                                        color: Colors.black),
+                                                    SizedBox(width: 8),
+                                                    Expanded(
+                                                      child: Text(
+                                                        'Exclusive for first order',
+                                                        style: TextStyle(
+                                                            fontSize: 16,
+                                                            fontWeight:
+                                                                FontWeight
+                                                                    .bold),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                                SizedBox(height: 16.0),
+                                                const Text(
+                                                  'A special offer for first-time Alibaba.com buyers',
+                                                  style: TextStyle(
+                                                      fontSize: 14,
+                                                      color: Appcolors.black),
+                                                ),
+                                                SizedBox(height: 16.0),
+                                                const Row(
+                                                  children: [
+                                                    Icon(Icons.rule,
+                                                        color: Colors.black),
+                                                    SizedBox(width: 8),
+                                                    Text(
+                                                      'Detailed rules',
+                                                      style: TextStyle(
+                                                          fontSize: 16,
+                                                          fontWeight:
+                                                              FontWeight.bold),
+                                                    ),
+                                                  ],
+                                                ),
+                                                SizedBox(height: 16.0),
+                                                const Text(
+                                                  '• First order savings: Save up to US\$20 on shipping fees on orders shipped via Alibaba.com Logistics, exclusive for your first order. If your total shipping cost equals to or is less than the discount amount, then your order ships free.',
+                                                  style: TextStyle(
+                                                      fontSize: 14,
+                                                      color: Appcolors.black),
+                                                ),
+                                                SizedBox(height: 16.0),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      );
+                                    },
                                   ),
-                                ),
-                                child: Text(
-                                  cartController.isAddedToCart.isTrue
-                                      ? 'Go to Cart'
-                                      : 'Add to Cart',
-                                  style: const TextStyle(
-                                    color: Appcolors.forestGreen,
-                                    fontSize: 18,
-                                  ),
-                                ),
+                                ],
                               ),
                             ),
-                            SizedBox(width: width * 0.04),
-                            Expanded(
-                              child: ElevatedButton(
-                                onPressed: () {},
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: Appcolors.forestGreen,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(10),
+                            SizedBox(height: height * 0.001),
+                            Row(
+                              children: [
+                                // Expanded(
+                                //   child: OutlinedButton(
+                                //     onPressed: () {
+                                //       if (loginController
+                                //           .checkingIsLoggedIn.value) {
+                                //         if (cartController
+                                //             .isAddedToCart.isTrue) {
+                                //           Get.to(() => const MyCart());
+                                //         } else {
+                                //           cartController.addToCart(prodId);
+                                //         }
+                                //       } else {
+                                //         Get.to(() => const Login());
+                                //       }
+                                //     },
+                                //     style: ElevatedButton.styleFrom(
+                                //       side: BorderSide(
+                                //         color: Appcolors.forestGreen,
+                                //         width: width * 0.005,
+                                //       ),
+                                //       shape: RoundedRectangleBorder(
+                                //         borderRadius: BorderRadius.circular(10),
+                                //       ),
+                                //     ),
+                                //     child: Text(
+                                //       cartController.isAddedToCart.isTrue
+                                //           ? 'Go to Cart'
+                                //           : 'Add to Cart',
+                                //       style: const TextStyle(
+                                //         color: Appcolors.forestGreen,
+                                //         fontSize: 18,
+                                //       ),
+                                //     ),
+                                //   ),
+                                // ),
+                                Expanded(
+                                  child: OutlinedButton(
+                                    onPressed: () {
+                                      showQuantityBottomSheet();
+                                    },
+                                    style: ElevatedButton.styleFrom(
+                                      side: BorderSide(
+                                        color: Appcolors.forestGreen,
+                                        width: width * 0.005,
+                                      ),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
+                                    ),
+                                    child: const Text(
+                                      'Add to Cart',
+                                      style: TextStyle(
+                                        color: Appcolors.forestGreen,
+                                        fontSize: 18,
+                                      ),
+                                    ),
                                   ),
                                 ),
-                                child: const Text(
-                                  'Buy Now',
-                                  style: TextStyle(
-                                    color: Appcolors.pureWhite,
-                                    fontSize: 18,
+
+                                SizedBox(width: width * 0.04),
+                                Expanded(
+                                  child: ElevatedButton(
+                                    onPressed: () {},
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: Appcolors.forestGreen,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(10),
+                                      ),
+                                    ),
+                                    child: const Text(
+                                      'Buy Now',
+                                      style: TextStyle(
+                                        color: Appcolors.pureWhite,
+                                        fontSize: 18,
+                                      ),
+                                    ),
                                   ),
                                 ),
-                              ),
+                              ],
                             ),
                           ],
                         ),
@@ -469,6 +575,143 @@ class ProductDetailsPage extends StatelessWidget {
             },
           ),
         ),
+      ),
+    );
+  }
+
+  void showQuantityBottomSheet() {
+    CartController cartController = Get.put(CartController());
+    LoginController loginController = Get.put(LoginController());
+    Get.bottomSheet(
+      Builder(
+        builder: (context) {
+          var screenSize = MediaQuery.of(context).size;
+          var width = screenSize.width;
+          var height = screenSize.height;
+
+          return Container(
+            padding: EdgeInsets.all(width * 0.04), // Adjusted padding
+            decoration: const BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(16),
+                topRight: Radius.circular(16),
+              ),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      "Select Quantity",
+                      style: TextStyle(
+                        fontSize: width * 0.04, // Adjusted font size
+                        fontWeight: FontWeight.bold,
+                        color: Appcolors.black,
+                      ),
+                    ),
+                    GestureDetector(
+                      onTap: () {
+                        Get.back();
+                      },
+                      child: Icon(
+                        Icons.close,
+                        color: Appcolors.grey,
+                        size: width * 0.06,
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: height * 0.02),
+                Wrap(
+                  spacing: width * 0.04,
+                  runSpacing: height * 0.01,
+                  children: [10, 20, 30, 40, 50].map((qty) {
+                    return Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: width * 0.04,
+                        vertical: height * 0.015,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Appcolors.forestGreen.withOpacity(0.1),
+                        border: Border.all(color: Appcolors.forestGreen),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Text(
+                        '$qty',
+                        style: TextStyle(
+                          fontSize: width * 0.045,
+                          color: Appcolors.forestGreen,
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                ),
+                SizedBox(height: height * 0.02),
+                Text(
+                  'Quantity is less than the minimum quantity. Delivery charge applied.',
+                  style: TextStyle(
+                    fontSize: width * 0.03, // Adjusted font size
+                    color: Colors.red,
+                  ),
+                ),
+                SizedBox(height: height * 0.02),
+                // ElevatedButton(
+                //   onPressed: () {},
+                //   style: ElevatedButton.styleFrom(
+                //     backgroundColor: Appcolors.pureWhite,
+                //     side: BorderSide(
+                //       color: Appcolors.forestGreen,
+                //       width: width * 0.005,
+                //     ),
+                //     shape: RoundedRectangleBorder(
+                //       borderRadius: BorderRadius.circular(10),
+                //     ),
+                //   ),
+                //   child: const Text(
+                //     'Add to Cart',
+                //     style: TextStyle(
+                //       color: Appcolors.forestGreen,
+                //       fontSize: 18,
+                //     ),
+                //   ),
+                // ),
+                ElevatedButton(
+                  onPressed: () {
+                    if (loginController.checkingIsLoggedIn.value) {
+                      if (cartController.isAddedToCart.isTrue) {
+                        Get.to(() => const MyCart());
+                      } else {
+                        cartController.addToCart(prodId);
+                      }
+                    } else {
+                      Get.to(() => const Login());
+                    }
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Appcolors.pureWhite,
+                    side: BorderSide(
+                      color: Appcolors.forestGreen,
+                      width: width * 0.005,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  child: const Text(
+                    'Add to Cart',
+                    style: TextStyle(
+                      color: Appcolors.forestGreen,
+                      fontSize: 18,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }
