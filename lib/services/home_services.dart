@@ -1,5 +1,6 @@
 import 'package:bricksnmix/domain/bannerModel.dart';
 import 'package:bricksnmix/domain/connect_option_model.dart';
+import 'package:bricksnmix/domain/minimumQuantityModel.dart';
 import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/domain/trendingBrandModel.dart';
 import 'package:bricksnmix/utils/config.dart';
@@ -180,6 +181,37 @@ class HomeServices {
       }
     } else {
       throw Exception('Failed to load contact items');
+    }
+  }
+
+  static Future<List<MinimumQuantityModel>> getMinimumQuantityDetails(
+    int productId,
+  ) async {
+    final dio = Dio();
+
+    var data = {
+      'product_id': productId,
+    };
+
+    final response = await dio.get(
+      ApiConstants.getMinimumQuantityEndpoint,
+      data: data,
+    );
+
+    if (response.statusCode == 200) {
+      final jsonResponse = response.data;
+
+      if (jsonResponse["Status"] == "1") {
+        List<MinimumQuantityModel> quantityList = (jsonResponse["data"] as List)
+            .map((json) => MinimumQuantityModel.fromJson(json))
+            .toList();
+
+        return quantityList;
+      } else {
+        throw Exception('Error: ${jsonResponse["message"]}');
+      }
+    } else {
+      throw Exception('Failed to fetch Minimum Quantity');
     }
   }
 }

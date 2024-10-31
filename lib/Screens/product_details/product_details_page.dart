@@ -497,6 +497,8 @@ class ProductDetailsPage extends StatelessWidget {
                                 Expanded(
                                   child: OutlinedButton(
                                     onPressed: () {
+                                      controller.getMinimumQuantity(
+                                          controller.productList[0].id);
                                       cartController.isAddedToCart.isTrue
                                           ? Get.to(() => const MyCart())
                                           : showAddtoCartBottomSheet(

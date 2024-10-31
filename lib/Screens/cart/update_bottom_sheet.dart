@@ -13,13 +13,16 @@ class UpdateBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var screenSize = MediaQuery.of(context).size;
+    var width = screenSize.width;
+    var height = screenSize.height;
     int selectedQuantity = 1;
 
     return Padding(
       padding: EdgeInsets.only(
-        left: 20.0,
-        right: 20.0,
-        top: 20.0,
+        left: 18.0,
+        right: 18.0,
+        top: 18.0,
         bottom: MediaQuery.of(context).viewInsets.bottom,
       ),
       child: Column(
@@ -33,7 +36,9 @@ class UpdateBottomSheet extends StatelessWidget {
               color: Appcolors.black,
             ),
           ),
-          const SizedBox(height: 10),
+          SizedBox(
+            height: height * 0.02,
+          ),
           TextField(
             controller: dialogController,
             keyboardType: TextInputType.number,
@@ -56,9 +61,11 @@ class UpdateBottomSheet extends StatelessWidget {
               selectedQuantity = int.tryParse(value) ?? selectedQuantity;
             },
           ),
-          const SizedBox(height: 20),
+          SizedBox(
+            height: height * 0.01,
+          ),
           Column(
-            children: List.generate(10, (index) {
+            children: List.generate(5, (index) {
               final value = index + 1;
               return ListTile(
                 title: Text(
@@ -77,27 +84,59 @@ class UpdateBottomSheet extends StatelessWidget {
               );
             }),
           ),
-          const SizedBox(height: 20),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              TextButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-                child: const Text("Cancel"),
+              Expanded(
+                child: ElevatedButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Appcolors.pureWhite,
+                    side: const BorderSide(color: Appcolors.black),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(5),
+                    ),
+                  ),
+                  child: const Text(
+                    "Cancel",
+                    style: TextStyle(
+                      color: Appcolors.black,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
               ),
-              TextButton(
-                onPressed: () {
-                  onUpdate(selectedQuantity);
-                  Navigator.pop(context);
-                },
-                child: const Text(
-                  "Update",
-                  style: TextStyle(color: Appcolors.black),
+              SizedBox(
+                width: width * 0.02,
+              ),
+              Expanded(
+                child: ElevatedButton(
+                  onPressed: () {
+                    onUpdate(selectedQuantity);
+                    Navigator.pop(context);
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Appcolors.forestGreen,
+                    side: const BorderSide(color: Appcolors.forestGreen),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(5),
+                    ),
+                  ),
+                  child: const Text(
+                    "Update",
+                    style: TextStyle(
+                      color: Appcolors.pureWhite,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ),
               ),
             ],
+          ),
+          SizedBox(
+            height: height * 0.01,
           ),
         ],
       ),
