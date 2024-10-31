@@ -4,6 +4,7 @@ import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Screens/OrderFlow/order_summary.dart';
 import 'package:bricksnmix/Screens/cart/delete_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/cart/empty_cart.dart';
+import 'package:bricksnmix/Screens/cart/update_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/domain/Hive/cart_item.dart';
 import 'package:bricksnmix/domain/cartmodel.dart';
@@ -138,7 +139,8 @@ class _MyCartState extends State<MyCart> {
                                           '$SERVER_URL${cartItem.productImages}',
                                           height: 100,
                                           width: 100,
-                                          fit: BoxFit.cover,
+                                          // fit: BoxFit.cover,
+                                          fit: BoxFit.fitHeight,
                                           errorBuilder:
                                               (context, error, stackTrace) =>
                                                   Image.asset(
@@ -283,19 +285,62 @@ class _MyCartState extends State<MyCart> {
                                         height: height * 0.01,
                                       ),
                                       Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
                                         children: [
                                           SizedBox(
                                             height: height * 0.035,
-                                            width: width * 0.14,
+                                            width: width * 0.20,
                                             child: TextField(
                                               controller:
                                                   quantityControllers[index],
-                                              decoration: const InputDecoration(
-                                                border: OutlineInputBorder(),
+                                              decoration: InputDecoration(
+                                                border:
+                                                    const OutlineInputBorder(),
                                                 isDense: true,
                                                 contentPadding:
-                                                    EdgeInsets.symmetric(
+                                                    const EdgeInsets.symmetric(
                                                         vertical: 2.0),
+                                                suffixIcon: IconButton(
+                                                  icon: const Icon(
+                                                      Icons.arrow_drop_down),
+                                                  onPressed: () {
+                                                    showModalBottomSheet(
+                                                      context: context,
+                                                      isScrollControlled: true,
+                                                      shape:
+                                                          const RoundedRectangleBorder(
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .vertical(
+                                                          top: Radius.circular(
+                                                              16.0),
+                                                        ),
+                                                      ),
+                                                      builder: (BuildContext
+                                                          context) {
+                                                        return UpdateBottomSheet(
+                                                          dialogController:
+                                                              TextEditingController(),
+                                                          onUpdate:
+                                                              (selectedQuantity) {
+                                                            setState(() {
+                                                              quantityControllers[
+                                                                          index]
+                                                                      .text =
+                                                                  selectedQuantity
+                                                                      .toString();
+                                                              buttonVisibility[
+                                                                  index] = true;
+                                                            });
+                                                          },
+                                                        );
+                                                      },
+                                                    );
+                                                  },
+                                                ),
                                               ),
                                               keyboardType:
                                                   TextInputType.number,
@@ -312,56 +357,8 @@ class _MyCartState extends State<MyCart> {
                                               },
                                             ),
                                           ),
-                                          SizedBox(width: width * 0.015),
-                                          SizedBox(
-                                            height: 30,
-                                            child: buttonVisibility[index]
-                                                ? ElevatedButton(
-                                                    style: ElevatedButton
-                                                        .styleFrom(
-                                                      backgroundColor:
-                                                          Appcolors.forestGreen,
-                                                      minimumSize:
-                                                          const Size(30, 20),
-                                                    ),
-                                                    onPressed: () {
-                                                      int newQuantity = int.parse(
-                                                          quantityControllers[
-                                                                  index]
-                                                              .text);
-                                                      controller
-                                                          .updateCartQuantity(
-                                                        controller
-                                                            .cartList[index]
-                                                            .productId,
-                                                        newQuantity,
-                                                      );
-
-                                                      setState(() {
-                                                        buttonVisibility[
-                                                            index] = false;
-                                                        quantityControllers[
-                                                                    index]
-                                                                .text =
-                                                            newQuantity
-                                                                .toString();
-                                                      });
-                                                    },
-                                                    child: const Text(
-                                                      'Update',
-                                                      style: TextStyle(
-                                                        color:
-                                                            Appcolors.pureWhite,
-                                                        fontSize: 12,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                      ),
-                                                    ),
-                                                  )
-                                                : const SizedBox.shrink(),
-                                          ),
                                         ],
-                                      )
+                                      ),
                                     ],
                                   ),
                                 ),
