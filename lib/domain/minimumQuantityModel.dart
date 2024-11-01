@@ -36,4 +36,24 @@ class MinimumQuantityModel {
         "min_order_quantity_four": minOrderQuantityFour,
         "min_order_quantity_five": minOrderQuantityFive,
       };
+
+    int getQuantityByIndex(int index) {
+    switch (index) {
+      case 1:
+        return minOrderQuantity;
+      case 2:
+        return minOrderQuantityTwo;
+      case 3:
+        return minOrderQuantityThree;
+      case 4:
+        return minOrderQuantityFour;
+      case 5:
+        return minOrderQuantityFive;
+      default:
+        throw ArgumentError("Invalid index");
+    }
+  }
+
+
+  int get quantityCount => toJson().length;
 }
