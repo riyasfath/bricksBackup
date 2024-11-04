@@ -1,33 +1,44 @@
-
+import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/domain/cartModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/utils/config.dart';
 import 'package:bricksnmix/utils/helpers.dart';
 import 'package:dio/dio.dart';
 import '../utils/constants.dart';
+import 'package:dio/dio.dart' as dio;
 
 class CartServices {
   static String SERVER_URL = ApiConfig.baseUrl;
 
-  static Future<List<CartModel>> getCart() async {
-    final dio = Dio();
-    final token = await getToken();
+  static Future<List<CartModel>> getCart(
+    LoginController loginController,
+  ) async {
+    final dioInstance = dio.Dio();
+    final dio.Response response;
 
-    if (token == null) {
-      print('No token found');
-      return [];
+    if (loginController.checkingIsLoggedIn.value) {
+      final token = await getToken();
+
+      if (token == null) {
+        print('No token found');
+        return [];
+      }
+
+      final options = Options(
+        headers: {
+          'Authorization': 'Token $token',
+        },
+      );
+
+      response = await dioInstance.get(
+        ApiConstants.getCartEndpoint,
+        options: options,
+      );
+    } else {
+      response = await dioInstance.get(
+        ApiConstants.getCartEndpoint,
+      );
     }
-
-    final options = Options(
-      headers: {
-        'Authorization': 'Token $token',
-      },
-    );
-
-    final response = await dio.get(
-      ApiConstants.getCartEndpoint,
-      options: options,
-    );
 
     if (response.statusCode == 200) {
       Map<String, dynamic> jsonData = response.data;
@@ -46,30 +57,44 @@ class CartServices {
     }
   }
 
-  static Future<String?> addToCart(int pProductId) async {
+  static Future<String?> addToCart(
+    int pProductId,
+    int pSelectedQuantity,
+    LoginController loginController,
+  ) async {
     try {
-      final dio = Dio();
-      final token = await getToken();
-
-      if (token == null) {
-        return 'No Token Found';
-      }
-
-      final options = Options(
-        headers: {
-          'Authorization': 'Token $token',
-        },
-      );
+      final dioInstance = dio.Dio();
+      final dio.Response response;
 
       var data = {
         'product_id': pProductId,
+        'quantity': pSelectedQuantity,
       };
 
-      final response = await dio.post(
-        ApiConstants.addToCartEndpoint,
-        options: options,
-        data: data,
-      );
+      if (loginController.checkingIsLoggedIn.value) {
+        final token = await getToken();
+
+        if (token == null) {
+          return 'No Token Found';
+        }
+
+        final options = Options(
+          headers: {
+            'Authorization': 'Token $token',
+          },
+        );
+
+        response = await dioInstance.post(
+          ApiConstants.addToCartEndpoint,
+          options: options,
+          data: data,
+        );
+      } else {
+        response = await dioInstance.post(
+          ApiConstants.addToCartEndpoint,
+          data: data,
+        );
+      }
 
       if (response.statusCode == 201) {
         return null;
@@ -83,30 +108,42 @@ class CartServices {
     }
   }
 
-  static Future<String?> deleteFromCart(int pProductId) async {
+  static Future<String?> deleteFromCart(
+    int pProductId,
+    LoginController loginController,
+  ) async {
     try {
-      final dio = Dio();
-      final token = await getToken();
-
-      if (token == null) {
-        return 'No Token Found';
-      }
-
-      final options = Options(
-        headers: {
-          'Authorization': 'Token $token',
-        },
-      );
+      final dioInstance = dio.Dio();
+      final dio.Response response;
 
       var data = {
         'product_id': pProductId,
       };
 
-      final response = await dio.delete(
-        ApiConstants.deleteFromCartEndpoint,
-        options: options,
-        data: data,
-      );
+      if (loginController.checkingIsLoggedIn.value) {
+        final token = await getToken();
+
+        if (token == null) {
+          return 'No Token Found';
+        }
+
+        final options = Options(
+          headers: {
+            'Authorization': 'Token $token',
+          },
+        );
+
+        response = await dioInstance.delete(
+          ApiConstants.deleteFromCartEndpoint,
+          options: options,
+          data: data,
+        );
+      } else {
+        response = await dioInstance.delete(
+          ApiConstants.deleteFromCartEndpoint,
+          data: data,
+        );
+      }
 
       if (response.statusCode == 200) {
         return null;

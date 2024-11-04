@@ -9,7 +9,7 @@ import 'package:get/get.dart';
 
 void showDeleteBottomSheet(
   BuildContext context,
-  String productImages,
+  String? productImages,
   String productName,
   double totalPrice,
   int productId,
@@ -75,7 +75,7 @@ void showDeleteBottomSheet(
                     SizedBox(
                       height: double.infinity,
                       width: width * 0.33,
-                      child: Uri.tryParse(productImages)?.isAbsolute == false
+                      child: Uri.tryParse(productImages!)?.isAbsolute == false
                           ? Image.network(
                               '$SERVER_URL$productImages',
                               height: 100,
@@ -135,9 +135,10 @@ void showDeleteBottomSheet(
                     onTap: () async {
                       Get.back();
                       await Future.delayed(const Duration(milliseconds: 200));
-                      loginController.checkingIsLoggedIn.isTrue
-                          ? await cartController.deleteCart(productId)
-                          : await cartController.deleteHiveCart(productId);
+                      await cartController.deleteCart(productId);
+                      // loginController.checkingIsLoggedIn.isTrue
+                      //     ? await cartController.deleteCart(productId)
+                      //     : await cartController.deleteHiveCart(productId);
                       Get.back();
                     },
                     child: Container(

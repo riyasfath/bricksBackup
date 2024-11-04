@@ -28,8 +28,6 @@ class CartController extends GetxController {
 
   get http => true;
 
-  final CartServices _cartService = CartServices();
-
   void addedToCartChange() {
     isAddedToCart(false);
   }
@@ -60,18 +58,19 @@ class CartController extends GetxController {
 
   @override
   void onInit() {
-    loginController.checkingIsLoggedIn.isTrue
-        ? getCartProduct()
-        : getAllHiveCartItems();
-    // getAllHiveCartItems();
+    getCartProduct();
     super.onInit();
   }
 
-  Future<void> addToCart(prodId) async {
+  Future<void> addToCart(prodId, selectedQuantity) async {
     try {
       isLoading(true);
 
-      String? errorMessage = await CartServices.addToCart(prodId);
+      String? errorMessage = await CartServices.addToCart(
+        prodId,
+        selectedQuantity,
+        loginController,
+      );
 
       if (errorMessage == null) {
         showCustomSnackbar('Item Added to Cart');
@@ -91,7 +90,7 @@ class CartController extends GetxController {
   Future<void> getCartProduct() async {
     try {
       cartDataLoading(true);
-      List<CartModel> cartItems = await CartServices.getCart();
+      List<CartModel> cartItems = await CartServices.getCart(loginController);
       if (cartItems.isNotEmpty) {
         cartItems.sort((a, b) => a.createdAt.compareTo(b.createdAt));
         cartList.value = cartItems;
@@ -106,15 +105,11 @@ class CartController extends GetxController {
   }
 
   Future<void> deleteCart(productId) async {
-    final token = await getToken();
-
-    if (token == null) {
-      print('No token found');
-      return;
-    }
-
     try {
-      var result = await CartServices.deleteFromCart(productId);
+      var result = await CartServices.deleteFromCart(
+        productId,
+        loginController,
+      );
 
       if (result == null) {
         showCustomSnackbar('Item removed from cart');

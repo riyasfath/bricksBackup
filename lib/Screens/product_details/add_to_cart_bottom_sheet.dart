@@ -15,7 +15,7 @@ void showAddtoCartBottomSheet(
   String prodImage,
 ) {
   CartController cartController = Get.put(CartController());
-  LoginController loginController = Get.put(LoginController());
+
   ProductDetailsController productDetailsController =
       Get.put(ProductDetailsController());
   productDetailsController.changeIndex();
@@ -142,30 +142,41 @@ void showAddtoCartBottomSheet(
               SizedBox(height: height * 0.02),
               ElevatedButton(
                 onPressed: () {
-                  if (loginController.checkingIsLoggedIn.value) {
-                    if (cartController.isAddedToCart.isTrue) {
-                      Get.to(() => const MyCart());
-                    } else {
-                      cartController.addToCart(prodId);
-                    }
+                  if (cartController.isAddedToCart.isTrue) {
+                    Get.to(() => const MyCart());
                   } else {
-                    if (cartController.isAddedToCart.isTrue) {
-                      Get.to(() => const MyCart());
+                    if (selectedQuantity == 0) {
+                      null;
                     } else {
-                      if (selectedQuantity == 0) {
-                        null;
-                      } else {
-                        cartController.addHiveCartItems(
-                          prodId,
-                          prodName,
-                          prodPrice,
-                          selectedQuantity,
-                          prodImage,
-                        );
-                        Get.back();
-                      }
+                      cartController.addToCart(prodId, selectedQuantity);
+                      Get.back();
                     }
                   }
+
+                  // if (loginController.checkingIsLoggedIn.value) {
+                  //   if (cartController.isAddedToCart.isTrue) {
+                  //     Get.to(() => const MyCart());
+                  //   } else {
+                  //     cartController.addToCart(prodId);
+                  //   }
+                  // } else {
+                  //   if (cartController.isAddedToCart.isTrue) {
+                  //     Get.to(() => const MyCart());
+                  //   } else {
+                  //     if (selectedQuantity == 0) {
+                  //       null;
+                  //     } else {
+                  //       cartController.addHiveCartItems(
+                  //         prodId,
+                  //         prodName,
+                  //         prodPrice,
+                  //         selectedQuantity,
+                  //         prodImage,
+                  //       );
+                  //       Get.back();
+                  //     }
+                  //   }
+                  // }
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Appcolors.pureWhite,

@@ -160,7 +160,7 @@ class WishlistCard extends StatelessWidget {
                     InkWell(
                       onTap: () {
                         loginController.checkingIsLoggedIn.isTrue
-                            ? cartController.addToCart(productId)
+                            ? cartController.addToCart(productId, quantity)
                             : cartController.addHiveCartItems(
                                 productId,
                                 productName,
