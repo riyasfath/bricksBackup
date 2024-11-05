@@ -140,7 +140,8 @@ class CartController extends GetxController {
       //   update(); // Notify listeners to update UI
       // }
 
-      var result = await CartServices.updateCart(productId, newQuantity);
+      var result = await CartServices.updateCart(
+          productId, newQuantity, loginController);
 
       if (result == null) {
         showCustomSnackbar('Item quantity increased');
