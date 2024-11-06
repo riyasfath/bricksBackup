@@ -6,8 +6,6 @@ import 'package:bricksnmix/Screens/cart/delete_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/cart/empty_cart.dart';
 import 'package:bricksnmix/Screens/cart/update_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
-import 'package:bricksnmix/domain/Hive/cart_item.dart';
-import 'package:bricksnmix/domain/cartmodel.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/utils/config.dart';
@@ -76,7 +74,8 @@ class _MyCartState extends State<MyCart> {
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
     var height = screenSize.height;
-    final LoginController loginController = Get.find<LoginController>();
+    final ProductDetailsController productDetailsController =
+        Get.find<ProductDetailsController>();
 
     return Scaffold(
       appBar: AppBar(
@@ -310,6 +309,10 @@ class _MyCartState extends State<MyCart> {
                                                     icon: const Icon(
                                                         Icons.arrow_drop_down),
                                                     onPressed: () {
+                                                      productDetailsController
+                                                          .getMinimumQuantity(
+                                                              cartItem
+                                                                  .productId);
                                                       showModalBottomSheet(
                                                         context: context,
                                                         isScrollControlled:
@@ -342,6 +345,8 @@ class _MyCartState extends State<MyCart> {
                                                                     true;
                                                               });
                                                             },
+                                                            productId: cartItem
+                                                                .productId,
                                                           );
                                                         },
                                                       );

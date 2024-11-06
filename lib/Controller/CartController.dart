@@ -125,13 +125,6 @@ class CartController extends GetxController {
   }
 
   Future<void> updateCartQuantity(int productId, int newQuantity) async {
-    final token = await getToken();
-
-    if (token == null) {
-      print('No token found');
-      return;
-    }
-
     try {
       // int index = cartList.indexWhere((item) => item.productId == productId);
       // if (index != -1) {
@@ -141,7 +134,10 @@ class CartController extends GetxController {
       // }
 
       var result = await CartServices.updateCart(
-          productId, newQuantity, loginController);
+        productId,
+        newQuantity,
+        loginController,
+      );
 
       if (result == null) {
         showCustomSnackbar('Item quantity increased');

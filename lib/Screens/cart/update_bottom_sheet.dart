@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
@@ -6,11 +7,13 @@ import 'package:get/get.dart';
 class UpdateBottomSheet extends StatelessWidget {
   final TextEditingController dialogController;
   final Function(int) onUpdate;
+  final int productId;
 
   const UpdateBottomSheet({
     super.key,
     required this.dialogController,
     required this.onUpdate,
+    required this.productId,
   });
 
   @override
@@ -20,6 +23,8 @@ class UpdateBottomSheet extends StatelessWidget {
     var height = screenSize.height;
     ProductDetailsController productDetailsController =
         Get.put(ProductDetailsController());
+        CartController cartController =
+        Get.put(CartController());
     productDetailsController.changeIndex();
 
     int selectedQuantity = 0;
@@ -164,6 +169,7 @@ class UpdateBottomSheet extends StatelessWidget {
                   Expanded(
                     child: ElevatedButton(
                       onPressed: () {
+                        cartController.updateCartQuantity(productId, selectedQuantity);
                         onUpdate(selectedQuantity);
                         Navigator.pop(context);
                       },

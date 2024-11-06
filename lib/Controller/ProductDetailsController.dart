@@ -66,6 +66,7 @@ class ProductDetailsController extends GetxController {
   }
 
   Future<void> getMinimumQuantity(prodId) async {
+    print("getMinimumQuantity function is called ===>");
     try {
       isMinimumQuantityLoading(true);
       List<MinimumQuantityModel> minimumQuantity =
@@ -73,6 +74,7 @@ class ProductDetailsController extends GetxController {
 
       if (minimumQuantity.isNotEmpty) {
         minimumQuantityList.value = minimumQuantity;
+        print("minimumQuantityList ==> ${minimumQuantityList.length}");
       }
     } catch (e) {
       print(e);
