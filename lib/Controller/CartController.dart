@@ -3,7 +3,6 @@ import 'package:bricksnmix/Custom_Widget/snackbar/failure_snackbar.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/success_snackbar.dart';
 import 'package:bricksnmix/domain/Hive/cart_item.dart';
 import 'package:bricksnmix/domain/cartModel.dart';
-import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/services/cart_services.dart';
 import 'package:bricksnmix/services/hive_cart_services.dart';
 import 'package:get/get.dart';
@@ -126,13 +125,6 @@ class CartController extends GetxController {
 
   Future<void> updateCartQuantity(int productId, int newQuantity) async {
     try {
-      // int index = cartList.indexWhere((item) => item.productId == productId);
-      // if (index != -1) {
-      //   cartList[index].quantity = newQuantity; // Update quantity locally
-      //   print('Updated local cart item: ${cartList[index]}');
-      //   update(); // Notify listeners to update UI
-      // }
-
       var result = await CartServices.updateCart(
         productId,
         newQuantity,
