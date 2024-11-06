@@ -17,6 +17,7 @@ class UserService {
     final dio = Dio();
     print(pUsername);
     print(pPassword);
+
     try {
       var data = {
         'username': pUsername,
@@ -34,6 +35,8 @@ class UserService {
         final String username = data['user_name'];
         final String userType = data['user_type'];
         final int cartCount = data['total_items'];
+
+        print("accessToken ==> $accessToken");
 
         await storeToken(accessToken);
 
@@ -229,6 +232,7 @@ class UserService {
       );
 
       if (response.statusCode == 200) {
+        deleteToken();
         return null;
       } else {
         return formatErrorMessages(response.data);

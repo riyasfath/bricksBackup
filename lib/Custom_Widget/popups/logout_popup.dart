@@ -51,9 +51,8 @@ void showLogoutDialog(BuildContext context,
               TextButton(
                 onPressed: () async {
                   Get.back();
+                  await loginController.userLogout();
                   onConfirmLogout();
-                  await loginController
-                      .logout(); // Call logout method from LogoutController
                   Get.offAll(
                     () => const HomeScreen(),
                   ); // Navigate to the HomeScreen

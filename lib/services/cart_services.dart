@@ -19,6 +19,8 @@ class CartServices {
     if (loginController.checkingIsLoggedIn.value) {
       final token = await getToken();
 
+      print("cart access token ==> $token");
+
       if (token == null) {
         print('No token found');
         return [];
@@ -42,6 +44,8 @@ class CartServices {
 
     if (response.statusCode == 200) {
       Map<String, dynamic> jsonData = response.data;
+      print(jsonData);
+      print("--------------- success comes ----------");
       List<dynamic> cartJson = jsonData["items"];
 
       if (jsonData["Status"] == "1") {

@@ -90,7 +90,7 @@ class LoginController extends GetxController {
     }
   }
 
-  Future<void> logout() async {
+  Future<void> userLogout() async {
     final CartController cartController = Get.find<CartController>();
 
     isLoading(true);
