@@ -161,32 +161,41 @@ class CartServices {
     }
   }
 
-  static Future<String?> updateCart(int pProductId, int pQuantity) async {
+  static Future<String?> updateCart(
+    int pProductId,
+    int pQuantity,
+    LoginController loginController,
+  ) async {
     try {
-      final dio = Dio();
-      final token = await getToken();
-
-      if (token == null) {
-        return 'No Token Found';
-      }
-
-      final options = Options(
-        headers: {
-          'Authorization': 'Token $token',
-        },
-      );
+      final dioInstance = dio.Dio();
+      final dio.Response response;
 
       var data = {
         'product_id': pProductId,
         'quantity': pQuantity,
       };
+      if (loginController.checkingIsLoggedIn.value) {
+        final token = await getToken();
 
-      final response = await dio.post(
-        ApiConstants.updateCartQuantityEndpoint,
-        options: options,
-        data: data,
-      );
-
+        if (token == null) {
+          return 'No Token Found';
+        }
+        final options = Options(
+          headers: {
+            'Authorization': 'Token $token',
+          },
+        );
+        response = await dioInstance.post(
+          ApiConstants.updateCartQuantityEndpoint,
+          options: options,
+          data: data,
+        );
+      } else {
+        response = await dioInstance.post(
+          ApiConstants.updateCartQuantityEndpoint,
+          data: data,
+        );
+      }
       if (response.statusCode == 200) {
         return null;
       } else {
