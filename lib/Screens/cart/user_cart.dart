@@ -70,6 +70,8 @@ class _MyCartState extends State<MyCart> {
   @override
   Widget build(BuildContext context) {
     String SERVER_URL = ApiConfig.baseUrl;
+    Get.put(CartController());
+    cartController.onInit();
 
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
@@ -110,10 +112,7 @@ class _MyCartState extends State<MyCart> {
                     return ListView.separated(
                         itemBuilder: (context, index) {
                           var cartItem = controller.cartList[index];
-                          // dynamic cartItem =
-                          //     loginController.checkingIsLoggedIn.isTrue
-                          //         ? controller.cartList[index]
-                          //         : controller.hiveCartList[index];
+
                           return Container(
                             width: double.infinity,
                             height: height * 0.16,
@@ -411,9 +410,6 @@ class _MyCartState extends State<MyCart> {
                         },
                         separatorBuilder: (context, index) =>
                             const SizedBox(height: 16),
-                        // itemCount: loginController.checkingIsLoggedIn.isTrue
-                        //     ? controller.cartList.length
-                        //     : controller.hiveCartList.length,
                         itemCount: controller.cartList.length);
                   }
                 },

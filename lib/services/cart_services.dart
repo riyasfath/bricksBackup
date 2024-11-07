@@ -58,10 +58,6 @@ class CartServices {
       Map<String, dynamic> jsonData = response.data;
       List<dynamic> cartJson = jsonData["items"];
 
-      print("response -------dieiie");
-      print(cartJson);
-      print(cartJson.length);
-
       if (jsonData["Status"] == "1") {
         List<CartModel> cartList =
             cartJson.map((json) => CartModel.fromJson(json)).toList();
@@ -90,7 +86,6 @@ class CartServices {
       };
 
       if (loginController.checkingIsLoggedIn.value) {
-        print("login success ful so if condition called in add cart");
         final token = await getToken();
 
         if (token == null) {
@@ -109,7 +104,6 @@ class CartServices {
           data: data,
         );
       } else {
-        print("else case called -");
         final sessionId = await getSessionId();
 
         if (sessionId == null) {
@@ -148,8 +142,6 @@ class CartServices {
                 )
                 .split('=')
                 .last;
-
-            print("session id ===> $sessionIdValue");
 
             await storeSessionId(sessionIdValue);
           } else {

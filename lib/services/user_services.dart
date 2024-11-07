@@ -5,6 +5,7 @@ import 'package:bricksnmix/utils/config.dart';
 import 'package:bricksnmix/utils/constants.dart';
 import 'package:bricksnmix/utils/helpers.dart';
 import 'package:dio/dio.dart';
+import 'package:dio/dio.dart' as dio;
 
 class UserService {
   static String SERVER_URL = ApiConfig.baseUrl;
@@ -14,20 +15,34 @@ class UserService {
     String pPassword,
     context,
   ) async {
-    final dio = Dio();
-    print(pUsername);
-    print(pPassword);
-
     try {
+      final dioInstance = dio.Dio();
+      final dio.Response response;
+
       var data = {
         'username': pUsername,
         'password': pPassword,
       };
 
-      final response = await dio.post(
-        ApiConstants.userSignInEndpoint,
-        data: data,
-      );
+      final sessionId = await getSessionId();
+
+      if (sessionId == null) {
+        response = await dioInstance.post(
+          ApiConstants.userSignInEndpoint,
+          data: data,
+        );
+      } else {
+        final options = Options(
+          headers: {
+            'Cookie': 'sessionid=$sessionId',
+          },
+        );
+        response = await dioInstance.post(
+          ApiConstants.userSignInEndpoint,
+          options: options,
+          data: data,
+        );
+      }
 
       if (response.statusCode == 200) {
         final data = response.data['Data'];

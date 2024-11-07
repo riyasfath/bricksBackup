@@ -22,9 +22,6 @@ class CartController extends GetxController {
   RxInt cartLength = 0.obs;
   var isAddedToCart = false.obs;
 
-  // cartItems.sort((a, b) => a.productId.compareTo(b.productId));
-  // cartItems.sort((a, b) => b.addedAt.compareTo(a.addedAt));
-
   get http => true;
 
   void addedToCartChange() {
