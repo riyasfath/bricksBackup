@@ -8,7 +8,7 @@ import 'package:dio/dio.dart';
 class WishlistServices {
   static String SERVER_URL = ApiConfig.baseUrl;
 
-  static Future<String?> addToWishlist(int pProductId) async {
+  static Future<String?> addToWishlistFromCart(int pProductId) async {
     try {
       final dio = Dio();
       final token = await getToken();
@@ -103,6 +103,43 @@ class WishlistServices {
       );
 
       if (response.statusCode == 200) {
+        return null;
+      } else {
+        return formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
+
+  static Future<String?> addToWishlist(int pProductId) async {
+    try {
+      final dio = Dio();
+      final token = await getToken();
+
+      if (token == null) {
+        return 'No Token Found';
+      }
+
+      final options = Options(
+        headers: {
+          'Authorization': 'Token $token',
+        },
+      );
+
+      var data = {
+        'product_id': pProductId,
+      };
+
+      final response = await dio.post(
+        ApiConstants.addToWishlistEndpoint,
+        options: options,
+        data: data,
+      );
+
+      if (response.statusCode == 201) {
         return null;
       } else {
         return formatErrorMessages(response.data);

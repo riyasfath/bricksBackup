@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
-import 'package:bricksnmix/Screens/auth/login.dart';
 import 'package:bricksnmix/Screens/cart/user_cart.dart';
 import 'package:bricksnmix/Screens/product_details/add_to_cart_bottom_sheet.dart';
 import 'package:bricksnmix/generated/appColors.dart';

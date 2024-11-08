@@ -131,7 +131,7 @@ class CartServices {
         if (cookies != null) {
           final sessionId = cookies.firstWhere(
             (cookie) => cookie.contains('sessionid'),
-            orElse: () => "haii",
+            orElse: () => "no session id founda",
           );
 
           if (sessionId != null) {
@@ -150,7 +150,6 @@ class CartServices {
         } else {
           print('No cookies in response headers.');
         }
-
         return null;
       } else {
         return formatErrorMessages(response.data);

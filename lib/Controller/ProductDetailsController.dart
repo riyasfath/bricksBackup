@@ -59,7 +59,7 @@ class ProductDetailsController extends GetxController {
         showFailureSnackbar('Error', errorMessage);
       }
     } catch (e) {
-      showFailureSnackbar('Error', 'Failed To Add Product To The Cart');
+      showFailureSnackbar('Error', 'Failed To Add Product To The Wishlist');
     } finally {
       isAddToWishlist(false);
     }

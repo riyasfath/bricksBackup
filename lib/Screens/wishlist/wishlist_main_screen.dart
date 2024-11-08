@@ -2,10 +2,7 @@ import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Controller/WishlistController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/wishlist_delete_popup.dart';
-import 'package:bricksnmix/Screens/auth/login.dart';
 import 'package:bricksnmix/Screens/wishlist/empty_wishlist.dart';
-import 'package:bricksnmix/domain/Hive/wishlist_item.dart';
-import 'package:bricksnmix/domain/wishlistModel.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/utils/config.dart';
@@ -38,25 +35,27 @@ class WishlistMainScreen extends StatelessWidget {
               if (controller.wishlistDataLoading.isTrue) {
                 return const Center(child: CircularProgressIndicator());
               }
-              if (controller.hiveWishlistList.isEmpty) {
+              if (controller.wishlistList.isEmpty) {
                 controller.onInit();
                 return const EmptyWishlist();
               } else {
                 return ListView.builder(
-                  itemCount: loginController.checkingIsLoggedIn.isTrue
-                      ? controller.wishlistList.length
-                      : controller.hiveWishlistList.length,
+                  itemCount: controller.wishlistList.length,
+                  // itemCount: loginController.checkingIsLoggedIn.isTrue
+                  //     ? controller.wishlistList.length
+                  //     : controller.hiveWishlistList.length,
                   itemBuilder: (context, index) {
-                    dynamic wishlistItem =
-                        loginController.checkingIsLoggedIn.isTrue
-                            ? controller.wishlistList[index]
-                            : controller.hiveWishlistList[index];
+                    var wishlistItem = controller.wishlistList[index];
+                    // dynamic wishlistItem =
+                    //     loginController.checkingIsLoggedIn.isTrue
+                    //         ? controller.wishlistList[index]
+                    //         : controller.hiveWishlistList[index];
                     return WishlistCard(
-                      productImages: wishlistItem.productImages,
+                      productImages: wishlistItem.productImages ?? '',
                       productName: wishlistItem.productName,
                       pricePerItem: wishlistItem.pricePerItem,
                       productId: wishlistItem.productId,
-                      quantity: wishlistItem.quantity,
+                      quantity: wishlistItem.minOrderQuantity,
                     );
                   },
                 );
@@ -70,7 +69,7 @@ class WishlistMainScreen extends StatelessWidget {
 }
 
 class WishlistCard extends StatelessWidget {
-  String productImages;
+  String? productImages;
   String productName;
   double pricePerItem;
   int productId;
@@ -113,7 +112,7 @@ class WishlistCard extends StatelessWidget {
                   width: width * 0.40,
                   // height: 110,
                   // width: 150,
-                  child: Uri.tryParse(productImages)?.isAbsolute == false
+                  child: Uri.tryParse(productImages!)?.isAbsolute == false
                       ? Image.network(
                           '$SERVER_URL$productImages',
                           height: 100,
@@ -166,7 +165,7 @@ class WishlistCard extends StatelessWidget {
                                 productName,
                                 pricePerItem,
                                 quantity,
-                                productImages,
+                                productImages!,
                               );
                       },
                       child: Container(

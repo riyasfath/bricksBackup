@@ -168,7 +168,7 @@ void showDeleteBottomSheet(
                     onTap: () async {
                       await Future.delayed(const Duration(milliseconds: 200));
                       loginController.checkingIsLoggedIn.isTrue
-                          ? wishlistController.addToWishlist(productId)
+                          ? wishlistController.addToWishlistFromCart(productId)
                           : wishlistController.addHiveWishlistItems(
                               productId,
                               productName,

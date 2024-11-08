@@ -25,11 +25,12 @@ class WishlistController extends GetxController {
     super.onInit();
   }
 
-  Future<void> addToWishlist(prodId) async {
+  Future<void> addToWishlistFromCart(prodId) async {
     try {
       addWishlistLoading(true);
 
-      String? errorMessage = await WishlistServices.addToWishlist(prodId);
+      String? errorMessage =
+          await WishlistServices.addToWishlistFromCart(prodId);
 
       if (errorMessage == null) {
         showCustomSnackbar('Item Added to Wishlist');
@@ -82,6 +83,24 @@ class WishlistController extends GetxController {
       }
     } catch (e) {
       showFailureSnackbar('Error', 'failed to Delete');
+    }
+  }
+
+  Future<void> addToWishlist(prodId) async {
+    try {
+      addWishlistLoading(true);
+
+      String? errorMessage = await WishlistServices.addToWishlist(prodId);
+
+      if (errorMessage == null) {
+        showCustomSnackbar('Item Added to Wishlist');
+      } else {
+        showFailureSnackbar('Error', errorMessage);
+      }
+    } catch (e) {
+      showFailureSnackbar('Error', 'Failed To Add Product To The Cart');
+    } finally {
+      addWishlistLoading(false);
     }
   }
 
