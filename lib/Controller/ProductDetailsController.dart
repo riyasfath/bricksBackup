@@ -1,4 +1,6 @@
+import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/failure_snackbar.dart';
+import 'package:bricksnmix/Custom_Widget/snackbar/success_snackbar.dart';
 import 'package:bricksnmix/domain/minimumQuantityModel.dart';
 import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/services/home_services.dart';
@@ -6,6 +8,8 @@ import 'package:bricksnmix/services/wishlist_services.dart';
 import 'package:get/get.dart';
 
 class ProductDetailsController extends GetxController {
+  final LoginController loginController = Get.find();
+  
   var cartCount = 1.obs;
   RxBool isLoading = false.obs;
   RxBool isAddToWishlist = false.obs;
@@ -50,11 +54,11 @@ class ProductDetailsController extends GetxController {
     try {
       isAddToWishlist(true);
 
-      String? errorMessage = await WishlistServices.addToWishlist(prodId);
+      String? errorMessage = await WishlistServices.addToWishlist(prodId, loginController);
 
       if (errorMessage == null) {
         isFavourite.value = !isFavourite.value;
-        // showCustomSnackbar('Item Added to Wishlist');
+        showCustomSnackbar('Product Saved to your Wishlist');
       } else {
         showFailureSnackbar('Error', errorMessage);
       }

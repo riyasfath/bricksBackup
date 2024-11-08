@@ -15,6 +15,7 @@ class ProductModel {
   double deliveryCharge;
   List<ProductImage> productImages;
   String productRating;
+  bool isWishlisted;
 
   ProductModel({
     required this.id,
@@ -33,6 +34,7 @@ class ProductModel {
     required this.deliveryCharge,
     required this.productImages,
     required this.productRating,
+    required this.isWishlisted,
   });
 
   factory ProductModel.fromJson(Map<String, dynamic> json) {
@@ -55,6 +57,7 @@ class ProductModel {
           .map((imageJson) => ProductImage.fromJson(imageJson))
           .toList(),
       productRating: json["product_rating"] ?? '',
+      isWishlisted: json["wishlisted"],
     );
   }
 
@@ -76,6 +79,7 @@ class ProductModel {
       'delivery_charge': deliveryCharge,
       'product_images': productImages.map((image) => image.toJson()).toList(),
       "productRating": productRating,
+      "wishlisted": isWishlisted,
     };
   }
 }

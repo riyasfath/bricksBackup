@@ -4,7 +4,6 @@ import 'package:bricksnmix/Custom_Widget/snackbar/failure_snackbar.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/success_snackbar.dart';
 import 'package:bricksnmix/domain/Hive/wishlist_item.dart';
 import 'package:bricksnmix/domain/wishlistModel.dart';
-import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/services/hive_wishlist_services.dart';
 import 'package:bricksnmix/services/wishlist_services.dart';
 import 'package:get/get.dart';
@@ -19,9 +18,7 @@ class WishlistController extends GetxController {
 
   @override
   void onInit() {
-    loginController.checkingIsLoggedIn.isTrue
-        ? getWishlistProduct()
-        : getAllHiveWishlistItems();
+    getWishlistProduct();
     super.onInit();
   }
 
@@ -29,8 +26,10 @@ class WishlistController extends GetxController {
     try {
       addWishlistLoading(true);
 
-      String? errorMessage =
-          await WishlistServices.addToWishlistFromCart(prodId);
+      String? errorMessage = await WishlistServices.addToWishlistFromCart(
+        prodId,
+        loginController,
+      );
 
       if (errorMessage == null) {
         showCustomSnackbar('Item Added to Wishlist');
@@ -48,7 +47,7 @@ class WishlistController extends GetxController {
     try {
       wishlistDataLoading(true);
       List<WishlistModel> wishlistItems =
-          await WishlistServices.getWishlistProducts();
+          await WishlistServices.getWishlistProducts(loginController);
 
       if (wishlistItems.isNotEmpty) {
         // wishlistItems.sort((a, b) => a.createdAt.compareTo(b.createdAt));
@@ -64,15 +63,11 @@ class WishlistController extends GetxController {
   }
 
   Future<void> deleteWishlist(productId) async {
-    final token = await getToken();
-
-    if (token == null) {
-      print('No token found');
-      return;
-    }
-
     try {
-      var result = await WishlistServices.deleteFromWishlist(productId);
+      var result = await WishlistServices.deleteFromWishlist(
+        productId,
+        loginController,
+      );
 
       if (result == null) {
         showCustomSnackbar('Item removed from wishlist');
@@ -90,7 +85,8 @@ class WishlistController extends GetxController {
     try {
       addWishlistLoading(true);
 
-      String? errorMessage = await WishlistServices.addToWishlist(prodId);
+      String? errorMessage =
+          await WishlistServices.addToWishlist(prodId, loginController);
 
       if (errorMessage == null) {
         showCustomSnackbar('Item Added to Wishlist');

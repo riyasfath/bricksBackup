@@ -14,7 +14,6 @@ class WishlistMainScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final LoginController loginController = Get.find<LoginController>();
     final WishlistController wishlistController = Get.put(WishlistController());
     wishlistController.onInit();
 
@@ -158,15 +157,7 @@ class WishlistCard extends StatelessWidget {
                     SizedBox(height: height * 0.01),
                     InkWell(
                       onTap: () {
-                        loginController.checkingIsLoggedIn.isTrue
-                            ? cartController.addToCart(productId, quantity)
-                            : cartController.addHiveCartItems(
-                                productId,
-                                productName,
-                                pricePerItem,
-                                quantity,
-                                productImages!,
-                              );
+                        cartController.addToCart(productId, quantity);
                       },
                       child: Container(
                         height: height * 0.053,

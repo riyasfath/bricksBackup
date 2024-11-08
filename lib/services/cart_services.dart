@@ -131,7 +131,7 @@ class CartServices {
         if (cookies != null) {
           final sessionId = cookies.firstWhere(
             (cookie) => cookie.contains('sessionid'),
-            orElse: () => "no session id founda",
+            orElse: () => "no session id found",
           );
 
           if (sessionId != null) {

@@ -54,9 +54,7 @@ void showDeleteWishlistDialog(BuildContext context, productId) {
                   Get.back();
                   await Future.delayed(const Duration(milliseconds: 200));
 
-                  loginController.checkingIsLoggedIn.isTrue
-                      ? await wishlistController.deleteWishlist(productId)
-                      : await wishlistController.deleteHiveWishlist(productId);
+                  await wishlistController.deleteWishlist(productId);
                 },
                 child: const Text(
                   "Delete",

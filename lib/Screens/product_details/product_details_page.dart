@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:bricksnmix/Controller/CartController.dart';
-import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
+import 'package:bricksnmix/Controller/WishlistController.dart';
 import 'package:bricksnmix/Screens/cart/user_cart.dart';
 import 'package:bricksnmix/Screens/product_details/add_to_cart_bottom_sheet.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -22,8 +22,8 @@ class ProductDetailsPage extends StatelessWidget {
     String SERVER_URL = ApiConfig.baseUrl;
     ProductDetailsController productDetailsController =
         Get.put(ProductDetailsController());
+    WishlistController wishlistController = Get.put(WishlistController());
     CartController cartController = Get.put(CartController());
-    LoginController loginController = Get.put(LoginController());
     PageController pageController = PageController();
 
     cartController.addedToCartChange();
@@ -42,17 +42,23 @@ class ProductDetailsPage extends StatelessWidget {
         ),
         actions: [
           Obx(() {
-            return IconButton(
-              icon: Icon(
-                Icons.favorite_border,
-                color: productDetailsController.isFavourite.isTrue
-                    ? Appcolors.red
-                    : Appcolors.black,
-              ),
-              onPressed: () {
-                productDetailsController.addToWishlist(prodId);
-              },
-            );
+            if (productDetailsController.productList.isEmpty) {
+              return const CircularProgressIndicator();
+            } else {
+              return IconButton(
+                icon: Icon(
+                  Icons.favorite_border,
+                  color: productDetailsController.productList[0].isWishlisted
+                      ? Appcolors.red
+                      : Appcolors.black,
+                ),
+                onPressed: () {
+                  productDetailsController.productList[0].isWishlisted
+                      ? wishlistController.deleteHiveWishlist(prodId)
+                      : productDetailsController.addToWishlist(prodId);
+                },
+              );
+            }
           })
         ],
       ),
@@ -109,7 +115,7 @@ class ProductDetailsPage extends StatelessWidget {
 
                                             return imageUrl.isNotEmpty
                                                 ? Image.network(
-                                                    '$SERVER_URL$imageUrl',
+                                                    imageUrl,
 
                                                     fit: BoxFit.fitHeight,
                                                     // fit: BoxFit.cover,

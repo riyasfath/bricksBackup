@@ -1,37 +1,67 @@
+import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/domain/wishlistModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/utils/config.dart';
 import 'package:bricksnmix/utils/constants.dart';
 import 'package:bricksnmix/utils/helpers.dart';
 import 'package:dio/dio.dart';
+import 'package:dio/dio.dart' as dio;
 
 class WishlistServices {
   static String SERVER_URL = ApiConfig.baseUrl;
 
-  static Future<String?> addToWishlistFromCart(int pProductId) async {
+  static Future<String?> addToWishlistFromCart(
+    int pProductId,
+    LoginController loginController,
+  ) async {
     try {
-      final dio = Dio();
-      final token = await getToken();
-
-      if (token == null) {
-        return 'No Token Found';
-      }
-
-      final options = Options(
-        headers: {
-          'Authorization': 'Token $token',
-        },
-      );
+      final dioInstance = dio.Dio();
+      final dio.Response response;
 
       var data = {
         'product_id': pProductId,
       };
 
-      final response = await dio.post(
-        ApiConstants.addToWishlistFromCartEndpoint,
-        options: options,
-        data: data,
-      );
+      if (loginController.checkingIsLoggedIn.value) {
+        final token = await getToken();
+
+        if (token == null) {
+          return 'No Token Found';
+        }
+
+        final options = Options(
+          headers: {
+            'Authorization': 'Token $token',
+          },
+        );
+
+        response = await dioInstance.post(
+          ApiConstants.addToWishlistFromCartEndpoint,
+          options: options,
+          data: data,
+        );
+      } else {
+        final sessionId = await getSessionId();
+
+        if (sessionId == null) {
+          response = await dioInstance.post(
+            ApiConstants.addToWishlistFromCartEndpoint,
+            data: data,
+          );
+        } else {
+          final options = Options(
+            headers: {
+              'Cookie': 'sessionid=$sessionId',
+            },
+          );
+
+          response = await dioInstance.post(
+            ApiConstants.addToWishlistFromCartEndpoint,
+            options: options,
+            data: data,
+          );
+        }
+      }
 
       if (response.statusCode == 201) {
         return null;
@@ -45,25 +75,48 @@ class WishlistServices {
     }
   }
 
-  static Future<List<WishlistModel>> getWishlistProducts() async {
-    final dio = Dio();
-    final token = await getToken();
+  static Future<List<WishlistModel>> getWishlistProducts(
+    LoginController loginController,
+  ) async {
+    final dioInstance = dio.Dio();
+    final dio.Response response;
 
-    if (token == null) {
-      print('No token found');
-      return [];
+    if (loginController.checkingIsLoggedIn.value) {
+      final token = await getToken();
+
+      if (token == null) {
+        print('No token found');
+        return [];
+      }
+
+      final options = Options(
+        headers: {
+          'Authorization': 'Token $token',
+        },
+      );
+
+      response = await dioInstance.get(
+        ApiConstants.addToWishlistEndpoint,
+        options: options,
+      );
+    } else {
+      final sessionId = await getSessionId();
+
+      if (sessionId == null) {
+        print("No session id found for this user");
+        return [];
+      }
+
+      final options = Options(
+        headers: {
+          'Cookie': 'sessionid=$sessionId',
+        },
+      );
+      response = await dioInstance.get(
+        ApiConstants.addToWishlistEndpoint,
+        options: options,
+      );
     }
-
-    final options = Options(
-      headers: {
-        'Authorization': 'Token $token',
-      },
-    );
-
-    final response = await dio.get(
-      ApiConstants.addToWishlistEndpoint,
-      options: options,
-    );
 
     if (response.statusCode == 200) {
       Map<String, dynamic> jsonData = response.data;
@@ -82,25 +135,50 @@ class WishlistServices {
     }
   }
 
-  static Future<String?> deleteFromWishlist(int pProductId) async {
+  static Future<String?> deleteFromWishlist(
+    int pProductId,
+    LoginController loginController,
+  ) async {
     try {
-      final dio = Dio();
-      final token = await getToken();
+      final dioInstance = dio.Dio();
+      final dio.Response response;
 
-      if (token == null) {
-        return 'No Token Found';
+      if (loginController.checkingIsLoggedIn.value) {
+        final token = await getToken();
+
+        if (token == null) {
+          return 'No Token Found';
+        }
+
+        final options = Options(
+          headers: {
+            'Authorization': 'Token $token',
+          },
+        );
+
+        response = await dioInstance.delete(
+          ApiConstants.deleteProductFromWishlistEndpoint(pProductId),
+          options: options,
+        );
+      } else {
+        final sessionId = await getSessionId();
+
+        if (sessionId == null) {
+          print("No session id found for this user");
+          return null;
+        }
+
+        final options = Options(
+          headers: {
+            'Cookie': 'sessionid=$sessionId',
+          },
+        );
+
+        response = await dioInstance.delete(
+          ApiConstants.deleteProductFromWishlistEndpoint(pProductId),
+          options: options,
+        );
       }
-
-      final options = Options(
-        headers: {
-          'Authorization': 'Token $token',
-        },
-      );
-
-      final response = await dio.delete(
-        ApiConstants.deleteProductFromWishlistEndpoint(pProductId),
-        options: options,
-      );
 
       if (response.statusCode == 200) {
         return null;
@@ -114,32 +192,84 @@ class WishlistServices {
     }
   }
 
-  static Future<String?> addToWishlist(int pProductId) async {
+  static Future<String?> addToWishlist(
+    int pProductId,
+    LoginController loginController,
+  ) async {
     try {
-      final dio = Dio();
-      final token = await getToken();
-
-      if (token == null) {
-        return 'No Token Found';
-      }
-
-      final options = Options(
-        headers: {
-          'Authorization': 'Token $token',
-        },
-      );
+      final dioInstance = dio.Dio();
+      final dio.Response response;
 
       var data = {
         'product_id': pProductId,
       };
 
-      final response = await dio.post(
-        ApiConstants.addToWishlistEndpoint,
-        options: options,
-        data: data,
-      );
+      if (loginController.checkingIsLoggedIn.value) {
+        final token = await getToken();
+        if (token == null) {
+          return 'No Token Found';
+        }
+
+        final options = Options(
+          headers: {
+            'Authorization': 'Token $token',
+          },
+        );
+
+        response = await dioInstance.post(
+          ApiConstants.addToWishlistEndpoint,
+          options: options,
+          data: data,
+        );
+      } else {
+        final sessionId = await getSessionId();
+
+        if (sessionId == null) {
+          response = await dioInstance.post(
+            ApiConstants.addToWishlistEndpoint,
+            data: data,
+          );
+        } else {
+          final options = Options(
+            headers: {
+              'Cookie': 'sessionid=$sessionId',
+            },
+          );
+
+          response = await dioInstance.post(
+            ApiConstants.addToWishlistEndpoint,
+            options: options,
+            data: data,
+          );
+        }
+      }
 
       if (response.statusCode == 201) {
+        final cookies = response.headers['set-cookie'];
+
+        if (cookies != null) {
+          final sessionId = cookies.firstWhere(
+            (cookie) => cookie.contains('sessionid'),
+            orElse: () => "no session id found",
+          );
+
+          if (sessionId != null) {
+            final sessionIdValue = sessionId
+                .split(';')
+                .firstWhere(
+                  (part) => part.contains('sessionid'),
+                )
+                .split('=')
+                .last;
+
+            await storeSessionId(sessionIdValue);
+          } else {
+            print('Session ID not found in cookies.');
+          }
+        } else {
+          print('No cookies in response headers.');
+        }
+
         return null;
       } else {
         return formatErrorMessages(response.data);
