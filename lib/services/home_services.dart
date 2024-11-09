@@ -1,10 +1,13 @@
+import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/domain/bannerModel.dart';
 import 'package:bricksnmix/domain/connect_option_model.dart';
 import 'package:bricksnmix/domain/minimumQuantityModel.dart';
 import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/domain/trendingBrandModel.dart';
+import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/utils/config.dart';
 import 'package:bricksnmix/utils/constants.dart';
+import 'package:dio/dio.dart' as dio;
 import 'package:dio/dio.dart';
 
 class HomeServices {
@@ -31,10 +34,35 @@ class HomeServices {
     }
   }
 
-  static Future<List<ProductModel>> getSingleProduct(int productId) async {
-    final dio = Dio();
-    final response =
-        await dio.get('${ApiConstants.getSingleProductEndpoint}$productId');
+  static Future<List<ProductModel>> getSingleProduct(
+    int productId,
+    LoginController loginController,
+  ) async {
+    final dioInstance = dio.Dio();
+    final dio.Response response;
+
+    if (loginController.checkingIsLoggedIn.value) {
+      response = await dioInstance
+          .get('${ApiConstants.getSingleProductEndpoint}$productId');
+    } else {
+      final sessionId = await getSessionId();
+
+      if (sessionId == null) {
+        print("No session id found for this user");
+        return [];
+      }
+
+      final options = Options(
+        headers: {
+          'Cookie': 'sessionid=$sessionId',
+        },
+      );
+
+      response = await dioInstance.get(
+        '${ApiConstants.getSingleProductEndpoint}$productId',
+        options: options,
+      );
+    }
 
     if (response.statusCode == 200) {
       final jsonResponse = response.data;

@@ -276,7 +276,7 @@ class UserService {
         data: data,
       );
 
-      if (response.statusCode == 201) {
+      if (response.statusCode == 201 || response.statusCode == 200) {
         return null;
       } else {
         return formatErrorMessages(response.data);

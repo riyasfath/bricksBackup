@@ -9,7 +9,7 @@ import 'package:get/get.dart';
 
 class ProductDetailsController extends GetxController {
   final LoginController loginController = Get.find();
-  
+
   var cartCount = 1.obs;
   RxBool isLoading = false.obs;
   RxBool isAddToWishlist = false.obs;
@@ -38,7 +38,10 @@ class ProductDetailsController extends GetxController {
   Future<void> getSingleProduct(prodId) async {
     try {
       isLoading(true);
-      List<ProductModel> products = await HomeServices.getSingleProduct(prodId);
+      List<ProductModel> products = await HomeServices.getSingleProduct(
+        prodId,
+        loginController,
+      );
 
       if (products.isNotEmpty) {
         productList.value = products;
@@ -54,7 +57,8 @@ class ProductDetailsController extends GetxController {
     try {
       isAddToWishlist(true);
 
-      String? errorMessage = await WishlistServices.addToWishlist(prodId, loginController);
+      String? errorMessage =
+          await WishlistServices.addToWishlist(prodId, loginController);
 
       if (errorMessage == null) {
         isFavourite.value = !isFavourite.value;

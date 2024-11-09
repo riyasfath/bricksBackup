@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Controller/OrderSummaryController.dart';
 import 'package:bricksnmix/Screens/OrderFlow/order_requested_page.dart';
+import 'package:bricksnmix/Screens/OrderFlow/payment_screen.dart';
 import 'package:bricksnmix/Screens/address/add_address.dart';
 import 'package:bricksnmix/Screens/address/select_address.dart';
 import 'package:bricksnmix/Screens/cart/user_cart.dart';
