@@ -1,4 +1,6 @@
+import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/domain/loginModel.dart';
+import 'package:bricksnmix/domain/simpleProfileModel.dart';
 import 'package:bricksnmix/domain/userModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/utils/config.dart';
@@ -285,6 +287,69 @@ class UserService {
       return formatErrorMessages(e.response?.data);
     } catch (e) {
       return 'An unexpected error occurred';
+    }
+  }
+
+  static Future<List<SimpleProfileModel>> getUserSimpleProfile(
+    LoginController loginController,
+  ) async {
+    final dioInstance = dio.Dio();
+    final dio.Response response;
+
+    if (loginController.checkingIsLoggedIn.value) {
+      final token = await getToken();
+
+      if (token == null) {
+        print('No token found');
+        return [];
+      }
+
+      final options = Options(
+        headers: {
+          'Authorization': 'Token $token',
+        },
+      );
+
+      response = await dioInstance.get(
+        ApiConstants.userSimpleProfileEndpoint,
+        options: options,
+      );
+    } else {
+      final sessionId = await getSessionId();
+
+      if (sessionId == null) {
+        print("No session id found for this user");
+        return [];
+      }
+
+      final options = Options(
+        headers: {
+          'Cookie': 'sessionid=$sessionId',
+        },
+      );
+
+      response = await dioInstance.get(
+        ApiConstants.userSimpleProfileEndpoint,
+        options: options,
+      );
+    }
+
+    if (response.statusCode == 200) {
+      Map<String, dynamic> jsonData = response.data;
+      List<dynamic> userSimpleProfileJson = jsonData["data"];
+
+      if (jsonData["Status"] == "1") {
+        userSimpleProfileJson = jsonData["data"];
+        List<SimpleProfileModel> userList = userSimpleProfileJson
+            .map((json) => SimpleProfileModel.fromJson(json))
+            .toList();
+
+        return userList;
+      } else {
+        throw Exception('Error: ${jsonData["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load Simple User Profile');
     }
   }
 }

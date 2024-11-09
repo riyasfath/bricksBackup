@@ -228,7 +228,8 @@ class _DashboardState extends State<Dashboard> {
                                   ),
                                 ),
                                 child: Obx(() {
-                                  final connectOptionController = Get.put(ConnectOptionController());
+                                  final connectOptionController =
+                                      Get.put(ConnectOptionController());
                                   if (connectOptionController.isLoading.value) {
                                     return const Center(
                                       child: CircularProgressIndicator(),
@@ -277,8 +278,7 @@ class _DashboardState extends State<Dashboard> {
                                                     children: [
                                                       Flexible(
                                                         child: Text(
-                                                          titles
-                                                              [index], // Assuming ContactModel has a name property
+                                                          titles[index],
                                                           style:
                                                               const TextStyle(
                                                             color:
@@ -291,8 +291,7 @@ class _DashboardState extends State<Dashboard> {
                                                         ),
                                                       ),
                                                       Text(
-                                                        contact
-                                                            .phoneNumber, // Phone number from the model
+                                                        contact.phoneNumber,
                                                         style: const TextStyle(
                                                           color: Appcolors
                                                               .forestGreen,

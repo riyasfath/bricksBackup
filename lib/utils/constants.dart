@@ -10,6 +10,7 @@ class ApiConstants {
   static String sellerSignupEndpoint = '$SERVER_URL/accounts/seller-signup/';
   static String userProfileEndpoint = '$SERVER_URL/accounts/v2/profile-update/';
   static String logoutEndpoint = '$SERVER_URL/accounts/api/v2/logout/';
+  static String userSimpleProfileEndpoint = '$SERVER_URL/accounts/api/simple-profile/';
 
   static String getSingleProductEndpoint =
       '$SERVER_URL/accounts/getAllProducts/';

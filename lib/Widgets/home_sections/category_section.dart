@@ -44,9 +44,7 @@ class CategorySection extends StatelessWidget {
                 children: [
                   for (int row = 0; row < rows; row++)
                     SizedBox(
-                      height: ResponsiveInfo.isMobile(context)
-                          ? 90
-                          : 150, // Set height for each row
+                      height: ResponsiveInfo.isMobile(context) ? 90 : 150,
                       width: MediaQuery.of(context).size.width,
                       child: GridView.builder(
                         padding: EdgeInsets.zero,

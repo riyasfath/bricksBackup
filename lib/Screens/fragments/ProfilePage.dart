@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Bindings/profile_binding.dart';
 import 'package:bricksnmix/Controller/LoginController.dart';
+import 'package:bricksnmix/Controller/ProfileController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/logout_popup.dart';
 import 'package:bricksnmix/Screens/address/select_address.dart';
 import 'package:bricksnmix/Screens/auth/edit_profile.dart';
@@ -37,6 +38,8 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     Get.lazyPut(() => LoginController());
+    ProfileController profileController = Get.put(ProfileController());
+
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
     var height = screenSize.height;
@@ -68,14 +71,20 @@ class _ProfilePageState extends State<ProfilePage> {
                   ),
                 ),
                 SizedBox(height: height * 0.02),
-                Text(
-                  'Name',
-                  style: TextStyle(
-                    fontSize: width * 0.05,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black,
-                  ),
-                ),
+                Obx(() {
+                  if (profileController.isSimpleProfileLoading.value) {
+                    return const CircularProgressIndicator();
+                  } else {
+                    return Text(
+                      profileController.simpleUserList[0].email,
+                      style: TextStyle(
+                        fontSize: width * 0.05,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black,
+                      ),
+                    );
+                  }
+                }),
                 Text(
                   '9876543210',
                   style: TextStyle(
@@ -121,7 +130,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     subtitle: 'Transaction history',
                     color: Appcolors.orange,
                     context: context,
-                    targetPage: PaymentsPage(),
+                    targetPage: const PaymentsPage(),
                   ),
                   buildListTile(
                     iconData: Icons.wifi_off,
@@ -129,7 +138,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     subtitle: 'Access your policies without internet',
                     color: Appcolors.lightBlueAccent,
                     context: context,
-                    targetPage: OfflinePoliciesPage(),
+                    targetPage: const OfflinePoliciesPage(),
                   ),
                   buildListTile(
                       iconData: Icons.person_add,
@@ -137,7 +146,7 @@ class _ProfilePageState extends State<ProfilePage> {
                       subtitle: 'Add your address',
                       color: Appcolors.green,
                       context: context,
-                      targetPage: AddAddressPage(),
+                      targetPage: const AddAddressPage(),
                       fieldName: 'address'),
                   buildListTile(
                     iconData: Icons.message,
@@ -145,7 +154,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     subtitle: 'Choose how we communicate with you',
                     color: Appcolors.blueAccent,
                     context: context,
-                    targetPage: CommunicationPreferencesPage(),
+                    targetPage: const CommunicationPreferencesPage(),
                   ),
                   buildListTile(
                     iconData: Icons.web_stories,
@@ -153,7 +162,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     subtitle: 'Website',
                     color: Appcolors.purple,
                     context: context,
-                    targetPage: Sellonbricksnmix(),
+                    targetPage: const Sellonbricksnmix(),
                   ),
                   buildListTile(
                     iconData: Icons.language,
@@ -161,7 +170,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     subtitle: 'Website',
                     color: Appcolors.red,
                     context: context,
-                    targetPage: VisitWebsitePage(),
+                    targetPage: const VisitWebsitePage(),
                   ),
                   buildListTile(
                     iconData: Icons.star_rate_outlined,
@@ -169,7 +178,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     subtitle: 'How did you like Bricksnmix app',
                     color: Appcolors.amber,
                     context: context,
-                    targetPage: RateUsPage(),
+                    targetPage: const RateUsPage(),
                   ),
                 ],
               ),
@@ -182,14 +191,14 @@ class _ProfilePageState extends State<ProfilePage> {
                   title: 'Legal info',
                   color: Appcolors.legal,
                   context: context,
-                  targetPage: LegalInfoPage(),
+                  targetPage: const LegalInfoPage(),
                 ),
                 buildListTile(
                   iconData: Icons.person_search_rounded,
                   title: 'About',
                   color: Appcolors.black,
                   context: context,
-                  targetPage: AboutPage(),
+                  targetPage: const AboutPage(),
                 ),
                 Obx(
                   () {
@@ -316,8 +325,10 @@ class OfflinePoliciesPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Offline Policies')),
-      body: Center(child: Text('Offline Policies Page')),
+      appBar: AppBar(title: const Text('Offline Policies')),
+      body: const Center(
+        child: Text('Offline Policies Page'),
+      ),
     );
   }
 }

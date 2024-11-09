@@ -1,3 +1,5 @@
+import 'package:bricksnmix/Controller/LoginController.dart';
+import 'package:bricksnmix/domain/simpleProfileModel.dart';
 import 'package:bricksnmix/domain/userModel.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
@@ -5,14 +7,19 @@ import 'package:bricksnmix/services/user_services.dart';
 import 'package:get/get.dart';
 
 class ProfileController extends GetxController {
+  final LoginController loginController = Get.find();
+
   RxBool isLoading = false.obs;
   RxBool editLoading = false.obs;
   var userList = <UserModel>[].obs;
   RxBool isLoggedIn = false.obs;
+  RxBool isSimpleProfileLoading = false.obs;
+  var simpleUserList = <SimpleProfileModel>[].obs;
 
   @override
   void onInit() {
     getUserProfile();
+    getSimpleUserProfile();
     super.onInit();
   }
 
@@ -84,6 +91,25 @@ class ProfileController extends GetxController {
       );
     } finally {
       editLoading(false);
+    }
+  }
+
+  void getSimpleUserProfile() async {
+    try {
+      isSimpleProfileLoading(true);
+
+      List<SimpleProfileModel> simpleUser =
+          await UserService.getUserSimpleProfile(
+        loginController,
+      );
+
+      if (simpleUser.isNotEmpty) {
+        simpleUserList.value = simpleUser;
+      }
+    } catch (e) {
+      print(e);
+    } finally {
+      isSimpleProfileLoading(false);
     }
   }
 }
