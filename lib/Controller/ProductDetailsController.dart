@@ -13,6 +13,7 @@ class ProductDetailsController extends GetxController {
   var cartCount = 1.obs;
   RxBool isLoading = false.obs;
   RxBool isAddToWishlist = false.obs;
+  RxBool isDeleteFromWishlist = false.obs;
   var productList = <ProductModel>[].obs;
   RxBool isFavourite = false.obs;
   RxBool isMinimumQuantityLoading = false.obs;
@@ -70,6 +71,27 @@ class ProductDetailsController extends GetxController {
       showFailureSnackbar('Error', 'Failed To Add Product To The Wishlist');
     } finally {
       isAddToWishlist(false);
+    }
+  }
+
+  Future<void> deleteFromWishlist(int prodId) async {
+    try {
+      isDeleteFromWishlist(true);
+
+      String? errorMessage =
+          await WishlistServices.deleteFromWishlist(prodId, loginController);
+
+      if (errorMessage == null) {
+        isFavourite.value = !isFavourite.value;
+        showCustomSnackbar('Product Removed from your Wishlist');
+      } else {
+        showFailureSnackbar('Error', errorMessage);
+      }
+    } catch (e) {
+      showFailureSnackbar(
+          'Error', 'Failed To Remove Product From The Wishlist');
+    } finally {
+      isDeleteFromWishlist(false);
     }
   }
 
