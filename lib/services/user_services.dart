@@ -293,10 +293,12 @@ class UserService {
   static Future<List<SimpleProfileModel>> getUserSimpleProfile(
     LoginController loginController,
   ) async {
+    
     final dioInstance = dio.Dio();
     final dio.Response response;
 
     if (loginController.checkingIsLoggedIn.value) {
+      print("if condition called");
       final token = await getToken();
 
       if (token == null) {
@@ -315,6 +317,7 @@ class UserService {
         options: options,
       );
     } else {
+      print("else condition called");
       final sessionId = await getSessionId();
 
       if (sessionId == null) {
@@ -333,6 +336,7 @@ class UserService {
         options: options,
       );
     }
+    print("--------- getUserSimpleProfile started");
 
     if (response.statusCode == 200) {
       Map<String, dynamic> jsonData = response.data;

@@ -105,6 +105,9 @@ class ProfileController extends GetxController {
 
       if (simpleUser.isNotEmpty) {
         simpleUserList.value = simpleUser;
+        print("------ simpleUserList ===");
+        print(simpleUserList);
+        print("--- end ---");
       }
     } catch (e) {
       print(e);
