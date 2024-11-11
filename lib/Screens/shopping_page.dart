@@ -192,7 +192,7 @@ class _ShoppingPageState extends State<ShoppingPage> {
         padding: EdgeInsets.symmetric(
           horizontal: MediaQuery.of(context).size.width * 0.03,
           vertical: MediaQuery.of(context).size.height * 0.01,
-        ), // Responsive padding for filter buttons
+        ),
       ),
       child: Text(
         text,

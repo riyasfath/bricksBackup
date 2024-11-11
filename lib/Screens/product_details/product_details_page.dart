@@ -5,6 +5,7 @@ import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/WishlistController.dart';
 import 'package:bricksnmix/Screens/cart/user_cart.dart';
 import 'package:bricksnmix/Screens/product_details/add_to_cart_bottom_sheet.dart';
+import 'package:bricksnmix/Screens/product_details/reviews_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/utils/config.dart';
@@ -13,10 +14,15 @@ import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
-class ProductDetailsPage extends StatelessWidget {
+class ProductDetailsPage extends StatefulWidget {
   final int prodId;
   const ProductDetailsPage({super.key, required this.prodId});
 
+  @override
+  State<ProductDetailsPage> createState() => _ProductDetailsPageState();
+}
+
+class _ProductDetailsPageState extends State<ProductDetailsPage> {
   @override
   Widget build(BuildContext context) {
     String SERVER_URL = ApiConfig.baseUrl;
@@ -47,24 +53,43 @@ class ProductDetailsPage extends StatelessWidget {
             } else {
               return IconButton(
                 icon: Icon(
-                  Icons.favorite_border,
+                  productDetailsController.productList[0].isWishlisted
+                      ? Icons.favorite
+                      : Icons.favorite_border,
                   color: productDetailsController.productList[0].isWishlisted
                       ? Appcolors.red
                       : Appcolors.black,
                 ),
                 onPressed: () {
-                  productDetailsController.productList[0].isWishlisted
-                      ? wishlistController.deleteHiveWishlist(prodId)
-                      : productDetailsController.addToWishlist(prodId);
+                  if (productDetailsController.productList[0].isWishlisted) {
+                    productDetailsController.deleteFromWishlist(widget.prodId);
+                  } else {
+                    productDetailsController.addToWishlist(widget.prodId);
+                  }
+                  setState(() {});
                 },
               );
+
+              // return IconButton(
+              //   icon: Icon(
+              //     Icons.favorite_border,
+              //     color: productDetailsController.productList[0].isWishlisted
+              //         ? Appcolors.red
+              //         : Appcolors.black,
+              //   ),
+              //   onPressed: () {
+              //     productDetailsController.productList[0].isWishlisted
+              //         ? wishlistController.deleteHiveWishlist(prodId)
+              //         : productDetailsController.addToWishlist(prodId);
+              //   },
+              // );
             }
           })
         ],
       ),
       body: RefreshIndicator(
         onRefresh: () async {
-          await productDetailsController.getSingleProduct(prodId);
+          await productDetailsController.getSingleProduct(widget.prodId);
         },
         child: Padding(
           padding: EdgeInsets.symmetric(
@@ -296,30 +321,36 @@ class ProductDetailsPage extends StatelessWidget {
                                       ),
                                       SizedBox(height: height * 0.02),
                                       const Text(
-                                        'Reviews (374)',
+                                        'Ratings & Reviews',
                                         style: TextStyle(
                                           fontSize: 18,
                                           fontWeight: FontWeight.bold,
                                         ),
                                       ),
+                                      SizedBox(height: height * 0.02),
+                                      SingleChildScrollView(
+                                        child: SizedBox(
+                                          width: double.infinity,
+                                          //height: 500.0,
+                                          child: Transform(
+                                            transform: Matrix4.identity(),
+                                            child: const ReviewsSection(),
+                                          ),
+                                        ),
+                                      ),
+                                      SizedBox(height: height * 0.02),
                                       const Text(
-                                        'Text..............',
+                                        'Have doubts regarding this product?',
                                         style: TextStyle(
-                                          fontSize: 18,
+                                          fontSize: 15,
                                           fontWeight: FontWeight.bold,
                                         ),
                                       ),
+                                      SizedBox(height: height * 0.02),
                                       const Text(
-                                        'Text..............',
+                                        'View Similar',
                                         style: TextStyle(
-                                          fontSize: 18,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                      const Text(
-                                        'Text...............',
-                                        style: TextStyle(
-                                          fontSize: 18,
+                                          fontSize: 15,
                                           fontWeight: FontWeight.bold,
                                         ),
                                       ),
