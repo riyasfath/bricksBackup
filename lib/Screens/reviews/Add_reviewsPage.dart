@@ -6,7 +6,7 @@ class AddReviewPage extends StatefulWidget {
   const AddReviewPage({super.key});
 
   @override
-  _AddReviewPageState createState() => _AddReviewPageState();
+  State<AddReviewPage> createState() => _AddReviewPageState();
 }
 
 class _AddReviewPageState extends State<AddReviewPage> {

@@ -76,7 +76,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     return const CircularProgressIndicator();
                   } else {
                     return Text(
-                      profileController.simpleUserList[0].email,
+                      "name",
                       style: TextStyle(
                         fontSize: width * 0.05,
                         fontWeight: FontWeight.bold,
