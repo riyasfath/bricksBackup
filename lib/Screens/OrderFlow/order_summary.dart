@@ -645,26 +645,26 @@ class _OrderSummaryState extends State<OrderSummary> {
                         ),
                         GestureDetector(
                           onTap: () {
-                            // Navigator.push(
-                            //   context,
-                            //   MaterialPageRoute(
-                            //     builder: (context) => PaymentScreen(
-                            //       totalPrice:
-                            //           orderSummaryController.totalPrice.value,
-                            //     ),
-                            //   ),
-                            // );
-                            setState(() {
-                              isLoading = true;
-                            });
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => PaymentScreen(
+                                  totalPrice:
+                                      orderSummaryController.totalPrice.value,
+                                ),
+                              ),
+                            );
+                            // setState(() {
+                            //   isLoading = true;
+                            // });
 
-                            Future.delayed(const Duration(seconds: 3), () {
-                              setState(() {
-                                isLoading = false;
-                              });
+                            // Future.delayed(const Duration(seconds: 3), () {
+                            //   setState(() {
+                            //     isLoading = false;
+                            //   });
 
-                              Get.to(() => const OrderRequestedPage());
-                            });
+                            //   Get.to(() => const OrderRequestedPage());
+                            // });
                           },
                           child: Container(
                             width: double.infinity,
