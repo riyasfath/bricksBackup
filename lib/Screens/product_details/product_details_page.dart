@@ -371,7 +371,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                               height: 30.0,
                               width: double.infinity,
                               padding: const EdgeInsets.symmetric(
-                                  horizontal: 15.0, vertical: 0.01),
+                                horizontal: 15.0,
+                                vertical: 0.01,
+                              ),
                               child: Row(
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,

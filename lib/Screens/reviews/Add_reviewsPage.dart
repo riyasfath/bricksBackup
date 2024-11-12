@@ -1,17 +1,23 @@
+import 'package:bricksnmix/Controller/RatingController.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:get/get.dart';
 import 'dart:async';
 
 class AddReviewPage extends StatefulWidget {
-  const AddReviewPage({super.key});
+  final int productId;
+  const AddReviewPage({super.key, required this.productId});
 
   @override
   State<AddReviewPage> createState() => _AddReviewPageState();
 }
 
 class _AddReviewPageState extends State<AddReviewPage> {
-  int _selectedRating = 0;
+  double _selectedRating = 0.0; // Update to double
+
   final TextEditingController _reviewController = TextEditingController();
+  final RatingController ratingController = Get.put(RatingController());
 
   final List<String> _ratingDescriptions = [
     "Very Bad",
@@ -21,8 +27,15 @@ class _AddReviewPageState extends State<AddReviewPage> {
     "Very Good"
   ];
 
-  String? _message; // Holds both error and success messages
-  Color _messageColor = Appcolors.red; // Default color for error
+  String? _message;
+  Color _messageColor = Appcolors.red;
+
+  void _onRatingPressed(double rating) {
+    print(rating);
+    setState(() {
+      _selectedRating = rating;
+    });
+  }
 
   @override
   void dispose() {
@@ -32,29 +45,39 @@ class _AddReviewPageState extends State<AddReviewPage> {
 
   void _submitReview() {
     String reviewText = _reviewController.text;
+    double rating = _selectedRating;
+
+    print("rating ==> $rating");
+    print("review text ==> $reviewText");
 
     if (_selectedRating > 0 && reviewText.isNotEmpty) {
-      setState(() {
-        _message = "Review submitted successfully!";
-        _messageColor = Appcolors.forestGreen; // Green for success
-      });
 
-      // Simulate a delay (like submitting to an API)
-      Timer(const Duration(seconds: 2), () {
-        // Navigate to Home Screen after review submission
-        Navigator.pushReplacementNamed(context,
-            '/home'); // Adjust '/home' to your actual home screen route name
-      });
+      ratingController.addReview(widget.productId, rating, reviewText);
+
+      // WidgetsBinding.instance.addPostFrameCallback((_) {
+      //   setState(() {
+      //     _message = "Review submitted successfully!";
+      //     _messageColor = Appcolors.forestGreen;
+      //   });
+      // });
+
+      // Timer(const Duration(seconds: 1), () {
+      //   Get.to(() => const HomeScreen());
+      // });
     } else {
-      setState(() {
-        _message = "Please provide a rating and write a review!";
-        _messageColor = Appcolors.red; // Red for error
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        setState(() {
+          _message = "Please provide a rating and write a review!";
+          _messageColor = Appcolors.red; // Red for error
+        });
       });
 
       // Clear the message after 2 seconds
       Timer(const Duration(seconds: 2), () {
-        setState(() {
-          _message = null;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          setState(() {
+            _message = null;
+          });
         });
       });
     }
@@ -84,36 +107,57 @@ class _AddReviewPageState extends State<AddReviewPage> {
               ),
             ),
             const SizedBox(height: 8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: List.generate(5, (index) {
-                return Column(
-                  children: [
-                    IconButton(
-                      icon: Icon(
-                        Icons.star,
-                        size: 40,
-                        color: _selectedRating > index
-                            ? Appcolors.forestGreen
-                            : Appcolors.grey,
-                      ),
-                      onPressed: () {
-                        setState(() {
-                          _selectedRating = index + 1;
-                        });
-                      },
-                    ),
-                    Text(
-                      _ratingDescriptions[index],
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.grey[700],
-                      ),
-                    ),
-                  ],
-                );
-              }),
+
+            // --------
+
+            RatingBar.builder(
+              initialRating: 2,
+              minRating: 1,
+              direction: Axis.horizontal,
+              allowHalfRating: true,
+              itemCount: 5,
+              itemBuilder: (context, _) => const Icon(
+                Icons.star,
+                color: Appcolors.forestGreen,
+              ),
+              onRatingUpdate: (rating) {
+                _selectedRating = rating;
+              },
             ),
+
+            // Row(
+            //   mainAxisAlignment: MainAxisAlignment.start,
+            //   children: List.generate(5, (index) {
+            //     double currentRating = index + 1.0;
+
+            //     return Column(
+            //       children: [
+            //         IconButton(
+            //           icon: Icon(
+            //             Icons.star,
+            //             size: 40,
+            //             color: _selectedRating >= currentRating
+            //                 ? Appcolors.forestGreen
+            //                 : _selectedRating >= currentRating - 0.5
+            //                     ? Appcolors.forestGreen
+            //                         .withOpacity(0.5) // Half-filled color
+            //                     : Appcolors.grey,
+            //           ),
+            //           onPressed: () => _onRatingPressed(currentRating - 0.5),
+            //         ),
+            //         Text(
+            //           _ratingDescriptions[index],
+            //           style: TextStyle(
+            //             fontSize: 14,
+            //             color: Colors.grey[700],
+            //           ),
+            //         ),
+            //       ],
+            //     );
+            //   }),
+            // ),
+
+            // --------
             const SizedBox(height: 20),
             const Divider(
               color: Appcolors.grey,
@@ -154,7 +198,9 @@ class _AddReviewPageState extends State<AddReviewPage> {
                 child: const Text(
                   "Add Review",
                   style: TextStyle(
-                      fontWeight: FontWeight.bold, color: Appcolors.white),
+                    fontWeight: FontWeight.bold,
+                    color: Appcolors.white,
+                  ),
                 ),
               ),
             ),

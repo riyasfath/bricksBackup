@@ -103,4 +103,9 @@ class ApiConstants {
   // Get Session id
   static String getSessionIdEndPoint =
       '$SERVER_URL/accounts/api/create-sessionid/';
+
+  // Rating
+  static String addReviewsEndPoint = '$SERVER_URL/accounts/api/reviews/add/';
+  static String getReviewsEndPoint(int productId) =>
+      '$SERVER_URL/accounts/api/reviews/$productId/';
 }

@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
+import 'package:bricksnmix/Controller/RatingController.dart';
 import 'package:bricksnmix/Controller/home_controller/TodaySpecialOfferController.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
@@ -22,6 +23,8 @@ class TodaysSpecialOfferSection extends StatelessWidget {
 
     ProductDetailsController productDetailsController =
         Get.put(ProductDetailsController());
+
+    final RatingController ratingController = Get.put(RatingController());
 
     return Container(
       width: double.infinity,
@@ -96,6 +99,7 @@ class TodaysSpecialOfferSection extends StatelessWidget {
                                 onTap: () {
                                   productDetailsController
                                       .getSingleProduct(product.id);
+                                  ratingController.getReviews(product.id);
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(

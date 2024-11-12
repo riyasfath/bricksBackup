@@ -62,6 +62,8 @@ class CartController extends GetxController {
     try {
       isLoading(true);
 
+      print("product id ==> $prodId");
+
       String? errorMessage = await CartServices.addToCart(
         prodId,
         selectedQuantity,

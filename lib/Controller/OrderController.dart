@@ -1,5 +1,6 @@
 import 'package:bricksnmix/domain/orderModel.dart';
 import 'package:bricksnmix/services/order_services.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class OrderController extends GetxController {
@@ -53,18 +54,27 @@ class OrderController extends GetxController {
 
   Future<void> getDeliveredOrders() async {
     try {
-      isDeliveredLoading(true);
+      // Wrap reactive state updates in addPostFrameCallback
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        isDeliveredLoading(true);
+      });
+
       List<OrdersModel> deliveredOrderItems =
           await OrderServices.getDeliveredOrder();
-      if (deliveredOrderItems.isNotEmpty) {
-        deliveredOrderList.value = deliveredOrderItems;
-      } else {
-        deliveredOrderList.clear();
-      }
+
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (deliveredOrderItems.isNotEmpty) {
+          deliveredOrderList.value = deliveredOrderItems;
+        } else {
+          deliveredOrderList.clear();
+        }
+      });
     } catch (e) {
       print(e);
     } finally {
-      isDeliveredLoading(false);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        isDeliveredLoading(false);
+      });
     }
   }
 

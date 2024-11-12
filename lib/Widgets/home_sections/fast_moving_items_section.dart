@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
+import 'package:bricksnmix/Controller/RatingController.dart';
 import 'package:bricksnmix/Controller/home_controller/FastMovingItemsController.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
@@ -25,6 +26,7 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
         Get.put(FastmovingItemsController());
     final ProductDetailsController productDetailsController =
         Get.put(ProductDetailsController());
+    final RatingController ratingController = Get.put(RatingController());
 
     return SizedBox(
       width: double.infinity,
@@ -108,13 +110,13 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                                                   height: 90,
                                                   width: 90,
                                                   child: Uri.tryParse(fastmovingItemsController
-                                                                      .productList[
-                                                                          index]
-                                                                      .productImages[
-                                                                          0]
-                                                                      .imageUrl)
-                                                                  ?.isAbsolute ==
-                                                              false
+                                                                  .productList[
+                                                                      index]
+                                                                  .productImages[
+                                                                      0]
+                                                                  .imageUrl)
+                                                              ?.isAbsolute ==
+                                                          false
                                                       ? Image.network(
                                                           '$SERVER_URL${fastmovingItemsController.productList[index].productImages[0].imageUrl}',
                                                           fit: BoxFit.cover,
@@ -299,6 +301,11 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                               ),
                               onTap: () {
                                 productDetailsController.getSingleProduct(
+                                  fastmovingItemsController
+                                      .productList[index].id,
+                                );
+
+                                ratingController.getReviews(
                                   fastmovingItemsController
                                       .productList[index].id,
                                 );

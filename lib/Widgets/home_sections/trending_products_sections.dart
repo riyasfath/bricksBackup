@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
+import 'package:bricksnmix/Controller/RatingController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
@@ -20,6 +21,7 @@ class TrendingProductsSections extends StatelessWidget {
         Get.put(Trendingproductscontroller());
     ProductDetailsController productDetailsController =
         Get.put(ProductDetailsController());
+    final RatingController ratingController = Get.put(RatingController());
 
     return Container(
       width: double.infinity,
@@ -149,13 +151,13 @@ class TrendingProductsSections extends StatelessWidget {
                                                     height: 90,
                                                     width: 90,
                                                     child: Uri.tryParse(controller
-                                                                        .productList[
-                                                                            i]
-                                                                        .productImages[
-                                                                            0]
-                                                                        .imageUrl)
-                                                                    ?.isAbsolute ==
-                                                                false
+                                                                    .productList[
+                                                                        i]
+                                                                    .productImages[
+                                                                        0]
+                                                                    .imageUrl)
+                                                                ?.isAbsolute ==
+                                                            false
                                                         ? Image.network(
                                                             '$SERVER_URL${controller.productList[i].productImages[0].imageUrl}',
                                                             fit: BoxFit.cover,
@@ -309,6 +311,9 @@ class TrendingProductsSections extends StatelessWidget {
                                 ),
                                 onTap: () {
                                   productDetailsController.getSingleProduct(
+                                    controller.productList[i].id,
+                                  );
+                                  ratingController.getReviews(
                                     controller.productList[i].id,
                                   );
                                   Navigator.push(

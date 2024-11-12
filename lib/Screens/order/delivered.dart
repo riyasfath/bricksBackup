@@ -318,7 +318,9 @@ class _DeliveredState extends State<Delivered> {
                     SizedBox(height: height * 0.01),
                     InkWell(
                       onTap: () {
-                        Get.to(() => const AddReviewPage());
+                        Get.to(() => AddReviewPage(
+                              productId: order.id,
+                            ));
                         // Navigator.push(
                         //   context,
                         //   MaterialPageRoute(

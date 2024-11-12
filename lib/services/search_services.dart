@@ -2,7 +2,6 @@ import 'package:bricksnmix/utils/constants.dart';
 import 'package:dio/dio.dart';
 import 'package:bricksnmix/domain/searchModel.dart';
 import 'package:bricksnmix/utils/config.dart';
-import 'package:bricksnmix/services/auth_storage.dart';
 
 class SearchService {
   static String SERVER_URL = ApiConfig.baseUrl;
