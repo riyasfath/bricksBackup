@@ -4,13 +4,15 @@ class ApiConstants {
   static String SERVER_URL = ApiConfig.baseUrl;
 
   static String userSignInEndpoint = '$SERVER_URL/accounts/api/v2/login/';
-  static String userTempRegisterEndpoint = '$SERVER_URL/accounts/api/temporary-user-register/';
+  static String userTempRegisterEndpoint =
+      '$SERVER_URL/accounts/api/temporary-user-register/';
   static String customerSignupEndpoint =
       '$SERVER_URL/accounts/customer-signup/';
   static String sellerSignupEndpoint = '$SERVER_URL/accounts/seller-signup/';
   static String userProfileEndpoint = '$SERVER_URL/accounts/v2/profile-update/';
   static String logoutEndpoint = '$SERVER_URL/accounts/api/v2/logout/';
-  static String userSimpleProfileEndpoint = '$SERVER_URL/accounts/api/simple-profile/';
+  static String userSimpleProfileEndpoint =
+      '$SERVER_URL/accounts/api/simple-profile/';
 
   static String getSingleProductEndpoint =
       '$SERVER_URL/accounts/getAllProducts/';
@@ -97,4 +99,8 @@ class ApiConstants {
   // HomePage Contact Details
   static String homePageContactDetailsEndpoint =
       '$SERVER_URL/accounts/api/superadmin-contacts/';
+
+  // Get Session id
+  static String getSessionIdEndPoint =
+      '$SERVER_URL/accounts/api/create-sessionid/';
 }

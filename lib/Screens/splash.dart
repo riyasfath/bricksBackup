@@ -4,6 +4,7 @@ import 'package:bricksnmix/Screens/UserInfoScreen/getStartedPage.dart';
 import 'package:bricksnmix/Widgets/no_internet_screen.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
+import 'package:bricksnmix/services/session_services.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -37,6 +38,7 @@ class _SplashState extends State<Splash> {
         ),
       );
     } else {
+      SessionServices.getSessionId();
       Timer(
         const Duration(seconds: 3),
         () {

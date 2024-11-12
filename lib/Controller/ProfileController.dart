@@ -95,6 +95,7 @@ class ProfileController extends GetxController {
   }
 
   void getSimpleUserProfile() async {
+    print("--------------- getSimpleUserProfile function called ----------");
     try {
       isSimpleProfileLoading(true);
 
@@ -106,7 +107,7 @@ class ProfileController extends GetxController {
       if (simpleUser.isNotEmpty) {
         simpleUserList.value = simpleUser;
         print("------ simpleUserList ===");
-        print(simpleUserList);
+        print(simpleUserList[0].email);
         print("--- end ---");
       }
     } catch (e) {

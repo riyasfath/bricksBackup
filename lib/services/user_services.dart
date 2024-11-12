@@ -267,6 +267,21 @@ class UserService {
   ) async {
     final dio = Dio();
 
+    final sessionId = await getSessionId();
+
+    print("sessionid sessin00 => $sessionId");
+
+    if (sessionId == null) {
+      print("No session id found for this user");
+      return null;
+    }
+
+    final options = Options(
+      headers: {
+        'Cookie': 'sessionid=$sessionId',
+      },
+    );
+
     try {
       var data = {
         'email': pEmail,
@@ -275,6 +290,7 @@ class UserService {
 
       final response = await dio.post(
         ApiConstants.userTempRegisterEndpoint,
+        options: options,
         data: data,
       );
 
@@ -293,7 +309,6 @@ class UserService {
   static Future<List<SimpleProfileModel>> getUserSimpleProfile(
     LoginController loginController,
   ) async {
-    
     final dioInstance = dio.Dio();
     final dio.Response response;
 
@@ -320,6 +335,8 @@ class UserService {
       print("else condition called");
       final sessionId = await getSessionId();
 
+      print("sessionid sessin00 => $sessionId");
+
       if (sessionId == null) {
         print("No session id found for this user");
         return [];
@@ -335,8 +352,10 @@ class UserService {
         ApiConstants.userSimpleProfileEndpoint,
         options: options,
       );
+
+      print("--------- getUserSimpleProfile started");
     }
-    print("--------- getUserSimpleProfile started");
+    print("statuscode ==> ${response.statusCode}");
 
     if (response.statusCode == 200) {
       Map<String, dynamic> jsonData = response.data;
