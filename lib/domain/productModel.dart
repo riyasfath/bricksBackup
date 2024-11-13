@@ -14,7 +14,7 @@ class ProductModel {
   int minOrderQuantity;
   double deliveryCharge;
   List<ProductImage> productImages;
-  String productRating;
+  double? productRating;
   bool isWishlisted;
 
   ProductModel({
@@ -33,7 +33,7 @@ class ProductModel {
     required this.minOrderQuantity,
     required this.deliveryCharge,
     required this.productImages,
-    required this.productRating,
+    this.productRating,
     required this.isWishlisted,
   });
 
@@ -56,7 +56,7 @@ class ProductModel {
       productImages: (json['product_images'] as List)
           .map((imageJson) => ProductImage.fromJson(imageJson))
           .toList(),
-      productRating: json["product_rating"] ?? '',
+      productRating: json["product_rating"].toDouble(),
       isWishlisted: json["wishlisted"],
     );
   }

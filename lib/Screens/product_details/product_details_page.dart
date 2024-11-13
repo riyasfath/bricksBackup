@@ -206,13 +206,8 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                           RatingBar.builder(
                                             initialRating: controller
                                                     .productList[0]
-                                                    .productRating
-                                                    .isNotEmpty
-                                                ? double.parse(
-                                                    controller.productList[0]
-                                                        .productRating,
-                                                  )
-                                                : 0.0,
+                                                    .productRating ??
+                                                0.0,
                                             minRating: 1,
                                             direction: Axis.horizontal,
                                             allowHalfRating: true,

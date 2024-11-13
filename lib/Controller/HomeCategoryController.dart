@@ -54,8 +54,8 @@ class HomeCategoryController extends GetxController {
   void sortProducts(int filterIndex) {
     switch (filterIndex) {
       case 0: // "Top Rated"
-        productList.sort((a, b) => (double.tryParse(b.productRating) ?? 0)
-            .compareTo(double.tryParse(a.productRating) ?? 0));
+        productList.sort((a, b) =>
+            (b.productRating ?? 0.0).compareTo(a.productRating ?? 0.0));
         break;
       case 1: // "Offers"
         productList.sort(
@@ -66,7 +66,6 @@ class HomeCategoryController extends GetxController {
         break;
       case 3: // "Price: High"
         productList.sort((a, b) => b.price.compareTo(a.price));
-
         break;
       default:
         break;

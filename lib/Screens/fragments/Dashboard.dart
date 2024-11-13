@@ -70,8 +70,7 @@ class _DashboardState extends State<Dashboard> {
   @override
   void initState() {
     super.initState();
-    searchController =
-        Get.put(HomeSearchController()); // Initialize SearchController
+    searchController = Get.put(HomeSearchController());
   }
 
   @override

@@ -28,6 +28,8 @@ class TodaySpecialOfferController extends GetxController {
       List<ProductModel> products = await HomeServices.getOfferProducts();
 
       if (products.isNotEmpty) {
+        print("------------- todays special offer ------");
+        print(products[0].productImages[0]);
         productList.value = products;
       }
     } catch (e) {

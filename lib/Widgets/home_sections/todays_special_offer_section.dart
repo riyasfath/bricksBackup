@@ -17,7 +17,6 @@ class TodaysSpecialOfferSection extends StatelessWidget {
   Widget build(BuildContext context) {
     String SERVER_URL = ApiConfig.baseUrl;
 
-    // Put controllers here
     TodaySpecialOfferController todaySpecialOfferController =
         Get.put(TodaySpecialOfferController());
 
