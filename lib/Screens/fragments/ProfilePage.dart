@@ -71,10 +71,24 @@ class _ProfilePageState extends State<ProfilePage> {
                   ),
                 ),
                 SizedBox(height: height * 0.02),
+                // Obx(() {
+                //   if (profileController.isSimpleProfileLoading.value) {
+                //     return const CircularProgressIndicator();
+                //   } else {
+                //     return Text(
+                //       profileController.simpleUserList[0].email,
+                //       style: TextStyle(
+                //         fontSize: width * 0.05,
+                //         fontWeight: FontWeight.bold,
+                //         color: Colors.black,
+                //       ),
+                //     );
+                //   }
+                // }),
                 Obx(() {
                   if (profileController.isSimpleProfileLoading.value) {
                     return const CircularProgressIndicator();
-                  } else {
+                  } else if (profileController.simpleUserList.isNotEmpty) {
                     return Text(
                       "name",
                       style: TextStyle(
@@ -83,8 +97,17 @@ class _ProfilePageState extends State<ProfilePage> {
                         color: Colors.black,
                       ),
                     );
+                  } else {
+                    return const Text(
+                      'No email available',
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.grey,
+                      ),
+                    );
                   }
                 }),
+
                 Text(
                   '9876543210',
                   style: TextStyle(
