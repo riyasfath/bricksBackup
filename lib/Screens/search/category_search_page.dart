@@ -1,4 +1,7 @@
+import 'package:bricksnmix/Controller/ProductDetailsController.dart';
+import 'package:bricksnmix/Controller/RatingController.dart';
 import 'package:bricksnmix/Controller/serachCategoryController.dart';
+import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
@@ -20,6 +23,9 @@ class _CategorySearchPageState extends State<CategorySearchPage> {
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
     var height = screenSize.height;
+    ProductDetailsController productDetailsController =
+        Get.put(ProductDetailsController());
+    final RatingController ratingController = Get.put(RatingController());
 
     String SERVER_URL = ApiConfig.baseUrl;
     return Scaffold(
@@ -76,7 +82,11 @@ class _CategorySearchPageState extends State<CategorySearchPage> {
                   child: ListTile(
                     title: Text(product.name),
                     trailing: const Icon(Icons.arrow_forward_ios),
-                    onTap: () {},
+                    onTap: () {
+                      productDetailsController.getSingleProduct(product.id);
+                      ratingController.getReviews(product.id);
+                      Get.to(() => ProductDetailsPage(prodId: product.id));
+                    },
                   ),
                 ),
               );

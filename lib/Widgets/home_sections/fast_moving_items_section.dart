@@ -109,28 +109,96 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                                                 child: SizedBox(
                                                   height: 90,
                                                   width: 90,
-                                                  child: Uri.tryParse(fastmovingItemsController
+                                                  child: fastmovingItemsController
+                                                              .productList[
+                                                                  index]
+                                                              .productImages
+                                                              .isNotEmpty &&
+                                                          fastmovingItemsController
+                                                              .productList[
+                                                                  index]
+                                                              .productImages[0]
+                                                              .imageUrl
+                                                              .isNotEmpty
+                                                      ? Image.network(
+                                                          Uri.tryParse(fastmovingItemsController
+                                                                          .productList[
+                                                                              index]
+                                                                          .productImages[
+                                                                              0]
+                                                                          .imageUrl)
+                                                                      ?.isAbsolute ==
+                                                                  true
+                                                              ? fastmovingItemsController
                                                                   .productList[
                                                                       index]
                                                                   .productImages[
                                                                       0]
-                                                                  .imageUrl)
-                                                              ?.isAbsolute ==
-                                                          false
-                                                      ? Image.network(
-                                                          '$SERVER_URL${fastmovingItemsController.productList[index].productImages[0].imageUrl}',
+                                                                  .imageUrl
+                                                              : Uri.parse(fastmovingItemsController
+                                                                      .productList[
+                                                                          index]
+                                                                      .productImages[
+                                                                          0]
+                                                                      .imageUrl
+                                                                      .replaceFirst(
+                                                                          RegExp(
+                                                                              r'^/+'),
+                                                                          ""))
+                                                                  .toString(),
                                                           fit: BoxFit.cover,
-                                                          errorBuilder: (context,
-                                                                  error,
-                                                                  stackTrace) =>
-                                                              Image.asset(Assets
-                                                                  .noImageAvailable),
+                                                          loadingBuilder: (context,
+                                                              child,
+                                                              loadingProgress) {
+                                                            if (loadingProgress ==
+                                                                null) {
+                                                              return child;
+                                                            } else {
+                                                              return const Center(
+                                                                  child:
+                                                                      CircularProgressIndicator());
+                                                            }
+                                                          },
+                                                          errorBuilder:
+                                                              (context, error,
+                                                                  stackTrace) {
+                                                            return Image.asset(
+                                                                Assets
+                                                                    .noImageAvailable);
+                                                          },
                                                         )
-                                                      : Image.asset(
-                                                          Assets
-                                                              .noImageAvailable,
-                                                        ),
+                                                      : Image.asset(Assets
+                                                          .noImageAvailable),
                                                 ),
+                                                // child: SizedBox(
+                                                //   height: 90,
+                                                //   width: 90,
+                                                //   child: Uri.tryParse(fastmovingItemsController
+                                                //                   .productList[
+                                                //                       index]
+                                                //                   .productImages[
+                                                //                       0]
+                                                //                   .imageUrl)
+                                                //               ?.isAbsolute ==
+                                                //           false
+                                                //       ? Image.network(
+                                                //           fastmovingItemsController
+                                                //               .productList[
+                                                //                   index]
+                                                //               .productImages[0]
+                                                //               .imageUrl,
+                                                //           fit: BoxFit.cover,
+                                                //           errorBuilder: (context,
+                                                //                   error,
+                                                //                   stackTrace) =>
+                                                //               Image.asset(Assets
+                                                //                   .noImageAvailable),
+                                                //         )
+                                                //       : Image.asset(
+                                                //           Assets
+                                                //               .noImageAvailable,
+                                                //         ),
+                                                // ),
                                                 // child: SizedBox(
                                                 //   height: 90,
                                                 //   width: 90,

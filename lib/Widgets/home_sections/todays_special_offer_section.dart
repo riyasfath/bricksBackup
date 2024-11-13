@@ -150,7 +150,10 @@ class TodaysSpecialOfferSection extends StatelessWidget {
                                                                 .imageUrl
                                                                 .isNotEmpty
                                                         ? Image.network(
-                                                            '$SERVER_URL${product.productImages[0].imageUrl}',
+                                                            product
+                                                                .productImages[
+                                                                    0]
+                                                                .imageUrl,
                                                             fit: BoxFit.cover,
                                                             errorBuilder: (context,
                                                                     error,

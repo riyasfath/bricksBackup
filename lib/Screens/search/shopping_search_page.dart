@@ -1,4 +1,7 @@
+import 'package:bricksnmix/Controller/ProductDetailsController.dart';
+import 'package:bricksnmix/Controller/RatingController.dart';
 import 'package:bricksnmix/Controller/searchShoppingController.dart';
+import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -13,6 +16,10 @@ class ShoppingSerachPage extends StatefulWidget {
 class _ShoppingSerachPageState extends State<ShoppingSerachPage> {
   final SearchShoppingController shoppingsearchController =
       Get.put(SearchShoppingController());
+
+  ProductDetailsController productDetailsController =
+      Get.put(ProductDetailsController());
+  final RatingController ratingController = Get.put(RatingController());
 
   @override
   Widget build(BuildContext context) {
@@ -72,7 +79,11 @@ class _ShoppingSerachPageState extends State<ShoppingSerachPage> {
                   ),
                   child: ListTile(
                     title: Text(product.name),
-                    onTap: () {},
+                    onTap: () {
+                      productDetailsController.getSingleProduct(product.id);
+                      ratingController.getReviews(product.id);
+                      Get.to(() => ProductDetailsPage(prodId: product.id));
+                    },
                   ),
                 ),
               );

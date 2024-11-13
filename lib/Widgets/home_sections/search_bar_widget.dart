@@ -1,4 +1,7 @@
+import 'package:bricksnmix/Controller/ProductDetailsController.dart';
+import 'package:bricksnmix/Controller/RatingController.dart';
 import 'package:bricksnmix/Controller/searchController.dart';
+import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/utils/config.dart';
@@ -59,6 +62,9 @@ class SearchScreen extends StatefulWidget {
 
 class _SearchScreenState extends State<SearchScreen> {
   final HomeSearchController searchController = Get.put(HomeSearchController());
+  ProductDetailsController productDetailsController =
+      Get.put(ProductDetailsController());
+  final RatingController ratingController = Get.put(RatingController());
 
   @override
   Widget build(BuildContext context) {
@@ -96,9 +102,6 @@ class _SearchScreenState extends State<SearchScreen> {
       body: Obx(() {
         if (searchController.isLoading.value) {
           return const Center(child: CircularProgressIndicator());
-        }
-        if (searchController.errorMessage.isNotEmpty) {
-          return Center(child: Text(searchController.errorMessage.value));
         }
         if (searchController.products.isEmpty) {
           return const Center(child: Text('No products found'));
@@ -140,7 +143,9 @@ class _SearchScreenState extends State<SearchScreen> {
                   ),
                 ),
                 onTap: () {
-                  // print('Tapped on product: ${product.name}');
+                  productDetailsController.getSingleProduct(product.id);
+                  ratingController.getReviews(product.id);
+                  Get.to(() => ProductDetailsPage(prodId: product.id));
                 },
               );
             },
