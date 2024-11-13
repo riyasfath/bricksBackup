@@ -225,14 +225,14 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                             },
                                           ),
                                           const SizedBox(width: 4),
-                                          const Text(
-                                            '(374 Reviews)',
-                                            style: TextStyle(
-                                              fontSize: 16,
-                                              color: Appcolors.textGrey,
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                          ),
+                                          // const Text(
+                                          //   '(374 Reviews)',
+                                          //   style: TextStyle(
+                                          //     fontSize: 16,
+                                          //     color: Appcolors.textGrey,
+                                          //     fontWeight: FontWeight.bold,
+                                          //   ),
+                                          // ),
                                         ],
                                       ),
                                       SizedBox(height: height * 0.01),
@@ -306,9 +306,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                           borderRadius:
                                               BorderRadius.circular(8),
                                         ),
-                                        child: const Text(
-                                          'Lorem ipsum dolor sit amet consectetur. Eu condimentum quisque sit posuere placerat ullamcorper at venenatis.',
-                                          style: TextStyle(
+                                        child: Text(
+                                          controller.productList[0].description,
+                                          style: const TextStyle(
                                             fontSize: 16,
                                             color: Appcolors.black,
                                           ),
