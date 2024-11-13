@@ -6,6 +6,7 @@ import 'package:bricksnmix/Controller/WishlistController.dart';
 import 'package:bricksnmix/Screens/cart/user_cart.dart';
 import 'package:bricksnmix/Screens/product_details/add_to_cart_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/product_details/reviews_page.dart';
+import 'package:bricksnmix/domain/Product.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/utils/config.dart';
@@ -217,7 +218,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                             itemBuilder: (context, _) =>
                                                 const Icon(
                                               Icons.star,
-                                              color: Appcolors.amber,
+                                              color: Appcolors.forestGreen,
                                               //size: 2,
                                             ),
                                             onRatingUpdate: (rating) {
@@ -225,14 +226,14 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                             },
                                           ),
                                           const SizedBox(width: 4),
-                                          // const Text(
-                                          //   '(374 Reviews)',
-                                          //   style: TextStyle(
-                                          //     fontSize: 16,
-                                          //     color: Appcolors.textGrey,
-                                          //     fontWeight: FontWeight.bold,
-                                          //   ),
-                                          // ),
+                                          Text(
+                                            '(${controller.productList[0].productReviewCount} Reviews)',
+                                            style: const TextStyle(
+                                              fontSize: 16,
+                                              color: Appcolors.textGrey,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
                                         ],
                                       ),
                                       SizedBox(height: height * 0.01),
@@ -280,9 +281,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                             ),
                                           ),
                                           const SizedBox(width: 8),
-                                          const Text(
-                                            'Delivery in 2-3 Days',
-                                            style: TextStyle(
+                                          Text(
+                                            'Delivery in ${controller.productList[0].deliveryTime} Days',
+                                            style: const TextStyle(
                                               fontSize: 16,
                                               color: Appcolors.textGrey,
                                               fontWeight: FontWeight.bold,
@@ -381,19 +382,20 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                       ),
                                       const SizedBox(width: 8.0),
                                       RichText(
-                                        text: const TextSpan(
+                                        text: TextSpan(
                                           children: [
-                                            TextSpan(
+                                            const TextSpan(
                                               text: 'Order now for ',
                                               style: TextStyle(
-                                                color: Colors.black,
+                                                color: Appcolors.black,
                                                 fontSize: 14.0,
                                               ),
                                             ),
                                             TextSpan(
-                                              text: '50% off shipping!',
-                                              style: TextStyle(
-                                                color: Colors.black,
+                                              text:
+                                                  '${controller.productList[0].offerPercent}% off shipping!',
+                                              style: const TextStyle(
+                                                color: Appcolors.black,
                                                 fontWeight: FontWeight.bold,
                                                 fontSize: 14.0,
                                               ),
@@ -452,41 +454,80 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                                     ),
                                                   ],
                                                 ),
-                                                const Text(
-                                                  'On orders shipped via Alibaba.com Logistics',
-                                                  style: TextStyle(
-                                                    fontSize: 14,
-                                                    color: Appcolors.black,
-                                                  ),
-                                                ),
-                                                const SizedBox(height: 16.0),
-                                                const Row(
-                                                  children: [
-                                                    Icon(
-                                                      Icons.local_offer,
-                                                      color: Colors.black,
-                                                    ),
-                                                    SizedBox(width: 8),
-                                                    Expanded(
-                                                      child: Text(
-                                                        'Exclusive for first order',
+                                                RichText(
+                                                  text: TextSpan(
+                                                    children: [
+                                                      const TextSpan(
+                                                        text:
+                                                            'Minimum Order Quantity is ',
                                                         style: TextStyle(
-                                                          fontSize: 16,
-                                                          fontWeight:
-                                                              FontWeight.bold,
+                                                          fontSize: 15,
+                                                          color:
+                                                              Appcolors.black,
                                                         ),
                                                       ),
-                                                    ),
-                                                  ],
-                                                ),
-                                                const SizedBox(height: 16.0),
-                                                const Text(
-                                                  'A special offer for first-time Alibaba.com buyers',
-                                                  style: TextStyle(
-                                                    fontSize: 14,
-                                                    color: Appcolors.black,
+                                                      TextSpan(
+                                                        text:
+                                                            '${controller.productList[0].minOrderQuantity}. ',
+                                                        style: const TextStyle(
+                                                          fontSize: 15,
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                          color: Appcolors
+                                                              .forestGreen,
+                                                        ),
+                                                      ),
+                                                      const TextSpan(
+                                                        text:
+                                                            'If you purchase more than the minimum order quantity, you get ',
+                                                        style: TextStyle(
+                                                          fontSize: 15,
+                                                          color:
+                                                              Appcolors.black,
+                                                        ),
+                                                      ),
+                                                      const TextSpan(
+                                                        text: 'Free shipping!',
+                                                        style: TextStyle(
+                                                          fontSize: 15,
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                          color: Appcolors
+                                                              .forestGreen,
+                                                        ),
+                                                      ),
+                                                    ],
                                                   ),
                                                 ),
+
+                                                // const SizedBox(height: 16.0),
+                                                // const Row(
+                                                //   children: [
+                                                //     Icon(
+                                                //       Icons.local_offer,
+                                                //       color: Colors.black,
+                                                //     ),
+                                                //     SizedBox(width: 8),
+                                                //     Expanded(
+                                                //       child: Text(
+                                                //         'Exclusive for first order',
+                                                //         style: TextStyle(
+                                                //           fontSize: 16,
+                                                //           fontWeight:
+                                                //               FontWeight.bold,
+                                                //         ),
+                                                //       ),
+                                                //     ),
+                                                //   ],
+                                                // ),
+                                                // const SizedBox(height: 16.0),
+                                                // const Text(
+                                                //   'A special offer for first-time Alibaba.com buyers',
+                                                //   style: TextStyle(
+                                                //     fontSize: 14,
+                                                //     color: Appcolors.black,
+                                                //   ),
+                                                // ),
                                                 const SizedBox(height: 16.0),
                                                 const Row(
                                                   children: [
@@ -506,9 +547,10 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                                   ],
                                                 ),
                                                 const SizedBox(height: 16.0),
-                                                const Text(
-                                                  '• First order savings: Save up to US\$20 on shipping fees on orders shipped via Alibaba.com Logistics, exclusive for your first order. If your total shipping cost equals to or is less than the discount amount, then your order ships free.',
-                                                  style: TextStyle(
+                                                Text(
+                                                  controller.productList[0]
+                                                      .description,
+                                                  style: const TextStyle(
                                                     fontSize: 14,
                                                     color: Appcolors.black,
                                                   ),

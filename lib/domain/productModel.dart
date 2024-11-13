@@ -15,6 +15,8 @@ class ProductModel {
   double deliveryCharge;
   List<ProductImage> productImages;
   double? productRating;
+  int productReviewCount;
+  int deliveryTime;
   bool isWishlisted;
 
   ProductModel({
@@ -34,6 +36,8 @@ class ProductModel {
     required this.deliveryCharge,
     required this.productImages,
     this.productRating,
+    required this.productReviewCount,
+    required this.deliveryTime,
     required this.isWishlisted,
   });
 
@@ -56,7 +60,10 @@ class ProductModel {
       productImages: (json['product_images'] as List)
           .map((imageJson) => ProductImage.fromJson(imageJson))
           .toList(),
+      // productRating: json["product_rating"].toDouble(),
       productRating: json["product_rating"].toDouble(),
+      productReviewCount: json["product_review_count"],
+      deliveryTime: json["delivery_time"],
       isWishlisted: json["wishlisted"],
     );
   }
@@ -78,7 +85,10 @@ class ProductModel {
       'min_order_quantity': minOrderQuantity,
       'delivery_charge': deliveryCharge,
       'product_images': productImages.map((image) => image.toJson()).toList(),
-      "productRating": productRating,
+      // "productRating": productRating,
+      "product_rating": productRating,
+      "product_review_count": productReviewCount,
+      "delivery_time": deliveryTime,
       "wishlisted": isWishlisted,
     };
   }
