@@ -118,15 +118,15 @@ class PaymentScreen extends StatelessWidget {
                             ),
                           ],
                         ),
-                        if (paymentController.selectedValue.value == 1 &&
-                            paymentController.errorMessage.isNotEmpty)
-                          Padding(
-                            padding: const EdgeInsets.only(left: 16.0),
-                            child: Text(
-                              paymentController.errorMessage.value,
-                              style: const TextStyle(color: Appcolors.red),
-                            ),
-                          ),
+                        // if (paymentController.selectedValue.value == 1 &&
+                        //     paymentController.errorMessage.isNotEmpty)
+                        //   Padding(
+                        //     padding: const EdgeInsets.only(left: 16.0),
+                        //     child: Text(
+                        //       paymentController.errorMessage.value,
+                        //       style: const TextStyle(color: Appcolors.red),
+                        //     ),
+                        //   ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -171,15 +171,15 @@ class PaymentScreen extends StatelessWidget {
                             ),
                           ],
                         ),
-                        if (paymentController.selectedValue.value == 3 &&
-                            paymentController.errorMessage.isNotEmpty)
-                          Padding(
-                            padding: const EdgeInsets.only(left: 16.0),
-                            child: Text(
-                              paymentController.errorMessage.value,
-                              style: const TextStyle(color: Appcolors.red),
-                            ),
-                          ),
+                        // if (paymentController.selectedValue.value == 3 &&
+                        //     paymentController.errorMessage.isNotEmpty)
+                        //   Padding(
+                        //     padding: const EdgeInsets.only(left: 16.0),
+                        //     child: Text(
+                        //       paymentController.errorMessage.value,
+                        //       style: const TextStyle(color: Appcolors.red),
+                        //     ),
+                        //   ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -202,21 +202,36 @@ class PaymentScreen extends StatelessWidget {
                             ),
                           ],
                         ),
-                        if (paymentController.selectedValue.value == 4 &&
-                            paymentController.errorMessage.isNotEmpty)
-                          Padding(
-                            padding: const EdgeInsets.only(left: 16.0),
-                            child: Text(
-                              paymentController.errorMessage.value,
-                              style: const TextStyle(color: Appcolors.red),
-                            ),
-                          ),
+                        // if (paymentController.selectedValue.value == 4 &&
+                        //     paymentController.errorMessage.isNotEmpty)
+                        //   Padding(
+                        //     padding: const EdgeInsets.only(left: 16.0),
+                        //     child: Text(
+                        //       paymentController.errorMessage.value,
+                        //       style: const TextStyle(color: Appcolors.red),
+                        //     ),
+                        //   ),
                       ],
                     );
                   },
                 ),
               ),
             ),
+            Obx(() {
+              return paymentController.errorMessage.value.isNotEmpty
+                  ? Padding(
+                      padding: const EdgeInsets.only(top: 10.0),
+                      child: Text(
+                        paymentController.errorMessage.value,
+                        style: const TextStyle(
+                          color: Appcolors.red,
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    )
+                  : const SizedBox.shrink();
+            }),
           ],
         ),
       ),
@@ -225,17 +240,30 @@ class PaymentScreen extends StatelessWidget {
         child: Obx(
           () {
             return ElevatedButton(
-              onPressed: paymentController.selectedValue.value == null
-                  ? null
-                  : () {
-                      if (paymentController.selectedValue.value != 2) {
-                        paymentController.setErrorMessage(
-                            'This feature is currently unavailable');
-                      } else {
-                        paymentController.setErrorMessage('');
-                        paymentController.placeOrder();
-                      }
-                    },
+              // onPressed: paymentController.selectedValue.value == null
+              //     ? null
+              //     : () {
+              //         if (paymentController.selectedValue.value != 2) {
+              //           paymentController.setErrorMessage(
+              //               'This feature is currently unavailable');
+              //         } else {
+              //           paymentController.setErrorMessage('');
+              //           paymentController.placeOrder();
+              //         }
+              //       },
+              onPressed: () {
+                if (paymentController.selectedValue.value == null) {
+                  paymentController
+                      .setErrorMessage('Please select a payment method');
+                } else if (paymentController.selectedValue.value != 2) {
+                  paymentController
+                      .setErrorMessage('This feature is currently unavailable');
+                } else {
+                  paymentController.setErrorMessage('');
+                  paymentController.placeOrder();
+                }
+              },
+
               style: ElevatedButton.styleFrom(
                 backgroundColor: paymentController.selectedValue.value == null
                     ? Appcolors.grey // Disable color when no selection
