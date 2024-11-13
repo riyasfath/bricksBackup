@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Controller/OrderSummaryController.dart';
+import 'package:bricksnmix/Custom_Widget/showEmptyAlert.dart';
 import 'package:bricksnmix/Screens/OrderFlow/order_requested_page.dart';
 import 'package:bricksnmix/Screens/OrderFlow/payment_screen.dart';
 import 'package:bricksnmix/Screens/address/add_address.dart';
@@ -655,14 +656,16 @@ class _OrderSummaryState extends State<OrderSummary> {
                             //   ),
                             // );
                             if (orderSummaryController.addressList.isEmpty) {
-                              showErrorDialog(context);
+                              showErrorDialog(context, "Please add address");
                             } else {
                               Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) => PaymentScreen(
-                                          totalPrice: orderSummaryController
-                                              .totalPrice.value)));
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => PaymentScreen(
+                                      totalPrice: orderSummaryController
+                                          .totalPrice.value),
+                                ),
+                              );
                             }
                             // setState(() {
                             //   isLoading = true;
@@ -727,40 +730,4 @@ class _OrderSummaryState extends State<OrderSummary> {
   }
 }
 
-void showErrorDialog(BuildContext context) {
-  showDialog(
-    context: context,
-    builder: (BuildContext context) {
-      Future.delayed(const Duration(seconds: 2), () {
-        Navigator.of(context).pop();
-      });
 
-      return AlertDialog(
-        backgroundColor: Appcolors.red,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
-        ),
-        contentPadding: const EdgeInsets.all(15),
-        content: const Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.warning,
-              color: Appcolors.white,
-            ),
-            SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                "Please add address",
-                style: TextStyle(
-                  color: Appcolors.white,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-          ],
-        ),
-      );
-    },
-  );
-}

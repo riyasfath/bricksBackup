@@ -3,6 +3,7 @@ import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/RatingController.dart';
 import 'package:bricksnmix/Screens/OrderFlow/order_summary.dart';
+import 'package:bricksnmix/Screens/auth/login.dart';
 import 'package:bricksnmix/Screens/cart/delete_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/cart/empty_cart.dart';
 import 'package:bricksnmix/Screens/cart/update_bottom_sheet.dart';
@@ -425,7 +426,7 @@ class _MyCartState extends State<MyCart> {
       // bottom
       bottomNavigationBar: Obx(
         () {
-          // final isUserLoggedIn = loginController.checkingIsLoggedIn.isTrue;
+          final isUserLoggedIn = loginController.checkingIsLoggedIn.isTrue;
           // final isCartEmpty = isUserLoggedIn
           //     ? cartController.cartList.isEmpty
           //     : cartController.hiveCartList.isEmpty;
@@ -442,7 +443,9 @@ class _MyCartState extends State<MyCart> {
                       Expanded(
                         child: ElevatedButton(
                           onPressed: () {
-                            Get.to(() => const OrderSummary());
+                            isUserLoggedIn
+                                ? Get.to(() => const OrderSummary())
+                                : Get.to(() => const Login());
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Appcolors.forestGreen,
