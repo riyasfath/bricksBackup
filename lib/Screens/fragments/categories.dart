@@ -1,7 +1,9 @@
 import 'package:bricksnmix/Controller/HomeCategoryController.dart';
+import 'package:bricksnmix/Controller/home_controller/BannerController.dart';
 import 'package:bricksnmix/Screens/category/category_list.dart';
 import 'package:bricksnmix/Screens/search/category_search_page.dart';
 import 'package:bricksnmix/Screens/shopping_page.dart';
+import 'package:bricksnmix/Widgets/home_sections/banner_section.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -19,6 +21,9 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
     var height = screenSize.height;
+
+    final BannerController bannerController = Get.put(BannerController());
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Appcolors.pureWhite,
@@ -84,6 +89,26 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                   )
                 ],
               ),
+            ),
+            GetBuilder(
+              init: BannerController(),
+              builder: (controller) {
+                return Obx(
+                  () => controller.isLoading.isTrue
+                      ? const SizedBox(
+                          height: 130,
+                          width: double.infinity,
+                          child: Center(
+                            child: CircularProgressIndicator(
+                              color: Appcolors.circularprogressindicator,
+                            ),
+                          ),
+                        )
+                      : BannerSection(
+                          productList: controller.productList,
+                        ),
+                );
+              },
             ),
             // SizedBox(
             //   height: ResponsiveInfo.isMobile(context) ? 100 : 130,

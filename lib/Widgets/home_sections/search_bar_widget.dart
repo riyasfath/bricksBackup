@@ -111,9 +111,10 @@ class _SearchScreenState extends State<SearchScreen> {
                 leading: SizedBox(
                   height: height * 0.08,
                   width: width * 0.15,
-                  child: Uri.tryParse(product.productImages[0].imageUrl)
-                              ?.isAbsolute ==
-                          false
+                  child: product.productImages.isNotEmpty &&
+                          Uri.tryParse(product.productImages[0].imageUrl)
+                                  ?.isAbsolute ==
+                              false
                       ? Image.network(
                           '$SERVER_URL${product.productImages[0].imageUrl}',
                           fit: BoxFit.cover,

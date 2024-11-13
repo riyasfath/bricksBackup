@@ -1,10 +1,7 @@
 import 'package:bricksnmix/Controller/searchShoppingController.dart';
-import 'package:bricksnmix/Controller/serachCategoryController.dart';
 import 'package:bricksnmix/generated/appColors.dart';
-import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 class ShoppingSerachPage extends StatefulWidget {
   const ShoppingSerachPage({super.key});
@@ -21,9 +18,7 @@ class _ShoppingSerachPageState extends State<ShoppingSerachPage> {
   Widget build(BuildContext context) {
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
-    var height = screenSize.height;
 
-    String SERVER_URL = ApiConfig.baseUrl;
     return Scaffold(
       appBar: AppBar(
           title: SizedBox(
@@ -51,7 +46,7 @@ class _ShoppingSerachPageState extends State<ShoppingSerachPage> {
               borderRadius: BorderRadius.circular(8.0),
               borderSide: const BorderSide(
                 color: Appcolors.grey,
-                width: 2.0, // Border width when focused
+                width: 2.0,
               ),
             ),
           ),
@@ -60,10 +55,6 @@ class _ShoppingSerachPageState extends State<ShoppingSerachPage> {
       body: Obx(() {
         if (shoppingsearchController.isLoading.value) {
           return const Center(child: CircularProgressIndicator());
-        }
-        if (shoppingsearchController.errorMessage.isNotEmpty) {
-          return Center(
-              child: Text(shoppingsearchController.errorMessage.value));
         }
         if (shoppingsearchController.categories.isEmpty) {
           return const Center(child: Text('No products found'));

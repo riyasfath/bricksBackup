@@ -15,7 +15,8 @@ class SearchModel {
   int minOrderQuantity;
   double deliveryCharge;
   List<ProductImage> productImages;
-  String productRating;
+  // String productRating;
+  double? productRating;
 
   SearchModel({
     required this.id,
@@ -33,7 +34,8 @@ class SearchModel {
     required this.minOrderQuantity,
     required this.deliveryCharge,
     required this.productImages,
-    required this.productRating,
+    // required this.productRating,
+    this.productRating,
   });
 
   factory SearchModel.fromJson(Map<String, dynamic> json) {
@@ -55,7 +57,8 @@ class SearchModel {
       productImages: (json['product_images'] as List)
           .map((imageJson) => ProductImage.fromJson(imageJson))
           .toList(),
-      productRating: json["product_rating"] ?? '',
+      // productRating: json["product_rating"] ?? '',
+      productRating: json["product_rating"].toDouble(),
     );
   }
 
@@ -76,7 +79,8 @@ class SearchModel {
       'min_order_quantity': minOrderQuantity,
       'delivery_charge': deliveryCharge,
       'product_images': productImages.map((image) => image.toJson()).toList(),
-      "productRating": productRating,
+      // "productRating": productRating,
+      "product_rating": productRating,
     };
   }
 }
