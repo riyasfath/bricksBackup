@@ -142,9 +142,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                             return imageUrl.isNotEmpty
                                                 ? Image.network(
                                                     imageUrl,
-
-                                                    fit: BoxFit.fitHeight,
-                                                    // fit: BoxFit.cover,
+                                                    fit: BoxFit.cover,
                                                     errorBuilder: (context,
                                                             error,
                                                             stackTrace) =>
@@ -171,7 +169,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                           ),
                                         ),
                                       ),
-                                      SizedBox(height: height * 0.02),
+                                      SizedBox(height: height * 0.001),
                                       Row(
                                         children: [
                                           Expanded(

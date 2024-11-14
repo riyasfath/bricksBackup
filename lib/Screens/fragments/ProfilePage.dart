@@ -71,53 +71,88 @@ class _ProfilePageState extends State<ProfilePage> {
                   ),
                 ),
                 SizedBox(height: height * 0.02),
-                // Obx(() {
-                //   if (profileController.isSimpleProfileLoading.value) {
-                //     return const CircularProgressIndicator();
-                //   } else {
-                //     return Text(
-                //       profileController.simpleUserList[0].email,
-                //       style: TextStyle(
-                //         fontSize: width * 0.05,
-                //         fontWeight: FontWeight.bold,
-                //         color: Colors.black,
-                //       ),
-                //     );
-                //   }
-                // }),
-                Obx(() {
-                  if (profileController.isSimpleProfileLoading.value) {
-                    return const CircularProgressIndicator();
-                  } else if (profileController.simpleUserList.isNotEmpty) {
-                    return Text(
-                      "name",
-                      style: TextStyle(
-                        fontSize: width * 0.05,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black,
-                      ),
-                    );
-                  } else {
-                    return const Text(
-                      'No email available',
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: Colors.grey,
-                      ),
-                    );
-                  }
-                }),
-
-                Text(
-                  '9876543210',
-                  style: TextStyle(
-                    fontSize: width * 0.04,
-                    color: Appcolors.black,
-                    fontWeight: FontWeight.bold,
-                  ),
+                    Obx(() {
+                      if (profileController.isSimpleProfileLoading.value) {
+                        return const CircularProgressIndicator();
+                      } else if (profileController.simpleUserList.isNotEmpty) {
+                        print(
+                            "Email: ${profileController.simpleUserList[0].email}");
+                        print(
+                            "Mobile: ${profileController.simpleUserList[0].mobile}");
+                        return Column(
+                          children: [
+                            Text(
+                              profileController.simpleUserList[0].email ??
+                                  "Email not available",
+                              style: TextStyle(
+                                fontSize: width * 0.05,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black,
+                              ),
+                            ),
+                            Text(
+                              profileController.simpleUserList[0].mobile ??
+                                  "Mobile number not available",
+                              style: TextStyle(
+                                fontSize: width * 0.04,
+                                color: Appcolors.black,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        );
+                      } else {
+                        return const Text(
+                          'No profile information available',
+                          style: TextStyle(
+                            fontSize: 16,
+                            color: Colors.grey,
+                          ),
+                        );
+                      }
+                    }),
+                  ],
                 ),
-              ],
-            ),
+            //     Obx(() {
+            //       if (profileController.isLoading.value) {
+            //         return const CircularProgressIndicator();
+            //       } else if (profileController.userList.isNotEmpty) {
+            //         print("Email: ${profileController.userList[0].email}");
+            //         print("Mobile: ${profileController.userList[0].mobile}");
+            //         return Column(
+            //           children: [
+            //             Text(
+            //               profileController.userList[0].email ??
+            //                   "Email not available",
+            //               style: TextStyle(
+            //                 fontSize: width * 0.05,
+            //                 fontWeight: FontWeight.bold,
+            //                 color: Colors.black,
+            //               ),
+            //             ),
+            //             Text(
+            //               profileController.userList[0].mobile ??
+            //                   "Mobile number not available",
+            //               style: TextStyle(
+            //                 fontSize: width * 0.04,
+            //                 color: Appcolors.black,
+            //                 fontWeight: FontWeight.bold,
+            //               ),
+            //             ),
+            //           ],
+            //         );
+            //       } else {
+            //         return const Text(
+            //           'No profile information available',
+            //           style: TextStyle(
+            //             fontSize: 16,
+            //             color: Colors.grey,
+            //           ),
+            //         );
+            //       }
+            //     }),
+            //   ],
+            // ),
             SizedBox(height: height * 0.02),
             Container(
               decoration: BoxDecoration(
