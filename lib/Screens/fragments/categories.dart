@@ -1,8 +1,6 @@
-import 'package:bricksnmix/Controller/HomeCategoryController.dart';
 import 'package:bricksnmix/Controller/home_controller/BannerController.dart';
 import 'package:bricksnmix/Screens/category/category_list.dart';
 import 'package:bricksnmix/Screens/search/category_search_page.dart';
-import 'package:bricksnmix/Screens/shopping_page.dart';
 import 'package:bricksnmix/Widgets/home_sections/banner_section.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
@@ -72,8 +70,8 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                                builder: (context) =>
-                                    const CategorySearchPage()),
+                              builder: (context) => const CategorySearchPage(),
+                            ),
                           );
                         },
                       )),
@@ -95,7 +93,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
               init: BannerController(),
               builder: (controller) {
                 return Obx(
-                  () => controller.isLoading.isTrue
+                  () => controller.isCategoryBannerLoading.isTrue
                       ? const SizedBox(
                           height: 130,
                           width: double.infinity,
@@ -106,7 +104,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                           ),
                         )
                       : BannerSection(
-                          productList: controller.productList,
+                          productList: controller.categoryBannerList,
                         ),
                 );
               },

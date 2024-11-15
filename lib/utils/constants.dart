@@ -23,6 +23,7 @@ class ApiConstants {
   static String offerProductsEndpoint =
       '$SERVER_URL/accounts/getOfferProducts/';
   static String bannersEndpoint = '$SERVER_URL/accounts/banners/';
+  static String categoryBannerEndpoint = '$SERVER_URL/accounts/category-banners/';
   static String trendingBrandsEndpoint =
       '$SERVER_URL/accounts/getTrendingBrands/';
   static String getMinimumQuantityEndpoint =

@@ -4,11 +4,14 @@ import 'package:get/get.dart';
 
 class BannerController extends GetxController {
   RxBool isLoading = false.obs;
+  RxBool isCategoryBannerLoading = false.obs;
   var productList = <BannerModel>[].obs;
+  var categoryBannerList = <BannerModel>[].obs;
 
   @override
   void onInit() {
     getAllBanners();
+    getAllCategoryBanners();
     super.onInit();
   }
 
@@ -24,6 +27,21 @@ class BannerController extends GetxController {
       print(e);
     } finally {
       isLoading(false);
+    }
+  }
+
+  void getAllCategoryBanners() async {
+    try {
+      isCategoryBannerLoading(true);
+      List<BannerModel> banners = await HomeServices.getAllCategoryBanners();
+
+      if (banners.isNotEmpty) {
+        categoryBannerList.value = banners;
+      }
+    } catch (e) {
+      print(e);
+    } finally {
+      isCategoryBannerLoading(false);
     }
   }
 }

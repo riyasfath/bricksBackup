@@ -145,6 +145,27 @@ class HomeServices {
     }
   }
 
+  static Future<List<BannerModel>> getAllCategoryBanners() async {
+    final dio = Dio();
+    final response = await dio.get(ApiConstants.categoryBannerEndpoint);
+
+    if (response.statusCode == 200) {
+      final jsonResponse = response.data;
+
+      if (jsonResponse["Status"] == "1") {
+        List<BannerModel> categorybannerData = (jsonResponse["Data"] as List)
+            .map((json) => BannerModel.fromJson(json))
+            .toList();
+
+        return categorybannerData;
+      } else {
+        throw Exception('Error: ${jsonResponse["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load catetory banners');
+    }
+  }
+
   static Future<List<TrendingBrandModel>> getBrands() async {
     final dio = Dio();
     final response = await dio.get(ApiConstants.trendingBrandsEndpoint);
