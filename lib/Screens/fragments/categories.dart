@@ -90,6 +90,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                 ],
               ),
             ),
+            SizedBox(height: height * 0.01),
             GetBuilder(
               init: BannerController(),
               builder: (controller) {
@@ -110,6 +111,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                 );
               },
             ),
+            SizedBox(height: height * 0.01),
             // SizedBox(
             //   height: ResponsiveInfo.isMobile(context) ? 100 : 130,
             //   child: PageView(
@@ -122,7 +124,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
             // SizedBox(height: ResponsiveInfo.isMobile(context) ? 10 : 15),
             // const TabBarSection(),
             Expanded(
-              child: CategoryList(width: width, height: height), //category
+              child: CategoryList(width: width, height: height),
             ),
           ],
         ),
