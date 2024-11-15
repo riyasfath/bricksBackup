@@ -309,11 +309,11 @@ class UserService {
   static Future<List<SimpleProfileModel>> getUserSimpleProfile(
     LoginController loginController,
   ) async {
+    print("--------------- getSimpleUserProfile function called ----------");
     final dioInstance = dio.Dio();
     final dio.Response response;
 
     if (loginController.checkingIsLoggedIn.value) {
-      print("if condition called");
       final token = await getToken();
 
       if (token == null) {
@@ -332,10 +332,7 @@ class UserService {
         options: options,
       );
     } else {
-      print("else condition called");
       final sessionId = await getSessionId();
-
-      print("sessionid sessin00 => $sessionId");
 
       if (sessionId == null) {
         print("No session id found for this user");
@@ -352,10 +349,8 @@ class UserService {
         ApiConstants.userSimpleProfileEndpoint,
         options: options,
       );
-
-      print("--------- getUserSimpleProfile started");
     }
-    print("statuscode ==> ${response.statusCode}");
+    print("statuscode of simple profile api ==> ${response.statusCode}");
 
     if (response.statusCode == 200) {
       Map<String, dynamic> jsonData = response.data;

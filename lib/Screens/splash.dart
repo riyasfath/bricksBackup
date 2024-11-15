@@ -39,6 +39,7 @@ class _SplashState extends State<Splash> {
       );
     } else {
       SessionServices.getSessionId();
+
       Timer(
         const Duration(seconds: 3),
         () {

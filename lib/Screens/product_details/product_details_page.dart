@@ -567,6 +567,43 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                               ),
                             ),
                             SizedBox(height: height * 0.001),
+                            // OutlinedButton(
+                              
+                            //   onPressed: () {
+                            //     controller.getMinimumQuantity(
+                            //         controller.productList[0].id);
+                            //     cartController.isAddedToCart.isTrue
+                            //         ? Get.to(() => const MyCart())
+                            //         : showAddtoCartBottomSheet(
+                            //             context,
+                            //             controller.productList[0].id,
+                            //             controller.productList[0].name,
+                            //             controller.productList[0].price,
+                            //             controller
+                            //                 .productList[0].minOrderQuantity,
+                            //             controller.productList[0]
+                            //                 .productImages[0].imageUrl,
+                            //           );
+                            //   },
+                            //   style: ElevatedButton.styleFrom(
+                            //     side: BorderSide(
+                            //       color: Appcolors.forestGreen,
+                            //       width: width * 0.005,
+                            //     ),
+                            //     shape: RoundedRectangleBorder(
+                            //       borderRadius: BorderRadius.circular(10),
+                            //     ),
+                            //   ),
+                            //   child: Text(
+                            //     cartController.isAddedToCart.isTrue
+                            //         ? 'Go to Cart'
+                            //         : 'Add to Cart',
+                            //     style: const TextStyle(
+                            //       color: Appcolors.forestGreen,
+                            //       fontSize: 18,
+                            //     ),
+                            //   ),
+                            // ),
                             Row(
                               children: [
                                 Expanded(

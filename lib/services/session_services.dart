@@ -14,8 +14,6 @@ class SessionServices {
     if (response.statusCode == 200) {
       final cookies = response.headers['set-cookie'];
 
-      print("session id ==> $cookies");
-
       if (cookies != null) {
         final sessionId = cookies.firstWhere(
           (cookie) => cookie.contains('sessionid'),
@@ -30,8 +28,6 @@ class SessionServices {
               )
               .split('=')
               .last;
-
-          print("sessionIdValue ==> $sessionIdValue");
 
           await storeSessionId(sessionIdValue);
         } else {

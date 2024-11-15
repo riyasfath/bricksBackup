@@ -95,20 +95,15 @@ class ProfileController extends GetxController {
   }
 
   void getSimpleUserProfile() async {
-    print("--------------- getSimpleUserProfile function called ----------");
+    
     try {
       isSimpleProfileLoading(true);
 
       List<SimpleProfileModel> simpleUser =
-          await UserService.getUserSimpleProfile(
-        loginController,
-      );
+          await UserService.getUserSimpleProfile(loginController);
 
       if (simpleUser.isNotEmpty) {
         simpleUserList.value = simpleUser;
-        print("------ simpleUserList ===");
-        print(simpleUserList[0].email);
-        print("--- end ---");
       }
     } catch (e) {
       print(e);
