@@ -1,8 +1,6 @@
-import 'package:bricksnmix/Controller/HomeCategoryController.dart';
 import 'package:bricksnmix/Controller/home_controller/BannerController.dart';
 import 'package:bricksnmix/Screens/category/category_list.dart';
 import 'package:bricksnmix/Screens/search/category_search_page.dart';
-import 'package:bricksnmix/Screens/shopping_page.dart';
 import 'package:bricksnmix/Widgets/home_sections/banner_section.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';

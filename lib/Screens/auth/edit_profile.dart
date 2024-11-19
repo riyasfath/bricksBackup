@@ -3,6 +3,7 @@ import 'package:bricksnmix/Controller/ProfileController.dart';
 import 'package:bricksnmix/Screens/auth/login.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 class EditProfile extends StatefulWidget {
@@ -129,6 +130,10 @@ class _EditProfileState extends State<EditProfile> {
                               ),
                               child: TextFormField(
                                 controller: phoneController,
+                                keyboardType: TextInputType.phone,
+                                inputFormatters: [
+                                  FilteringTextInputFormatter.digitsOnly,
+                                ],
                                 decoration: const InputDecoration(
                                   border: InputBorder.none,
                                   hintText: 'Phone Number',
@@ -180,6 +185,10 @@ class _EditProfileState extends State<EditProfile> {
                               ),
                               child: TextFormField(
                                 controller: pincodeController,
+                                keyboardType: TextInputType.phone,
+                                inputFormatters: [
+                                  FilteringTextInputFormatter.digitsOnly,
+                                ],
                                 decoration: const InputDecoration(
                                   border: InputBorder.none,
                                   hintText: 'Pincode',
