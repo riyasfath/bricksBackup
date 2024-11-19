@@ -25,6 +25,7 @@ class LoginController extends GetxController {
   @override
   void onInit() {
     checkLoginStatus();
+
     super.onInit();
   }
 
@@ -43,6 +44,7 @@ class LoginController extends GetxController {
   }
 
   void postLogin(pUsername, pPassword, context) async {
+    final CartController cartController = Get.find<CartController>();
     try {
       loading(true);
 
@@ -51,13 +53,13 @@ class LoginController extends GetxController {
       if (res != null && res.username.isNotEmpty) {
         username = res.username;
         res.cartCount != null ? cartCount.value = res.cartCount : 0;
+        cartController.updateCartCount(cartCount.value);
         cartCount.value == 0
             ? isCartProductAvailable(false)
             : isCartProductAvailable(true);
       } else {
         username = 'hellowwwww';
       }
-      print("---------------------login success ----------");
       print(cartCount);
 
       if (res != null) {

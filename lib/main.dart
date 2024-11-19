@@ -1,9 +1,11 @@
 import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Screens/splash.dart';
+import 'package:bricksnmix/domain/Hive/cartcount_items.dart';
 import 'package:bricksnmix/domain/Hive/cart_item.dart';
 import 'package:bricksnmix/domain/Hive/wishlist_item.dart';
 import 'package:bricksnmix/generated/appColors.dart';
+import 'package:bricksnmix/services/session_services.dart';
 import 'package:bricksnmix/utils/internet_checker/internet_checker_app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -19,10 +21,14 @@ void main() async {
   await Hive.initFlutter();
   Hive.registerAdapter(CartItemAdapter());
   Hive.registerAdapter(WishlistItemsAdapter());
+  Hive.registerAdapter(CartCountItemsAdapter());
 
   var box = await Hive.openBox('userBox');
   await Hive.openBox<CartItem>('cartBox');
   await Hive.openBox<WishlistItems>('wishlistBox');
+  await Hive.openBox<CartCountItems>('cartCountBox');
+
+  await SessionServices.initializeCartBox();
 
   Get.put(LoginController());
   Get.put(CartController());

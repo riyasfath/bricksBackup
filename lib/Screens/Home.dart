@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Bindings/profile_binding.dart';
+import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Controller/ProfileController.dart';
 import 'package:bricksnmix/Screens/cart/user_cart.dart';
@@ -120,26 +121,24 @@ class _HomeScreenState extends State<HomeScreen> {
                             right: 0, // Adjust the position as needed
                             top: 0, // Adjust the position as needed
                             child: Obx(() {
-                              final LoginController loginController =
-                                  Get.find();
-                              return loginController.cartCount > 0
+                              final CartController cartController = Get.find();
+                              return cartController.hiveCartCount > 0
                                   ? Container(
                                       padding: const EdgeInsets.all(4),
                                       decoration: const BoxDecoration(
-                                        color: Colors
-                                            .red, // Background color for the count badge
+                                        color: Colors.red,
                                         shape: BoxShape.circle,
                                       ),
                                       child: Text(
-                                        '${loginController.cartCount}', // Display cart count
+                                        '${cartController.hiveCartCount}',
                                         style: const TextStyle(
                                           color: Colors.white,
-                                          fontSize: 12, // Adjust font size
+                                          fontSize: 12,
                                           fontWeight: FontWeight.bold,
                                         ),
                                       ),
                                     )
-                                  : const SizedBox(); // Hide badge if cart count is 0
+                                  : const SizedBox();
                             }),
                           ),
                         ],

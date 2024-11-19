@@ -1,18 +1,45 @@
+import 'package:bricksnmix/domain/Hive/cartcount_items.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/utils/config.dart';
 import 'package:bricksnmix/utils/constants.dart';
 import 'package:dio/dio.dart';
+import 'package:hive/hive.dart';
 
 class SessionServices {
   static String SERVER_URL = ApiConfig.baseUrl;
 
+  // Define a late variable to hold the Hive box for CartCountItems
+  static late Box<CartCountItems> cartBox;
+
+  // Initialize the cartBox (must be called before accessing cartBox)
+  static Future<void> initializeCartBox() async {
+    cartBox = await Hive.openBox<CartCountItems>('cartCountBox');
+  }
+
+  // Function to ensure cartBox is initialized
+  static Future<void> _ensureCartBoxInitialized() async {
+    if (!cartBox.isOpen) {
+      await initializeCartBox();
+    }
+  }
+
   static Future<String?> getSessionId() async {
     final dio = Dio();
+
+    // Ensure cartBox is initialized
+    await _ensureCartBoxInitialized();
 
     final response = await dio.get(ApiConstants.getSessionIdEndPoint);
 
     if (response.statusCode == 200) {
       final cookies = response.headers['set-cookie'];
+
+      int dataValue = response.data['Data'];
+
+      await cartBox.put(
+        'cartCountKey',
+        CartCountItems(cartCount: dataValue),
+      );
 
       if (cookies != null) {
         final sessionId = cookies.firstWhere(

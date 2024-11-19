@@ -2,10 +2,12 @@ import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/failure_snackbar.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/success_snackbar.dart';
 import 'package:bricksnmix/domain/Hive/cart_item.dart';
+import 'package:bricksnmix/domain/Hive/cartcount_items.dart';
 import 'package:bricksnmix/domain/cartModel.dart';
 import 'package:bricksnmix/services/cart_services.dart';
 import 'package:bricksnmix/services/hive_cart_services.dart';
 import 'package:get/get.dart';
+import 'package:hive/hive.dart';
 
 class CartController extends GetxController {
   final LoginController loginController = Get.find();
@@ -21,6 +23,9 @@ class CartController extends GetxController {
   RxInt updatedQuantity = 0.obs;
   RxInt cartLength = 0.obs;
   var isAddedToCart = false.obs;
+  var hiveCartCount = 0.obs;
+
+  late Box<CartCountItems> cartBox;
 
   get http => true;
 
@@ -55,14 +60,47 @@ class CartController extends GetxController {
   @override
   void onInit() {
     getCartProduct();
+    cartBox = Hive.box<CartCountItems>('cartCountBox');
+    loadCartCount();
     super.onInit();
+  }
+
+  void loadCartCount() async {
+    final cartItem = cartBox.get('cartCountKey');
+    hiveCartCount.value = cartItem?.cartCount ?? 0;
+  }
+
+  void addCartCount() async {
+    hiveCartCount.value += 1;
+
+    await cartBox.put(
+      'cartCountKey',
+      CartCountItems(cartCount: hiveCartCount.value),
+    );
+  }
+
+  void removeCartCount() async {
+    hiveCartCount.value =
+        (hiveCartCount.value > 0) ? hiveCartCount.value - 1 : 0;
+
+    await cartBox.put(
+      'cartCountKey',
+      CartCountItems(cartCount: hiveCartCount.value),
+    );
+  }
+
+  void updateCartCount(int newCount) async {
+    hiveCartCount.value = newCount;
+
+    await cartBox.put(
+      'cartCountKey',
+      CartCountItems(cartCount: newCount),
+    );
   }
 
   Future<void> addToCart(prodId, selectedQuantity) async {
     try {
       isLoading(true);
-
-      print("product id ==> $prodId");
 
       String? errorMessage = await CartServices.addToCart(
         prodId,
@@ -71,6 +109,7 @@ class CartController extends GetxController {
       );
 
       if (errorMessage == null) {
+        addCartCount();
         showCustomSnackbar('Item Added to Cart');
         isAddedToCart.value = true;
         increaseCartCount();
@@ -110,6 +149,7 @@ class CartController extends GetxController {
       );
 
       if (result == null) {
+        removeCartCount();
         showCustomSnackbar('Item removed from cart');
         decreaseCartCount();
         update();
