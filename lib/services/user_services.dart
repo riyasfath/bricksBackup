@@ -309,7 +309,6 @@ class UserService {
   static Future<List<SimpleProfileModel>> getUserSimpleProfile(
     LoginController loginController,
   ) async {
-    print("--------------- getSimpleUserProfile function called ----------");
     final dioInstance = dio.Dio();
     final dio.Response response;
 

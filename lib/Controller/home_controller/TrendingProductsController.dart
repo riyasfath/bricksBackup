@@ -18,11 +18,13 @@ class Trendingproductscontroller extends GetxController {
 
   @override
   void onInit() {
+    print(" haiiiiiiiiiiiiiiiiiiii");
     getAllProducts();
     super.onInit();
   }
 
   void getAllProducts() async {
+    print("get all products api clled kjkfjdkf>>. ");
     try {
       isLoading(true);
       List<ProductModel> products = await HomeServices.getTrendingProducts();

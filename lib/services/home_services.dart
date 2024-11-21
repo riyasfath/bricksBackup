@@ -263,4 +263,51 @@ class HomeServices {
       throw Exception('Failed to fetch Minimum Quantity');
     }
   }
+
+  static Future<List<ProductModel>> getSimilarProduct(
+    int productId,
+    LoginController loginController,
+  ) async {
+    final dioInstance = dio.Dio();
+    final dio.Response response;
+
+    if (loginController.checkingIsLoggedIn.value) {
+      response = await dioInstance
+          .get('${ApiConstants.getSimilarProductEndpoint}$productId');
+    } else {
+      final sessionId = await getSessionId();
+
+      if (sessionId == null) {
+        print("No session id found for this user");
+        return [];
+      }
+
+      final options = Options(
+        headers: {
+          'Cookie': 'sessionid=$sessionId',
+        },
+      );
+
+      response = await dioInstance.get(
+        '${ApiConstants.getSimilarProductEndpoint}$productId',
+        options: options,
+      );
+    }
+
+    if (response.statusCode == 200) {
+      final jsonResponse = response.data;
+
+      if (jsonResponse["Status"] == "Ok") {
+        List<ProductModel> productsList = (jsonResponse["data"] as List)
+            .map((json) => ProductModel.fromJson(json))
+            .toList();
+
+        return productsList;
+      } else {
+        throw Exception('Error: ${jsonResponse["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load similar products');
+    }
+  }
 }

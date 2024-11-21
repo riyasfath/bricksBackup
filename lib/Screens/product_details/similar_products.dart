@@ -5,6 +5,7 @@ import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
+import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
@@ -19,6 +20,7 @@ class SimilarProductSection extends StatefulWidget {
 class _SimilarProductSectionState extends State<SimilarProductSection> {
   @override
   Widget build(BuildContext context) {
+    String SERVER_URL = ApiConfig.baseUrl;
     final TodaySpecialOfferController todaySpecialOfferController =
         Get.put(TodaySpecialOfferController());
     final ProductDetailsController productDetailsController =
@@ -51,8 +53,8 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
               ),
             ],
           ),
-          GetBuilder<TodaySpecialOfferController>(
-            init: TodaySpecialOfferController(),
+          GetBuilder<ProductDetailsController>(
+            init: ProductDetailsController(),
             builder: (controller) {
               return Obx(
                 () => controller.isLoading.isTrue
@@ -79,9 +81,9 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                               ResponsiveInfo.isMobile(context) ? 10 : 15,
                               0,
                             ),
-                            itemCount: controller.productList.length,
+                            itemCount: controller.similarProductList.length,
                             itemBuilder: (context, i) {
-                              final product = controller.productList[i];
+                              final product = controller.similarProductList[i];
                               return GestureDetector(
                                 onTap: () {
                                   productDetailsController
@@ -136,10 +138,7 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                                                 .imageUrl
                                                                 .isNotEmpty
                                                         ? Image.network(
-                                                            product
-                                                                .productImages[
-                                                                    0]
-                                                                .imageUrl,
+                                                            '$SERVER_URL${product.productImages[0].imageUrl}',
                                                             fit: BoxFit.cover,
                                                             errorBuilder: (context,
                                                                     error,
@@ -289,28 +288,26 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                                   onRatingUpdate: (rating) {},
                                                 ),
                                                 Row(
+                                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                   children: [
-                                                    Expanded(
-                                                      flex: 1,
-                                                      child: Text(
-                                                        product.price != null
-                                                            ? "\$ ${product.price}"
-                                                            : "\$ 0",
-                                                        maxLines: 2,
-                                                        style: TextStyle(
-                                                          fontSize: ResponsiveInfo
-                                                                  .isMobile(
-                                                                      context)
-                                                              ? 13
-                                                              : 15,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          color:
-                                                              Appcolors.black,
-                                                        ),
-                                                        textAlign:
-                                                            TextAlign.center,
+                                                    Text(
+                                                      product.price != null
+                                                          ? "\$ ${product.price}"
+                                                          : "\$ 0",
+                                                      maxLines: 2,
+                                                      style: TextStyle(
+                                                        fontSize: ResponsiveInfo
+                                                                .isMobile(
+                                                                    context)
+                                                            ? 13
+                                                            : 15,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        color:
+                                                            Appcolors.black,
                                                       ),
+                                                      textAlign:
+                                                          TextAlign.center,
                                                     ),
                                                     Expanded(
                                                       flex: 1,

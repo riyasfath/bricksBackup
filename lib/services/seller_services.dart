@@ -10,6 +10,7 @@ class SellerServices {
   static String SERVER_URL = ApiConfig.baseUrl;
 
   static Future<List<CategoryModel>> getCategories() async {
+    print("------------ siiiisiisidifd");
     final dio = Dio();
     final token = await getToken();
 
@@ -29,6 +30,7 @@ class SellerServices {
     );
 
     if (response.statusCode == 200) {
+      print("--------- status code 2000 ---");
       Map<String, dynamic> jsonData = response.data;
       List<dynamic> categoryJson = jsonData["Data"];
 

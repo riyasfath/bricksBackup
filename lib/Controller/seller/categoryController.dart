@@ -12,6 +12,7 @@ class CategoriesController extends GetxController {
 
   @override
   void onInit() {
+    print("---------- oninit function calle d09");
     super.onInit();
     fetchCategories();
   }

@@ -8,7 +8,6 @@ import 'package:bricksnmix/Screens/product_details/reviews_page.dart';
 import 'package:bricksnmix/Screens/product_details/similar_products.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
-import 'package:bricksnmix/utils/config.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
@@ -40,7 +39,6 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
   Widget build(BuildContext context) {
     ProductDetailsController productDetailsController =
         Get.put(ProductDetailsController());
-    WishlistController wishlistController = Get.put(WishlistController());
     CartController cartController = Get.put(CartController());
 
     cartController.addedToCartChange();

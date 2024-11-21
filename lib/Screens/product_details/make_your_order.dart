@@ -1,10 +1,12 @@
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/RatingController.dart';
 import 'package:bricksnmix/Controller/home_controller/TodaySpecialOfferController.dart';
+import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
+import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
@@ -18,9 +20,20 @@ class MakeYourOrderSection extends StatefulWidget {
 
 class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
   @override
+  void initState() {
+    super.initState();
+
+    // trendingproductscontroller.onInit();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    String SERVER_URL = ApiConfig.baseUrl;
+    Trendingproductscontroller trendingproductscontroller =
+        Get.find<Trendingproductscontroller>();
     final TodaySpecialOfferController todaySpecialOfferController =
         Get.put(TodaySpecialOfferController());
+
     final ProductDetailsController productDetailsController =
         Get.put(ProductDetailsController());
     final RatingController ratingController = Get.put(RatingController());
@@ -37,7 +50,7 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
             children: [
               Padding(
                 padding:
-                    EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 8 : 12),
+                    EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 4 : 6),
                 child: Text(
                   "Make your order",
                   maxLines: 1,
@@ -51,14 +64,15 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
               ),
             ],
           ),
-          GetBuilder<TodaySpecialOfferController>(
-            init: TodaySpecialOfferController(),
+          GetBuilder<Trendingproductscontroller>(
+            init: Trendingproductscontroller(),
             builder: (controller) {
               return Obx(
                 () => controller.isLoading.isTrue
                     ? const SizedBox(
                         height: 200,
-                        child: Center(child: CircularProgressIndicator()))
+                        child: Center(child: CircularProgressIndicator()),
+                      )
                     : MediaQuery.removePadding(
                         context: context,
                         removeBottom: false,
@@ -135,10 +149,7 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
                                                                 .imageUrl
                                                                 .isNotEmpty
                                                         ? Image.network(
-                                                            product
-                                                                .productImages[
-                                                                    0]
-                                                                .imageUrl,
+                                                            '$SERVER_URL${product.productImages[0].imageUrl}',
                                                             fit: BoxFit.cover,
                                                             errorBuilder: (context,
                                                                     error,

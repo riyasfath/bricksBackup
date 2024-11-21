@@ -15,6 +15,7 @@ class ProductDetailsController extends GetxController {
   RxBool isAddToWishlist = false.obs;
   RxBool isDeleteFromWishlist = false.obs;
   var productList = <ProductModel>[].obs;
+  var similarProductList = <ProductModel>[].obs;
   RxBool isFavourite = false.obs;
   RxBool isMinimumQuantityLoading = false.obs;
   var minimumQuantityList = <MinimumQuantityModel>[].obs;
@@ -37,6 +38,7 @@ class ProductDetailsController extends GetxController {
   }
 
   Future<void> getSingleProduct(prodId) async {
+    getSimilarProduct(prodId);
     try {
       isLoading(true);
       List<ProductModel> products = await HomeServices.getSingleProduct(
@@ -96,7 +98,6 @@ class ProductDetailsController extends GetxController {
   }
 
   Future<void> getMinimumQuantity(prodId) async {
-    print("getMinimumQuantity function is called ===>");
     try {
       isMinimumQuantityLoading(true);
       List<MinimumQuantityModel> minimumQuantity =
@@ -110,6 +111,24 @@ class ProductDetailsController extends GetxController {
       print(e);
     } finally {
       isMinimumQuantityLoading(false);
+    }
+  }
+
+  Future<void> getSimilarProduct(prodId) async {
+    try {
+      isLoading(true);
+      List<ProductModel> products = await HomeServices.getSimilarProduct(
+        prodId,
+        loginController,
+      );
+
+      if (products.isNotEmpty) {
+        similarProductList.value = products;
+      }
+    } catch (e) {
+      print(e);
+    } finally {
+      isLoading(false);
     }
   }
 }
