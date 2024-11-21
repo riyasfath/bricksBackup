@@ -62,6 +62,7 @@ dependencies:
   hive: ^2.2.3
   hive_flutter: ^1.1.0
   shared_preferences: ^2.1.0
+  photo_view: ^0.15.0
   # carousel_slider_plus:
 
 

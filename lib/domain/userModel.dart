@@ -33,7 +33,6 @@ class UserModel {
   String toRawJson() => json.encode(toJson());
 
   factory UserModel.fromJson(Map<String, dynamic> json) => UserModel(
-  
         displayName: json["display_name"] ?? '',
         name: json["name"] ?? '',
         mobile: json["mobile_number"] ?? '',

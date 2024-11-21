@@ -12,6 +12,7 @@ import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 class MyCart extends StatefulWidget {
@@ -359,6 +360,10 @@ class _MyCartState extends State<MyCart> {
                                                 ),
                                                 keyboardType:
                                                     TextInputType.number,
+                                                inputFormatters: [
+                                                  FilteringTextInputFormatter
+                                                      .digitsOnly,
+                                                ],
                                                 textAlign: TextAlign.center,
                                                 onChanged: (value) {
                                                   setState(() {

@@ -1,19 +1,18 @@
-import 'dart:io';
-
 import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/WishlistController.dart';
 import 'package:bricksnmix/Screens/cart/user_cart.dart';
 import 'package:bricksnmix/Screens/product_details/add_to_cart_bottom_sheet.dart';
+import 'package:bricksnmix/Screens/product_details/make_your_order.dart';
 import 'package:bricksnmix/Screens/product_details/reviews_page.dart';
-import 'package:bricksnmix/domain/Product.dart';
+import 'package:bricksnmix/Screens/product_details/similar_products.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/utils/config.dart';
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
-import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class ProductDetailsPage extends StatefulWidget {
   final int prodId;
@@ -26,7 +25,6 @@ class ProductDetailsPage extends StatefulWidget {
 class _ProductDetailsPageState extends State<ProductDetailsPage> {
   @override
   Widget build(BuildContext context) {
-    String SERVER_URL = ApiConfig.baseUrl;
     ProductDetailsController productDetailsController =
         Get.put(ProductDetailsController());
     WishlistController wishlistController = Get.put(WishlistController());
@@ -94,7 +92,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
         },
         child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: width * 0.05, // Responsive padding
+            horizontal: width * 0.05,
             vertical: height * 0.03,
           ),
           child: GetBuilder(
@@ -128,48 +126,143 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       SizedBox(
-                                        height: height * 0.35,
-                                        child: PageView.builder(
-                                          controller: pageController,
+                                        child: CarouselSlider.builder(
                                           itemCount: controller.productList[0]
                                               .productImages.length,
-                                          itemBuilder: (context, index) {
+                                          itemBuilder:
+                                              (context, index, realIndex) {
                                             String imageUrl = controller
                                                 .productList[0]
                                                 .productImages[index]
                                                 .imageUrl;
+                                            String productName =
+                                                controller.productList[0].name;
 
                                             return imageUrl.isNotEmpty
-                                                ? Image.network(
-                                                    imageUrl,
-                                                    fit: BoxFit.cover,
-                                                    errorBuilder: (context,
-                                                            error,
-                                                            stackTrace) =>
-                                                        Image.asset(Assets
-                                                            .noImageAvailable),
+                                                ? GestureDetector(
+                                                    onTap: () {
+                                                      showDialog(
+                                                        context: context,
+                                                        builder: (context) {
+                                                          return Dialog(
+                                                            backgroundColor:
+                                                                Appcolors
+                                                                    .pureWhite,
+                                                            insetPadding:
+                                                                const EdgeInsets
+                                                                    .all(20),
+                                                            child: Container(
+                                                              height: 500,
+                                                              padding:
+                                                                  const EdgeInsets
+                                                                      .all(
+                                                                      15.0),
+                                                              child: Column(
+                                                                crossAxisAlignment:
+                                                                    CrossAxisAlignment
+                                                                        .start,
+                                                                children: [
+                                                                  Row(
+                                                                    mainAxisAlignment:
+                                                                        MainAxisAlignment
+                                                                            .spaceBetween,
+                                                                    children: [
+                                                                      Expanded(
+                                                                        child:
+                                                                            Text(
+                                                                          productName,
+                                                                          style:
+                                                                              const TextStyle(
+                                                                            fontWeight:
+                                                                                FontWeight.bold,
+                                                                            color:
+                                                                                Appcolors.black,
+                                                                            fontSize:
+                                                                                18,
+                                                                          ),
+                                                                          overflow:
+                                                                              TextOverflow.ellipsis,
+                                                                          maxLines:
+                                                                              1,
+                                                                        ),
+                                                                      ),
+                                                                      IconButton(
+                                                                        icon: const Icon(
+                                                                            Icons
+                                                                                .close,
+                                                                            color:
+                                                                                Appcolors.black),
+                                                                        onPressed:
+                                                                            () {
+                                                                          Navigator.of(context)
+                                                                              .pop();
+                                                                        },
+                                                                      ),
+                                                                    ],
+                                                                  ),
+                                                                  Expanded(
+                                                                    child:
+                                                                        Center(
+                                                                      child: Image
+                                                                          .network(
+                                                                        imageUrl,
+                                                                        height:
+                                                                            400,
+                                                                        width:
+                                                                            300,
+                                                                        fit: BoxFit
+                                                                            .cover,
+                                                                        errorBuilder: (context,
+                                                                                error,
+                                                                                stackTrace) =>
+                                                                            Image.asset(Assets.noImageAvailable),
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                          );
+                                                        },
+                                                      );
+                                                    },
+                                                    child: Image.network(
+                                                      imageUrl,
+                                                      height: 400,
+                                                      width: 300,
+                                                      fit: BoxFit.cover,
+                                                      errorBuilder: (context,
+                                                              error,
+                                                              stackTrace) =>
+                                                          Image.asset(Assets
+                                                              .noImageAvailable),
+                                                    ),
                                                   )
                                                 : Image.asset(
                                                     Assets.noImageAvailable);
                                           },
-                                        ),
-                                      ),
-                                      SizedBox(height: height * 0.02),
-                                      Center(
-                                        child: SmoothPageIndicator(
-                                          controller: pageController,
-                                          count: controller.productList[0]
-                                              .productImages.length,
-                                          effect: const ExpandingDotsEffect(
-                                            dotHeight: 8,
-                                            dotWidth: 5,
-                                            activeDotColor:
-                                                Appcolors.forestGreen,
-                                            dotColor: Appcolors.grey,
+                                          options: CarouselOptions(
+                                            height: height * 0.25,
+                                            autoPlay: true,
+                                            enlargeCenterPage: true,
+                                            viewportFraction: 0.5,
+                                            autoPlayAnimationDuration:
+                                                const Duration(
+                                                    milliseconds: 300),
+                                            onPageChanged: (index, reason) {
+                                              pageController.jumpToPage(index);
+                                            },
+                                            scrollPhysics:
+                                                const BouncingScrollPhysics(),
+                                            enableInfiniteScroll: true,
+                                            enlargeStrategy:
+                                                CenterPageEnlargeStrategy.scale,
+                                            pageSnapping: true,
+                                            scrollDirection: Axis.horizontal,
                                           ),
                                         ),
                                       ),
-                                      SizedBox(height: height * 0.001),
+                                      SizedBox(height: height * 0.02),
                                       Row(
                                         children: [
                                           Expanded(
@@ -313,7 +406,10 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                           ),
                                         ),
                                       ),
-                                      SizedBox(height: height * 0.02),
+                                      SizedBox(height: height * 0.01),
+                                      const MakeYourOrderSection(),
+                                      const SimilarProductSection(),
+                                      SizedBox(height: height * 0.01),
                                       const Text(
                                         'Ratings & Reviews',
                                         style: TextStyle(
@@ -325,7 +421,6 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                       SingleChildScrollView(
                                         child: SizedBox(
                                           width: double.infinity,
-                                          //height: 500.0,
                                           child: Transform(
                                             transform: Matrix4.identity(),
                                             child: const ReviewsSection(),
@@ -333,21 +428,6 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                         ),
                                       ),
                                       SizedBox(height: height * 0.02),
-                                      const Text(
-                                        'Have doubts regarding this product?',
-                                        style: TextStyle(
-                                          fontSize: 15,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                      SizedBox(height: height * 0.02),
-                                      const Text(
-                                        'View Similar',
-                                        style: TextStyle(
-                                          fontSize: 15,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
                                     ],
                                   ),
                                 ),
@@ -653,7 +733,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                       ),
                                     ),
                                     child: const Text(
-                                      'Buy Now',
+                                      'Go to Cart',
                                       style: TextStyle(
                                         color: Appcolors.pureWhite,
                                         fontSize: 18,

@@ -71,48 +71,47 @@ class _ProfilePageState extends State<ProfilePage> {
                   ),
                 ),
                 SizedBox(height: height * 0.02),
-                    Obx(() {
-                      if (profileController.isSimpleProfileLoading.value) {
-                        return const CircularProgressIndicator();
-                      } else if (profileController.simpleUserList.isNotEmpty) {
-                        print(
-                            "Email: ${profileController.simpleUserList[0].email}");
-                        print(
-                            "Mobile: ${profileController.simpleUserList[0].mobile}");
-                        return Column(
-                          children: [
-                            Text(
-                              profileController.simpleUserList[0].email ??
-                                  "Email not available",
-                              style: TextStyle(
-                                fontSize: width * 0.05,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.black,
-                              ),
-                            ),
-                            Text(
-                              profileController.simpleUserList[0].mobile ??
-                                  "Mobile number not available",
-                              style: TextStyle(
-                                fontSize: width * 0.04,
-                                color: Appcolors.black,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        );
-                      } else {
-                        return const Text(
-                          'No profile information available',
+                Obx(() {
+                  if (profileController.isSimpleProfileLoading.value) {
+                    return const CircularProgressIndicator();
+                  } else if (profileController.simpleUserList.isNotEmpty) {
+                    print(
+                        "Email: ${profileController.simpleUserList[0].email}");
+                    print(
+                        "Mobile: ${profileController.simpleUserList[0].mobile}");
+                    return Column(
+                      children: [
+                        Text(
+                          profileController.simpleUserList[0].email,
                           style: TextStyle(
-                            fontSize: 16,
-                            color: Colors.grey,
+                            fontSize: width * 0.05,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black,
                           ),
-                        );
-                      }
-                    }),
-                  ],
-                ),
+                        ),
+                        Text(
+                          profileController.simpleUserList[0].mobile ??
+                              "Mobile number not available",
+                          style: TextStyle(
+                            fontSize: width * 0.04,
+                            color: Appcolors.black,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    );
+                  } else {
+                    return const Text(
+                      'No profile information available',
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.grey,
+                      ),
+                    );
+                  }
+                }),
+              ],
+            ),
             //     Obx(() {
             //       if (profileController.isLoading.value) {
             //         return const CircularProgressIndicator();
