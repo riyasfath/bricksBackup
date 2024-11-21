@@ -23,13 +23,25 @@ class ProductDetailsPage extends StatefulWidget {
 }
 
 class _ProductDetailsPageState extends State<ProductDetailsPage> {
+  PageController pageController = PageController();
+  @override
+  void initState() {
+    super.initState();
+    pageController = PageController();
+  }
+
+  @override
+  void dispose() {
+    pageController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     ProductDetailsController productDetailsController =
         Get.put(ProductDetailsController());
     WishlistController wishlistController = Get.put(WishlistController());
     CartController cartController = Get.put(CartController());
-    PageController pageController = PageController();
 
     cartController.addedToCartChange();
 
@@ -250,7 +262,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                                 const Duration(
                                                     milliseconds: 300),
                                             onPageChanged: (index, reason) {
-                                              pageController.jumpToPage(index);
+                                              // pageController.jumpToPage(index);
                                             },
                                             scrollPhysics:
                                                 const BouncingScrollPhysics(),
@@ -646,7 +658,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                             ),
                             SizedBox(height: height * 0.001),
                             // OutlinedButton(
-                              
+
                             //   onPressed: () {
                             //     controller.getMinimumQuantity(
                             //         controller.productList[0].id);
@@ -725,7 +737,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                 SizedBox(width: width * 0.04),
                                 Expanded(
                                   child: ElevatedButton(
-                                    onPressed: () {},
+                                    onPressed: () {
+                                      Get.to(() => const MyCart());
+                                    },
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: Appcolors.forestGreen,
                                       shape: RoundedRectangleBorder(

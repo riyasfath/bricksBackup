@@ -58,7 +58,8 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                 () => controller.isLoading.isTrue
                     ? const SizedBox(
                         height: 200,
-                        child: Center(child: CircularProgressIndicator()))
+                        child: Center(child: CircularProgressIndicator()),
+                      )
                     : MediaQuery.removePadding(
                         context: context,
                         removeBottom: false,
