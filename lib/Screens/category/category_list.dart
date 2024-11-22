@@ -1,5 +1,4 @@
 import 'package:bricksnmix/Controller/HomeCategoryController.dart';
-import 'package:bricksnmix/Screens/shopping_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/utils/config.dart';
@@ -50,7 +49,7 @@ class CategoryList extends StatelessWidget {
                     child: (category.image != null &&
                             Uri.tryParse(category.image!)?.isAbsolute == false)
                         ? Image.network(
-                          "${category.image}",
+                            "${category.image}",
                             // '$SERVER_URL${category.image}',
                             width: 30,
                             height: 30,

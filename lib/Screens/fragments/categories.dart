@@ -1,8 +1,11 @@
+import 'package:bricksnmix/Controller/home_controller/BannerController.dart';
 import 'package:bricksnmix/Screens/category/advertisement_card.dart';
 import 'package:bricksnmix/Screens/category/category_list.dart';
 import 'package:bricksnmix/Screens/search/category_search_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_state_manager/src/simple/get_state.dart';
 
 class CategoriesScreen extends StatefulWidget {
   const CategoriesScreen({super.key});
@@ -92,7 +95,25 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                 ],
               ),
             ),
-            const AdvertisementCard(),
+            GetBuilder(
+                init: BannerController(),
+                builder: (controller) {
+                  return Obx(
+                    () => controller.isCategoryBannerLoading.isTrue
+                        ? const SizedBox(
+                            height: 130,
+                            width: double.infinity,
+                            child: Center(
+                              child: CircularProgressIndicator(
+                                color: Appcolors.circularprogressindicator,
+                              ),
+                            ),
+                          )
+                        : AdvertisementCard(
+                            productList: controller.categoryBannerList,
+                          ),
+                  );
+                }),
             SizedBox(height: height * 0.01),
             Expanded(
               child: CategoryList(width: width, height: height),
