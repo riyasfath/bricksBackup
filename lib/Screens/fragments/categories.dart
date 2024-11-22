@@ -85,7 +85,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                       ),
                       color: Appcolors.pureWhite,
                     ),
-                    width: width * 0.12,
+                    width: width * 0.10,
                     height: height * 0.047,
                     child: Image.asset("assets/filtericon.png"),
                   ),

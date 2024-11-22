@@ -50,7 +50,8 @@ class CategoryList extends StatelessWidget {
                     child: (category.image != null &&
                             Uri.tryParse(category.image!)?.isAbsolute == false)
                         ? Image.network(
-                            '$SERVER_URL${category.image}',
+                          "${category.image}",
+                            // '$SERVER_URL${category.image}',
                             width: 30,
                             height: 30,
                             fit: BoxFit.cover,
