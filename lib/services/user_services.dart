@@ -316,7 +316,7 @@ class UserService {
       final token = await getToken();
 
       if (token == null) {
-        print('No token found');
+        print('No token foundd');
         return [];
       }
 
@@ -349,7 +349,6 @@ class UserService {
         options: options,
       );
     }
-    print("statuscode of simple profile api ==> ${response.statusCode}");
 
     if (response.statusCode == 200) {
       Map<String, dynamic> jsonData = response.data;

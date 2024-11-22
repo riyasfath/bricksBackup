@@ -90,8 +90,7 @@ class _ProfilePageState extends State<ProfilePage> {
                           ),
                         ),
                         Text(
-                          profileController.simpleUserList[0].mobile ??
-                              "Mobile number not available",
+                          profileController.simpleUserList[0].mobile,
                           style: TextStyle(
                             fontSize: width * 0.04,
                             color: Appcolors.black,

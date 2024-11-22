@@ -95,7 +95,6 @@ class ProfileController extends GetxController {
   }
 
   void getSimpleUserProfile() async {
-    
     try {
       isSimpleProfileLoading(true);
 

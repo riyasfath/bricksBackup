@@ -29,8 +29,7 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
   @override
   Widget build(BuildContext context) {
     String SERVER_URL = ApiConfig.baseUrl;
-    Trendingproductscontroller trendingproductscontroller =
-        Get.find<Trendingproductscontroller>();
+
     final TodaySpecialOfferController todaySpecialOfferController =
         Get.put(TodaySpecialOfferController());
 
@@ -52,7 +51,7 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
                 padding:
                     EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 4 : 6),
                 child: Text(
-                  "Make your order",
+                  "Trending Products",
                   maxLines: 1,
                   style: TextStyle(
                     fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
