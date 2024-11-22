@@ -236,18 +236,17 @@ class HomeServices {
   static Future<List<MinimumQuantityModel>> getMinimumQuantityDetails(
     int productId,
   ) async {
+    print("----- get minimum quantity function callled ---");
+    print("product id : $productId");
     final dio = Dio();
 
-    var data = {
-      'product_id': productId,
-    };
-
     final response = await dio.get(
-      ApiConstants.getMinimumQuantityEndpoint,
-      data: data,
+      ApiConstants.getMinimumQuantityEndpoint(productId),
     );
 
     if (response.statusCode == 200) {
+    print("api response has comes ---");
+    print(response.data);
       final jsonResponse = response.data;
 
       if (jsonResponse["Status"] == "1") {

@@ -42,8 +42,10 @@ class ApiConstants {
   static String getSingleProductEndpoint = '$SERVER_URL/products/';
 
 // dout
-  static String getMinimumQuantityEndpoint =
-      '$SERVER_URL/accounts/api/product-minimum-quantity/';
+  // static String getMinimumQuantityEndpoint(int productId) =>
+  //     '$SERVER_URL/products/minimum-quantity/$productId/';
+  static String getMinimumQuantityEndpoint(int productId) =>
+      '$SERVER_URL/products/$productId/minimum-quantity/';
 
   // Cart
   static String getCartEndpoint = '$SERVER_URL/orders/cart/';
