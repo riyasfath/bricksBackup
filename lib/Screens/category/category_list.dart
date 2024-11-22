@@ -1,6 +1,8 @@
 import 'package:bricksnmix/Controller/HomeCategoryController.dart';
 import 'package:bricksnmix/Screens/shopping_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
+import 'package:bricksnmix/generated/assets.dart';
+import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -15,6 +17,8 @@ class CategoryList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    String SERVER_URL = ApiConfig.baseUrl;
+
     return Obx(() {
       if (homeCategoryController.isLoading.value) {
         return const Center(child: CircularProgressIndicator());
@@ -32,25 +36,57 @@ class CategoryList extends StatelessWidget {
         itemBuilder: (context, index) {
           var category = homeCategoryController.categories[index];
           return Padding(
-            padding: const EdgeInsets.all(10),
+            padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 5.0),
             child: Container(
+              height: 50,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: Appcolors.white),
+                border: Border.all(color: Appcolors.grey),
               ),
-              child: ListTile(
-                title: Text(category.name),
-                trailing: const Icon(Icons.arrow_forward_ios),
-                onTap: () {
-                  homeCategoryController.getSingleCategory(category.id);
-
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const ShoppingPage(),
+              child: Row(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: (category.image != null &&
+                            Uri.tryParse(category.image!)?.isAbsolute == false)
+                        ? Image.network(
+                            '$SERVER_URL${category.image}',
+                            width: 30,
+                            height: 30,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) =>
+                                Image.asset(
+                              Assets.noImageAvailable,
+                              width: 30,
+                              height: 30,
+                              fit: BoxFit.cover,
+                            ),
+                          )
+                        : Image.asset(
+                            Assets.noImageAvailable,
+                            width: 30,
+                            height: 30,
+                            fit: BoxFit.cover,
+                          ),
+                  ),
+                  Expanded(
+                    child: Text(
+                      category.name,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                        color: Appcolors.black,
+                      ),
                     ),
-                  );
-                },
+                  ),
+                  const Padding(
+                    padding: EdgeInsets.only(right: 8.0),
+                    child: Icon(
+                      Icons.arrow_forward_ios,
+                      size: 16,
+                    ),
+                  ),
+                ],
               ),
             ),
           );
