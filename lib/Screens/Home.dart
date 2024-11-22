@@ -8,6 +8,7 @@ import 'package:bricksnmix/Screens/fragments/ProfilePage.dart';
 import 'package:bricksnmix/Screens/fragments/categories.dart';
 import 'package:bricksnmix/Screens/fragments/user_orders.dart';
 import 'package:bricksnmix/Screens/wishlist/wishlist_main_screen.dart';
+import 'package:bricksnmix/Screens/wishlist/wishlist_new_screen.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
@@ -30,7 +31,8 @@ class _HomeScreenState extends State<HomeScreen> {
     const CategoriesScreen(),
     const MyCart(),
     const UserOrders(),
-    const WishlistMainScreen(),
+    // const WishlistMainScreen(),
+    WishlistScreen(),
     const ProfilePage(),
   ];
 
