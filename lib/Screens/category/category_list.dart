@@ -47,28 +47,37 @@ class CategoryList extends StatelessWidget {
                 children: [
                   Padding(
                     padding: const EdgeInsets.all(8.0),
-                    child: (category.image != null &&
-                            Uri.tryParse(category.image!)?.isAbsolute == false)
+                    child: homeCategoryController.categories[index].image !=
+                                null &&
+                            homeCategoryController
+                                .categories[index].image!.isNotEmpty
                         ? Image.network(
-                          "${category.image}",
-                            // '$SERVER_URL${category.image}',
-                            width: 30,
+                            Uri.tryParse(homeCategoryController
+                                            .categories[index].image!)
+                                        ?.isAbsolute ==
+                                    true
+                                ? homeCategoryController
+                                    .categories[index].image!
+                                : Uri.parse(homeCategoryController
+                                        .categories[index].image!
+                                        .replaceFirst(RegExp(r'^/+'), ""))
+                                    .toString(),
                             height: 30,
+                            width: 30,
                             fit: BoxFit.cover,
-                            errorBuilder: (context, error, stackTrace) =>
-                                Image.asset(
-                              Assets.noImageAvailable,
-                              width: 30,
-                              height: 30,
-                              fit: BoxFit.cover,
-                            ),
+                            loadingBuilder: (context, child, loadingProgress) {
+                              if (loadingProgress == null) {
+                                return child;
+                              } else {
+                                return const Center(
+                                    child: CircularProgressIndicator());
+                              }
+                            },
+                            errorBuilder: (context, error, stackTrace) {
+                              return Image.asset(Assets.noImageAvailable);
+                            },
                           )
-                        : Image.asset(
-                            Assets.noImageAvailable,
-                            width: 30,
-                            height: 30,
-                            fit: BoxFit.cover,
-                          ),
+                        : Image.asset(Assets.noImageAvailable),
                   ),
                   Expanded(
                     child: Text(

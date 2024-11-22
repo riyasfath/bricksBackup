@@ -83,46 +83,6 @@ class CategorySection extends StatelessWidget {
                                   mainAxisAlignment: MainAxisAlignment.start,
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
-                                    // Container(
-                                    //   width: ResponsiveInfo.isMobile(context)
-                                    //       ? 50
-                                    //       : 70,
-                                    //   height: ResponsiveInfo.isMobile(context)
-                                    //       ? 50
-                                    //       : 70,
-                                    //   decoration: const BoxDecoration(
-                                    //     shape: BoxShape.circle,
-                                    //     gradient: LinearGradient(colors: [
-                                    //       Color.fromARGB(255, 51, 180, 141),
-                                    //       Color.fromARGB(255, 63, 237, 71),
-                                    //     ]),
-                                    //   ),
-                                    //   child: Center(
-                                    //     child: category.image != null &&
-                                    //             Uri.tryParse(category.image!)
-                                    //                     ?.isAbsolute ==
-                                    //                 false
-                                    //         ? Image.network(
-                                    //             '$SERVER_URL${category.image}',
-                                    //             width: ResponsiveInfo.isMobile(
-                                    //                     context)
-                                    //                 ? 30
-                                    //                 : 40,
-                                    //             height: ResponsiveInfo.isMobile(
-                                    //                     context)
-                                    //                 ? 30
-                                    //                 : 40,
-                                    //             fit: BoxFit.cover,
-                                    //             errorBuilder: (context, error,
-                                    //                     stackTrace) =>
-                                    //                 Image.asset(Assets
-                                    //                     .noImageAvailable),
-                                    //           )
-                                    //         : Image.asset(
-                                    //             Assets.noImageAvailable),
-                                    //   ),
-                                    // ),
-
                                     Container(
                                       width: ResponsiveInfo.isMobile(context)
                                           ? 50
@@ -138,49 +98,57 @@ class CategorySection extends StatelessWidget {
                                         ]),
                                       ),
                                       child: Center(
-                                        child: ClipOval(
-                                          child: category.image != null &&
-                                                  Uri.tryParse(category.image!)
-                                                          ?.isAbsolute ==
-                                                      false
-                                              ? Image.network(
-                                                  '$SERVER_URL${category.image}',
-                                                  width:
-                                                      ResponsiveInfo.isMobile(
-                                                              context)
-                                                          ? 40
-                                                          : 50,
-                                                  height:
-                                                      ResponsiveInfo.isMobile(
-                                                              context)
-                                                          ? 40
-                                                          : 50,
-                                                  fit: BoxFit.fill,
-                                                  errorBuilder: (context, error,
-                                                          stackTrace) =>
-                                                      Image.asset(
-                                                          Assets
-                                                              .noImageAvailable,
-                                                          fit: BoxFit.fill),
-                                                )
-                                              : Image.asset(
-                                                  Assets.noImageAvailable,
-                                                  width:
-                                                      ResponsiveInfo.isMobile(
-                                                              context)
-                                                          ? 40
-                                                          : 40,
-                                                  height:
-                                                      ResponsiveInfo.isMobile(
-                                                              context)
-                                                          ? 40
-                                                          : 50,
-                                                  fit: BoxFit.fill,
-                                                ),
-                                        ),
+                                        child: homeCategoryController
+                                                        .categories[index]
+                                                        .image !=
+                                                    null &&
+                                                homeCategoryController
+                                                    .categories[index]
+                                                    .image!
+                                                    .isNotEmpty
+                                            ? Image.network(
+                                                Uri.tryParse(homeCategoryController
+                                                                .categories[
+                                                                    index]
+                                                                .image!)
+                                                            ?.isAbsolute ==
+                                                        true
+                                                    ? homeCategoryController
+                                                        .categories[index]
+                                                        .image!
+                                                    : Uri.parse(
+                                                            homeCategoryController
+                                                                .categories[
+                                                                    index]
+                                                                .image!
+                                                                .replaceFirst(
+                                                                    RegExp(
+                                                                        r'^/+'),
+                                                                    ""))
+                                                        .toString(),
+                                                height: 30,
+                                                width: 30,
+                                                fit: BoxFit.fill,
+                                                loadingBuilder: (context, child,
+                                                    loadingProgress) {
+                                                  if (loadingProgress == null) {
+                                                    return child;
+                                                  } else {
+                                                    return const Center(
+                                                        child:
+                                                            CircularProgressIndicator());
+                                                  }
+                                                },
+                                                errorBuilder: (context, error,
+                                                    stackTrace) {
+                                                  return Image.asset(
+                                                      Assets.noImageAvailable);
+                                                },
+                                              )
+                                            : Image.asset(
+                                                Assets.noImageAvailable),
                                       ),
                                     ),
-
                                     const SizedBox(height: 5),
                                     Text(
                                       category.name.length > 7
