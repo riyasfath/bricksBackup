@@ -1,10 +1,8 @@
-import 'package:bricksnmix/Controller/home_controller/BannerController.dart';
+import 'package:bricksnmix/Screens/category/advertisement_card.dart';
 import 'package:bricksnmix/Screens/category/category_list.dart';
 import 'package:bricksnmix/Screens/search/category_search_page.dart';
-import 'package:bricksnmix/Widgets/home_sections/banner_section.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 
 class CategoriesScreen extends StatefulWidget {
   const CategoriesScreen({super.key});
@@ -20,107 +18,82 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
     var width = screenSize.width;
     var height = screenSize.height;
 
-    final BannerController bannerController = Get.put(BannerController());
-
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Appcolors.pureWhite,
         title: const Text(
           'Categories',
-          style: TextStyle(fontWeight: FontWeight.w600),
+          style: TextStyle(fontWeight: FontWeight.bold),
         ),
-        centerTitle: false,
+        centerTitle: true,
       ),
       body: Padding(
         padding: const EdgeInsets.all(10),
         child: Column(
           children: [
-            const SizedBox(height: 10),
             Padding(
               padding: const EdgeInsets.all(10.0),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   SizedBox(
-                      // width: 320,
-                      width: width * 0.76,
-                      child: TextFormField(
-                        decoration: InputDecoration(
-                          hintText: 'Search',
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8.0),
-                            borderSide: const BorderSide(
-                              color: Appcolors.grey,
-                              width: 1.5,
-                            ),
-                          ),
-                          filled: true,
-                          fillColor: Appcolors.filltextfield,
-                          suffixIcon: const Icon(Icons.search),
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8.0),
-                            borderSide: const BorderSide(
-                              color: Appcolors.grey,
-                              style: BorderStyle.solid,
-                              width: 1.0,
-                            ),
+                    width: width * 0.76,
+                    height: height * 0.05,
+                    child: TextFormField(
+                      decoration: InputDecoration(
+                        hintText: 'Search',
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(9.0),
+                          borderSide: const BorderSide(
+                            color: Appcolors.grey,
+                            width: 1,
                           ),
                         ),
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const CategorySearchPage(),
-                            ),
-                          );
-                        },
-                      )),
-                  const SizedBox(width: 10),
+                        filled: true,
+                        fillColor: Appcolors.pureWhite,
+                        suffixIcon: const Icon(Icons.search),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8.0),
+                          borderSide: const BorderSide(
+                            color: Appcolors.grey,
+                            style: BorderStyle.solid,
+                            width: 1,
+                          ),
+                        ),
+                        contentPadding: const EdgeInsets.symmetric(
+                          vertical: 8.0,
+                          horizontal: 10.0,
+                        ),
+                      ),
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const CategorySearchPage(),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                  const SizedBox(width: 8),
                   Container(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10),
-                      color: Appcolors.filltextfield,
+                      border: Border.all(
+                        color: Appcolors.grey,
+                        width: 1,
+                      ),
+                      color: Appcolors.pureWhite,
                     ),
-                    width: width * 0.1,
-                    height: height * 0.05,
-                    child: const Icon(Icons.sort),
-                  )
+                    width: width * 0.12,
+                    height: height * 0.047,
+                    child: Image.asset("assets/filtericon.png"),
+                  ),
                 ],
               ),
             ),
+            const AdvertisementCard(),
             SizedBox(height: height * 0.01),
-            GetBuilder(
-              init: BannerController(),
-              builder: (controller) {
-                return Obx(
-                  () => controller.isCategoryBannerLoading.isTrue
-                      ? const SizedBox(
-                          height: 130,
-                          width: double.infinity,
-                          child: Center(
-                            child: CircularProgressIndicator(
-                              color: Appcolors.circularprogressindicator,
-                            ),
-                          ),
-                        )
-                      : BannerSection(
-                          productList: controller.categoryBannerList,
-                        ),
-                );
-              },
-            ),
-            SizedBox(height: height * 0.01),
-            // SizedBox(
-            //   height: ResponsiveInfo.isMobile(context) ? 100 : 130,
-            //   child: PageView(
-            //     children: const [
-            //       AdvertisementCard(),
-            //       // Add more AdvertisementCard() widgets if needed
-            //     ],
-            //   ),
-            // ),
-            // SizedBox(height: ResponsiveInfo.isMobile(context) ? 10 : 15),
-            // const TabBarSection(),
             Expanded(
               child: CategoryList(width: width, height: height),
             ),
@@ -131,68 +104,6 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
   }
 }
 
-// class AdvertisementCard extends StatelessWidget {
-//   const AdvertisementCard({super.key});
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Container(
-//       margin: EdgeInsets.symmetric(
-//         horizontal: ResponsiveInfo.isMobile(context) ? 18 : 20,
-//       ),
-//       padding: const EdgeInsets.all(10), // Apply padding of 10
-//       decoration: BoxDecoration(
-//         //color: Appcolors.pinkcontainer,
-//         borderRadius: BorderRadius.circular(8),
-//       ),
-//       child: Row(
-//         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-//         children: [
-//           Column(
-//             crossAxisAlignment: CrossAxisAlignment.start,
-//             children: [
-//               Text(
-//                 'TMT Steel Bars',
-//                 style: TextStyle(
-//                   color: Appcolors.black,
-//                   fontSize: ResponsiveInfo.isMobile(context) ? 16 : 19,
-//                 ),
-//               ),
-//               Text(
-//                 'Fe 550 Grade',
-//                 style: TextStyle(
-//                   color: Appcolors.textGrey,
-//                   fontSize: ResponsiveInfo.isMobile(context) ? 12 : 14,
-//                 ),
-//               ),
-//               Text(
-//                 'Starting from',
-//                 style: TextStyle(
-//                   color: Appcolors.pinktext,
-//                   fontSize: ResponsiveInfo.isMobile(context) ? 12 : 13,
-//                 ),
-//               ),
-//               Text(
-//                 '\$6.70',
-//                 style: TextStyle(
-//                   color: Appcolors.black,
-//                   fontSize: ResponsiveInfo.isMobile(context) ? 16 : 19,
-//                   fontWeight: FontWeight.w800,
-//                 ),
-//               ),
-//             ],
-//           ),
-//           const SizedBox(width: 10),
-//           Image.asset(
-//             Assets.homecategoryMetalimage,
-//             height: ResponsiveInfo.isMobile(context) ? 60 : 80,
-//             width: ResponsiveInfo.isMobile(context) ? 100 : 130,
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }
 
 // class TabBarSection extends StatelessWidget {
 //   const TabBarSection({super.key});
@@ -229,48 +140,6 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
 //           ),
 //         ),
 //       ),
-//     );
-//   }
-// }
-//Category
-// class CategoryList extends StatelessWidget {
-//   final List<String> categories = [
-//     'Thermal Insulated Concrete Blocks',
-//     'Light Weight Blocks',
-//     'Solid Blocks Normal Weight',
-//     'Interlocks & Pavings',
-//     'Kerbstone & Heelkerb & Wheel Stoppers',
-//     'Red Clay Blocks',
-//     'Hollow Blocks',
-//   ];
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return ListView.builder(
-//       itemCount: categories.length,
-//       itemBuilder: (context, index) {
-//         return Padding(
-//           padding:
-//               const EdgeInsets.all(10), // Apply padding of 10 to each list item
-//           child: Container(
-//             decoration: BoxDecoration(
-//               borderRadius: BorderRadius.circular(10),
-//               border: Border.all(color: Appcolors.grey),
-//             ),
-//             child: ListTile(
-//               title: Text(categories[index]),
-//               trailing: const Icon(Icons.arrow_forward_ios),
-//               onTap: () {
-//                 // Handle category tap
-//                 Navigator.push(
-//                   context,
-//                   MaterialPageRoute(builder: (context) => ShoppingPage()),
-//                 );
-//               },
-//             ),
-//           ),
-//         );
-//       },
 //     );
 //   }
 // }
