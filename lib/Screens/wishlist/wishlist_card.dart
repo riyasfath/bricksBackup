@@ -1,25 +1,56 @@
+import 'package:bricksnmix/Controller/CartController.dart';
+import 'package:bricksnmix/Controller/LoginController.dart';
+import 'package:bricksnmix/Custom_Widget/popups/wishlist_delete_popup.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
+import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
-class WishlistCard extends StatelessWidget {
+class WishlistCard extends StatefulWidget {
   final int index;
-  const WishlistCard({super.key, required this.index});
+  String? productImages;
+  String productName;
+  String productDescription; // New field
+  double pricePerItem;
+  int productId;
+  int quantity;
+  //double offerPercent; // New field for offer
+
+  WishlistCard({
+    super.key,
+    required this.index,
+    required this.productImages,
+    required this.productName,
+    required this.productDescription, // Added to constructor
+    required this.pricePerItem,
+    required this.productId,
+    required this.quantity,
+    //required this.offerPercent, // Added to constructor
+  });
 
   @override
+  State<WishlistCard> createState() => _WishlistCardState();
+}
+
+class _WishlistCardState extends State<WishlistCard> {
+  @override
   Widget build(BuildContext context) {
+    final CartController cartController = Get.put(CartController());
+    String SERVER_URL = ApiConfig.baseUrl;
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
     var height = screenSize.height;
+
     return Padding(
       padding: const EdgeInsets.all(4.0),
       child: Container(
         padding: const EdgeInsets.all(10.0),
-        height: height * 0.12,
-        width: width * width,
+        height: height * 0.14,
+        width: width,
         decoration: BoxDecoration(
           border: Border.all(color: Appcolors.buttonDisableColor),
-          color: index % 2 == 0
+          color: widget.index % 2 == 0
               ? Appcolors.buttonDisableColor
               : Appcolors.pureWhite,
           borderRadius: BorderRadius.circular(10),
@@ -27,9 +58,9 @@ class WishlistCard extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            // image ---
+            // Image ---
             Container(
-              height: height * height,
+              height: height * 0.1,
               width: width * 0.25,
               decoration: BoxDecoration(
                 boxShadow: const [
@@ -43,46 +74,129 @@ class WishlistCard extends StatelessWidget {
                 color: Appcolors.pureWhite,
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: Image.asset(Assets.singleProductDummy),
+              child: widget.productImages != null
+                  ? Image.network(
+                      '$SERVER_URL${widget.productImages}',
+                      height: 30,
+                      width: 30,
+                      fit: BoxFit.contain,
+                      errorBuilder: (context, error, stackTrace) => Image.asset(
+                        Assets.noImageAvailable,
+                        height: 30,
+                        width: 30,
+                        fit: BoxFit.fill,
+                      ),
+                    )
+                  : Image.asset(
+                      Assets.noImageAvailable,
+                      height: 30,
+                      width: 30,
+                      fit: BoxFit.fill,
+                    ),
             ),
-            // image end ---
+            // image end
+            SizedBox(width: width * 0.020),
+            // Description ---
             SizedBox(
-              width: width * 0.025,
-            ),
-
-            // Description ----
-            SizedBox(
-              height: height * height,
+              height: height * 0.1,
               width: width * 0.42,
-              child: const Column(
+              child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "Cement Bags",
-                    style: TextStyle(
+                    widget.productName,
+                    style: const TextStyle(
+                      color: Appcolors.black,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   Text(
-                    "This is the product description for product",
-                    style: TextStyle(
+                    widget.productDescription,
+                    style: const TextStyle(
                       fontSize: 10,
+                    ),
+                  ),
+                  const Text(
+                    "Quantity",
+                    style: TextStyle(
+                      fontSize: 12,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
+                  const SizedBox(
+                    height: 8,
+                  ),
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text("quantity"),
-                      Text(
-                        "1.50",
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 4, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: widget.index % 2 == 0
+                              ? Appcolors.pureWhite
+                              : Appcolors.buttonDisableColor,
+                          borderRadius: BorderRadius.circular(4),
+                          border:
+                              Border.all(color: Appcolors.buttonDisableColor),
+                        ),
+                        constraints: BoxConstraints(
+                          maxHeight: height * 0.03,
+                          maxWidth: width * 0.15,
+                        ),
+                        child: Center(
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              GestureDetector(
+                                onTap: () {
+                                  setState(() {
+                                    if (widget.quantity > 1) {
+                                      widget
+                                          .quantity--; // Decrease the quantity, ensure it doesn't go below 1
+                                    }
+                                  });
+                                },
+                                child: const Icon(
+                                  Icons.remove,
+                                  size: 12, // Smaller size
+                                  color: Appcolors.black,
+                                ),
+                              ),
+                              Text(
+                                "${widget.quantity}",
+                                style: const TextStyle(
+                                  color: Appcolors.black,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 10, // Adjusted size to fit better
+                                ),
+                              ),
+                              GestureDetector(
+                                onTap: () {
+                                  setState(() {
+                                    widget.quantity++; // Increase the quantity
+                                  });
+                                },
+                                child: const Icon(
+                                  Icons.add,
+                                  size: 12, // Smaller size
+                                  color: Appcolors.black,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                       Text(
-                        "-30%",
+                        "\$${widget.pricePerItem.toStringAsFixed(1)}",
+                        style: const TextStyle(
+                          color: Appcolors.black,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const Text(
+                        "offer",
                         style: TextStyle(
                           color: Appcolors.red,
                           fontWeight: FontWeight.bold,
@@ -93,8 +207,7 @@ class WishlistCard extends StatelessWidget {
                 ],
               ),
             ),
-            // end description ---
-            // delete and cart button ---
+
             SizedBox(
               width: width * 0.16,
               height: height * height,
@@ -104,7 +217,7 @@ class WishlistCard extends StatelessWidget {
                 children: [
                   InkWell(
                     onTap: () {
-                      print("button pressed");
+                      showDeleteWishlistDialog(context, widget.productId);
                     },
                     child: const Icon(
                       Icons.delete,
@@ -113,11 +226,12 @@ class WishlistCard extends StatelessWidget {
                   ),
                   InkWell(
                     onTap: () {
-                      print("add to cart button pressed");
+                      cartController.addToCart(
+                          widget.productId, widget.quantity);
                     },
                     child: Container(
                       height: height * 0.025,
-                      width: width * width,
+                      width: width * 0.15,
                       decoration: BoxDecoration(
                         border: Border.all(color: Appcolors.buttonDisableColor),
                         color: Appcolors.forestGreen,
@@ -138,7 +252,6 @@ class WishlistCard extends StatelessWidget {
                 ],
               ),
             ),
-            // delete and cart button ends ---
           ],
         ),
       ),
