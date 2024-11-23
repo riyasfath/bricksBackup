@@ -1,5 +1,4 @@
 import 'package:bricksnmix/Controller/CartController.dart';
-import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/wishlist_delete_popup.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -120,12 +119,12 @@ class _WishlistCardState extends State<WishlistCard> {
                   const Text(
                     "Quantity",
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: 11,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   const SizedBox(
-                    height: 8,
+                    height: 3,
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -213,7 +212,7 @@ class _WishlistCardState extends State<WishlistCard> {
               height: height * height,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   InkWell(
                     onTap: () {
@@ -227,7 +226,9 @@ class _WishlistCardState extends State<WishlistCard> {
                   InkWell(
                     onTap: () {
                       cartController.addToCart(
-                          widget.productId, widget.quantity);
+                        widget.productId,
+                        widget.quantity,
+                      );
                     },
                     child: Container(
                       height: height * 0.025,

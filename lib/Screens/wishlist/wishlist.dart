@@ -39,108 +39,112 @@ class Wishlist extends StatelessWidget {
           ),
         ],
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(10.0),
-        child: Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                SizedBox(
-                  width: width * 0.76,
-                  height: height * 0.05,
-                  child: TextFormField(
-                    decoration: InputDecoration(
-                      hintText: 'Search',
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(9.0),
-                        borderSide: const BorderSide(
-                          color: Appcolors.grey,
-                          width: 1,
+      body: RefreshIndicator(
+        onRefresh: () async {
+          await wishlistController.getWishlistProduct();
+        },
+        child: Padding(
+          padding: const EdgeInsets.all(10.0),
+          child: Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  SizedBox(
+                    width: width * 0.76,
+                    height: height * 0.05,
+                    child: TextFormField(
+                      decoration: InputDecoration(
+                        hintText: 'Search',
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(9.0),
+                          borderSide: const BorderSide(
+                            color: Appcolors.grey,
+                            width: 1,
+                          ),
+                        ),
+                        filled: true,
+                        fillColor: Appcolors.pureWhite,
+                        suffixIcon: const Icon(Icons.search),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8.0),
+                          borderSide: const BorderSide(
+                            color: Appcolors.grey,
+                            style: BorderStyle.solid,
+                            width: 1,
+                          ),
+                        ),
+                        contentPadding: const EdgeInsets.symmetric(
+                          vertical: 8.0,
+                          horizontal: 10.0,
                         ),
                       ),
-                      filled: true,
-                      fillColor: Appcolors.pureWhite,
-                      suffixIcon: const Icon(Icons.search),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8.0),
-                        borderSide: const BorderSide(
-                          color: Appcolors.grey,
-                          style: BorderStyle.solid,
-                          width: 1,
-                        ),
-                      ),
-                      contentPadding: const EdgeInsets.symmetric(
-                        vertical: 8.0,
-                        horizontal: 10.0,
-                      ),
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const CategorySearchPage(),
+                          ),
+                        );
+                      },
                     ),
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const CategorySearchPage(),
-                        ),
-                      );
-                    },
                   ),
-                ),
-                const SizedBox(width: 8),
-                Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      color: Appcolors.grey,
-                      width: 1,
+                  const SizedBox(width: 8),
+                  Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                        color: Appcolors.grey,
+                        width: 1,
+                      ),
+                      color: Appcolors.pureWhite,
                     ),
-                    color: Appcolors.pureWhite,
+                    width: width * 0.12,
+                    height: height * 0.047,
+                    child: Image.asset("assets/filtericon.png"),
                   ),
-                  width: width * 0.12,
-                  height: height * 0.047,
-                  child: Image.asset("assets/filtericon.png"),
-                ),
-              ],
-            ),
-            SizedBox(
-              height: height * 0.01,
-            ),
-            Expanded(
-              child: GetBuilder<WishlistController>(
-                init: WishlistController(),
-                builder: (controller) {
-                  return Obx(() {
-                    if (controller.wishlistDataLoading.isTrue) {
-                      return const Center(child: CircularProgressIndicator());
-                    }
-                    if (controller.wishlistList.isEmpty) {
-                      controller.onInit();
-                      return const EmptyWishlist();
-                    } else {
-                      return ListView.separated(
-                        itemCount: controller.wishlistList.length,
-                        itemBuilder: (context, index) {
-                          var wishlistItem = controller.wishlistList[index];
-                          return WishlistCard(
-                            index: index,
-                            productImages: wishlistItem.productImages ?? '',
-                            productName: wishlistItem.productName,
-                            productDescription:
-                                "Brief description of the product.",
-                            pricePerItem: wishlistItem.pricePerItem,
-                            productId: wishlistItem.productId,
-                            quantity: wishlistItem.minOrderQuantity,
-                            //offerPercent: wishlistItem.offerPercent,
-                          );
-                        },
-                        separatorBuilder: (context, index) =>
-                            const SizedBox(height: 8.0),
-                      );
-                    }
-                  });
-                },
+                ],
               ),
-            ),
-          ],
+              SizedBox(
+                height: height * 0.01,
+              ),
+              Expanded(
+                child: GetBuilder<WishlistController>(
+                  init: WishlistController(),
+                  builder: (controller) {
+                    return Obx(() {
+                      if (controller.wishlistDataLoading.isTrue) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+                      if (controller.wishlistList.isEmpty) {
+                        controller.onInit();
+                        return const EmptyWishlist();
+                      } else {
+                        return ListView.separated(
+                          itemCount: controller.wishlistList.length,
+                          itemBuilder: (context, index) {
+                            var wishlistItem = controller.wishlistList[index];
+                            return WishlistCard(
+                              index: index,
+                              productImages: wishlistItem.productImages ?? '',
+                              productName: wishlistItem.productName,
+                              productDescription: "Brief description of....",
+                              pricePerItem: wishlistItem.pricePerItem,
+                              productId: wishlistItem.productId,
+                              quantity: wishlistItem.minOrderQuantity,
+                              //offerPercent: wishlistItem.offerPercent,
+                            );
+                          },
+                          separatorBuilder: (context, index) =>
+                              const SizedBox(height: 8.0),
+                        );
+                      }
+                    });
+                  },
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
