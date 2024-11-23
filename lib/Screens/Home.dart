@@ -120,8 +120,8 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           // Cart count badge
                           Positioned(
-                            right: 0, // Adjust the position as needed
-                            top: 0, // Adjust the position as needed
+                            right: 0,
+                            top: 0,
                             child: Obx(() {
                               final CartController cartController = Get.find();
                               return cartController.hiveCartCount > 0

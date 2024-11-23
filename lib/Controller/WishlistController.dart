@@ -33,6 +33,7 @@ class WishlistController extends GetxController {
 
       if (errorMessage == null) {
         showCustomSnackbar('Item Added to Wishlist');
+        cartController.removeCartCount();
       } else {
         showFailureSnackbar('Error', errorMessage);
       }
