@@ -1,6 +1,6 @@
 import 'package:bricksnmix/Controller/WishlistController.dart';
 import 'package:bricksnmix/Screens/search/category_search_page.dart';
-import 'package:bricksnmix/Screens/wishlist/wishlist_items.dart';
+import 'package:bricksnmix/Screens/wishlist/old_wishlist_items.dart';
 import 'package:bricksnmix/Screens/wishlist/empty_wishlist.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';

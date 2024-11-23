@@ -28,6 +28,7 @@ class Appcolors {
 
   static const amber = Colors.amber;
   static const forestGreen = Color(0xFF05BF02);
+  static const forestGreenBorderColor = Color.fromARGB(255, 144, 243, 141);
   static const buttonDisableColor = Color.fromARGB(255, 197, 246, 197);
   static const black = Colors.black;
   static const white = Color.fromARGB(255, 235, 234, 234);

@@ -1,14 +1,12 @@
 import 'package:bricksnmix/Bindings/profile_binding.dart';
 import 'package:bricksnmix/Controller/CartController.dart';
-import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Controller/ProfileController.dart';
 import 'package:bricksnmix/Screens/cart/user_cart.dart';
 import 'package:bricksnmix/Screens/fragments/Dashboard.dart';
 import 'package:bricksnmix/Screens/fragments/ProfilePage.dart';
 import 'package:bricksnmix/Screens/fragments/categories.dart';
 import 'package:bricksnmix/Screens/fragments/user_orders.dart';
-import 'package:bricksnmix/Screens/wishlist/wishlist_main_screen.dart';
-import 'package:bricksnmix/Screens/wishlist/wishlist_new_screen.dart';
+import 'package:bricksnmix/Screens/wishlist/wishlist.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
@@ -31,8 +29,8 @@ class _HomeScreenState extends State<HomeScreen> {
     const CategoriesScreen(),
     const MyCart(),
     const UserOrders(),
-    // const WishlistMainScreen(),
-    WishlistScreen(),
+    // WishlistScreen(),
+    const Wishlist(),
     const ProfilePage(),
   ];
 
