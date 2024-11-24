@@ -117,14 +117,14 @@ class _BannerSectionState extends State<BannerSection> {
                   }).toList(),
                 ),
         ),
-        // const SizedBox(height: 8),
+        const SizedBox(height: 8),
         if (bannerImg.isNotEmpty)
           AnimatedSmoothIndicator(
             activeIndex: AdsCurrentIndex,
             count: bannerImg.length,
             effect: const WormEffect(
-              dotWidth: 12,
-              dotHeight: 12,
+              dotWidth: 10,
+              dotHeight: 10,
               dotColor: Colors.grey,
               activeDotColor: Colors.black,
               paintStyle: PaintingStyle.fill,
