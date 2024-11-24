@@ -307,28 +307,35 @@ class TrendingProductsSections extends StatelessWidget {
                                                                             i]
                                                                         .id);
                                                             showAddToCartFromHomeBottomSheet(
-                                                              context,
-                                                              controller
-                                                                  .productList[
-                                                                      i]
-                                                                  .productImages[
-                                                                      0]
-                                                                  .imageUrl,
-                                                              controller
-                                                                  .productList[
-                                                                      i]
-                                                                  .name,
-                                                              controller.productList[i].price,
-                                                              controller
-                                                                        .productList[
-                                                                            i]
-                                                                        .id,
-                                                              controller
-                                                                        .productList[
-                                                                            i]
-                                                                        .minOrderQuantity,
-                                                              controller.productList[i].productRating.toString(),
-                                                            );
+                                                                context,
+                                                                controller
+                                                                    .productList[
+                                                                        i]
+                                                                    .productImages[
+                                                                        0]
+                                                                    .imageUrl,
+                                                                controller
+                                                                    .productList[
+                                                                        i]
+                                                                    .name,
+                                                                controller
+                                                                    .productList[
+                                                                        i]
+                                                                    .price,
+                                                                controller
+                                                                    .productList[
+                                                                        i]
+                                                                    .id,
+                                                                controller
+                                                                    .productList[
+                                                                        i]
+                                                                    .minOrderQuantity,
+                                                                controller
+                                                                    .productList[
+                                                                        i]
+                                                                    .productRating
+                                                                    .toString(),
+                                                                true);
                                                           },
                                                           child: Container(
                                                             height: 15,

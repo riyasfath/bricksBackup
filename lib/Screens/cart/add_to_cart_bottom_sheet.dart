@@ -16,6 +16,7 @@ void showAddToCartFromHomeBottomSheet(
   int productId,
   int quantity,
   String productRating,
+  bool isserverurl,
 ) {
   ProductDetailsController productDetailsController =
       Get.put(ProductDetailsController());
@@ -83,9 +84,11 @@ void showAddToCartFromHomeBottomSheet(
                     SizedBox(
                       height: double.infinity,
                       width: width * 0.33,
-                      child: Uri.tryParse(productImages!)?.isAbsolute == false
+                      // child: Uri.tryParse(productImages!)?.isAbsolute == false
+                      child: isserverurl
                           ? Image.network(
                               '$SERVER_URL$productImages',
+                              // '$productImages',
                               height: 100,
                               width: 100,
                               fit: BoxFit.cover,

@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/RatingController.dart';
 import 'package:bricksnmix/Controller/home_controller/TodaySpecialOfferController.dart';
+import 'package:bricksnmix/Screens/cart/add_to_cart_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -80,7 +81,7 @@ class TodaysSpecialOfferSection extends StatelessWidget {
                         removeTop: false,
                         child: SizedBox(
                           width: double.infinity,
-                          height: ResponsiveInfo.isMobile(context) ? 200 : 220,
+                          height: ResponsiveInfo.isMobile(context) ? 200 : 230,
                           child: ListView.builder(
                             controller:
                                 todaySpecialOfferController.scrollController,
@@ -248,37 +249,92 @@ class TodaysSpecialOfferSection extends StatelessWidget {
                                                     textAlign: TextAlign.center,
                                                   ),
                                                   Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .spaceBetween,
                                                     children: [
-                                                      Expanded(
-                                                        flex: 1,
-                                                        child: Text(
-                                                          product.price != null
-                                                              ? "\$ ${product.price}"
-                                                              : "0",
-                                                          maxLines: 2,
-                                                          style: TextStyle(
-                                                            fontSize: ResponsiveInfo
-                                                                    .isMobile(
-                                                                        context)
-                                                                ? 13
-                                                                : 15,
-                                                            fontWeight:
-                                                                FontWeight.bold,
-                                                          ),
-                                                          textAlign:
-                                                              TextAlign.center,
-                                                        ),
-                                                      ),
-                                                      Expanded(
-                                                        flex: 1,
-                                                        child: Icon(
-                                                          Icons.add_box_rounded,
-                                                          color: Colors.green,
-                                                          size: ResponsiveInfo
+                                                      Text(
+                                                        product.price != null
+                                                            ? "\$ ${product.price}"
+                                                            : "0",
+                                                        maxLines: 2,
+                                                        style: TextStyle(
+                                                          fontSize: ResponsiveInfo
                                                                   .isMobile(
                                                                       context)
-                                                              ? 18
-                                                              : 23,
+                                                              ? 13
+                                                              : 15,
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                        ),
+                                                        textAlign:
+                                                            TextAlign.center,
+                                                      ),
+                                                      InkWell(
+                                                        onTap: () {
+                                                          productDetailsController
+                                                              .getMinimumQuantity(
+                                                                  controller
+                                                                      .productList[
+                                                                          i]
+                                                                      .id);
+                                                          showAddToCartFromHomeBottomSheet(
+                                                              context,
+                                                              controller
+                                                                  .productList[
+                                                                      i]
+                                                                  .productImages[
+                                                                      0]
+                                                                  .imageUrl,
+                                                              controller
+                                                                  .productList[
+                                                                      i]
+                                                                  .name,
+                                                              controller
+                                                                  .productList[
+                                                                      i]
+                                                                  .price,
+                                                              controller
+                                                                  .productList[
+                                                                      i]
+                                                                  .id,
+                                                              controller
+                                                                  .productList[
+                                                                      i]
+                                                                  .minOrderQuantity,
+                                                              controller
+                                                                  .productList[
+                                                                      i]
+                                                                  .productRating
+                                                                  .toString(),
+                                                              false);
+                                                        },
+                                                        child: Container(
+                                                          height: 15,
+                                                          width: 35,
+                                                          decoration:
+                                                              BoxDecoration(
+                                                            color: Appcolors
+                                                                .forestGreen,
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                              2,
+                                                            ),
+                                                          ),
+                                                          child: const Center(
+                                                            child: Text(
+                                                              "Add",
+                                                              style: TextStyle(
+                                                                color: Appcolors
+                                                                    .pureWhite,
+                                                                fontSize: 10,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .bold,
+                                                              ),
+                                                            ),
+                                                          ),
                                                         ),
                                                       ),
                                                     ],
