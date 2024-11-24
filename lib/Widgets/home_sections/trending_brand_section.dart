@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Controller/home_controller/TrendingBrandController.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
+import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
@@ -32,6 +33,7 @@ class TrendingBrandSection extends StatelessWidget {
               "Trending Brands",
               maxLines: 1,
               style: TextStyle(
+                color: Appcolors.black,
                 fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
                 fontWeight: FontWeight.bold,
               ),

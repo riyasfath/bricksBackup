@@ -112,8 +112,8 @@ class _SearchScreenState extends State<SearchScreen> {
               final product = searchController.products[index];
               return ListTile(
                 leading: SizedBox(
-                  height: height * 0.08,
-                  width: width * 0.15,
+                  height: height * 0.06, // Reduced height
+                  width: width * 0.12,
                   child: product.productImages.isNotEmpty &&
                           Uri.tryParse(product.productImages[0].imageUrl)
                                   ?.isAbsolute ==
@@ -133,13 +133,13 @@ class _SearchScreenState extends State<SearchScreen> {
                   style: TextStyle(
                     color: Appcolors.black,
                     fontWeight: FontWeight.bold,
-                    fontSize: width * 0.04,
+                    fontSize: width * 0.035,
                   ),
                 ),
                 subtitle: Text(
                   'Price: ${product.price.toString()}',
                   style: TextStyle(
-                    fontSize: width * 0.035,
+                    fontSize: width * 0.03,
                   ),
                 ),
                 onTap: () {

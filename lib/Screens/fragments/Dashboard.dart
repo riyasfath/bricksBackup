@@ -138,6 +138,7 @@ class _DashboardState extends State<Dashboard> {
                               ),
                               SizedBox(height: height * 0.01),
                               CategorySection(),
+                              SizedBox(height: height * 0.01),
                               GetBuilder(
                                 init: TrendingBrandController(),
                                 builder: (controller) {
@@ -160,7 +161,6 @@ class _DashboardState extends State<Dashboard> {
                                   );
                                 },
                               ),
-                              SizedBox(height: height * 0.01),
                               const TrendingProductsSections(),
                               SizedBox(height: height * 0.01),
                               TodaysBulkDetailsSections(),
@@ -170,6 +170,7 @@ class _DashboardState extends State<Dashboard> {
                                 height:
                                     MediaQuery.of(context).size.width / 1.95,
                               ),
+                              SizedBox(height: height * 0.001),
                               const TodaysSpecialOfferSection(),
                               Image.asset(
                                 Assets.homecategoryRewardpoints,

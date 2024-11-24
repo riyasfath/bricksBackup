@@ -28,154 +28,171 @@ class CategorySection extends StatelessWidget {
       // const int rows = 2;
       int rows = (homeCategoryController.categories.length <= columns) ? 1 : 2;
 
-      return SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Row(
-          children: [
-            for (int i = 0;
-                i <
-                    (homeCategoryController.categories.length /
-                            (rows * columns))
-                        .ceil();
-                i++)
-              Column(
-                children: [
-                  for (int row = 0; row < rows; row++)
-                    SizedBox(
-                      height: ResponsiveInfo.isMobile(context) ? 90 : 150,
-                      width: MediaQuery.of(context).size.width,
-                      child: GridView.builder(
-                        padding: EdgeInsets.zero,
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: columns,
-                          childAspectRatio: 0.85,
-                        ),
-                        itemCount: columns,
-                        itemBuilder: (context, index) {
-                          int categoryIndex =
-                              i * columns * rows + row * columns + index;
-                          if (categoryIndex <
-                              homeCategoryController.categories.length) {
-                            var category = homeCategoryController
-                                .categories[categoryIndex];
-                            // String? imageUrl = category.image;
+      return Container(
+        width: double.infinity,
+        color: const Color.fromARGB(255, 226, 240, 249),
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              for (int i = 0;
+                  i <
+                      (homeCategoryController.categories.length /
+                              (rows * columns))
+                          .ceil();
+                  i++)
+                Column(
+                  children: [
+                    for (int row = 0; row < rows; row++)
+                      SizedBox(
+                        height: ResponsiveInfo.isMobile(context) ? 90 : 150,
+                        width: MediaQuery.of(context).size.width,
+                        child: GridView.builder(
+                          padding: EdgeInsets.zero,
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          gridDelegate:
+                              const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: columns,
+                            childAspectRatio: 0.85,
+                          ),
+                          itemCount: columns,
+                          itemBuilder: (context, index) {
+                            int categoryIndex =
+                                i * columns * rows + row * columns + index;
+                            if (categoryIndex <
+                                homeCategoryController.categories.length) {
+                              var category = homeCategoryController
+                                  .categories[categoryIndex];
+                              // String? imageUrl = category.image;
 
-                            return GestureDetector(
-                              onTap: () {
-                                homeCategoryController
-                                    .getSingleCategory(category.id);
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => const ShoppingPage(),
+                              return GestureDetector(
+                                onTap: () {
+                                  homeCategoryController
+                                      .getSingleCategory(category.id);
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) =>
+                                          const ShoppingPage(),
+                                    ),
+                                  );
+                                },
+                                child: SizedBox(
+                                  height: ResponsiveInfo.isMobile(context)
+                                      ? 90
+                                      : 120,
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    children: [
+                                      Padding(
+                                        padding: const EdgeInsets.all(8.0),
+                                        child: Container(
+                                          width:
+                                              ResponsiveInfo.isMobile(context)
+                                                  ? 50
+                                                  : 70,
+                                          height:
+                                              ResponsiveInfo.isMobile(context)
+                                                  ? 50
+                                                  : 70,
+                                          decoration: const BoxDecoration(
+                                            shape: BoxShape.circle,
+                                            gradient: LinearGradient(colors: [
+                                              Color(0xFF9FDDFF),
+                                              Color(0xFF9FDDFF),
+
+                                              // Color.fromARGB(255, 51, 180, 141),
+                                              // Color.fromARGB(255, 63, 237, 71),
+                                            ]),
+                                          ),
+                                          child: Center(
+                                            child: ClipOval(
+                                              child: homeCategoryController
+                                                              .categories[index]
+                                                              .image !=
+                                                          null &&
+                                                      homeCategoryController
+                                                          .categories[index]
+                                                          .image!
+                                                          .isNotEmpty
+                                                  ? Image.network(
+                                                      Uri.tryParse(homeCategoryController
+                                                                      .categories[
+                                                                          index]
+                                                                      .image!)
+                                                                  ?.isAbsolute ==
+                                                              true
+                                                          ? homeCategoryController
+                                                              .categories[index]
+                                                              .image!
+                                                          : Uri.parse(homeCategoryController
+                                                                  .categories[
+                                                                      index]
+                                                                  .image!
+                                                                  .replaceFirst(
+                                                                      RegExp(
+                                                                          r'^/+'),
+                                                                      ""))
+                                                              .toString(),
+                                                      height: 37,
+                                                      width: 37,
+                                                      fit: BoxFit.fill,
+                                                      loadingBuilder: (context,
+                                                          child,
+                                                          loadingProgress) {
+                                                        if (loadingProgress ==
+                                                            null) {
+                                                          return child;
+                                                        } else {
+                                                          return const Center(
+                                                              child:
+                                                                  CircularProgressIndicator());
+                                                        }
+                                                      },
+                                                      errorBuilder: (context,
+                                                          error, stackTrace) {
+                                                        return Image.asset(Assets
+                                                            .noImageAvailable);
+                                                      },
+                                                    )
+                                                  : Image.asset(
+                                                      Assets.noImageAvailable),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                      Text(
+                                        category.name.length > 7
+                                            ? '${category.name.substring(0, 7)}..'
+                                            : category.name,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          fontSize:
+                                              ResponsiveInfo.isMobile(context)
+                                                  ? 10
+                                                  : 13,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                        textAlign: TextAlign.center,
+                                      ),
+                                    ],
                                   ),
-                                );
-                              },
-                              child: SizedBox(
-                                height:
-                                    ResponsiveInfo.isMobile(context) ? 90 : 120,
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    Container(
-                                      width: ResponsiveInfo.isMobile(context)
-                                          ? 50
-                                          : 70,
-                                      height: ResponsiveInfo.isMobile(context)
-                                          ? 50
-                                          : 70,
-                                      decoration: const BoxDecoration(
-                                        shape: BoxShape.circle,
-                                        gradient: LinearGradient(colors: [
-                                          Color.fromARGB(255, 51, 180, 141),
-                                          Color.fromARGB(255, 63, 237, 71),
-                                        ]),
-                                      ),
-                                      child: Center(
-                                        child: homeCategoryController
-                                                        .categories[index]
-                                                        .image !=
-                                                    null &&
-                                                homeCategoryController
-                                                    .categories[index]
-                                                    .image!
-                                                    .isNotEmpty
-                                            ? Image.network(
-                                                Uri.tryParse(homeCategoryController
-                                                                .categories[
-                                                                    index]
-                                                                .image!)
-                                                            ?.isAbsolute ==
-                                                        true
-                                                    ? homeCategoryController
-                                                        .categories[index]
-                                                        .image!
-                                                    : Uri.parse(
-                                                            homeCategoryController
-                                                                .categories[
-                                                                    index]
-                                                                .image!
-                                                                .replaceFirst(
-                                                                    RegExp(
-                                                                        r'^/+'),
-                                                                    ""))
-                                                        .toString(),
-                                                height: 30,
-                                                width: 30,
-                                                fit: BoxFit.fill,
-                                                loadingBuilder: (context, child,
-                                                    loadingProgress) {
-                                                  if (loadingProgress == null) {
-                                                    return child;
-                                                  } else {
-                                                    return const Center(
-                                                        child:
-                                                            CircularProgressIndicator());
-                                                  }
-                                                },
-                                                errorBuilder: (context, error,
-                                                    stackTrace) {
-                                                  return Image.asset(
-                                                      Assets.noImageAvailable);
-                                                },
-                                              )
-                                            : Image.asset(
-                                                Assets.noImageAvailable),
-                                      ),
-                                    ),
-                                    const SizedBox(height: 5),
-                                    Text(
-                                      category.name.length > 7
-                                          ? '${category.name.substring(0, 7)}..'
-                                          : category.name,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        fontSize:
-                                            ResponsiveInfo.isMobile(context)
-                                                ? 10
-                                                : 13,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                      textAlign: TextAlign.center,
-                                    ),
-                                  ],
                                 ),
-                              ),
-                            );
-                          } else {
-                            return Container(); // Empty container if no category exists
-                          }
-                        },
+                              );
+                            } else {
+                              return Container(); // Empty container if no category exists
+                            }
+                          },
+                        ),
                       ),
-                    ),
-                ],
-              ),
-          ],
+                  ],
+                ),
+            ],
+          ),
         ),
       );
     });

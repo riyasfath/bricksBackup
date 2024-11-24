@@ -44,8 +44,8 @@ class _WishlistCardState extends State<WishlistCard> {
     return Padding(
       padding: const EdgeInsets.all(4.0),
       child: Container(
-        padding: const EdgeInsets.all(10.0),
-        height: height * 0.14,
+        padding: const EdgeInsets.all(9.0),
+        height: height * 0.09,
         width: width,
         decoration: BoxDecoration(
           border: Border.all(color: Appcolors.buttonDisableColor),
@@ -59,8 +59,8 @@ class _WishlistCardState extends State<WishlistCard> {
           children: [
             // Image ---
             Container(
-              height: height * 0.1,
-              width: width * 0.25,
+              height: height * 0.06,
+              width: width * 0.20,
               decoration: BoxDecoration(
                 boxShadow: const [
                   BoxShadow(
@@ -100,7 +100,7 @@ class _WishlistCardState extends State<WishlistCard> {
               height: height * 0.1,
               width: width * 0.42,
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
@@ -116,87 +116,93 @@ class _WishlistCardState extends State<WishlistCard> {
                       fontSize: 10,
                     ),
                   ),
-                  const Text(
-                    "Quantity",
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(
-                    height: 3,
-                  ),
+                  // const Text(
+                  //   "Quantity",
+                  //   style: TextStyle(
+                  //     fontSize: 11,
+                  //     fontWeight: FontWeight.bold,
+                  //   ),
+                  // ),
+                  // const SizedBox(
+                  //   height: 3,
+                  // ),
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 4, vertical: 2),
-                        decoration: BoxDecoration(
-                          color: widget.index % 2 == 0
-                              ? Appcolors.pureWhite
-                              : Appcolors.buttonDisableColor,
-                          borderRadius: BorderRadius.circular(4),
-                          border:
-                              Border.all(color: Appcolors.buttonDisableColor),
-                        ),
-                        constraints: BoxConstraints(
-                          maxHeight: height * 0.03,
-                          maxWidth: width * 0.15,
-                        ),
-                        child: Center(
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              GestureDetector(
-                                onTap: () {
-                                  setState(() {
-                                    if (widget.quantity > 1) {
-                                      widget
-                                          .quantity--; // Decrease the quantity, ensure it doesn't go below 1
-                                    }
-                                  });
-                                },
-                                child: const Icon(
-                                  Icons.remove,
-                                  size: 12, // Smaller size
-                                  color: Appcolors.black,
-                                ),
-                              ),
-                              Text(
-                                "${widget.quantity}",
-                                style: const TextStyle(
-                                  color: Appcolors.black,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 10, // Adjusted size to fit better
-                                ),
-                              ),
-                              GestureDetector(
-                                onTap: () {
-                                  setState(() {
-                                    widget.quantity++; // Increase the quantity
-                                  });
-                                },
-                                child: const Icon(
-                                  Icons.add,
-                                  size: 12, // Smaller size
-                                  color: Appcolors.black,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
+                      // Container(
+                      //   padding: const EdgeInsets.symmetric(
+                      //       horizontal: 4, vertical: 2),
+                      //   decoration: BoxDecoration(
+                      //     color: widget.index % 2 == 0
+                      //         ? Appcolors.pureWhite
+                      //         : Appcolors.buttonDisableColor,
+                      //     borderRadius: BorderRadius.circular(4),
+                      //     border:
+                      //         Border.all(color: Appcolors.buttonDisableColor),
+                      //   ),
+                      //   constraints: BoxConstraints(
+                      //     maxHeight: height * 0.03,
+                      //     maxWidth: width * 0.15,
+                      //   ),
+                      //   child: Center(
+                      //     child: Row(
+                      //       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      //       children: [
+                      //         GestureDetector(
+                      //           onTap: () {
+                      //             setState(() {
+                      //               if (widget.quantity > 1) {
+                      //                 widget
+                      //                     .quantity--; // Decrease the quantity, ensure it doesn't go below 1
+                      //               }
+                      //             });
+                      //           },
+                      //           child: const Icon(
+                      //             Icons.remove,
+                      //             size: 12, // Smaller size
+                      //             color: Appcolors.black,
+                      //           ),
+                      //         ),
+                      //         Text(
+                      //           "${widget.quantity}",
+                      //           style: const TextStyle(
+                      //             color: Appcolors.black,
+                      //             fontWeight: FontWeight.bold,
+                      //             fontSize: 10, // Adjusted size to fit better
+                      //           ),
+                      //         ),
+                      //         GestureDetector(
+                      //           onTap: () {
+                      //             setState(() {
+                      //               widget.quantity++; // Increase the quantity
+                      //             });
+                      //           },
+                      //           child: const Icon(
+                      //             Icons.add,
+                      //             size: 12, // Smaller size
+                      //             color: Appcolors.black,
+                      //           ),
+                      //         ),
+                      //       ],
+                      //     ),
+                      //   ),
+                      // ),
                       Text(
                         "\$${widget.pricePerItem.toStringAsFixed(1)}",
                         style: const TextStyle(
+                          fontSize: 10,
                           color: Appcolors.black,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
+                      const SizedBox(
+                        width: 10,
+                      ),
                       const Text(
-                        "offer",
+                        "25.0%",
                         style: TextStyle(
+                          fontSize: 10,
                           color: Appcolors.red,
                           fontWeight: FontWeight.bold,
                         ),
@@ -220,7 +226,7 @@ class _WishlistCardState extends State<WishlistCard> {
                     },
                     child: const Icon(
                       Icons.delete,
-                      size: 25,
+                      size: 20,
                     ),
                   ),
                   InkWell(
@@ -231,7 +237,7 @@ class _WishlistCardState extends State<WishlistCard> {
                       );
                     },
                     child: Container(
-                      height: height * 0.025,
+                      height: height * 0.022,
                       width: width * 0.15,
                       decoration: BoxDecoration(
                         border: Border.all(color: Appcolors.buttonDisableColor),
