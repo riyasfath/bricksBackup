@@ -18,7 +18,6 @@ class Trendingproductscontroller extends GetxController {
 
   @override
   void onInit() {
-    print(" haiiiiiiiiiiiiiiiiiiii");
     getAllProducts();
     super.onInit();
   }

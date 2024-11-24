@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/RatingController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
+import 'package:bricksnmix/Screens/cart/add_to_cart_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -102,7 +103,7 @@ class TrendingProductsSections extends StatelessWidget {
                         removeTop: false,
                         child: SizedBox(
                           width: double.infinity,
-                          height: ResponsiveInfo.isMobile(context) ? 200 : 220,
+                          height: ResponsiveInfo.isMobile(context) ? 165 : 165,
                           child: ListView(
                             controller:
                                 trendingproductscontroller.scrollController,
@@ -136,175 +137,236 @@ class TrendingProductsSections extends StatelessWidget {
                                           ResponsiveInfo.isMobile(context)
                                               ? 5
                                               : 10,
-                                      child: Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                        children: [
-                                          Expanded(
-                                            flex: 2,
-                                            child: Stack(
-                                              children: [
-                                                Center(
-                                                  child: SizedBox(
-                                                    height: 90,
-                                                    width: 90,
-                                                    child: Uri.tryParse(controller
-                                                                    .productList[
-                                                                        i]
-                                                                    .productImages[
-                                                                        0]
-                                                                    .imageUrl)
-                                                                ?.isAbsolute ==
-                                                            false
-                                                        ? Image.network(
-                                                            '$SERVER_URL${controller.productList[i].productImages[0].imageUrl}',
-                                                            fit: BoxFit.cover,
-                                                            errorBuilder: (context,
-                                                                    error,
-                                                                    stackTrace) =>
-                                                                Image.asset(Assets
-                                                                    .noImageAvailable),
-                                                          )
-                                                        : Image.asset(
-                                                            Assets
-                                                                .noImageAvailable,
-                                                          ),
-                                                  ),
-                                                ),
-                                                Align(
-                                                  alignment:
-                                                      FractionalOffset.topRight,
-                                                  child: Padding(
-                                                    padding: EdgeInsets.all(
-                                                      ResponsiveInfo.isMobile(
-                                                              context)
-                                                          ? 5
-                                                          : 8,
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(8.0),
+                                        child: Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.center,
+                                          children: [
+                                            Expanded(
+                                              flex: 2,
+                                              child: Stack(
+                                                children: [
+                                                  Center(
+                                                    child: SizedBox(
+                                                      height: 90,
+                                                      width: 90,
+                                                      child: Uri.tryParse(controller
+                                                                      .productList[
+                                                                          i]
+                                                                      .productImages[
+                                                                          0]
+                                                                      .imageUrl)
+                                                                  ?.isAbsolute ==
+                                                              false
+                                                          ? Image.network(
+                                                              '$SERVER_URL${controller.productList[i].productImages[0].imageUrl}',
+                                                              fit: BoxFit.cover,
+                                                              errorBuilder: (context,
+                                                                      error,
+                                                                      stackTrace) =>
+                                                                  Image.asset(Assets
+                                                                      .noImageAvailable),
+                                                            )
+                                                          : Image.asset(
+                                                              Assets
+                                                                  .noImageAvailable,
+                                                            ),
                                                     ),
-                                                    child: Container(
-                                                      width: ResponsiveInfo
-                                                              .isMobile(context)
-                                                          ? 40
-                                                          : 50,
+                                                  ),
+                                                  Align(
+                                                    alignment: FractionalOffset
+                                                        .topRight,
+                                                    child: Padding(
                                                       padding: EdgeInsets.all(
                                                         ResponsiveInfo.isMobile(
                                                                 context)
-                                                            ? 3
-                                                            : 5,
+                                                            ? 5
+                                                            : 8,
                                                       ),
-                                                      decoration: BoxDecoration(
-                                                        color: Colors.red,
-                                                        border: Border.all(
+                                                      child: Container(
+                                                        width: ResponsiveInfo
+                                                                .isMobile(
+                                                                    context)
+                                                            ? 40
+                                                            : 50,
+                                                        padding: EdgeInsets.all(
+                                                          ResponsiveInfo
+                                                                  .isMobile(
+                                                                      context)
+                                                              ? 3
+                                                              : 5,
+                                                        ),
+                                                        decoration:
+                                                            BoxDecoration(
                                                           color: Colors.red,
+                                                          border: Border.all(
+                                                            color: Colors.red,
+                                                          ),
+                                                          borderRadius:
+                                                              const BorderRadius
+                                                                  .all(
+                                                            Radius.circular(5),
+                                                          ),
                                                         ),
-                                                        borderRadius:
-                                                            const BorderRadius
-                                                                .all(
-                                                          Radius.circular(5),
-                                                        ),
-                                                      ),
-                                                      child: Text(
-                                                        controller
-                                                                    .productList[
-                                                                        i]
-                                                                    .offerPercent !=
-                                                                null
-                                                            ? controller
-                                                                .productList[i]
-                                                                .offerPercent
-                                                                .toString()
-                                                            : '0',
-                                                        textAlign:
-                                                            TextAlign.center,
-                                                        style: TextStyle(
-                                                          fontSize: ResponsiveInfo
-                                                                  .isMobile(
-                                                                      context)
-                                                              ? 10
-                                                              : 12,
-                                                          color: Appcolors
-                                                              .pureWhite,
+                                                        child: Text(
+                                                          controller
+                                                                      .productList[
+                                                                          i]
+                                                                      .offerPercent !=
+                                                                  null
+                                                              ? controller
+                                                                  .productList[
+                                                                      i]
+                                                                  .offerPercent
+                                                                  .toString()
+                                                              : '0',
+                                                          textAlign:
+                                                              TextAlign.center,
+                                                          style: TextStyle(
+                                                            fontSize: ResponsiveInfo
+                                                                    .isMobile(
+                                                                        context)
+                                                                ? 10
+                                                                : 12,
+                                                            color: Appcolors
+                                                                .pureWhite,
+                                                          ),
                                                         ),
                                                       ),
                                                     ),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: Padding(
-                                              padding: EdgeInsets.fromLTRB(
-                                                ResponsiveInfo.isMobile(context)
-                                                    ? 5
-                                                    : 8,
-                                                0,
-                                                0,
-                                                0,
-                                              ),
-                                              child: Column(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.start,
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  Text(
-                                                    controller
-                                                        .productList[i].name,
-                                                    maxLines: 2,
-                                                    style: TextStyle(
-                                                      fontSize: ResponsiveInfo
-                                                              .isMobile(context)
-                                                          ? 13
-                                                          : 15,
-                                                      fontWeight:
-                                                          FontWeight.bold,
-                                                    ),
-                                                    textAlign: TextAlign.center,
-                                                  ),
-                                                  Row(
-                                                    children: [
-                                                      Text(
-                                                        controller.productList[i]
-                                                                    .price !=
-                                                                null
-                                                            ? "\$ ${controller.productList[i].price}"
-                                                            : "0",
-                                                        maxLines: 2,
-                                                        style: TextStyle(
-                                                          fontSize: ResponsiveInfo
-                                                                  .isMobile(
-                                                                      context)
-                                                              ? 13
-                                                              : 15,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                        ),
-                                                        textAlign:
-                                                            TextAlign.center,
-                                                      ),
-                                                      Expanded(
-                                                        flex: 1,
-                                                        child: Icon(
-                                                          Icons.add_box_rounded,
-                                                          color: Appcolors
-                                                              .forestGreen,
-                                                          size: ResponsiveInfo
-                                                                  .isMobile(
-                                                                      context)
-                                                              ? 18
-                                                              : 23,
-                                                        ),
-                                                      ),
-                                                    ],
                                                   ),
                                                 ],
                                               ),
                                             ),
-                                          ),
-                                        ],
+                                            Expanded(
+                                              child: Padding(
+                                                padding: EdgeInsets.fromLTRB(
+                                                  ResponsiveInfo.isMobile(
+                                                          context)
+                                                      ? 5
+                                                      : 8,
+                                                  0,
+                                                  0,
+                                                  0,
+                                                ),
+                                                child: Column(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.start,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children: [
+                                                    Text(
+                                                      controller
+                                                          .productList[i].name,
+                                                      maxLines: 2,
+                                                      style: TextStyle(
+                                                        fontSize: ResponsiveInfo
+                                                                .isMobile(
+                                                                    context)
+                                                            ? 13
+                                                            : 15,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                      ),
+                                                      textAlign:
+                                                          TextAlign.center,
+                                                    ),
+                                                    Row(
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .spaceBetween,
+                                                      children: [
+                                                        Text(
+                                                          controller.productList[i]
+                                                                      .price !=
+                                                                  null
+                                                              ? "\$ ${controller.productList[i].price}"
+                                                              : "0",
+                                                          maxLines: 2,
+                                                          style: TextStyle(
+                                                            fontSize: ResponsiveInfo
+                                                                    .isMobile(
+                                                                        context)
+                                                                ? 13
+                                                                : 15,
+                                                            fontWeight:
+                                                                FontWeight.bold,
+                                                          ),
+                                                          textAlign:
+                                                              TextAlign.center,
+                                                        ),
+                                                        InkWell(
+                                                          onTap: () {
+                                                            productDetailsController
+                                                                .getMinimumQuantity(
+                                                                    controller
+                                                                        .productList[
+                                                                            i]
+                                                                        .id);
+                                                            showAddToCartFromHomeBottomSheet(
+                                                              context,
+                                                              controller
+                                                                  .productList[
+                                                                      i]
+                                                                  .productImages[
+                                                                      0]
+                                                                  .imageUrl,
+                                                              controller
+                                                                  .productList[
+                                                                      i]
+                                                                  .name,
+                                                              controller.productList[i].price,
+                                                              controller
+                                                                        .productList[
+                                                                            i]
+                                                                        .id,
+                                                              controller
+                                                                        .productList[
+                                                                            i]
+                                                                        .minOrderQuantity,
+                                                              controller.productList[i].productRating.toString(),
+                                                            );
+                                                          },
+                                                          child: Container(
+                                                            height: 15,
+                                                            width: 35,
+                                                            decoration:
+                                                                BoxDecoration(
+                                                              color: Appcolors
+                                                                  .forestGreen,
+                                                              borderRadius:
+                                                                  BorderRadius
+                                                                      .circular(
+                                                                2,
+                                                              ),
+                                                            ),
+                                                            child: const Center(
+                                                              child: Text(
+                                                                "Add",
+                                                                style:
+                                                                    TextStyle(
+                                                                  color: Appcolors
+                                                                      .pureWhite,
+                                                                  fontSize: 10,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .bold,
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        )
+                                                      ],
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
                                       ),
                                     ),
                                   ),
