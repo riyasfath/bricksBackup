@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/RatingController.dart';
 import 'package:bricksnmix/Controller/home_controller/FastMovingItemsController.dart';
@@ -6,10 +5,8 @@ import 'package:bricksnmix/Screens/cart/add_to_cart_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/assets.dart';
-import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../generated/appColors.dart';
 
 class FastMovingItemsSection extends StatefulWidget {
@@ -24,7 +21,6 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
 
   @override
   Widget build(BuildContext context) {
-    String SERVER_URL = ApiConfig.baseUrl;
     final FastmovingItemsController fastmovingItemsController =
         Get.put(FastmovingItemsController());
     final ProductDetailsController productDetailsController =
@@ -47,7 +43,6 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                   )
                 : Column(
                     children: [
-                      // Use ConstrainedBox to give the GridView a fixed height
                       ConstrainedBox(
                         constraints: BoxConstraints(
                           maxHeight: isExpanded
@@ -82,8 +77,8 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                                         ? 150
                                         : 180,
                                     height: ResponsiveInfo.isMobile(context)
-                                        ? 185
-                                        : 215,
+                                        ? 160
+                                        : 170,
                                     padding: const EdgeInsets.only(
                                       left: 10,
                                       right: 10,
@@ -95,7 +90,8 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                                         color: Colors.black26,
                                       ),
                                       borderRadius: const BorderRadius.all(
-                                          Radius.circular(10)),
+                                        Radius.circular(10),
+                                      ),
                                       color: Colors.white,
                                     ),
                                     child: Column(
@@ -302,35 +298,34 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                                                                         index]
                                                                     .id);
                                                         showAddToCartFromHomeBottomSheet(
-                                                            context,
-                                                            fastmovingItemsController
-                                                                .productList[
-                                                                    index]
-                                                                .productImages[
-                                                                    0]
-                                                                .imageUrl,
-                                                            fastmovingItemsController
-                                                                .productList[
-                                                                    index]
-                                                                .name,
-                                                            fastmovingItemsController
-                                                                .productList[
-                                                                    index]
-                                                                .price,
-                                                            fastmovingItemsController
-                                                                .productList[
-                                                                    index]
-                                                                .id,
-                                                            fastmovingItemsController
-                                                                .productList[
-                                                                    index]
-                                                                .minOrderQuantity,
-                                                            fastmovingItemsController
-                                                                .productList[
-                                                                    index]
-                                                                .productRating
-                                                                .toString(),
-                                                            false);
+                                                          context,
+                                                          fastmovingItemsController
+                                                              .productList[
+                                                                  index]
+                                                              .productImages[0]
+                                                              .imageUrl,
+                                                          fastmovingItemsController
+                                                              .productList[
+                                                                  index]
+                                                              .name,
+                                                          fastmovingItemsController
+                                                              .productList[
+                                                                  index]
+                                                              .price,
+                                                          fastmovingItemsController
+                                                              .productList[
+                                                                  index]
+                                                              .id,
+                                                          fastmovingItemsController
+                                                              .productList[
+                                                                  index]
+                                                              .minOrderQuantity,
+                                                          fastmovingItemsController
+                                                              .productList[
+                                                                  index]
+                                                              .productRating
+                                                              .toString(),
+                                                        );
                                                       },
                                                       child: Container(
                                                         height: 15,

@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/RatingController.dart';
 import 'package:bricksnmix/Controller/home_controller/TodaySpecialOfferController.dart';
@@ -7,7 +6,6 @@ import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
-import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -16,8 +14,6 @@ class TodaysSpecialOfferSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    String SERVER_URL = ApiConfig.baseUrl;
-
     TodaySpecialOfferController todaySpecialOfferController =
         Get.put(TodaySpecialOfferController());
 
@@ -28,7 +24,7 @@ class TodaysSpecialOfferSection extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      height: MediaQuery.of(context).size.width / 1.45,
+      height: MediaQuery.of(context).size.width / 1.80,
       color: const Color(0xffFFCF86),
       child: Column(
         children: [
@@ -72,7 +68,8 @@ class TodaysSpecialOfferSection extends StatelessWidget {
                 () => controller.isLoading.isTrue
                     ? const SizedBox(
                         height: 200,
-                        child: Center(child: CircularProgressIndicator()))
+                        child: Center(child: CircularProgressIndicator()),
+                      )
                     : MediaQuery.removePadding(
                         context: context,
                         removeBottom: false,
@@ -81,7 +78,7 @@ class TodaysSpecialOfferSection extends StatelessWidget {
                         removeTop: false,
                         child: SizedBox(
                           width: double.infinity,
-                          height: ResponsiveInfo.isMobile(context) ? 200 : 230,
+                          height: ResponsiveInfo.isMobile(context) ? 165 : 165,
                           child: ListView.builder(
                             controller:
                                 todaySpecialOfferController.scrollController,
@@ -109,26 +106,20 @@ class TodaysSpecialOfferSection extends StatelessWidget {
                                     ),
                                   );
                                 },
-                                child: Padding(
-                                  padding: EdgeInsets.fromLTRB(
-                                    ResponsiveInfo.isMobile(context) ? 5 : 10,
-                                    0,
-                                    ResponsiveInfo.isMobile(context) ? 5 : 10,
-                                    0,
-                                  ),
-                                  child: SizedBox(
-                                    width: ResponsiveInfo.isMobile(context)
-                                        ? 140
-                                        : 173,
-                                    height: ResponsiveInfo.isMobile(context)
-                                        ? 165
-                                        : 195,
-                                    child: Card(
-                                      color: Colors.white,
-                                      elevation:
-                                          ResponsiveInfo.isMobile(context)
-                                              ? 5
-                                              : 10,
+                                child: SizedBox(
+                                  width: ResponsiveInfo.isMobile(context)
+                                      ? 140
+                                      : 173,
+                                  height: ResponsiveInfo.isMobile(context)
+                                      ? 165
+                                      : 195,
+                                  child: Card(
+                                    color: Colors.white,
+                                    elevation: ResponsiveInfo.isMobile(context)
+                                        ? 5
+                                        : 10,
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(8.0),
                                       child: Column(
                                         mainAxisAlignment:
                                             MainAxisAlignment.center,
@@ -279,35 +270,29 @@ class TodaysSpecialOfferSection extends StatelessWidget {
                                                                           i]
                                                                       .id);
                                                           showAddToCartFromHomeBottomSheet(
-                                                              context,
-                                                              controller
-                                                                  .productList[
-                                                                      i]
-                                                                  .productImages[
-                                                                      0]
-                                                                  .imageUrl,
-                                                              controller
-                                                                  .productList[
-                                                                      i]
-                                                                  .name,
-                                                              controller
-                                                                  .productList[
-                                                                      i]
-                                                                  .price,
-                                                              controller
-                                                                  .productList[
-                                                                      i]
-                                                                  .id,
-                                                              controller
-                                                                  .productList[
-                                                                      i]
-                                                                  .minOrderQuantity,
-                                                              controller
-                                                                  .productList[
-                                                                      i]
-                                                                  .productRating
-                                                                  .toString(),
-                                                              false);
+                                                            context,
+                                                            controller
+                                                                .productList[i]
+                                                                .productImages[
+                                                                    0]
+                                                                .imageUrl,
+                                                            controller
+                                                                .productList[i]
+                                                                .name,
+                                                            controller
+                                                                .productList[i]
+                                                                .price,
+                                                            controller
+                                                                .productList[i]
+                                                                .id,
+                                                            controller
+                                                                .productList[i]
+                                                                .minOrderQuantity,
+                                                            controller
+                                                                .productList[i]
+                                                                .productRating
+                                                                .toString(),
+                                                          );
                                                         },
                                                         child: Container(
                                                           height: 15,

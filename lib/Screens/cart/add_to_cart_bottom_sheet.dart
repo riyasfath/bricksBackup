@@ -16,7 +16,6 @@ void showAddToCartFromHomeBottomSheet(
   int productId,
   int quantity,
   String productRating,
-  bool isserverurl,
 ) {
   ProductDetailsController productDetailsController =
       Get.put(ProductDetailsController());
@@ -31,6 +30,7 @@ void showAddToCartFromHomeBottomSheet(
 
   final CartController cartController = Get.find<CartController>();
   final WishlistController wishlistController = Get.find<WishlistController>();
+  print("image url : $productImages");
   showModalBottomSheet<void>(
     context: context,
     builder: (BuildContext context) {
@@ -81,14 +81,13 @@ void showAddToCartFromHomeBottomSheet(
                     SizedBox(
                       width: width * 0.02,
                     ),
+
                     SizedBox(
                       height: double.infinity,
                       width: width * 0.33,
-                      // child: Uri.tryParse(productImages!)?.isAbsolute == false
-                      child: isserverurl
+                      child: Uri.tryParse(productImages!)?.isAbsolute == true
                           ? Image.network(
-                              '$SERVER_URL$productImages',
-                              // '$productImages',
+                              productImages!,
                               height: 100,
                               width: 100,
                               fit: BoxFit.cover,
@@ -100,13 +99,59 @@ void showAddToCartFromHomeBottomSheet(
                                 fit: BoxFit.fill,
                               ),
                             )
-                          : Image.asset(
-                              Assets.noImageAvailable,
+                          : Image.network(
+                              '$SERVER_URL$productImages',
                               height: 100,
                               width: 100,
-                              fit: BoxFit.fill,
+                              fit: BoxFit.cover,
+                              errorBuilder: (context, error, stackTrace) =>
+                                  Image.asset(
+                                Assets.noImageAvailable,
+                                height: 100,
+                                width: 100,
+                                fit: BoxFit.fill,
+                              ),
                             ),
                     ),
+
+                    // SizedBox(
+                    //   height: double.infinity,
+                    //   width: width * 0.33,
+                    //   child: Uri.tryParse(productImages!)?.isAbsolute == false
+                    //       ? isServerUrl
+                    //           ? Image.network(
+                    //               '$SERVER_URL$productImages',
+                    //               height: 100,
+                    //               width: 100,
+                    //               fit: BoxFit.cover,
+                    //               errorBuilder: (context, error, stackTrace) =>
+                    //                   Image.asset(
+                    //                 Assets.noImageAvailable,
+                    //                 height: 100,
+                    //                 width: 100,
+                    //                 fit: BoxFit.fill,
+                    //               ),
+                    //             )
+                    //           : Image.network(
+                    //               productImages,
+                    //               height: 100,
+                    //               width: 100,
+                    //               fit: BoxFit.cover,
+                    //               errorBuilder: (context, error, stackTrace) =>
+                    //                   Image.asset(
+                    //                 Assets.noImageAvailable,
+                    //                 height: 100,
+                    //                 width: 100,
+                    //                 fit: BoxFit.fill,
+                    //               ),
+                    //             )
+                    //       : Image.asset(
+                    //           Assets.noImageAvailable,
+                    //           height: 100,
+                    //           width: 100,
+                    //           fit: BoxFit.fill,
+                    //         ),
+                    // ),
                     const SizedBox(
                       width: 15,
                     ),

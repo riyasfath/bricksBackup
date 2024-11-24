@@ -30,7 +30,7 @@ class TrendingProductsSections extends StatelessWidget {
       child: Column(
         children: [
           const SizedBox(
-            height: 6,
+            height: 3,
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -94,7 +94,7 @@ class TrendingProductsSections extends StatelessWidget {
                 () => controller.isLoading.isTrue
                     ? const SizedBox(
                         height: 200,
-                        child: Center(child: CircularProgressIndicator()))
+                        child: Center(child: CircularProgressIndicator()),)
                     : MediaQuery.removePadding(
                         context: context,
                         removeBottom: false,
@@ -307,35 +307,35 @@ class TrendingProductsSections extends StatelessWidget {
                                                                             i]
                                                                         .id);
                                                             showAddToCartFromHomeBottomSheet(
-                                                                context,
-                                                                controller
-                                                                    .productList[
-                                                                        i]
-                                                                    .productImages[
-                                                                        0]
-                                                                    .imageUrl,
-                                                                controller
-                                                                    .productList[
-                                                                        i]
-                                                                    .name,
-                                                                controller
-                                                                    .productList[
-                                                                        i]
-                                                                    .price,
-                                                                controller
-                                                                    .productList[
-                                                                        i]
-                                                                    .id,
-                                                                controller
-                                                                    .productList[
-                                                                        i]
-                                                                    .minOrderQuantity,
-                                                                controller
-                                                                    .productList[
-                                                                        i]
-                                                                    .productRating
-                                                                    .toString(),
-                                                                true);
+                                                              context,
+                                                              controller
+                                                                  .productList[
+                                                                      i]
+                                                                  .productImages[
+                                                                      0]
+                                                                  .imageUrl,
+                                                              controller
+                                                                  .productList[
+                                                                      i]
+                                                                  .name,
+                                                              controller
+                                                                  .productList[
+                                                                      i]
+                                                                  .price,
+                                                              controller
+                                                                  .productList[
+                                                                      i]
+                                                                  .id,
+                                                              controller
+                                                                  .productList[
+                                                                      i]
+                                                                  .minOrderQuantity,
+                                                              controller
+                                                                  .productList[
+                                                                      i]
+                                                                  .productRating
+                                                                  .toString(),
+                                                            );
                                                           },
                                                           child: Container(
                                                             height: 15,
