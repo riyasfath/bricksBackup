@@ -5,6 +5,7 @@ import 'package:bricksnmix/Custom_Widget/popups/logout_popup.dart';
 import 'package:bricksnmix/Screens/address/select_address.dart';
 import 'package:bricksnmix/Screens/auth/edit_profile.dart';
 import 'package:bricksnmix/Screens/auth/login.dart';
+import 'package:bricksnmix/Screens/profile/rate_us_popup.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -197,13 +198,14 @@ class _ProfilePageState extends State<ProfilePage> {
                     targetPage: const OfflinePoliciesPage(),
                   ),
                   buildListTile(
-                      iconData: Icons.person_add,
-                      title: 'Add address',
-                      subtitle: 'Add your address',
-                      color: Appcolors.green,
-                      context: context,
-                      targetPage: const AddAddressPage(),
-                      fieldName: 'address'),
+                    iconData: Icons.person_add,
+                    title: 'Add address',
+                    subtitle: 'Add your address',
+                    color: Appcolors.green,
+                    context: context,
+                    targetPage: const AddAddressPage(),
+                    fieldName: 'address',
+                  ),
                   buildListTile(
                     iconData: Icons.message,
                     title: 'Communication preferences',
@@ -229,13 +231,13 @@ class _ProfilePageState extends State<ProfilePage> {
                     targetPage: const VisitWebsitePage(),
                   ),
                   buildListTile(
-                    iconData: Icons.star_rate_outlined,
-                    title: 'Rate us',
-                    subtitle: 'How did you like Bricksnmix app',
-                    color: Appcolors.amber,
-                    context: context,
-                    targetPage: const RateUsPage(),
-                  ),
+                      iconData: Icons.star_rate_outlined,
+                      title: 'Rate us',
+                      subtitle: 'How did you like Bricksnmix app',
+                      color: Appcolors.amber,
+                      context: context,
+                      targetPage: const RateUsPage(),
+                      fieldName: 'rate_us'),
                 ],
               ),
             ),
@@ -347,6 +349,13 @@ class _ProfilePageState extends State<ProfilePage> {
         } else if (title == 'Visit our website') {
           final Uri url = Uri.parse('https://flutter.dev');
           await _launchUrl(url);
+        } else if (fieldName == 'rate_us') {
+          RateUsPopup(
+            context,
+            onConfirmLogout: () {
+              controller.isLogout();
+            },
+          );
         }
         //else {
         //   Get.to(targetPage);
