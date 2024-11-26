@@ -45,7 +45,7 @@ class TrendingProductsSections extends StatelessWidget {
                     text: TextSpan(
                       children: [
                         TextSpan(
-                          text: 'Trending ', // "Trending" will be green
+                          text: 'Trending ',
                           style: TextStyle(
                             fontSize:
                                 ResponsiveInfo.isMobile(context) ? 19 : 22,
@@ -94,7 +94,8 @@ class TrendingProductsSections extends StatelessWidget {
                 () => controller.isLoading.isTrue
                     ? const SizedBox(
                         height: 200,
-                        child: Center(child: CircularProgressIndicator()),)
+                        child: Center(child: CircularProgressIndicator()),
+                      )
                     : MediaQuery.removePadding(
                         context: context,
                         removeBottom: false,
@@ -263,6 +264,7 @@ class TrendingProductsSections extends StatelessWidget {
                                                           .productList[i].name,
                                                       maxLines: 2,
                                                       style: TextStyle(
+                                                        color: Appcolors.black,
                                                         fontSize: ResponsiveInfo
                                                                 .isMobile(
                                                                     context)

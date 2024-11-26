@@ -2,7 +2,6 @@ import 'package:bricksnmix/Controller/HomeCategoryController.dart';
 import 'package:bricksnmix/Screens/shopping_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
-import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

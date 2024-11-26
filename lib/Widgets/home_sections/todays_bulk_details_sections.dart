@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Controller/BulkDealsController.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
+import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -23,6 +24,7 @@ class TodaysBulkDetailsSections extends StatelessWidget {
                 "Today’s Bulk Deals",
                 maxLines: 1,
                 style: TextStyle(
+                  color: Appcolors.black,
                   fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
                   fontWeight: FontWeight.bold,
                 ),

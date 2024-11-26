@@ -50,7 +50,8 @@ class _ShoppingPageState extends State<ShoppingPage> {
         title: Column(
           children: [
             Container(
-              width: width * 0.85,
+              width: width * 0.80,
+              height: height * 0.05,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(15),
                 color: Appcolors.cyan,

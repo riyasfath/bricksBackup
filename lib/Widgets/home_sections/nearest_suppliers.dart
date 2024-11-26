@@ -1,4 +1,5 @@
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
+import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
 
@@ -21,6 +22,7 @@ class NearestSuppliers extends StatelessWidget {
             "Nearest Suppliers",
             maxLines: 1,
             style: TextStyle(
+              color: Appcolors.black,
               fontSize: 18,
               fontWeight: FontWeight.bold,
             ),

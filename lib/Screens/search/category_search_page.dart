@@ -31,7 +31,8 @@ class _CategorySearchPageState extends State<CategorySearchPage> {
     return Scaffold(
       appBar: AppBar(
           title: SizedBox(
-        width: width * 0.76,
+        width: width * 0.77,
+        height: height * 0.05,
         child: TextFormField(
           autofocus: true,
           onChanged: (query) {
@@ -41,21 +42,21 @@ class _CategorySearchPageState extends State<CategorySearchPage> {
             hintText: 'Search for products',
             prefixIcon: const Icon(Icons.search),
             filled: true,
-            fillColor: Appcolors.filltextfield,
+            fillColor: Appcolors.pureWhite,
             contentPadding:
                 const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8.0),
               borderSide: const BorderSide(
                 color: Appcolors.grey,
-                width: 1.5,
+                width: 1,
               ),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8.0),
               borderSide: const BorderSide(
                 color: Appcolors.grey,
-                width: 2.0,
+                width: 1,
               ),
             ),
           ),
@@ -69,24 +70,49 @@ class _CategorySearchPageState extends State<CategorySearchPage> {
           return const Center(child: Text('No products found'));
         } else {
           return ListView.builder(
+            padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 5.0),
             itemCount: categorysearchController.categories.length,
             itemBuilder: (context, index) {
               final product = categorysearchController.categories[index];
               return Padding(
-                padding: const EdgeInsets.all(10.0),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 8.0, vertical: 5.0),
                 child: Container(
+                  height: 50,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(color: Appcolors.white),
                   ),
-                  child: ListTile(
-                    title: Text(product.name),
-                    trailing: const Icon(Icons.arrow_forward_ios),
+                  child: InkWell(
                     onTap: () {
                       productDetailsController.getSingleProduct(product.id);
                       ratingController.getReviews(product.id);
                       Get.to(() => ProductDetailsPage(prodId: product.id));
                     },
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(left: 16.0),
+                          child: Text(
+                            product.name,
+                            style: const TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.bold,
+                              color: Appcolors.black,
+                            ),
+                          ),
+                        ),
+                        const Padding(
+                          padding: EdgeInsets.only(right: 16.0),
+                          child: Icon(
+                            Icons.arrow_forward_ios,
+                            size: 16,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               );
