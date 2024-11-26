@@ -2,6 +2,7 @@ import 'package:bricksnmix/Bindings/profile_binding.dart';
 import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Controller/ProfileController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/logout_popup.dart';
+import 'package:bricksnmix/Screens/about/about_screen.dart';
 import 'package:bricksnmix/Screens/address/select_address.dart';
 import 'package:bricksnmix/Screens/auth/edit_profile.dart';
 import 'package:bricksnmix/Screens/auth/login.dart';
@@ -254,7 +255,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   title: 'About',
                   color: Appcolors.black,
                   context: context,
-                  targetPage: const AboutPage(),
+                  targetPage: AboutScreen(),
                 ),
                 Obx(
                   () {
@@ -347,6 +348,8 @@ class _ProfilePageState extends State<ProfilePage> {
         } else if (title == 'Visit our website') {
           final Uri url = Uri.parse('https://flutter.dev');
           await _launchUrl(url);
+        } else if (title == 'About') {
+          Get.to(() => const AboutScreen());
         }
         //else {
         //   Get.to(targetPage);
@@ -362,7 +365,6 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 }
 
-// Your existing pages remain unchanged
 class PaymentsPage extends StatelessWidget {
   const PaymentsPage({super.key});
 
@@ -457,18 +459,6 @@ class LegalInfoPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Legal Info')),
       body: const Center(child: Text('Legal Info Page')),
-    );
-  }
-}
-
-class AboutPage extends StatelessWidget {
-  const AboutPage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('About')),
-      body: const Center(child: Text('About Page')),
     );
   }
 }
