@@ -19,12 +19,22 @@ class SimilarProductSection extends StatefulWidget {
 
 class _SimilarProductSectionState extends State<SimilarProductSection> {
   @override
+  void initState() {
+    super.initState();
+
+    // trendingproductscontroller.onInit();
+  }
+
+  @override
   Widget build(BuildContext context) {
     String SERVER_URL = ApiConfig.baseUrl;
+
     final TodaySpecialOfferController todaySpecialOfferController =
         Get.put(TodaySpecialOfferController());
+
     final ProductDetailsController productDetailsController =
         Get.put(ProductDetailsController());
+
     final RatingController ratingController = Get.put(RatingController());
 
     return Container(
@@ -198,6 +208,38 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                                         ),
                                                       ),
                                                     ),
+                                                    // IconButton(
+                                                    //   icon: Icon(
+                                                    //     product.isWishlisted
+                                                    //         ? Icons.favorite
+                                                    //         : Icons
+                                                    //             .favorite_border,
+                                                    //     color: product
+                                                    //             .isWishlisted
+                                                    //         ? Appcolors.red
+                                                    //         : Appcolors.black,
+                                                    //   ),
+                                                    //   onPressed: () {
+                                                    //     setState(() {
+                                                    //       if (product
+                                                    //           .isWishlisted) {
+                                                    //         productDetailsController
+                                                    //             .deleteFromWishlist(
+                                                    //                 product.id);
+                                                    //         product.isWishlisted =
+                                                    //             false;
+                                                    //       } else {
+                                                    //         productDetailsController
+                                                    //             .addToWishlist(
+                                                    //                 product.id);
+                                                    //         product.isWishlisted =
+                                                    //             true;
+                                                    //       }
+                                                    //       controller.productList
+                                                    //           .refresh();
+                                                    //     });
+                                                    //   },
+                                                    // ),
                                                     IconButton(
                                                       icon: Icon(
                                                         product.isWishlisted
@@ -216,18 +258,22 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                                             productDetailsController
                                                                 .deleteFromWishlist(
                                                                     product.id);
-                                                            product.isWishlisted =
-                                                                false;
                                                           } else {
                                                             productDetailsController
                                                                 .addToWishlist(
                                                                     product.id);
-                                                            product.isWishlisted =
-                                                                true;
                                                           }
-                                                          controller.productList
-                                                              .refresh();
+                                                          product.isWishlisted =
+                                                              !product
+                                                                  .isWishlisted; // Toggle the state locally
+                                                          productDetailsController
+                                                              .productList
+                                                              .refresh(); // Refresh list to reflect changes
                                                         });
+                                                        print(
+                                                            'Icon color: ${product.isWishlisted ? "Red" : "Black"}');
+                                                        print(
+                                                            'Wishlist status: ${product.isWishlisted}');
                                                       },
                                                     ),
                                                   ],
@@ -288,7 +334,9 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                                   onRatingUpdate: (rating) {},
                                                 ),
                                                 Row(
-                                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .spaceBetween,
                                                   children: [
                                                     Text(
                                                       product.price != null
@@ -303,8 +351,7 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                                             : 15,
                                                         fontWeight:
                                                             FontWeight.bold,
-                                                        color:
-                                                            Appcolors.black,
+                                                        color: Appcolors.black,
                                                       ),
                                                       textAlign:
                                                           TextAlign.center,

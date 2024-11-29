@@ -21,13 +21,10 @@ class _ShoppingPageState extends State<ShoppingPage> {
   //   });
   // }
 
-  int _selectedIndex = 0;
   int _selectedFilterIndex = -1;
 
   void onBottomNavigationItemTapped(int index) {
-    setState(() {
-      _selectedIndex = index;
-    });
+    setState(() {});
   }
 
   void _onFilterButtonTapped(int index) {
@@ -42,8 +39,7 @@ class _ShoppingPageState extends State<ShoppingPage> {
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
     var height = screenSize.height;
-    final HomeCategoryController homeCategoryController =
-        Get.put(HomeCategoryController());
+    Get.put(HomeCategoryController());
 
     return Scaffold(
       appBar: AppBar(
