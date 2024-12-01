@@ -15,7 +15,8 @@ class TrendingBrandSection extends StatelessWidget {
   Widget build(BuildContext context) {
     String SERVER_URL = ApiConfig.baseUrl;
     double containerHeight = 100;
-    double avatarSize = ResponsiveInfo.isMobile(context) ? 66 : 70;
+    double avatarSize = ResponsiveInfo.isMobile(context) ? 50 : 60;
+
     double textFontSize = ResponsiveInfo.isMobile(context) ? 10 : 12;
 
     final TrendingBrandController trendingBrandController =
@@ -24,7 +25,7 @@ class TrendingBrandSection extends StatelessWidget {
     return SafeArea(
       child: SizedBox(
         width: double.infinity,
-        height: containerHeight + 50,
+        height: containerHeight + 20,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -56,10 +57,10 @@ class TrendingBrandSection extends StatelessWidget {
                           scrollDirection: Axis.horizontal,
                           itemCount: productList.length,
                           itemBuilder: (context, i) {
-                            final imageUri = productList[i].image;
-                            bool isValidUri = imageUri != null &&
-                                Uri.tryParse(imageUri)?.isAbsolute == true;
-
+                            final imageUri =
+                                trendingBrandController.productList[i].image;
+                            final isValidUri =
+                                imageUri != null && imageUri.isNotEmpty;
                             return InkWell(
                               onTap: () {
                                 trendingBrandController
@@ -86,7 +87,8 @@ class TrendingBrandSection extends StatelessWidget {
                                         child: isValidUri
                                             ? Image.network(
                                                 '$SERVER_URL$imageUri',
-                                                fit: BoxFit.cover,
+                                                height: 10,
+                                                width: 10,
                                                 errorBuilder: (context, error,
                                                     stackTrace) {
                                                   return Image.asset(

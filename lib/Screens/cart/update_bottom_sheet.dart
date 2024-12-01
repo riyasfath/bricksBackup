@@ -23,8 +23,7 @@ class UpdateBottomSheet extends StatelessWidget {
     var height = screenSize.height;
     ProductDetailsController productDetailsController =
         Get.put(ProductDetailsController());
-        CartController cartController =
-        Get.put(CartController());
+    CartController cartController = Get.put(CartController());
     productDetailsController.changeIndex();
 
     int selectedQuantity = 0;
@@ -169,7 +168,8 @@ class UpdateBottomSheet extends StatelessWidget {
                   Expanded(
                     child: ElevatedButton(
                       onPressed: () {
-                        cartController.updateCartQuantity(productId, selectedQuantity);
+                        cartController.updateCartQuantity(
+                            productId, selectedQuantity);
                         onUpdate(selectedQuantity);
                         Navigator.pop(context);
                       },

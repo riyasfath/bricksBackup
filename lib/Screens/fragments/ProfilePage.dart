@@ -257,7 +257,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   title: 'About',
                   color: Appcolors.black,
                   context: context,
-                  targetPage: AboutScreen(),
+                  targetPage: const AboutScreen(),
                 ),
                 Obx(
                   () {

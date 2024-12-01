@@ -235,6 +235,10 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
                                                             product.isWishlisted =
                                                                 true;
                                                           }
+                                                          print(
+                                                              "Wishlist status: ${product.isWishlisted}");
+                                                          print(
+                                                              "Icon color: ${product.isWishlisted ? 'Red' : 'Black'}");
                                                           controller.productList
                                                               .refresh();
                                                         });

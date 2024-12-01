@@ -1,6 +1,5 @@
 import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
-import 'package:bricksnmix/Controller/WishlistController.dart';
 import 'package:bricksnmix/Screens/cart/user_cart.dart';
 import 'package:bricksnmix/Screens/product_details/add_to_cart_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/product_details/make_your_order.dart';
@@ -61,37 +60,36 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
               return const CircularProgressIndicator();
             } else {
               return IconButton(
-                icon: Icon(
-                  productDetailsController.productList[0].isWishlisted
-                      ? Icons.favorite
-                      : Icons.favorite_border,
-                  color: productDetailsController.productList[0].isWishlisted
-                      ? Appcolors.red
-                      : Appcolors.black,
-                ),
-                onPressed: () {
-                  if (productDetailsController.productList[0].isWishlisted) {
-                    productDetailsController.deleteFromWishlist(widget.prodId);
-                  } else {
-                    productDetailsController.addToWishlist(widget.prodId);
-                  }
-                  setState(() {});
-                },
-              );
-
-              // return IconButton(
-              //   icon: Icon(
-              //     Icons.favorite_border,
-              //     color: productDetailsController.productList[0].isWishlisted
-              //         ? Appcolors.red
-              //         : Appcolors.black,
-              //   ),
-              //   onPressed: () {
-              //     productDetailsController.productList[0].isWishlisted
-              //         ? wishlistController.deleteHiveWishlist(prodId)
-              //         : productDetailsController.addToWishlist(prodId);
-              //   },
-              // );
+                  icon: Icon(
+                    productDetailsController.productList[0].isWishlisted
+                        ? Icons.favorite
+                        : Icons.favorite_border,
+                    color: productDetailsController.productList[0].isWishlisted
+                        ? Appcolors.red
+                        : Appcolors.black,
+                  ),
+                  onPressed: () {
+                    setState(() {
+                      if (productDetailsController
+                          .productList[0].isWishlisted) {
+                        productDetailsController
+                            .deleteFromWishlist(widget.prodId);
+                        productDetailsController.productList[0].isWishlisted =
+                            false;
+                      } else {
+                        productDetailsController.addToWishlist(widget.prodId);
+                        productDetailsController.productList[0].isWishlisted =
+                            true;
+                      }
+                      // productDetailsController.productList[0].isWishlisted =
+                      //     !productDetailsController.productList[0].isWishlisted;
+                      print(
+                          'Icon color: ${productDetailsController.productList[0].isWishlisted ? "Red" : "Black"}');
+                      print(
+                          'Wishlist status: ${productDetailsController.productList[0].isWishlisted}');
+                      productDetailsController.productList.refresh();
+                    });
+                  });
             }
           })
         ],
