@@ -1,11 +1,14 @@
+import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Screens/auth/login.dart';
+import 'package:bricksnmix/Widgets/home_sections/notification_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get.dart';
 
 class AppBarWidget extends StatefulWidget {
-  final Function(bool)? onExpandToggle; // Callback for toggling expansion
+  final Function(bool)? onExpandToggle;
 
   const AppBarWidget({super.key, this.onExpandToggle});
 
@@ -31,6 +34,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final LoginController loginController = Get.put(LoginController());
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
     var height = screenSize.height;
@@ -48,25 +52,28 @@ class _AppBarWidgetState extends State<AppBarWidget> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
+              // Notification
+              InkWell(
+                onTap: () {
+                  if (loginController.isLoggedIn.isTrue) {
+                    Get.to(() => const NotificationScreen());
+                  } else {
+                    Get.to(() => const Login());
+                  }
+                },
+                child: Image.asset(
+                  Assets.notificationIconGrey,
+                  height: 20,
+                  width: 20,
+                ),
+              ),
               // Call Button
               InkWell(
                 onTap: toggleContainer,
-                child: Container(
-                  height: height * 0.05,
-                  width: width * 0.13,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      width: 2,
-                      color: Appcolors.forestGreen,
-                      style: BorderStyle.solid,
-                    ),
-                  ),
-                  child: Image.asset(
-                    Assets.homeCallIcon,
-                    height: 20,
-                    width: 20,
-                  ),
+                child: Image.asset(
+                  Assets.homeCallIconGrey,
+                  height: 20,
+                  width: 20,
                 ),
               ),
               // Sign in Button
@@ -80,13 +87,13 @@ class _AppBarWidgetState extends State<AppBarWidget> {
                   );
                 },
                 child: Container(
-                  height: height * 0.05,
+                  height: height * 0.04,
                   width: width * 0.24,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
                       width: 2,
-                      color: Appcolors.forestGreen,
+                      color: Appcolors.grey,
                       style: BorderStyle.solid,
                     ),
                   ),
@@ -94,15 +101,16 @@ class _AppBarWidgetState extends State<AppBarWidget> {
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
                       Image.asset(
-                        Assets.homeSigninIcon,
+                        Assets.homeSigninIconGrey,
                         height: 20,
                         width: 20,
                       ),
                       const Text(
                         "SIGN IN",
                         style: TextStyle(
-                          color: Appcolors.forestGreen,
+                          color: Appcolors.grey,
                           fontWeight: FontWeight.bold,
+                          fontSize: 12,
                         ),
                       )
                     ],

@@ -2,6 +2,7 @@ import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/domain/bannerModel.dart';
 import 'package:bricksnmix/domain/connect_option_model.dart';
 import 'package:bricksnmix/domain/minimumQuantityModel.dart';
+import 'package:bricksnmix/domain/notificationModel.dart';
 import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/domain/trendingBrandModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
@@ -303,6 +304,50 @@ class HomeServices {
       }
     } else {
       throw Exception('Failed to load similar products');
+    }
+  }
+
+  static Future<List<NotificationModel>> getAllNotifcations() async {
+    try {
+      final dio = Dio();
+      final token = await getToken();
+
+      if (token == null) {
+        print('No token found');
+        return [];
+      }
+
+      final options = Options(
+        headers: {
+          'Authorization': 'Token $token',
+        },
+      );
+      final response = await dio.get(
+        ApiConstants.notificationEndpoint,
+        options: options,
+      );
+
+      if (response.statusCode == 200) {
+        Map<String, dynamic> jsonData = response.data;
+
+        List<dynamic> notificationJson = jsonData["Data"];
+
+        if (jsonData["Status"] == "1") {
+          List<NotificationModel> notificationList = notificationJson
+              .map((json) => NotificationModel.fromJson(json))
+              .toList();
+
+          return notificationList;
+        } else {
+          throw Exception('Error: ${jsonData["message"]}');
+        }
+      } else {
+        throw Exception('Failed to load Notifications');
+      }
+    } on DioException {
+      throw Exception('Failed to load Notifications');
+    } catch (e) {
+      throw Exception(e);
     }
   }
 }
