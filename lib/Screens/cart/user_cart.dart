@@ -207,83 +207,53 @@ class _MyCartState extends State<MyCart> {
                                       SizedBox(
                                         height: height * 0.01,
                                       ),
-                                      Row(
-                                        children: [
-                                          Visibility(
-                                            visible: cartItem.quantity >=
-                                                cartItem.minOrderQuantity,
-                                            child: Container(
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                      horizontal: 3,
-                                                      vertical: 2),
-                                              decoration: BoxDecoration(
-                                                color:
-                                                    Appcolors.greeyWithOpacity,
-                                                borderRadius:
-                                                    BorderRadius.circular(4),
-                                              ),
-                                              child: const Row(
-                                                children: [
-                                                  Icon(
-                                                    Icons.local_shipping,
-                                                    color:
-                                                        Appcolors.forestGreen,
-                                                    size: 15,
-                                                  ),
-                                                  SizedBox(width: 4),
-                                                  Text(
-                                                    'Free Shipping',
-                                                    style: TextStyle(
-                                                      fontSize: 10,
-                                                      fontWeight:
-                                                          FontWeight.bold,
-                                                      color:
-                                                          Appcolors.forestGreen,
-                                                    ),
-                                                  ),
-                                                ],
+                                      // FREE SHIPPING AND DELIVERY CHARGE SECTION
+                                      Obx(() {
+                                        int enteredQuantity = int.tryParse(
+                                                quantityControllers[index]
+                                                    .text) ??
+                                            0;
+                                        bool isFreeShipping = enteredQuantity >=
+                                            productDetailsController
+                                                .minimumQuantityList[0]
+                                                .quantityCount;
+                                        // double deliveryCharge =
+                                        //     productDetailsController
+                                        //         .productList[0].deliveryCharge;
+                                        // bool isFreeShipping = enteredQuantity >=
+                                        //     cartController
+                                        //         .cartList[0].minOrderQuantity;
+
+                                        double deliveryCharge = cartController
+                                            .cartList[0].deliveryCharge;
+
+                                        return Row(
+                                          children: [
+                                            Icon(
+                                              isFreeShipping
+                                                  ? Icons.local_shipping
+                                                  : Icons.warning,
+                                              color: isFreeShipping
+                                                  ? Appcolors.green
+                                                  : Appcolors.red,
+                                              size: 13,
+                                            ),
+                                            const SizedBox(width: 5),
+                                            Text(
+                                              isFreeShipping
+                                                  ? "Free Shipping"
+                                                  : "Delivery Charges Applied \$${deliveryCharge.toStringAsFixed(2)}",
+                                              style: TextStyle(
+                                                fontSize: 8,
+                                                fontWeight: FontWeight.bold,
+                                                color: isFreeShipping
+                                                    ? Appcolors.green
+                                                    : Appcolors.red,
                                               ),
                                             ),
-                                          ),
-                                          Visibility(
-                                            visible: cartItem.quantity <
-                                                cartItem.minOrderQuantity,
-                                            child: Container(
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                      horizontal: 3,
-                                                      vertical: 2),
-                                              decoration: BoxDecoration(
-                                                color: Appcolors.redWithOpacity,
-                                                borderRadius:
-                                                    BorderRadius.circular(4),
-                                              ),
-                                              child: const Row(
-                                                children: [
-                                                  Icon(
-                                                    Icons.warning,
-                                                    color: Appcolors.red,
-                                                    size: 15,
-                                                  ),
-                                                  SizedBox(
-                                                    width: 4,
-                                                  ),
-                                                  Text(
-                                                    'D.charges apply',
-                                                    style: TextStyle(
-                                                      fontSize: 10,
-                                                      fontWeight:
-                                                          FontWeight.bold,
-                                                      color: Appcolors.red,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
+                                          ],
+                                        );
+                                      }),
                                       SizedBox(
                                         height: height * 0.01,
                                       ),
