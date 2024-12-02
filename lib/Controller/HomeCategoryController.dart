@@ -1,3 +1,4 @@
+import 'package:bricksnmix/domain/homeSubCategoryModel.dart';
 import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/services/category_services.dart';
 import 'package:get/get.dart';
@@ -5,7 +6,9 @@ import 'package:bricksnmix/domain/homecategoryModel.dart';
 
 class HomeCategoryController extends GetxController {
   var categories = <HomeCategoryModel>[].obs;
+  var subCategoriesList = <HomeSubcategoryModel>[].obs;
   var isLoading = false.obs;
+  var subCategoryLoading = false.obs;
   var isProductLoading = false.obs;
   var errorMessage = ''.obs;
   var productList = <ProductModel>[].obs;
@@ -14,6 +17,23 @@ class HomeCategoryController extends GetxController {
   void onInit() {
     super.onInit();
     fetchCategories();
+    fetchSubCategories();
+  }
+
+  void fetchSubCategories() async {
+    try {
+      subCategoryLoading(true);
+      var fetchedSubCategories = await CategoryService.fetchSubCategories();
+      if (fetchedSubCategories.isNotEmpty) {
+        subCategoriesList.assignAll(fetchedSubCategories);
+      } else {
+        errorMessage('No sub categories found');
+      }
+    } catch (e) {
+      errorMessage('Error fetching sub categories: $e');
+    } finally {
+      subCategoryLoading(false);
+    }
   }
 
   void fetchCategories() async {

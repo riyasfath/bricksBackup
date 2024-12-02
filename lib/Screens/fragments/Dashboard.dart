@@ -1,7 +1,6 @@
 import 'package:bricksnmix/Controller/HomeController.dart';
 import 'package:bricksnmix/Controller/home_controller/BannerController.dart';
 import 'package:bricksnmix/Controller/home_controller/ConnectOptionController.dart';
-import 'package:bricksnmix/Controller/home_controller/TrendingBrandController.dart';
 import 'package:bricksnmix/Controller/searchController.dart';
 import 'package:bricksnmix/Widgets/home_sections/app_bar_widget.dart';
 import 'package:bricksnmix/Widgets/home_sections/cart_location_bar.dart';
@@ -10,16 +9,15 @@ import 'package:bricksnmix/Widgets/home_sections/fast_moving_items_section.dart'
 import 'package:bricksnmix/Widgets/home_sections/nearest_suppliers.dart';
 import 'package:bricksnmix/Widgets/home_sections/banner_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/search_bar_widget.dart';
+import 'package:bricksnmix/Widgets/home_sections/subCategory.dart';
 import 'package:bricksnmix/Widgets/home_sections/todays_bulk_details_sections.dart';
 import 'package:bricksnmix/Widgets/home_sections/todays_special_offer_section.dart';
-import 'package:bricksnmix/Widgets/home_sections/trending_brand_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/trending_products_sections.dart';
 import 'package:bricksnmix/domain/connect_option_model.dart';
 import 'package:bricksnmix/utils/call_and_message/call_service.dart';
 import 'package:bricksnmix/utils/call_and_message/whatsapp_service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:loading_animation_widget/loading_animation_widget.dart';
 import '../../designs/ResponsiveInfo.dart';
 import '../../generated/appColors.dart';
 import '../../generated/assets.dart';
@@ -139,28 +137,30 @@ class _DashboardState extends State<Dashboard> {
                               SizedBox(height: height * 0.01),
                               CategorySection(),
                               SizedBox(height: height * 0.01),
-                              GetBuilder(
-                                init: TrendingBrandController(),
-                                builder: (controller) {
-                                  return Obx(
-                                    () => controller.isLoading.isTrue
-                                        ? SizedBox(
-                                            height: 200,
-                                            child: Center(
-                                              child: LoadingAnimationWidget
-                                                  .staggeredDotsWave(
-                                                color: Appcolors
-                                                    .circularprogressindicator,
-                                                size: 35,
-                                              ),
-                                            ),
-                                          )
-                                        : TrendingBrandSection(
-                                            productList: controller.productList,
-                                          ),
-                                  );
-                                },
-                              ),
+                              const SubCategorySection(),
+                              SizedBox(height: height * 0.01),
+                              // GetBuilder(
+                              //   init: TrendingBrandController(),
+                              //   builder: (controller) {
+                              //     return Obx(
+                              //       () => controller.isLoading.isTrue
+                              //           ? SizedBox(
+                              //               height: 200,
+                              //               child: Center(
+                              //                 child: LoadingAnimationWidget
+                              //                     .staggeredDotsWave(
+                              //                   color: Appcolors
+                              //                       .circularprogressindicator,
+                              //                   size: 35,
+                              //                 ),
+                              //               ),
+                              //             )
+                              //           : TrendingBrandSection(
+                              //               productList: controller.productList,
+                              //             ),
+                              //     );
+                              //   },
+                              // ),
                               const TrendingProductsSections(),
                               SizedBox(height: height * 0.01),
                               TodaysBulkDetailsSections(),

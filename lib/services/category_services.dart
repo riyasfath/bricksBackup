@@ -1,3 +1,4 @@
+import 'package:bricksnmix/domain/homeSubCategoryModel.dart';
 import 'package:bricksnmix/domain/homecategoryModel.dart';
 import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/utils/config.dart';
@@ -9,8 +10,8 @@ class CategoryService {
 
   static Future<List<HomeCategoryModel>> fetchCategories() async {
     Dio dio = Dio(BaseOptions(
-      connectTimeout: const Duration(seconds: 10), 
-      receiveTimeout: const Duration(seconds: 10), 
+      connectTimeout: const Duration(seconds: 10),
+      receiveTimeout: const Duration(seconds: 10),
     ));
 
     try {
@@ -27,6 +28,37 @@ class CategoryService {
               .map((json) => HomeCategoryModel.fromJson(json))
               .toList();
           return categoryList;
+        } else {
+          throw Exception('Error: ${jsonData["message"]}');
+        }
+      } else {
+        throw Exception('Failed to load Category List');
+      }
+    } catch (e) {
+      throw Exception('Error occurred: $e');
+    }
+  }
+
+  static Future<List<HomeSubcategoryModel>> fetchSubCategories() async {
+    Dio dio = Dio(BaseOptions(
+      connectTimeout: const Duration(seconds: 10),
+      receiveTimeout: const Duration(seconds: 10),
+    ));
+
+    try {
+      final response = await dio.get(
+        ApiConstants.getAllSubCategoriesEndpoint,
+      );
+
+      if (response.statusCode == 200) {
+        Map<String, dynamic> jsonData = response.data;
+        List<dynamic> subCategoryJson = jsonData["Data"];
+
+        if (jsonData["Status"] == "1") {
+          List<HomeSubcategoryModel> subCategoryList = subCategoryJson
+              .map((json) => HomeSubcategoryModel.fromJson(json))
+              .toList();
+          return subCategoryList;
         } else {
           throw Exception('Error: ${jsonData["message"]}');
         }
