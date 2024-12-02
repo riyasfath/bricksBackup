@@ -71,6 +71,25 @@ class HomeCategoryController extends GetxController {
     }
   }
 
+  Future<void> getSingleSubCategory(categoryId) async {
+    try {
+      isProductLoading(true);
+
+      List<ProductModel> products =
+          await CategoryService.getSingleSubCategory(categoryId);
+      if (products.isNotEmpty) {
+        productList.value = products;
+      } else {
+        productList.clear();
+      }
+    } catch (e) {
+      print(e);
+    } finally {
+      isProductLoading(false);
+      update();
+    }
+  }
+
   void sortProducts(int filterIndex) {
     switch (filterIndex) {
       case 0: // "Top Rated"

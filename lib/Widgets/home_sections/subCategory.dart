@@ -70,7 +70,7 @@ class SubCategorySection extends StatelessWidget {
                                 var category = controller.subCategoriesList[i];
                                 return GestureDetector(
                                   onTap: () {
-                                    controller.getSingleCategory(category.id);
+                                    controller.getSingleSubCategory(category.id);
                                     Navigator.push(
                                       context,
                                       MaterialPageRoute(

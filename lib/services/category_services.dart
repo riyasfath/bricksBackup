@@ -91,4 +91,26 @@ class CategoryService {
       throw Exception('Failed to load category');
     }
   }
+
+  static Future<List<ProductModel>> getSingleSubCategory(int categoryId) async {
+    final dio = Dio();
+    final response =
+        await dio.get(ApiConstants.getProductBySubCategoryEndpoint(categoryId));
+
+    if (response.statusCode == 200) {
+      final jsonResponse = response.data;
+
+      if (jsonResponse["Status"] == "1") {
+        List<ProductModel> productsList = (jsonResponse["Data"] as List)
+            .map((json) => ProductModel.fromJson(json))
+            .toList();
+
+        return productsList;
+      } else {
+        throw Exception('Error: ${jsonResponse["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load sub category');
+    }
+  }
 }
