@@ -4,6 +4,7 @@ import 'package:bricksnmix/Screens/Seller/seller_home_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/services/user_services.dart';
+import 'package:bricksnmix/utils/web_socket.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -51,6 +52,7 @@ class LoginController extends GetxController {
       var res = await UserService.userSignIn(pUsername, pPassword, context);
 
       if (res != null && res.username.isNotEmpty) {
+        WebSocketService.webSocket();
         username = res.username;
         res.cartCount != null ? cartCount.value = res.cartCount : 0;
         cartController.updateCartCount(cartCount.value);
