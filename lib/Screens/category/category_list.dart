@@ -1,5 +1,5 @@
 import 'package:bricksnmix/Controller/HomeCategoryController.dart';
-import 'package:bricksnmix/Screens/shopping_page.dart';
+import 'package:bricksnmix/Screens/category_sub/subcategory.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
@@ -34,8 +34,9 @@ class CategoryList extends StatelessWidget {
           var category = homeCategoryController.categories[index];
           return InkWell(
             onTap: () {
-              homeCategoryController.getSingleCategory(category.id);
-              Get.to(() => const ShoppingPage());
+              // homeCategoryController.getSingleCategory(category.id);
+              // Get.to(() => const ShoppingPage());
+              Get.to(() => const SubCategoriesScreen());
             },
             child: Padding(
               padding:
