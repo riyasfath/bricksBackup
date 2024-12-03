@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/services/home_services.dart';
 import 'package:flutter/material.dart';
@@ -7,6 +8,7 @@ class Trendingproductscontroller extends GetxController {
   final ScrollController scrollController = ScrollController();
   RxBool isLoading = false.obs;
   var productList = <ProductModel>[].obs;
+  final LoginController loginController = Get.find();
 
   void scrollToRight() {
     scrollController.animateTo(
@@ -26,7 +28,8 @@ class Trendingproductscontroller extends GetxController {
     print("get all products api clled kjkfjdkf>>. ");
     try {
       isLoading(true);
-      List<ProductModel> products = await HomeServices.getTrendingProducts();
+      List<ProductModel> products =
+          await HomeServices.getTrendingProducts(loginController);
 
       if (products.isNotEmpty) {
         productList.value = products;

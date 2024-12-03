@@ -83,10 +83,10 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                       }
                       // productDetailsController.productList[0].isWishlisted =
                       //     !productDetailsController.productList[0].isWishlisted;
-                      print(
-                          'Icon color: ${productDetailsController.productList[0].isWishlisted ? "Red" : "Black"}');
-                      print(
-                          'Wishlist status: ${productDetailsController.productList[0].isWishlisted}');
+                      // print(
+                      //     'Icon color: ${productDetailsController.productList[0].isWishlisted ? "Red" : "Black"}');
+                      // print(
+                      //     'Wishlist status: ${productDetailsController.productList[0].isWishlisted}');
                       productDetailsController.productList.refresh();
                     });
                   });

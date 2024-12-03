@@ -148,7 +148,11 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
                                                                 .imageUrl
                                                                 .isNotEmpty
                                                         ? Image.network(
-                                                            '$SERVER_URL${product.productImages[0].imageUrl}',
+                                                            // '$SERVER_URL${product.productImages[0].imageUrl}',
+                                                            product
+                                                                .productImages[
+                                                                    0]
+                                                                .imageUrl,
                                                             fit: BoxFit.cover,
                                                             errorBuilder: (context,
                                                                     error,
@@ -226,22 +230,22 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
                                                             productDetailsController
                                                                 .deleteFromWishlist(
                                                                     product.id);
-                                                            product.isWishlisted =
-                                                                false;
                                                           } else {
                                                             productDetailsController
                                                                 .addToWishlist(
                                                                     product.id);
-                                                            product.isWishlisted =
-                                                                true;
                                                           }
-                                                          print(
-                                                              "Wishlist status: ${product.isWishlisted}");
-                                                          print(
-                                                              "Icon color: ${product.isWishlisted ? 'Red' : 'Black'}");
-                                                          controller.productList
-                                                              .refresh();
+                                                          product.isWishlisted =
+                                                              !product
+                                                                  .isWishlisted; // Toggle the state locally
+                                                          productDetailsController
+                                                              .productList
+                                                              .refresh(); // Refresh list to reflect changes
                                                         });
+                                                        print(
+                                                            'Icon color: ${product.isWishlisted ? "Red" : "Black"}');
+                                                        print(
+                                                            'Wishlist status: ${product.isWishlisted}');
                                                       },
                                                     ),
                                                   ],

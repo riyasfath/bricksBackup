@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/domain/homeSubCategoryModel.dart';
 import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/services/category_services.dart';
@@ -12,6 +13,7 @@ class HomeCategoryController extends GetxController {
   var isProductLoading = false.obs;
   var errorMessage = ''.obs;
   var productList = <ProductModel>[].obs;
+  final LoginController loginController = Get.find();
 
   @override
   void onInit() {
@@ -57,7 +59,7 @@ class HomeCategoryController extends GetxController {
       isProductLoading(true);
 
       List<ProductModel> products =
-          await CategoryService.getSingleCategory(categoryId);
+          await CategoryService.getSingleCategory(categoryId, loginController);
       if (products.isNotEmpty) {
         productList.value = products;
       } else {

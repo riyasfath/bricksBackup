@@ -1,9 +1,12 @@
 import 'package:bricksnmix/domain/homeSubCategoryModel.dart';
+import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/domain/homecategoryModel.dart';
 import 'package:bricksnmix/domain/productModel.dart';
+import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/utils/config.dart';
 import 'package:bricksnmix/utils/constants.dart';
 import 'package:dio/dio.dart';
+import 'package:dio/dio.dart' as dio;
 
 class CategoryService {
   static String SERVER_URL = ApiConfig.baseUrl;
@@ -70,11 +73,57 @@ class CategoryService {
     }
   }
 
-  static Future<List<ProductModel>> getSingleCategory(int categoryId) async {
+  static Future<List<ProductModel>> getSingleCategory(int categoryId, loginController) async {
     final dio = Dio();
     final response =
         await dio.get(ApiConstants.getProductByCategoryEndpoint(categoryId));
 
+    // Check if the user is logged in
+    if (loginController.checkingIsLoggedIn.value) {
+      // Retrieve the token
+      final token = await getToken(); // Implement the getToken function
+
+      if (token == null) {
+        print("No token found for this user");
+        return [];
+      }
+
+      // Set the authorization header with the token
+      final options = Options(
+        headers: {
+          'Authorization':
+              'Bearer $token', // Pass the token in the Authorization header
+        },
+      );
+
+      response = await dioInstance.get(
+        ApiConstants.getProductByCategoryEndpoint(categoryId),
+        options: options,
+      );
+    } else {
+      // For non-logged-in users, retrieve the session ID
+      final sessionId =
+          await getSessionId(); // Implement the getSessionId function
+
+      if (sessionId == null) {
+        print("No session ID found for this user");
+        return [];
+      }
+
+      // Set the session ID in the headers
+      final options = Options(
+        headers: {
+          'Cookie': 'sessionid=$sessionId', // Pass the session ID as a cookie
+        },
+      );
+
+      response = await dioInstance.get(
+        ApiConstants.getProductByCategoryEndpoint(categoryId),
+        options: options,
+      );
+    }
+
+    // Handle the API response
     if (response.statusCode == 200) {
       final jsonResponse = response.data;
 

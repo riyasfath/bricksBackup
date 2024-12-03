@@ -14,10 +14,48 @@ import 'package:dio/dio.dart';
 class HomeServices {
   static String SERVER_URL = ApiConfig.baseUrl;
 
-  static Future<List<ProductModel>> getTrendingProducts() async {
-    final dio = Dio();
-    final response = await dio.get(ApiConstants.trendingProductsEndpoint);
+  static Future<List<ProductModel>> getTrendingProducts(
+      LoginController loginController) async {
+    final dioInstance = Dio();
+    final dio.Response response;
 
+    if (loginController.checkingIsLoggedIn.value) {
+      final token = await getToken();
+
+      if (token == null) {
+        print("No token found for this user");
+        return [];
+      }
+
+      final options = Options(
+        headers: {
+          'Authorization': 'Token $token',
+        },
+      );
+
+      response = await dioInstance.get(
+        ApiConstants.trendingProductsEndpoint,
+        options: options,
+      );
+    } else {
+      final sessionId = await getSessionId();
+
+      if (sessionId == null) {
+        print("No session id found for this user");
+        return [];
+      }
+
+      final options = Options(
+        headers: {
+          'Cookie': 'sessionid=$sessionId',
+        },
+      );
+
+      response = await dioInstance.get(
+        ApiConstants.trendingProductsEndpoint,
+        options: options,
+      );
+    }
     if (response.statusCode == 200) {
       final jsonResponse = response.data;
 
@@ -43,8 +81,21 @@ class HomeServices {
     final dio.Response response;
 
     if (loginController.checkingIsLoggedIn.value) {
-      response = await dioInstance
-          .get('${ApiConstants.getSingleProductEndpoint}$productId');
+      final token = await getToken();
+
+      if (token == null) {
+        print("No token found for this user");
+        return [];
+      }
+
+      final options = Options(
+        headers: {
+          'Authorization': 'Bearer $token',
+        },
+      );
+      response = await dioInstance.get(
+          '${ApiConstants.getSingleProductEndpoint}$productId',
+          options: options);
     } else {
       final sessionId = await getSessionId();
 
@@ -268,8 +319,22 @@ class HomeServices {
     final dio.Response response;
 
     if (loginController.checkingIsLoggedIn.value) {
-      response = await dioInstance
-          .get('${ApiConstants.getSimilarProductEndpoint}$productId');
+      final token = await getToken();
+
+      if (token == null) {
+        print("No token found for this user");
+        return [];
+      }
+
+      final options = Options(
+        headers: {
+          'Authorization': 'Token $token',
+        },
+      );
+
+      response = await dioInstance.get(
+          '${ApiConstants.getSimilarProductEndpoint}$productId',
+          options: options);
     } else {
       final sessionId = await getSessionId();
 
