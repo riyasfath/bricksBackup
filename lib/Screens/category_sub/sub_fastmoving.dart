@@ -76,7 +76,7 @@ class _FastMovingItemsState extends State<FastMovingItems> {
                               },
                               child: SizedBox(
                                 width: ResponsiveInfo.isMobile(context)
-                                    ? 140
+                                    ? 135
                                     : 173,
                                 height: ResponsiveInfo.isMobile(context)
                                     ? 165
@@ -100,8 +100,86 @@ class _FastMovingItemsState extends State<FastMovingItems> {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.center,
                                       children: [
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Padding(
+                                              padding: EdgeInsets.all(
+                                                  ResponsiveInfo.isMobile(
+                                                          context)
+                                                      ? 5
+                                                      : 8),
+                                              child: Container(
+                                                width: ResponsiveInfo.isMobile(
+                                                        context)
+                                                    ? 40
+                                                    : 50,
+                                                padding: EdgeInsets.all(
+                                                    ResponsiveInfo.isMobile(
+                                                            context)
+                                                        ? 3
+                                                        : 5),
+                                                decoration: BoxDecoration(
+                                                  color: Appcolors.red,
+                                                  border: Border.all(
+                                                      color: Appcolors.red),
+                                                  borderRadius:
+                                                      const BorderRadius.all(
+                                                          Radius.circular(5)),
+                                                ),
+                                                child: Text(
+                                                  product.offerPercent
+                                                          ?.toString() ??
+                                                      '0',
+                                                  textAlign: TextAlign.center,
+                                                  style: TextStyle(
+                                                    fontSize:
+                                                        ResponsiveInfo.isMobile(
+                                                                context)
+                                                            ? 7
+                                                            : 10,
+                                                    color: Colors.white,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                            IconButton(
+                                              icon: Icon(
+                                                product.isWishlisted
+                                                    ? Icons.favorite
+                                                    : Icons.favorite_border,
+                                                color: product.isWishlisted
+                                                    ? Appcolors.red
+                                                    : Appcolors.black,
+                                              ),
+                                              onPressed: () {
+                                                setState(() {
+                                                  if (product.isWishlisted) {
+                                                    productDetailsController
+                                                        .deleteFromWishlist(
+                                                            product.id);
+                                                  } else {
+                                                    productDetailsController
+                                                        .addToWishlist(
+                                                            product.id);
+                                                  }
+                                                  product.isWishlisted =
+                                                      !product.isWishlisted;
+                                                  productDetailsController
+                                                      .productList
+                                                      .refresh();
+                                                });
+                                                print(
+                                                    'Icon color: ${product.isWishlisted ? "Red" : "Black"}');
+                                                print(
+                                                    'Wishlist status: ${product.isWishlisted}');
+                                              },
+                                            ),
+                                          ],
+                                        ),
                                         Expanded(
-                                          flex: 2,
+                                          flex: 1,
                                           child: Stack(
                                             children: [
                                               Center(
@@ -135,94 +213,6 @@ class _FastMovingItemsState extends State<FastMovingItems> {
                                                             .noImageAvailable),
                                                   ),
                                                 ),
-                                              ),
-                                              Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Padding(
-                                                    padding: EdgeInsets.all(
-                                                        ResponsiveInfo.isMobile(
-                                                                context)
-                                                            ? 5
-                                                            : 8),
-                                                    child: Container(
-                                                      width: ResponsiveInfo
-                                                              .isMobile(context)
-                                                          ? 40
-                                                          : 50,
-                                                      padding: EdgeInsets.all(
-                                                          ResponsiveInfo
-                                                                  .isMobile(
-                                                                      context)
-                                                              ? 3
-                                                              : 5),
-                                                      decoration: BoxDecoration(
-                                                        color: Appcolors.red,
-                                                        border: Border.all(
-                                                            color:
-                                                                Appcolors.red),
-                                                        borderRadius:
-                                                            const BorderRadius
-                                                                .all(
-                                                                Radius.circular(
-                                                                    5)),
-                                                      ),
-                                                      child: Text(
-                                                        product.offerPercent
-                                                                ?.toString() ??
-                                                            '0',
-                                                        textAlign:
-                                                            TextAlign.center,
-                                                        style: TextStyle(
-                                                          fontSize: ResponsiveInfo
-                                                                  .isMobile(
-                                                                      context)
-                                                              ? 7
-                                                              : 10,
-                                                          color: Colors.white,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                  IconButton(
-                                                    icon: Icon(
-                                                      product.isWishlisted
-                                                          ? Icons.favorite
-                                                          : Icons
-                                                              .favorite_border,
-                                                      color:
-                                                          product.isWishlisted
-                                                              ? Appcolors.red
-                                                              : Appcolors.black,
-                                                    ),
-                                                    onPressed: () {
-                                                      setState(() {
-                                                        if (product
-                                                            .isWishlisted) {
-                                                          productDetailsController
-                                                              .deleteFromWishlist(
-                                                                  product.id);
-                                                        } else {
-                                                          productDetailsController
-                                                              .addToWishlist(
-                                                                  product.id);
-                                                        }
-                                                        product.isWishlisted =
-                                                            !product
-                                                                .isWishlisted; // Toggle the state locally
-                                                        productDetailsController
-                                                            .productList
-                                                            .refresh(); // Refresh list to reflect changes
-                                                      });
-                                                      print(
-                                                          'Icon color: ${product.isWishlisted ? "Red" : "Black"}');
-                                                      print(
-                                                          'Wishlist status: ${product.isWishlisted}');
-                                                    },
-                                                  ),
-                                                ],
                                               ),
                                             ],
                                           ),
