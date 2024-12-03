@@ -73,26 +73,22 @@ class CategoryService {
     }
   }
 
-  static Future<List<ProductModel>> getSingleCategory(int categoryId, loginController) async {
-    final dio = Dio();
-    final response =
-        await dio.get(ApiConstants.getProductByCategoryEndpoint(categoryId));
+  static Future<List<ProductModel>> getSingleCategory(
+      int categoryId, loginController) async {
+    final dioInstance = dio.Dio();
+    final dio.Response response;
 
-    // Check if the user is logged in
     if (loginController.checkingIsLoggedIn.value) {
-      // Retrieve the token
-      final token = await getToken(); // Implement the getToken function
+      final token = await getToken();
 
       if (token == null) {
         print("No token found for this user");
         return [];
       }
 
-      // Set the authorization header with the token
       final options = Options(
         headers: {
-          'Authorization':
-              'Bearer $token', // Pass the token in the Authorization header
+          'Authorization': 'Bearer $token',
         },
       );
 
@@ -101,19 +97,16 @@ class CategoryService {
         options: options,
       );
     } else {
-      // For non-logged-in users, retrieve the session ID
-      final sessionId =
-          await getSessionId(); // Implement the getSessionId function
+      final sessionId = await getSessionId();
 
       if (sessionId == null) {
         print("No session ID found for this user");
         return [];
       }
 
-      // Set the session ID in the headers
       final options = Options(
         headers: {
-          'Cookie': 'sessionid=$sessionId', // Pass the session ID as a cookie
+          'Cookie': 'sessionid=$sessionId',
         },
       );
 
@@ -123,7 +116,6 @@ class CategoryService {
       );
     }
 
-    // Handle the API response
     if (response.statusCode == 200) {
       final jsonResponse = response.data;
 
