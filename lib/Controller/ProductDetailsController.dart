@@ -5,6 +5,7 @@ import 'package:bricksnmix/domain/minimumQuantityModel.dart';
 import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/services/home_services.dart';
 import 'package:bricksnmix/services/wishlist_services.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ProductDetailsController extends GetxController {
@@ -21,6 +22,7 @@ class ProductDetailsController extends GetxController {
   var minimumQuantityList = <MinimumQuantityModel>[].obs;
   var selectedIndex = (-1).obs;
 
+  final ScrollController scrollController = ScrollController();
   void changeIndex() {
     selectedIndex = (-1).obs;
   }
