@@ -1,16 +1,19 @@
+import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/domain/homecategoryModel.dart';
 import 'package:bricksnmix/domain/productModel.dart';
+import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/utils/config.dart';
 import 'package:bricksnmix/utils/constants.dart';
 import 'package:dio/dio.dart';
+import 'package:dio/dio.dart' as dio;
 
 class CategoryService {
   static String SERVER_URL = ApiConfig.baseUrl;
 
   static Future<List<HomeCategoryModel>> fetchCategories() async {
     Dio dio = Dio(BaseOptions(
-      connectTimeout: const Duration(seconds: 10), 
-      receiveTimeout: const Duration(seconds: 10), 
+      connectTimeout: const Duration(seconds: 10),
+      receiveTimeout: const Duration(seconds: 10),
     ));
 
     try {
@@ -38,11 +41,57 @@ class CategoryService {
     }
   }
 
-  static Future<List<ProductModel>> getSingleCategory(int categoryId) async {
-    final dio = Dio();
-    final response =
-        await dio.get(ApiConstants.getProductByCategoryEndpoint(categoryId));
+  static Future<List<ProductModel>> getSingleCategory(
+      int categoryId, LoginController loginController) async {
+    final dioInstance = Dio();
+    final dio.Response response;
 
+    // Check if the user is logged in
+    if (loginController.checkingIsLoggedIn.value) {
+      // Retrieve the token
+      final token = await getToken(); // Implement the getToken function
+
+      if (token == null) {
+        print("No token found for this user");
+        return [];
+      }
+
+      // Set the authorization header with the token
+      final options = Options(
+        headers: {
+          'Authorization':
+              'Bearer $token', // Pass the token in the Authorization header
+        },
+      );
+
+      response = await dioInstance.get(
+        ApiConstants.getProductByCategoryEndpoint(categoryId),
+        options: options,
+      );
+    } else {
+      // For non-logged-in users, retrieve the session ID
+      final sessionId =
+          await getSessionId(); // Implement the getSessionId function
+
+      if (sessionId == null) {
+        print("No session ID found for this user");
+        return [];
+      }
+
+      // Set the session ID in the headers
+      final options = Options(
+        headers: {
+          'Cookie': 'sessionid=$sessionId', // Pass the session ID as a cookie
+        },
+      );
+
+      response = await dioInstance.get(
+        ApiConstants.getProductByCategoryEndpoint(categoryId),
+        options: options,
+      );
+    }
+
+    // Handle the API response
     if (response.statusCode == 200) {
       final jsonResponse = response.data;
 
@@ -59,4 +108,26 @@ class CategoryService {
       throw Exception('Failed to load category');
     }
   }
+
+  // static Future<List<ProductModel>> getSingleCategory(int categoryId) async {
+  //   final dio = Dio();
+  //   final response =
+  //       await dio.get(ApiConstants.getProductByCategoryEndpoint(categoryId));
+
+  //   if (response.statusCode == 200) {
+  //     final jsonResponse = response.data;
+
+  //     if (jsonResponse["Status"] == "1") {
+  //       List<ProductModel> productsList = (jsonResponse["Data"] as List)
+  //           .map((json) => ProductModel.fromJson(json))
+  //           .toList();
+
+  //       return productsList;
+  //     } else {
+  //       throw Exception('Error: ${jsonResponse["message"]}');
+  //     }
+  //   } else {
+  //     throw Exception('Failed to load category');
+  //   }
+  // }
 }

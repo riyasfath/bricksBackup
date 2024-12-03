@@ -93,7 +93,11 @@ class _ProductCardState extends State<ProductCard> {
                                           .imageUrl
                                           .isNotEmpty
                                   ? Image.network(
-                                      '$SERVER_URL${homeCategoryController.productList[widget.index].productImages[0].imageUrl}',
+                                      // '$SERVER_URL${homeCategoryController.productList[widget.index].productImages[0].imageUrl}',
+                                      homeCategoryController
+                                          .productList[widget.index]
+                                          .productImages[0]
+                                          .imageUrl,
                                       fit: BoxFit.cover,
                                       errorBuilder: (context, error,
                                               stackTrace) =>

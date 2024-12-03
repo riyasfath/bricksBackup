@@ -161,9 +161,15 @@ class TrendingProductsSections extends StatelessWidget {
                                                                           0]
                                                                       .imageUrl)
                                                                   ?.isAbsolute ==
-                                                              false
+                                                              true
                                                           ? Image.network(
-                                                              '$SERVER_URL${controller.productList[i].productImages[0].imageUrl}',
+                                                              // '$SERVER_URL${controller.productList[i].productImages[0].imageUrl}',
+                                                              controller
+                                                                  .productList[
+                                                                      i]
+                                                                  .productImages[
+                                                                      0]
+                                                                  .imageUrl,
                                                               fit: BoxFit.cover,
                                                               errorBuilder: (context,
                                                                       error,

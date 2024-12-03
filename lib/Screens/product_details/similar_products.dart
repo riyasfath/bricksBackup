@@ -148,7 +148,11 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                                                 .imageUrl
                                                                 .isNotEmpty
                                                         ? Image.network(
-                                                            '$SERVER_URL${product.productImages[0].imageUrl}',
+                                                            // '$SERVER_URL${product.productImages[0].imageUrl}',
+                                                            product
+                                                                .productImages[
+                                                                    0]
+                                                                .imageUrl,
                                                             fit: BoxFit.cover,
                                                             errorBuilder: (context,
                                                                     error,
@@ -208,38 +212,6 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                                         ),
                                                       ),
                                                     ),
-                                                    // IconButton(
-                                                    //   icon: Icon(
-                                                    //     product.isWishlisted
-                                                    //         ? Icons.favorite
-                                                    //         : Icons
-                                                    //             .favorite_border,
-                                                    //     color: product
-                                                    //             .isWishlisted
-                                                    //         ? Appcolors.red
-                                                    //         : Appcolors.black,
-                                                    //   ),
-                                                    //   onPressed: () {
-                                                    //     setState(() {
-                                                    //       if (product
-                                                    //           .isWishlisted) {
-                                                    //         productDetailsController
-                                                    //             .deleteFromWishlist(
-                                                    //                 product.id);
-                                                    //         product.isWishlisted =
-                                                    //             false;
-                                                    //       } else {
-                                                    //         productDetailsController
-                                                    //             .addToWishlist(
-                                                    //                 product.id);
-                                                    //         product.isWishlisted =
-                                                    //             true;
-                                                    //       }
-                                                    //       controller.productList
-                                                    //           .refresh();
-                                                    //     });
-                                                    //   },
-                                                    // ),
                                                     IconButton(
                                                       icon: Icon(
                                                         product.isWishlisted

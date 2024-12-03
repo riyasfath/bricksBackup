@@ -86,7 +86,8 @@ class TrendingBrandSection extends StatelessWidget {
                                       child: ClipOval(
                                         child: isValidUri
                                             ? Image.network(
-                                                '$SERVER_URL$imageUri',
+                                                // '$SERVER_URL$imageUri',
+                                                imageUri,
                                                 height: 10,
                                                 width: 10,
                                                 errorBuilder: (context, error,
