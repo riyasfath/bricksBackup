@@ -8,11 +8,14 @@ import 'package:bricksnmix/domain/homecategoryModel.dart';
 class HomeCategoryController extends GetxController {
   var categories = <HomeCategoryModel>[].obs;
   var subCategoriesList = <HomeSubcategoryModel>[].obs;
+  var subCategorywithCategoryList = <HomeSubcategoryModel>[].obs;
   var isLoading = false.obs;
   var subCategoryLoading = false.obs;
   var isProductLoading = false.obs;
+  var isSubcategoryWithCategoryLoading = false.obs;
   var errorMessage = ''.obs;
   var productList = <ProductModel>[].obs;
+  var subCategoriesProductList = <ProductModel>[].obs;
   final LoginController loginController = Get.find();
 
   @override
@@ -20,6 +23,24 @@ class HomeCategoryController extends GetxController {
     super.onInit();
     fetchCategories();
     fetchSubCategories();
+  }
+
+  void fetchSubCategoriesWithCategory(int categoryId) async {
+    try {
+      isSubcategoryWithCategoryLoading(true);
+      var fetchedSubCategories =
+          await CategoryService.fetchSubCategorywithCategoryId(categoryId);
+
+      if (fetchedSubCategories.isNotEmpty) {
+        subCategorywithCategoryList.assignAll(fetchedSubCategories);
+      } else {
+        errorMessage('No sub categories found');
+      }
+    } catch (e) {
+      errorMessage('Error fetching sub categories: $e');
+    } finally {
+      isSubcategoryWithCategoryLoading(false);
+    }
   }
 
   void fetchSubCategories() async {
@@ -43,14 +64,16 @@ class HomeCategoryController extends GetxController {
       isLoading(true);
       var fetchedCategories = await CategoryService.fetchCategories();
       if (fetchedCategories.isNotEmpty) {
-        categories.assignAll(fetchedCategories);
+        categories.value = fetchedCategories;
       } else {
+        categories.clear();
         errorMessage('No categories found');
       }
     } catch (e) {
       errorMessage('Error fetching categories: $e');
     } finally {
       isLoading(false);
+      update();
     }
   }
 
@@ -112,5 +135,27 @@ class HomeCategoryController extends GetxController {
         break;
     }
     update();
+  }
+
+  Future<void> getProductsUsingSubcategoryId(subCategoryId) async {
+    try {
+      isProductLoading(true);
+
+      List<ProductModel> products =
+          await CategoryService.getSubCategoryProducts(
+        subCategoryId,
+        loginController,
+      );
+      if (products.isNotEmpty) {
+        productList.value = products;
+      } else {
+        productList.clear();
+      }
+    } catch (e) {
+      print(e);
+    } finally {
+      isProductLoading(false);
+      update();
+    }
   }
 }

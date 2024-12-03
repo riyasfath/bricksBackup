@@ -65,13 +65,13 @@ class SubCategoryRow extends StatelessWidget {
                                 ResponsiveInfo.isMobile(context) ? 10 : 15,
                                 0,
                               ),
-                              itemCount: controller.subCategoriesList.length,
+                              itemCount: controller.subCategorywithCategoryList.length,
                               itemBuilder: (context, i) {
-                                var category = controller.subCategoriesList[i];
+                                var subcategory = controller.subCategorywithCategoryList[i];
                                 return GestureDetector(
                                   onTap: () {
                                     controller
-                                        .getSingleSubCategory(category.id);
+                                        .getProductsUsingSubcategoryId(subcategory.id);
                                     Navigator.push(
                                       context,
                                       MaterialPageRoute(
@@ -111,28 +111,28 @@ class SubCategoryRow extends StatelessWidget {
                                             child: Center(
                                               child: ClipOval(
                                                 child: controller
-                                                                .subCategoriesList[
+                                                                .subCategorywithCategoryList[
                                                                     i]
                                                                 .image !=
                                                             null &&
                                                         controller
-                                                            .subCategoriesList[
+                                                            .subCategorywithCategoryList[
                                                                 i]
                                                             .image!
                                                             .isNotEmpty
                                                     ? Image.network(
                                                         Uri.tryParse(controller
-                                                                        .subCategoriesList[
+                                                                        .subCategorywithCategoryList[
                                                                             i]
                                                                         .image!)
                                                                     ?.isAbsolute ==
                                                                 true
                                                             ? controller
-                                                                .subCategoriesList[
+                                                                .subCategorywithCategoryList[
                                                                     i]
                                                                 .image!
                                                             : Uri.parse(controller
-                                                                    .subCategoriesList[
+                                                                    .subCategorywithCategoryList[
                                                                         i]
                                                                     .image!
                                                                     .replaceFirst(
@@ -169,9 +169,9 @@ class SubCategoryRow extends StatelessWidget {
                                           ),
                                         ),
                                         Text(
-                                          category.name.length > 7
-                                              ? '${category.name.substring(0, 7)}..'
-                                              : category.name,
+                                          subcategory.name.length > 7
+                                              ? '${subcategory.name.substring(0, 7)}..'
+                                              : subcategory.name,
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
                                           style: TextStyle(

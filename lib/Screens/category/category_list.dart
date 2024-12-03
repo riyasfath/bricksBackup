@@ -17,6 +17,7 @@ class CategoryList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
+      // homeCategoryController.onInit();
       if (homeCategoryController.isLoading.value) {
         return const Center(child: CircularProgressIndicator());
       }
@@ -34,9 +35,11 @@ class CategoryList extends StatelessWidget {
           var category = homeCategoryController.categories[index];
           return InkWell(
             onTap: () {
-              // homeCategoryController.getSingleCategory(category.id);
+              homeCategoryController.fetchSubCategoriesWithCategory(category.id);
               // Get.to(() => const ShoppingPage());
-              Get.to(() => const SubCategoriesScreen());
+              Get.to(() => SubCategoriesScreen(
+                    categoryName: category.name,
+                  ));
             },
             child: Padding(
               padding:

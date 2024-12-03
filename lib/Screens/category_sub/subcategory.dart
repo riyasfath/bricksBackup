@@ -7,7 +7,11 @@ import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 
 class SubCategoriesScreen extends StatefulWidget {
-  const SubCategoriesScreen({super.key});
+  final String categoryName;
+  const SubCategoriesScreen({
+    super.key,
+    required this.categoryName,
+  });
 
   @override
   State<SubCategoriesScreen> createState() => _SubCategoriesScreenState();
@@ -23,9 +27,9 @@ class _SubCategoriesScreenState extends State<SubCategoriesScreen> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Appcolors.pureWhite,
-        title: const Text(
-          'Masnory',
-          style: TextStyle(fontWeight: FontWeight.bold),
+        title: Text(
+          widget.categoryName,
+          style: const TextStyle(fontWeight: FontWeight.bold),
         ),
       ),
       body: Padding(

@@ -25,8 +25,13 @@ class ApiConstants {
   static String getProductByCategoryEndpoint(int categoryId) =>
       '$SERVER_URL/categories/$categoryId/products/';
   static String categoryBannerEndpoint = '$SERVER_URL/categories/banners/';
-  static String getAllSubCategoriesEndpoint = '$SERVER_URL/categories/subcategories/';
+  static String getAllSubCategoriesEndpoint =
+      '$SERVER_URL/categories/subcategories/';
   static String getProductBySubCategoryEndpoint(int categoryId) =>
+      '$SERVER_URL/categories/subcategories/$categoryId/product/';
+  static String getSubCategoryWithCategoryId(int categoryId) =>
+      '$SERVER_URL/categories/$categoryId/subcategory/';
+  static String getProductwithSubCategoryId(int categoryId) =>
       '$SERVER_URL/categories/subcategories/$categoryId/product/';
 
   // Auth

@@ -73,6 +73,101 @@ class CategoryService {
     }
   }
 
+  static Future<List<HomeSubcategoryModel>> fetchSubCategorywithCategoryId(
+    int categoryId,
+  ) async {
+    Dio dio = Dio(BaseOptions(
+      connectTimeout: const Duration(seconds: 10),
+      receiveTimeout: const Duration(seconds: 10),
+    ));
+
+    try {
+      final response = await dio.get(
+        ApiConstants.getSubCategoryWithCategoryId(categoryId),
+      );
+
+      if (response.statusCode == 200) {
+        Map<String, dynamic> jsonData = response.data;
+        List<dynamic> subCategoryJson = jsonData["Data"];
+
+        if (jsonData["Status"] == "1") {
+          List<HomeSubcategoryModel> categorySubCategoryList = subCategoryJson
+              .map((json) => HomeSubcategoryModel.fromJson(json))
+              .toList();
+          return categorySubCategoryList;
+        } else {
+          throw Exception('Error: ${jsonData["message"]}');
+        }
+      } else {
+        throw Exception('Failed to load Category List');
+      }
+    } catch (e) {
+      throw Exception('Error occurred: $e');
+    }
+  }
+
+  static Future<List<ProductModel>> getSubCategoryProducts(
+    int subCategoryId,
+    loginController,
+  ) async {
+    final dioInstance = dio.Dio();
+    final dio.Response response;
+
+    if (loginController.checkingIsLoggedIn.value) {
+      final token = await getToken();
+
+      if (token == null) {
+        print("No token found for this user");
+        return [];
+      }
+
+      final options = Options(
+        headers: {
+          'Authorization': 'Bearer $token',
+        },
+      );
+
+      response = await dioInstance.get(
+        ApiConstants.getProductwithSubCategoryId(subCategoryId),
+        options: options,
+      );
+    } else {
+      final sessionId = await getSessionId();
+
+      if (sessionId == null) {
+        print("No session ID found for this user");
+        return [];
+      }
+
+      final options = Options(
+        headers: {
+          'Cookie': 'sessionid=$sessionId',
+        },
+      );
+
+      response = await dioInstance.get(
+        ApiConstants.getProductwithSubCategoryId(subCategoryId),
+        options: options,
+      );
+    }
+
+    if (response.statusCode == 200) {
+      final jsonResponse = response.data;
+
+      if (jsonResponse["Status"] == "1") {
+        List<ProductModel> productsList = (jsonResponse["Data"] as List)
+            .map((json) => ProductModel.fromJson(json))
+            .toList();
+
+        return productsList;
+      } else {
+        throw Exception('Error: ${jsonResponse["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load category');
+    }
+  }
+
   static Future<List<ProductModel>> getSingleCategory(
       int categoryId, loginController) async {
     final dioInstance = dio.Dio();

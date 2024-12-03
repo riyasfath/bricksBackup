@@ -15,10 +15,10 @@ class SubCategorySection extends StatelessWidget {
     TodaySpecialOfferController todaySpecialOfferController =
         Get.put(TodaySpecialOfferController());
 
-    return Container(
+    return SizedBox(
       width: double.infinity,
       // height: MediaQuery.of(context).size.width / 1.80,
-      color: const Color.fromARGB(255, 226, 240, 249),
+      // color: const Color.fromARGB(255, 226, 240, 249),
       child: Padding(
         padding: const EdgeInsets.all(5.0),
         child: Column(
