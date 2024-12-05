@@ -44,7 +44,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
       children: [
         const CircleAvatar(
           foregroundImage: AssetImage(
-            Assets.assetsBricksnmixlogo,
+            Assets.logo,
           ),
         ),
         SizedBox(

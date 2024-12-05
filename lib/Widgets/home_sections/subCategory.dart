@@ -17,8 +17,6 @@ class SubCategorySection extends StatelessWidget {
 
     return SizedBox(
       width: double.infinity,
-      // height: MediaQuery.of(context).size.width / 1.80,
-      // color: const Color.fromARGB(255, 226, 240, 249),
       child: Padding(
         padding: const EdgeInsets.all(5.0),
         child: Column(
@@ -54,23 +52,22 @@ class SubCategorySection extends StatelessWidget {
                           removeTop: false,
                           child: SizedBox(
                             width: double.infinity,
-                            height: 90,
+                            height: ResponsiveInfo.isMobile(context) ? 90 : 100,
                             child: ListView.builder(
                               controller:
                                   todaySpecialOfferController.scrollController,
                               scrollDirection: Axis.horizontal,
-                              padding: EdgeInsets.fromLTRB(
-                                ResponsiveInfo.isMobile(context) ? 10 : 15,
-                                0,
-                                ResponsiveInfo.isMobile(context) ? 10 : 15,
-                                0,
+                              padding: EdgeInsets.symmetric(
+                                horizontal:
+                                    ResponsiveInfo.isMobile(context) ? 10 : 15,
                               ),
                               itemCount: controller.subCategoriesList.length,
                               itemBuilder: (context, i) {
                                 var category = controller.subCategoriesList[i];
                                 return GestureDetector(
                                   onTap: () {
-                                    controller.getSingleSubCategory(category.id);
+                                    controller
+                                        .getSingleSubCategory(category.id);
                                     Navigator.push(
                                       context,
                                       MaterialPageRoute(
@@ -79,41 +76,54 @@ class SubCategorySection extends StatelessWidget {
                                       ),
                                     );
                                   },
-                                  child: SizedBox(
-                                    height: ResponsiveInfo.isMobile(context)
-                                        ? 90
-                                        : 120,
-                                    child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.start,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.center,
-                                      children: [
-                                        Padding(
-                                          padding: const EdgeInsets.all(8.0),
-                                          child: Container(
-                                            width:
-                                                ResponsiveInfo.isMobile(context)
-                                                    ? 50
-                                                    : 70,
-                                            height:
-                                                ResponsiveInfo.isMobile(context)
-                                                    ? 50
-                                                    : 70,
-                                            decoration: const BoxDecoration(
-                                              shape: BoxShape.circle,
-                                              gradient: LinearGradient(colors: [
-                                                Appcolors.pureWhite,
-                                                Appcolors.pureWhite,
-                                              ]),
-                                            ),
-                                            child: Center(
-                                              child: ClipOval(
-                                                child: controller.subCategoriesList[i]
+                                  child: Padding(
+                                    // Add padding here to add space between items
+                                    padding: const EdgeInsets.only(right: 10.0),
+                                    child: SizedBox(
+                                      height: ResponsiveInfo.isMobile(context)
+                                          ? 90
+                                          : 120,
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
+                                        children: [
+                                          Padding(
+                                            padding: const EdgeInsets.all(8.0),
+                                            child: Container(
+                                              width: ResponsiveInfo.isMobile(
+                                                      context)
+                                                  ? 50
+                                                  : 70,
+                                              height: ResponsiveInfo.isMobile(
+                                                      context)
+                                                  ? 50
+                                                  : 70,
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                gradient: const LinearGradient(
+                                                  colors: [
+                                                    Appcolors.pureWhite,
+                                                    Appcolors.pureWhite,
+                                                  ],
+                                                ),
+                                                border: Border.all(
+                                                  color: Colors.grey,
+                                                  width: 2.0,
+                                                ),
+                                              ),
+                                              child: Center(
+                                                child: controller
+                                                                .subCategoriesList[
+                                                                    i]
                                                                 .image !=
                                                             null &&
-                                                        controller.subCategoriesList[i]
-                                                            .image!.isNotEmpty
+                                                        controller
+                                                            .subCategoriesList[
+                                                                i]
+                                                            .image!
+                                                            .isNotEmpty
                                                     ? Image.network(
                                                         Uri.tryParse(controller
                                                                         .subCategoriesList[
@@ -122,7 +132,8 @@ class SubCategorySection extends StatelessWidget {
                                                                     ?.isAbsolute ==
                                                                 true
                                                             ? controller
-                                                                .subCategoriesList[i]
+                                                                .subCategoriesList[
+                                                                    i]
                                                                 .image!
                                                             : Uri.parse(controller
                                                                     .subCategoriesList[
@@ -133,8 +144,8 @@ class SubCategorySection extends StatelessWidget {
                                                                             r'^/+'),
                                                                         ""))
                                                                 .toString(),
-                                                        height: 37,
-                                                        width: 37,
+                                                        height: 25,
+                                                        width: 30,
                                                         fit: BoxFit.fill,
                                                         loadingBuilder: (context,
                                                             child,
@@ -160,23 +171,23 @@ class SubCategorySection extends StatelessWidget {
                                               ),
                                             ),
                                           ),
-                                        ),
-                                        Text(
-                                          category.name.length > 7
-                                              ? '${category.name.substring(0, 7)}..'
-                                              : category.name,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: TextStyle(
-                                            fontSize:
-                                                ResponsiveInfo.isMobile(context)
-                                                    ? 10
-                                                    : 13,
-                                            fontWeight: FontWeight.bold,
+                                          Text(
+                                            category.name.length > 7
+                                                ? '${category.name.substring(0, 7)}..'
+                                                : category.name,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: TextStyle(
+                                              fontSize: ResponsiveInfo.isMobile(
+                                                      context)
+                                                  ? 10
+                                                  : 13,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                            textAlign: TextAlign.center,
                                           ),
-                                          textAlign: TextAlign.center,
-                                        ),
-                                      ],
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 );

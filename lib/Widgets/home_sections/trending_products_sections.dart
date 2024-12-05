@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/RatingController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
@@ -7,17 +6,21 @@ import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
-import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
 
-class TrendingProductsSections extends StatelessWidget {
+class TrendingProductsSections extends StatefulWidget {
   const TrendingProductsSections({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    String SERVER_URL = ApiConfig.baseUrl;
+  State<TrendingProductsSections> createState() =>
+      _TrendingProductsSectionsState();
+}
 
+class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
+  @override
+  Widget build(BuildContext context) {
     Trendingproductscontroller trendingproductscontroller =
         Get.put(Trendingproductscontroller());
     ProductDetailsController productDetailsController =
@@ -26,12 +29,10 @@ class TrendingProductsSections extends StatelessWidget {
 
     return Container(
       width: double.infinity,
+      height: MediaQuery.of(context).size.width / 1.60,
       color: const Color(0xffEAFFC8),
       child: Column(
         children: [
-          const SizedBox(
-            height: 3,
-          ),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -47,25 +48,18 @@ class TrendingProductsSections extends StatelessWidget {
                         TextSpan(
                           text: 'Trending ',
                           style: TextStyle(
-                            fontSize:
-                                ResponsiveInfo.isMobile(context) ? 19 : 22,
-                            fontWeight: FontWeight.bold,
-                            color: const Color.fromARGB(
-                              255,
-                              14,
-                              101,
-                              17,
-                            ), // Set this to green
-                          ),
+                              fontSize:
+                                  ResponsiveInfo.isMobile(context) ? 19 : 22,
+                              fontWeight: FontWeight.bold,
+                              color: const Color(0xFF233FA3)),
                         ),
                         TextSpan(
-                          text: 'Products', // "Products" will be blue
+                          text: 'Products',
                           style: TextStyle(
-                            fontSize:
-                                ResponsiveInfo.isMobile(context) ? 19 : 22,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.green, // Set this to blue
-                          ),
+                              fontSize:
+                                  ResponsiveInfo.isMobile(context) ? 19 : 22,
+                              fontWeight: FontWeight.bold,
+                              color: const Color(0xFF233FA3)),
                         ),
                       ],
                     ),
@@ -80,7 +74,7 @@ class TrendingProductsSections extends StatelessWidget {
                   child: Image.asset(
                     'assets/homecategory/rightcirclearrow.png',
                     width: 30,
-                    height: 30,
+                    height: 27,
                     fit: BoxFit.fill,
                   ),
                 ),
@@ -104,15 +98,15 @@ class TrendingProductsSections extends StatelessWidget {
                         removeTop: false,
                         child: SizedBox(
                           width: double.infinity,
-                          height: ResponsiveInfo.isMobile(context) ? 165 : 165,
+                          height: ResponsiveInfo.isMobile(context) ? 200 : 200,
                           child: ListView(
                             controller:
                                 trendingproductscontroller.scrollController,
                             scrollDirection: Axis.horizontal,
                             padding: EdgeInsets.fromLTRB(
-                              ResponsiveInfo.isMobile(context) ? 10 : 15,
+                              ResponsiveInfo.isMobile(context) ? 2 : 5,
                               0,
-                              ResponsiveInfo.isMobile(context) ? 10 : 15,
+                              ResponsiveInfo.isMobile(context) ? 2 : 5,
                               0,
                             ),
                             children: List.generate(
@@ -120,268 +114,316 @@ class TrendingProductsSections extends StatelessWidget {
                               (i) => GestureDetector(
                                 child: Padding(
                                   padding: EdgeInsets.fromLTRB(
-                                    ResponsiveInfo.isMobile(context) ? 5 : 10,
+                                    ResponsiveInfo.isMobile(context) ? 2 : 5,
                                     0,
-                                    ResponsiveInfo.isMobile(context) ? 5 : 10,
+                                    ResponsiveInfo.isMobile(context) ? 2 : 5,
                                     0,
                                   ),
                                   child: SizedBox(
                                     width: ResponsiveInfo.isMobile(context)
-                                        ? 140
-                                        : 173,
+                                        ? 130
+                                        : 170,
                                     height: ResponsiveInfo.isMobile(context)
                                         ? 165
                                         : 195,
                                     child: Card(
-                                      color: Colors.white,
+                                      color: Appcolors.pureWhite,
                                       elevation:
                                           ResponsiveInfo.isMobile(context)
                                               ? 5
                                               : 10,
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(8.0),
-                                        child: Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.center,
-                                          children: [
-                                            Expanded(
-                                              flex: 2,
-                                              child: Stack(
-                                                children: [
-                                                  Center(
-                                                    child: SizedBox(
-                                                      height: 90,
-                                                      width: 90,
-                                                      child: Uri.tryParse(controller
-                                                                      .productList[
-                                                                          i]
-                                                                      .productImages[
-                                                                          0]
-                                                                      .imageUrl)
-                                                                  ?.isAbsolute ==
-                                                              true
-                                                          ? Image.network(
-                                                              // '$SERVER_URL${controller.productList[i].productImages[0].imageUrl}',
-                                                              controller
-                                                                  .productList[
-                                                                      i]
-                                                                  .productImages[
-                                                                      0]
-                                                                  .imageUrl,
-                                                              fit: BoxFit.cover,
-                                                              errorBuilder: (context,
-                                                                      error,
-                                                                      stackTrace) =>
-                                                                  Image.asset(Assets
-                                                                      .noImageAvailable),
-                                                            )
-                                                          : Image.asset(
-                                                              Assets
-                                                                  .noImageAvailable,
-                                                            ),
-                                                    ),
-                                                  ),
-                                                  Align(
-                                                    alignment: FractionalOffset
-                                                        .topRight,
-                                                    child: Padding(
-                                                      padding: EdgeInsets.all(
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(10),
+                                        side: const BorderSide(
+                                          color: Appcolors.grey,
+                                          width: 1,
+                                        ),
+                                      ),
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
+                                        children: [
+                                          Padding(
+                                            padding: const EdgeInsets.only(
+                                              left: 8.0,
+                                              right: 5.0,
+                                            ),
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                Padding(
+                                                  padding:
+                                                      const EdgeInsets.all(8.0),
+                                                  child: Container(
+                                                    width:
                                                         ResponsiveInfo.isMobile(
                                                                 context)
-                                                            ? 5
-                                                            : 8,
-                                                      ),
-                                                      child: Container(
-                                                        width: ResponsiveInfo
-                                                                .isMobile(
-                                                                    context)
                                                             ? 40
                                                             : 50,
-                                                        padding: EdgeInsets.all(
-                                                          ResponsiveInfo
-                                                                  .isMobile(
-                                                                      context)
-                                                              ? 3
-                                                              : 5,
-                                                        ),
-                                                        decoration:
-                                                            BoxDecoration(
-                                                          color: Colors.red,
-                                                          border: Border.all(
-                                                            color: Colors.red,
-                                                          ),
-                                                          borderRadius:
-                                                              const BorderRadius
-                                                                  .all(
-                                                            Radius.circular(5),
-                                                          ),
-                                                        ),
-                                                        child: Text(
-                                                          controller
-                                                                      .productList[
-                                                                          i]
-                                                                      .offerPercent !=
-                                                                  null
-                                                              ? controller
-                                                                  .productList[
-                                                                      i]
-                                                                  .offerPercent
-                                                                  .toString()
-                                                              : '0',
-                                                          textAlign:
-                                                              TextAlign.center,
-                                                          style: TextStyle(
-                                                            fontSize: ResponsiveInfo
-                                                                    .isMobile(
-                                                                        context)
-                                                                ? 10
-                                                                : 12,
-                                                            color: Appcolors
-                                                                .pureWhite,
-                                                          ),
-                                                        ),
+                                                    padding: EdgeInsets.all(
+                                                        ResponsiveInfo.isMobile(
+                                                                context)
+                                                            ? 3
+                                                            : 5),
+                                                    decoration: BoxDecoration(
+                                                      color: Appcolors.red,
+                                                      border: Border.all(
+                                                          color: Appcolors.red),
+                                                      borderRadius:
+                                                          const BorderRadius
+                                                              .all(
+                                                              Radius.circular(
+                                                                  5)),
+                                                    ),
+                                                    child: Text(
+                                                      controller.productList[i]
+                                                              .offerPercent
+                                                              ?.toString() ??
+                                                          '0',
+                                                      textAlign:
+                                                          TextAlign.center,
+                                                      style: TextStyle(
+                                                        fontSize: ResponsiveInfo
+                                                                .isMobile(
+                                                                    context)
+                                                            ? 7
+                                                            : 10,
+                                                        color: Colors.white,
                                                       ),
                                                     ),
+                                                  ),
+                                                ),
+                                                IconButton(
+                                                  icon: Icon(
+                                                    controller.productList[i]
+                                                            .isWishlisted
+                                                        ? Icons.favorite
+                                                        : Icons.favorite_border,
+                                                    color: controller
+                                                            .productList[i]
+                                                            .isWishlisted
+                                                        ? Appcolors.red
+                                                        : Appcolors.black,
+                                                  ),
+                                                  onPressed: () {
+                                                    setState(() {
+                                                      if (controller
+                                                          .productList[i]
+                                                          .isWishlisted) {
+                                                        productDetailsController
+                                                            .deleteFromWishlist(
+                                                                controller
+                                                                    .productList[
+                                                                        i]
+                                                                    .id);
+                                                      } else {
+                                                        productDetailsController
+                                                            .addToWishlist(
+                                                                controller
+                                                                    .productList[
+                                                                        i]
+                                                                    .id);
+                                                      }
+                                                      controller.productList[i]
+                                                              .isWishlisted =
+                                                          !controller
+                                                              .productList[i]
+                                                              .isWishlisted;
+                                                      productDetailsController
+                                                          .productList
+                                                          .refresh();
+                                                    });
+                                                  },
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                          Center(
+                                            child: SizedBox(
+                                              height: 70,
+                                              width: 90,
+                                              child: Uri.tryParse(controller
+                                                              .productList[i]
+                                                              .productImages[0]
+                                                              .imageUrl)
+                                                          ?.isAbsolute ==
+                                                      true
+                                                  ? Image.network(
+                                                      // '$SERVER_URL${controller.productList[i].productImages[0].imageUrl}',
+                                                      controller
+                                                          .productList[i]
+                                                          .productImages[0]
+                                                          .imageUrl,
+                                                      fit: BoxFit.cover,
+                                                      errorBuilder: (context,
+                                                              error,
+                                                              stackTrace) =>
+                                                          Image.asset(Assets
+                                                              .noImageAvailable),
+                                                    )
+                                                  : Image.asset(
+                                                      Assets.noImageAvailable,
+                                                    ),
+                                            ),
+                                          ),
+                                          Expanded(
+                                            child: Padding(
+                                              padding: const EdgeInsets.only(
+                                                left: 18,
+                                                right: 12,
+                                              ),
+                                              child: Column(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.start,
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Text(
+                                                    controller.productList[i]
+                                                                .name.length >
+                                                            9
+                                                        ? '${controller.productList[i].name.substring(0, 7)}..'
+                                                        : controller
+                                                            .productList[i]
+                                                            .name,
+                                                    maxLines: 1,
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                    style: TextStyle(
+                                                      color: Appcolors.black,
+                                                      fontSize: ResponsiveInfo
+                                                              .isMobile(context)
+                                                          ? 13
+                                                          : 15,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                    ),
+                                                    textAlign: TextAlign.center,
+                                                  ),
+                                                  RatingBar.builder(
+                                                    initialRating: controller
+                                                            .productList[0]
+                                                            .productRating ??
+                                                        0.0,
+                                                    minRating: 1,
+                                                    direction: Axis.horizontal,
+                                                    allowHalfRating: true,
+                                                    itemCount: 5,
+                                                    ignoreGestures: true,
+                                                    itemSize: 14,
+                                                    itemBuilder: (context, _) =>
+                                                        const Icon(
+                                                      Icons.star,
+                                                      color:
+                                                          Appcolors.forestGreen,
+                                                    ),
+                                                    onRatingUpdate: (rating) {},
+                                                  ),
+                                                  Text(
+                                                    '(${controller.productList[0].productReviewCount} Reviews)',
+                                                    style: const TextStyle(
+                                                      fontSize: 10,
+                                                      color: Appcolors.textGrey,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                    ),
+                                                  ),
+                                                  Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .spaceBetween,
+                                                    children: [
+                                                      Text(
+                                                        controller.productList[i]
+                                                                    .price !=
+                                                                null
+                                                            ? "\$ ${double.parse(controller.productList[i].price.toStringAsFixed(1))}"
+                                                            : "\$ 0",
+                                                        maxLines: 2,
+                                                        style: TextStyle(
+                                                          fontSize: ResponsiveInfo
+                                                                  .isMobile(
+                                                                      context)
+                                                              ? 13
+                                                              : 15,
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                        ),
+                                                        textAlign:
+                                                            TextAlign.center,
+                                                      ),
+                                                      InkWell(
+                                                        onTap: () {
+                                                          productDetailsController
+                                                              .getMinimumQuantity(
+                                                                  controller
+                                                                      .productList[
+                                                                          i]
+                                                                      .id);
+                                                          showAddToCartFromHomeBottomSheet(
+                                                            context,
+                                                            controller
+                                                                .productList[i]
+                                                                .productImages[
+                                                                    0]
+                                                                .imageUrl,
+                                                            controller
+                                                                .productList[i]
+                                                                .name,
+                                                            controller
+                                                                .productList[i]
+                                                                .price,
+                                                            controller
+                                                                .productList[i]
+                                                                .id,
+                                                            controller
+                                                                .productList[i]
+                                                                .minOrderQuantity,
+                                                            controller
+                                                                .productList[i]
+                                                                .productRating
+                                                                .toString(),
+                                                          );
+                                                        },
+                                                        child: Container(
+                                                          height: 15,
+                                                          width: 35,
+                                                          decoration:
+                                                              BoxDecoration(
+                                                            color: Appcolors
+                                                                .forestGreen,
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                              2,
+                                                            ),
+                                                          ),
+                                                          child: const Center(
+                                                            child: Text(
+                                                              "Add",
+                                                              style: TextStyle(
+                                                                color: Appcolors
+                                                                    .pureWhite,
+                                                                fontSize: 10,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .bold,
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      )
+                                                    ],
                                                   ),
                                                 ],
                                               ),
                                             ),
-                                            Expanded(
-                                              child: Padding(
-                                                padding: EdgeInsets.fromLTRB(
-                                                  ResponsiveInfo.isMobile(
-                                                          context)
-                                                      ? 5
-                                                      : 8,
-                                                  0,
-                                                  0,
-                                                  0,
-                                                ),
-                                                child: Column(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.start,
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Text(
-                                                      controller
-                                                          .productList[i].name,
-                                                      maxLines: 2,
-                                                      style: TextStyle(
-                                                        color: Appcolors.black,
-                                                        fontSize: ResponsiveInfo
-                                                                .isMobile(
-                                                                    context)
-                                                            ? 13
-                                                            : 15,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                      ),
-                                                      textAlign:
-                                                          TextAlign.center,
-                                                    ),
-                                                    Row(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .spaceBetween,
-                                                      children: [
-                                                        Text(
-                                                          controller.productList[i]
-                                                                      .price !=
-                                                                  null
-                                                              ? "\$ ${controller.productList[i].price}"
-                                                              : "0",
-                                                          maxLines: 2,
-                                                          style: TextStyle(
-                                                            fontSize: ResponsiveInfo
-                                                                    .isMobile(
-                                                                        context)
-                                                                ? 13
-                                                                : 15,
-                                                            fontWeight:
-                                                                FontWeight.bold,
-                                                          ),
-                                                          textAlign:
-                                                              TextAlign.center,
-                                                        ),
-                                                        InkWell(
-                                                          onTap: () {
-                                                            productDetailsController
-                                                                .getMinimumQuantity(
-                                                                    controller
-                                                                        .productList[
-                                                                            i]
-                                                                        .id);
-                                                            showAddToCartFromHomeBottomSheet(
-                                                              context,
-                                                              controller
-                                                                  .productList[
-                                                                      i]
-                                                                  .productImages[
-                                                                      0]
-                                                                  .imageUrl,
-                                                              controller
-                                                                  .productList[
-                                                                      i]
-                                                                  .name,
-                                                              controller
-                                                                  .productList[
-                                                                      i]
-                                                                  .price,
-                                                              controller
-                                                                  .productList[
-                                                                      i]
-                                                                  .id,
-                                                              controller
-                                                                  .productList[
-                                                                      i]
-                                                                  .minOrderQuantity,
-                                                              controller
-                                                                  .productList[
-                                                                      i]
-                                                                  .productRating
-                                                                  .toString(),
-                                                            );
-                                                          },
-                                                          child: Container(
-                                                            height: 15,
-                                                            width: 35,
-                                                            decoration:
-                                                                BoxDecoration(
-                                                              color: Appcolors
-                                                                  .forestGreen,
-                                                              borderRadius:
-                                                                  BorderRadius
-                                                                      .circular(
-                                                                2,
-                                                              ),
-                                                            ),
-                                                            child: const Center(
-                                                              child: Text(
-                                                                "Add",
-                                                                style:
-                                                                    TextStyle(
-                                                                  color: Appcolors
-                                                                      .pureWhite,
-                                                                  fontSize: 10,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .bold,
-                                                                ),
-                                                              ),
-                                                            ),
-                                                          ),
-                                                        )
-                                                      ],
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
+                                          ),
+                                        ],
                                       ),
                                     ),
                                   ),

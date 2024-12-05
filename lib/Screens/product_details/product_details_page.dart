@@ -318,7 +318,6 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                                 const Icon(
                                               Icons.star,
                                               color: Appcolors.forestGreen,
-                                              //size: 2,
                                             ),
                                             onRatingUpdate: (rating) {
                                               print(rating);

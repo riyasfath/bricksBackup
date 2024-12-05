@@ -26,19 +26,18 @@ class CategorySection extends StatelessWidget {
       }
 
       const int columns = 5;
-      // const int rows = 2;
       int rows = (homeCategoryController.categories.length <= columns) ? 1 : 2;
 
       return Container(
         width: double.infinity,
-        color: const Color.fromARGB(255, 226, 240, 249),
+        color: const Color.fromARGB(255, 239, 249, 255),
         child: Padding(
           padding: const EdgeInsets.all(5.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "Category",
+                "Categories",
                 style: TextStyle(
                   color: Appcolors.black,
                   fontWeight: FontWeight.bold,
@@ -129,62 +128,60 @@ class CategorySection extends StatelessWidget {
                                                   ]),
                                                 ),
                                                 child: Center(
-                                                  child: ClipOval(
-                                                    child: homeCategoryController
-                                                                    .categories[
-                                                                        index]
-                                                                    .image !=
-                                                                null &&
-                                                            homeCategoryController
-                                                                .categories[
-                                                                    index]
-                                                                .image!
-                                                                .isNotEmpty
-                                                        ? Image.network(
-                                                            Uri.tryParse(homeCategoryController
-                                                                            .categories[
-                                                                                index]
-                                                                            .image!)
-                                                                        ?.isAbsolute ==
-                                                                    true
-                                                                ? homeCategoryController
-                                                                    .categories[
-                                                                        index]
-                                                                    .image!
-                                                                : Uri.parse(homeCategoryController
-                                                                        .categories[
-                                                                            index]
-                                                                        .image!
-                                                                        .replaceFirst(
-                                                                            RegExp(r'^/+'),
-                                                                            ""))
-                                                                    .toString(),
-                                                            height: 37,
-                                                            width: 37,
-                                                            fit: BoxFit.fill,
-                                                            loadingBuilder:
-                                                                (context, child,
-                                                                    loadingProgress) {
-                                                              if (loadingProgress ==
-                                                                  null) {
-                                                                return child;
-                                                              } else {
-                                                                return const Center(
-                                                                    child:
-                                                                        CircularProgressIndicator());
-                                                              }
-                                                            },
-                                                            errorBuilder:
-                                                                (context, error,
-                                                                    stackTrace) {
-                                                              return Image
-                                                                  .asset(Assets
-                                                                      .noImageAvailable);
-                                                            },
-                                                          )
-                                                        : Image.asset(Assets
-                                                            .noImageAvailable),
-                                                  ),
+                                                  child: homeCategoryController
+                                                                  .categories[
+                                                                      index]
+                                                                  .image !=
+                                                              null &&
+                                                          homeCategoryController
+                                                              .categories[index]
+                                                              .image!
+                                                              .isNotEmpty
+                                                      ? Image.network(
+                                                          Uri.tryParse(homeCategoryController
+                                                                          .categories[
+                                                                              index]
+                                                                          .image!)
+                                                                      ?.isAbsolute ==
+                                                                  true
+                                                              ? homeCategoryController
+                                                                  .categories[
+                                                                      index]
+                                                                  .image!
+                                                              : Uri.parse(homeCategoryController
+                                                                      .categories[
+                                                                          index]
+                                                                      .image!
+                                                                      .replaceFirst(
+                                                                          RegExp(
+                                                                              r'^/+'),
+                                                                          ""))
+                                                                  .toString(),
+                                                          height: 30,
+                                                          width: 35,
+                                                          fit: BoxFit.fill,
+                                                          loadingBuilder: (context,
+                                                              child,
+                                                              loadingProgress) {
+                                                            if (loadingProgress ==
+                                                                null) {
+                                                              return child;
+                                                            } else {
+                                                              return const Center(
+                                                                  child:
+                                                                      CircularProgressIndicator());
+                                                            }
+                                                          },
+                                                          errorBuilder:
+                                                              (context, error,
+                                                                  stackTrace) {
+                                                            return Image.asset(
+                                                                Assets
+                                                                    .noImageAvailable);
+                                                          },
+                                                        )
+                                                      : Image.asset(Assets
+                                                          .noImageAvailable),
                                                 ),
                                               ),
                                             ),
@@ -209,7 +206,7 @@ class CategorySection extends StatelessWidget {
                                       ),
                                     );
                                   } else {
-                                    return Container(); // Empty container if no category exists
+                                    return Container();
                                   }
                                 },
                               ),

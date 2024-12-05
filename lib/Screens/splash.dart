@@ -43,17 +43,21 @@ class _SplashState extends State<Splash> {
       Timer(
         const Duration(seconds: 3),
         () {
-          if (email == null || phone == null) {
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(builder: (context) => const GetStartedPage()),
-            );
-          } else {
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(builder: (context) => const HomeScreen()),
-            );
-          }
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (context) => const HomeScreen()),
+          );
+          // if (email == null || phone == null) {
+          //   Navigator.pushReplacement(
+          //     context,
+          //     MaterialPageRoute(builder: (context) => const GetStartedPage()),
+          //   );
+          // } else {
+          //   Navigator.pushReplacement(
+          //     context,
+          //     MaterialPageRoute(builder: (context) => const HomeScreen()),
+          //   );
+          // }
         },
       );
     }
