@@ -4,6 +4,7 @@ import 'package:bricksnmix/Screens/shopping_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
+import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -12,6 +13,7 @@ class SubCategoryRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    String SERVER_URL = ApiConfig.baseUrl;
     TodaySpecialOfferController todaySpecialOfferController =
         Get.put(TodaySpecialOfferController());
 
@@ -65,13 +67,15 @@ class SubCategoryRow extends StatelessWidget {
                                 ResponsiveInfo.isMobile(context) ? 10 : 15,
                                 0,
                               ),
-                              itemCount: controller.subCategorywithCategoryList.length,
+                              itemCount:
+                                  controller.subCategorywithCategoryList.length,
                               itemBuilder: (context, i) {
-                                var subcategory = controller.subCategorywithCategoryList[i];
+                                var subcategory =
+                                    controller.subCategorywithCategoryList[i];
                                 return GestureDetector(
                                   onTap: () {
-                                    controller
-                                        .getProductsUsingSubcategoryId(subcategory.id);
+                                    controller.getProductsUsingSubcategoryId(
+                                        subcategory.id);
                                     Navigator.push(
                                       context,
                                       MaterialPageRoute(
@@ -110,36 +114,12 @@ class SubCategoryRow extends StatelessWidget {
                                             ),
                                             child: Center(
                                               child: ClipOval(
-                                                child: controller
-                                                                .subCategorywithCategoryList[
-                                                                    i]
-                                                                .image !=
+                                                child: subcategory.image !=
                                                             null &&
-                                                        controller
-                                                            .subCategorywithCategoryList[
-                                                                i]
-                                                            .image!
-                                                            .isNotEmpty
+                                                        subcategory
+                                                            .image!.isNotEmpty
                                                     ? Image.network(
-                                                        Uri.tryParse(controller
-                                                                        .subCategorywithCategoryList[
-                                                                            i]
-                                                                        .image!)
-                                                                    ?.isAbsolute ==
-                                                                true
-                                                            ? controller
-                                                                .subCategorywithCategoryList[
-                                                                    i]
-                                                                .image!
-                                                            : Uri.parse(controller
-                                                                    .subCategorywithCategoryList[
-                                                                        i]
-                                                                    .image!
-                                                                    .replaceFirst(
-                                                                        RegExp(
-                                                                            r'^/+'),
-                                                                        ""))
-                                                                .toString(),
+                                                        "$SERVER_URL${subcategory.image}",
                                                         height: 37,
                                                         width: 37,
                                                         fit: BoxFit.fill,
@@ -158,12 +138,21 @@ class SubCategoryRow extends StatelessWidget {
                                                         },
                                                         errorBuilder: (context,
                                                             error, stackTrace) {
-                                                          return Image.asset(Assets
-                                                              .noImageAvailable);
+                                                          return Image.asset(
+                                                            Assets
+                                                                .noImageAvailable,
+                                                            height: 37,
+                                                            width: 37,
+                                                            fit: BoxFit.fill,
+                                                          );
                                                         },
                                                       )
-                                                    : Image.asset(Assets
-                                                        .noImageAvailable),
+                                                    : Image.asset(
+                                                        Assets.noImageAvailable,
+                                                        height: 37,
+                                                        width: 37,
+                                                        fit: BoxFit.fill,
+                                                      ),
                                               ),
                                             ),
                                           ),

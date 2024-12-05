@@ -102,23 +102,23 @@ class _SubCategoriesScreenState extends State<SubCategoriesScreen> {
                 padding: EdgeInsets.all(8.0),
                 child: SubCategoryRow(),
               ),
-              const ProductGridSection(),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Align(
-                  alignment: Alignment.topLeft,
-                  child: Text(
-                    "Fast Moving Items",
-                    maxLines: 1,
-                    style: TextStyle(
-                      fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black,
-                    ),
-                  ),
-                ),
-              ),
-              const FastMovingItems()
+              // const ProductGridSection(),
+              // Padding(
+              //   padding: const EdgeInsets.all(8.0),
+              //   child: Align(
+              //     alignment: Alignment.topLeft,
+              //     child: Text(
+              //       "Fast Moving Items",
+              //       maxLines: 1,
+              //       style: TextStyle(
+              //         fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
+              //         fontWeight: FontWeight.bold,
+              //         color: Colors.black,
+              //       ),
+              //     ),
+              //   ),
+              // ),
+              // const FastMovingItems()
             ],
           ),
         ),
