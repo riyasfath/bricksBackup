@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/Screens/category_sub/sub_fastmoving.dart';
 import 'package:bricksnmix/Screens/category_sub/subcategory_row.dart';
 import 'package:bricksnmix/Screens/category_sub/subcategroy_list.dart';
@@ -114,7 +115,7 @@ class _SubCategoriesScreenState extends State<SubCategoriesScreen> {
                   ),
                 ),
               ),
-              const FastMovingItems()
+              const FastMovingItems(),
             ],
           ),
         ),
