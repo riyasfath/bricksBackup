@@ -38,7 +38,7 @@ class HomeServices {
         options: options,
       );
     } else {
-      final sessionId = await getSessionId();
+      final sessionId = await getStoredSessionId();
 
       if (sessionId == null) {
         print("No session id found for this user");
@@ -97,7 +97,7 @@ class HomeServices {
           '${ApiConstants.getSingleProductEndpoint}$productId',
           options: options);
     } else {
-      final sessionId = await getSessionId();
+      final sessionId = await getStoredSessionId();
 
       if (sessionId == null) {
         print("No session id found for this user");
@@ -336,7 +336,7 @@ class HomeServices {
           '${ApiConstants.getSimilarProductEndpoint}$productId',
           options: options);
     } else {
-      final sessionId = await getSessionId();
+      final sessionId = await getStoredSessionId();
 
       if (sessionId == null) {
         print("No session id found for this user");

@@ -25,7 +25,6 @@ class Trendingproductscontroller extends GetxController {
   }
 
   void getAllProducts() async {
-    print("get all products api clled kjkfjdkf>>. ");
     try {
       isLoading(true);
       List<ProductModel> products =

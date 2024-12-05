@@ -24,12 +24,6 @@ class ProfileController extends GetxController {
   }
 
   void getUserProfile() async {
-    final token = await getToken();
-
-    if (token == null) {
-      print('No token found');
-      return;
-    }
     try {
       isLoading(true);
 
@@ -107,6 +101,7 @@ class ProfileController extends GetxController {
     } catch (e) {
       print(e);
     } finally {
+      update();
       isSimpleProfileLoading(false);
     }
   }

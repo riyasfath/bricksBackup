@@ -40,7 +40,7 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     Get.lazyPut(() => LoginController());
-    ProfileController profileController = Get.put(ProfileController());
+    LoginController loginController = Get.put(LoginController());
 
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
@@ -54,105 +54,66 @@ class _ProfilePageState extends State<ProfilePage> {
             Column(
               children: [
                 SizedBox(height: height * 0.02),
-                Center(
-                  child: Container(
-                    width: width * 0.3,
-                    height: width * 0.3,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: Appcolors.forestGreen,
-                        width: 4.0,
-                      ),
-                    ),
-                    child: CircleAvatar(
-                      backgroundImage: const NetworkImage(
-                          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmSRxIG6iRu_clkGk8_1QwzHKAUzgItuvyfw&s"),
-                      radius: (width * 0.3) / 2,
-                    ),
-                  ),
-                ),
+                // Center(
+                //   child: Container(
+                //     width: width * 0.3,
+                //     height: width * 0.3,
+                //     decoration: BoxDecoration(
+                //       shape: BoxShape.circle,
+                //       border: Border.all(
+                //         color: Appcolors.forestGreen,
+                //         width: 4.0,
+                //       ),
+                //     ),
+                //     child: CircleAvatar(
+                //       backgroundImage: const NetworkImage(
+                //           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmSRxIG6iRu_clkGk8_1QwzHKAUzgItuvyfw&s"),
+                //       radius: (width * 0.3) / 2,
+                //     ),
+                //   ),
+                // ),
                 SizedBox(height: height * 0.02),
-                Obx(() {
-                  if (profileController.isSimpleProfileLoading.value) {
-                    return const CircularProgressIndicator();
-                  } else if (profileController.simpleUserList.isNotEmpty) {
-                    print(
-                        "Email: ${profileController.simpleUserList[0].email}");
-                    print(
-                        "Mobile: ${profileController.simpleUserList[0].mobile}");
-                    return Column(
-                      children: [
-                        Text(
-                          profileController.simpleUserList[0].email,
+
+                GetBuilder(
+                    init: ProfileController(),
+                    builder: (controller) {
+                      if (controller.isSimpleProfileLoading.value) {
+                        return const CircularProgressIndicator();
+                      } else if (controller.simpleUserList.isNotEmpty) {
+                        return Column(
+                          children: [
+                            Text(
+                              loginController.checkingIsLoggedIn.value
+                                  ? controller.simpleUserList[0].username
+                                  : controller.simpleUserList[0].email,
+                              style: TextStyle(
+                                fontSize: width * 0.05,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black,
+                              ),
+                            ),
+                            Text(
+                              controller.simpleUserList[0].mobile,
+                              style: TextStyle(
+                                fontSize: width * 0.04,
+                                color: Appcolors.black,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        );
+                      } else {
+                        return const Text(
+                          'No profile information available',
                           style: TextStyle(
-                            fontSize: width * 0.05,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.black,
+                            fontSize: 16,
+                            color: Colors.grey,
                           ),
-                        ),
-                        Text(
-                          profileController.simpleUserList[0].mobile,
-                          style: TextStyle(
-                            fontSize: width * 0.04,
-                            color: Appcolors.black,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    );
-                  } else {
-                    return const Text(
-                      'No profile information available',
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: Colors.grey,
-                      ),
-                    );
-                  }
-                }),
+                        );
+                      }
+                    }),
               ],
             ),
-            //     Obx(() {
-            //       if (profileController.isLoading.value) {
-            //         return const CircularProgressIndicator();
-            //       } else if (profileController.userList.isNotEmpty) {
-            //         print("Email: ${profileController.userList[0].email}");
-            //         print("Mobile: ${profileController.userList[0].mobile}");
-            //         return Column(
-            //           children: [
-            //             Text(
-            //               profileController.userList[0].email ??
-            //                   "Email not available",
-            //               style: TextStyle(
-            //                 fontSize: width * 0.05,
-            //                 fontWeight: FontWeight.bold,
-            //                 color: Colors.black,
-            //               ),
-            //             ),
-            //             Text(
-            //               profileController.userList[0].mobile ??
-            //                   "Mobile number not available",
-            //               style: TextStyle(
-            //                 fontSize: width * 0.04,
-            //                 color: Appcolors.black,
-            //                 fontWeight: FontWeight.bold,
-            //               ),
-            //             ),
-            //           ],
-            //         );
-            //       } else {
-            //         return const Text(
-            //           'No profile information available',
-            //           style: TextStyle(
-            //             fontSize: 16,
-            //             color: Colors.grey,
-            //           ),
-            //         );
-            //       }
-            //     }),
-            //   ],
-            // ),
             SizedBox(height: height * 0.02),
             Container(
               decoration: BoxDecoration(

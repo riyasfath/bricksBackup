@@ -35,7 +35,7 @@ class CartServices {
         options: options,
       );
     } else {
-      final sessionId = await getSessionId();
+      final sessionId = await getStoredSessionId();
 
       if (sessionId == null) {
         print("No session id found for this user");
@@ -104,7 +104,7 @@ class CartServices {
           data: data,
         );
       } else {
-        final sessionId = await getSessionId();
+        final sessionId = await getStoredSessionId();
 
         if (sessionId == null) {
           response = await dioInstance.post(
@@ -192,7 +192,7 @@ class CartServices {
           data: data,
         );
       } else {
-        final sessionId = await getSessionId();
+        final sessionId = await getStoredSessionId();
 
         if (sessionId == null) {
           print("No session id found for this user");
@@ -254,7 +254,7 @@ class CartServices {
           data: data,
         );
       } else {
-        final sessionId = await getSessionId();
+        final sessionId = await getStoredSessionId();
 
         if (sessionId == null) {
           print("No session id found for this user");

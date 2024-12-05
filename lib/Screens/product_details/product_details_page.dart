@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
+import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Screens/cart/user_cart.dart';
 import 'package:bricksnmix/Screens/product_details/add_to_cart_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/product_details/make_your_order.dart';
@@ -39,6 +40,8 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
     ProductDetailsController productDetailsController =
         Get.put(ProductDetailsController());
     CartController cartController = Get.put(CartController());
+    Trendingproductscontroller trendingProductsController =
+        Get.put(Trendingproductscontroller());
 
     cartController.addedToCartChange();
 
@@ -97,6 +100,8 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
       body: RefreshIndicator(
         onRefresh: () async {
           await productDetailsController.getSingleProduct(widget.prodId);
+          trendingProductsController.getAllProducts();
+          // similar product api call
         },
         child: Padding(
           padding: EdgeInsets.symmetric(
@@ -122,6 +127,8 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                       ),
                     );
                   } else {
+                    print(
+                        "iswishlisted ${controller.productList[0].isWishlisted}");
                     return Column(
                       children: [
                         Expanded(

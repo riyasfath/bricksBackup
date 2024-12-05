@@ -56,6 +56,7 @@ class _FastMovingItemsState extends State<FastMovingItems> {
                             final product = controller.productList[i];
                             return GestureDetector(
                               onTap: () {
+                                
                                 productDetailsController
                                     .getSingleProduct(product.id);
                                 ratingController.getReviews(product.id);

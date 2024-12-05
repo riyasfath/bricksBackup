@@ -24,6 +24,6 @@ Future<void> storeSessionId(String sessionId) async {
   );
 }
 
-Future<String?> getSessionId() async {
+Future<String?> getStoredSessionId() async {
   return await storage.read(key: 'sessionid');
 }

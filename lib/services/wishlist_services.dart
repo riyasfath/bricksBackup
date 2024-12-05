@@ -41,7 +41,7 @@ class WishlistServices {
           data: data,
         );
       } else {
-        final sessionId = await getSessionId();
+        final sessionId = await getStoredSessionId();
 
         if (sessionId == null) {
           response = await dioInstance.post(
@@ -100,7 +100,7 @@ class WishlistServices {
         options: options,
       );
     } else {
-      final sessionId = await getSessionId();
+      final sessionId = await getStoredSessionId();
 
       if (sessionId == null) {
         print("No session id found for this user");
@@ -161,7 +161,7 @@ class WishlistServices {
           options: options,
         );
       } else {
-        final sessionId = await getSessionId();
+        final sessionId = await getStoredSessionId();
 
         if (sessionId == null) {
           print("No session id found for this user");
@@ -222,7 +222,7 @@ class WishlistServices {
           data: data,
         );
       } else {
-        final sessionId = await getSessionId();
+        final sessionId = await getStoredSessionId();
 
         if (sessionId == null) {
           response = await dioInstance.post(

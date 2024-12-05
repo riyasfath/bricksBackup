@@ -27,10 +27,10 @@ class WebSocketService {
           print("Message received: $message");
           _socket?.add('received!');
         },
-        // onDone: () {
-        //   print("WebSocket closed. Attempting to reconnect...");
-        //   _scheduleReconnect();
-        // },
+        onDone: () {
+          print("WebSocket closed. Attempting to reconnect...");
+          _scheduleReconnect();
+        },
         onError: (error) {
           print("WebSocket error: $error. Attempting to reconnect...");
           _scheduleReconnect();

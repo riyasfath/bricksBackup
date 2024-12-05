@@ -34,7 +34,7 @@ void main() async {
   Get.put(LoginController());
   Get.put(CartController());
 
-  WebSocketService.webSocket();
+  // WebSocketService.webSocket();
 
   runApp(
     const InternetCheckerApp(child: MyApp()),

@@ -26,7 +26,7 @@ class UserService {
         'password': pPassword,
       };
 
-      final sessionId = await getSessionId();
+      final sessionId = await getStoredSessionId();
 
       if (sessionId == null) {
         response = await dioInstance.post(
@@ -265,9 +265,11 @@ class UserService {
     String pEmail,
     String pPhoneNumber,
   ) async {
+    print("email ==> $pEmail");
+    print("phone => $pPhoneNumber");
     final dio = Dio();
 
-    final sessionId = await getSessionId();
+    final sessionId = await getStoredSessionId();
 
     print("sessionid sessin00 => $sessionId");
 
@@ -331,7 +333,7 @@ class UserService {
         options: options,
       );
     } else {
-      final sessionId = await getSessionId();
+      final sessionId = await getStoredSessionId();
 
       if (sessionId == null) {
         print("No session id found for this user");

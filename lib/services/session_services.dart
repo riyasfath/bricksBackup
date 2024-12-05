@@ -4,6 +4,7 @@ import 'package:bricksnmix/utils/config.dart';
 import 'package:bricksnmix/utils/constants.dart';
 import 'package:dio/dio.dart';
 import 'package:hive/hive.dart';
+import 'package:dio/dio.dart' as dio;
 
 class SessionServices {
   static String SERVER_URL = ApiConfig.baseUrl;
@@ -24,12 +25,27 @@ class SessionServices {
   }
 
   static Future<String?> getSessionId() async {
-    final dio = Dio();
+    final dioInstance = dio.Dio();
+    final dio.Response response;
 
     // Ensure cartBox is initialized
     await _ensureCartBoxInitialized();
 
-    final response = await dio.get(ApiConstants.getSessionIdEndPoint);
+    final sessionId = await getStoredSessionId();
+
+    if (sessionId == null) {
+      response = await dioInstance.get(ApiConstants.getSessionIdEndPoint);
+    } else {
+      final options = Options(
+        headers: {
+          'Cookie': 'sessionid=$sessionId',
+        },
+      );
+      response = await dioInstance.get(
+        ApiConstants.getSessionIdEndPoint,
+        options: options,
+      );
+    }
 
     if (response.statusCode == 200) {
       final cookies = response.headers['set-cookie'];

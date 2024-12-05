@@ -1,5 +1,4 @@
 import 'package:bricksnmix/domain/homeSubCategoryModel.dart';
-import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/domain/homecategoryModel.dart';
 import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
@@ -132,7 +131,7 @@ class CategoryService {
         options: options,
       );
     } else {
-      final sessionId = await getSessionId();
+      final sessionId = await getStoredSessionId();
 
       if (sessionId == null) {
         print("No session ID found for this user");
@@ -192,7 +191,7 @@ class CategoryService {
         options: options,
       );
     } else {
-      final sessionId = await getSessionId();
+      final sessionId = await getStoredSessionId();
 
       if (sessionId == null) {
         print("No session ID found for this user");

@@ -31,7 +31,7 @@ class ProductService {
         options: options,
       );
     } else {
-      final sessionId = await getSessionId();
+      final sessionId = await getStoredSessionId();
 
       if (sessionId == null) {
         print("No session ID found for this user");

@@ -39,7 +39,7 @@ class ApiConstants {
   static String logoutEndpoint = '$SERVER_URL/accounts/logout/';
   static String userProfileEndpoint = '$SERVER_URL/accounts/profile-update/';
   static String userTempRegisterEndpoint =
-      '$SERVER_URL/accounts/api/temporary-user-register/';
+      '$SERVER_URL/accounts/temporary-user-register/';
   static String customerSignupEndpoint =
       '$SERVER_URL/accounts/customer/signup/';
   static String userSimpleProfileEndpoint =
