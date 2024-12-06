@@ -99,6 +99,9 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
                                   productDetailsController
                                       .getSingleProduct(product.id);
                                   ratingController.getReviews(product.id);
+                                  productDetailsController
+                                      .getSimilarProduct(product.id);
+                                  controller.getAllProducts();
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(

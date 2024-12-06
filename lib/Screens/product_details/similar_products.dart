@@ -1,6 +1,7 @@
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/RatingController.dart';
 import 'package:bricksnmix/Controller/home_controller/TodaySpecialOfferController.dart';
+import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -36,6 +37,8 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
         Get.put(ProductDetailsController());
 
     final RatingController ratingController = Get.put(RatingController());
+    Trendingproductscontroller trendingproductscontroller =
+        Get.put(Trendingproductscontroller());
 
     return Container(
       width: double.infinity,
@@ -99,6 +102,9 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                   productDetailsController
                                       .getSingleProduct(product.id);
                                   ratingController.getReviews(product.id);
+                                  productDetailsController
+                                      .getSimilarProduct(product.id);
+                                      trendingproductscontroller.getAllProducts();
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(

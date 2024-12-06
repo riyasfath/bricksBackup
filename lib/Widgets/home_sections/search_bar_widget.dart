@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/RatingController.dart';
+import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Controller/searchController.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -76,6 +77,8 @@ class _SearchScreenState extends State<SearchScreen> {
   ProductDetailsController productDetailsController =
       Get.put(ProductDetailsController());
   final RatingController ratingController = Get.put(RatingController());
+  Trendingproductscontroller trendingproductscontroller =
+      Get.put(Trendingproductscontroller());
 
   @override
   Widget build(BuildContext context) {
@@ -156,6 +159,8 @@ class _SearchScreenState extends State<SearchScreen> {
                 onTap: () {
                   productDetailsController.getSingleProduct(product.id);
                   ratingController.getReviews(product.id);
+                  productDetailsController.getSimilarProduct(product.id);
+                  trendingproductscontroller.getAllProducts();
                   Get.to(() => ProductDetailsPage(prodId: product.id));
                 },
               );

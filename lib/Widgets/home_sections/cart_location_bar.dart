@@ -60,11 +60,7 @@ class _CartLocationBarState extends State<CartLocationBar> {
           ),
           InkWell(
             onTap: () {
-              if (loginController.isLoggedIn.isTrue) {
-                Get.to(() => const MyCart());
-              } else {
-                Get.to(() => const Login());
-              }
+              Get.to(() => const MyCart());
             },
             child: const Padding(
               padding: EdgeInsets.only(right: 15.0),

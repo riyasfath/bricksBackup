@@ -1,6 +1,7 @@
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/RatingController.dart';
 import 'package:bricksnmix/Controller/home_controller/FastMovingItemsController.dart';
+import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Screens/cart/add_to_cart_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
@@ -26,6 +27,8 @@ class _FastMovingItemsState extends State<FastMovingItems> {
     ProductDetailsController productDetailsController =
         Get.put(ProductDetailsController());
     final RatingController ratingController = Get.put(RatingController());
+    Trendingproductscontroller trendingproductscontroller =
+        Get.put(Trendingproductscontroller());
 
     return Column(
       children: [
@@ -56,10 +59,12 @@ class _FastMovingItemsState extends State<FastMovingItems> {
                             final product = controller.productList[i];
                             return GestureDetector(
                               onTap: () {
-                                
                                 productDetailsController
                                     .getSingleProduct(product.id);
                                 ratingController.getReviews(product.id);
+                                productDetailsController
+                                    .getSimilarProduct(product.id);
+                                    trendingproductscontroller.getAllProducts();
                                 Navigator.push(
                                   context,
                                   MaterialPageRoute(

@@ -1,6 +1,7 @@
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/RatingController.dart';
 import 'package:bricksnmix/Controller/SubcategoryController.dart';
+import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Screens/cart/add_to_cart_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
@@ -23,6 +24,8 @@ class _ProductGridSectionState extends State<ProductGridSection> {
     ProductDetailsController productDetailsController =
         Get.put(ProductDetailsController());
     final RatingController ratingController = Get.put(RatingController());
+    Trendingproductscontroller trendingproductscontroller =
+        Get.put(Trendingproductscontroller());
 
     return Column(
       children: [
@@ -64,6 +67,9 @@ class _ProductGridSectionState extends State<ProductGridSection> {
                                   productDetailsController
                                       .getSingleProduct(product.id);
                                   ratingController.getReviews(product.id);
+                                  productDetailsController
+                                      .getSimilarProduct(product.id);
+                                      trendingproductscontroller.getAllProducts();
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(

@@ -1,6 +1,7 @@
 import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/RatingController.dart';
+import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/wishlist_delete_popup.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -42,6 +43,8 @@ class _WishlistCardState extends State<WishlistCard> {
         Get.put(ProductDetailsController());
     final RatingController ratingController = Get.put(RatingController());
     final CartController cartController = Get.put(CartController());
+    Trendingproductscontroller trendingproductscontroller =
+        Get.put(Trendingproductscontroller());
     String SERVER_URL = ApiConfig.baseUrl;
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
@@ -53,6 +56,8 @@ class _WishlistCardState extends State<WishlistCard> {
         onTap: () {
           productDetailsController.getSingleProduct(widget.productId);
           ratingController.getReviews(widget.productId);
+          productDetailsController.getSimilarProduct(widget.productId);
+          trendingproductscontroller.getAllProducts();
           Navigator.push(
             context,
             MaterialPageRoute(

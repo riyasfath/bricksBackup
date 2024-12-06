@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/RatingController.dart';
+import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Controller/serachCategoryController.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -26,6 +27,8 @@ class _CategorySearchPageState extends State<CategorySearchPage> {
     ProductDetailsController productDetailsController =
         Get.put(ProductDetailsController());
     final RatingController ratingController = Get.put(RatingController());
+    Trendingproductscontroller trendingproductscontroller =
+        Get.put(Trendingproductscontroller());
 
     String SERVER_URL = ApiConfig.baseUrl;
     return Scaffold(
@@ -87,6 +90,8 @@ class _CategorySearchPageState extends State<CategorySearchPage> {
                     onTap: () {
                       productDetailsController.getSingleProduct(product.id);
                       ratingController.getReviews(product.id);
+                      productDetailsController.getSimilarProduct(product.id);
+                      trendingproductscontroller.getAllProducts();
                       Get.to(() => ProductDetailsPage(prodId: product.id));
                     },
                     child: Row(

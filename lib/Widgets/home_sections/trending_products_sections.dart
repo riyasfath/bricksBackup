@@ -435,6 +435,9 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
                                   ratingController.getReviews(
                                     controller.productList[i].id,
                                   );
+                                  productDetailsController.getSimilarProduct(
+                                      controller.productList[i].id);
+                                  trendingproductscontroller.getAllProducts();
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(

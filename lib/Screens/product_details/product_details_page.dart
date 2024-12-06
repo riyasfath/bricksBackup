@@ -42,6 +42,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
     CartController cartController = Get.put(CartController());
     Trendingproductscontroller trendingProductsController =
         Get.put(Trendingproductscontroller());
+    Get.put(Trendingproductscontroller());
 
     cartController.addedToCartChange();
 
@@ -101,7 +102,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
         onRefresh: () async {
           await productDetailsController.getSingleProduct(widget.prodId);
           trendingProductsController.getAllProducts();
-          // similar product api call
+          await productDetailsController.getSimilarProduct(widget.prodId);
         },
         child: Padding(
           padding: EdgeInsets.symmetric(

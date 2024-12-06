@@ -2,6 +2,7 @@ import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/RatingController.dart';
+import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Screens/OrderFlow/order_summary.dart';
 import 'package:bricksnmix/Screens/auth/login.dart';
 import 'package:bricksnmix/Screens/cart/delete_bottom_sheet.dart';
@@ -30,6 +31,8 @@ class _MyCartState extends State<MyCart> {
   final ProductDetailsController productDetailsController =
       Get.put(ProductDetailsController());
   final RatingController ratingController = Get.put(RatingController());
+  Trendingproductscontroller trendingproductscontroller =
+        Get.put(Trendingproductscontroller());
 
   void initializeControllers() {
     // final currentCartList = loginController.checkingIsLoggedIn.isTrue
@@ -176,6 +179,10 @@ class _MyCartState extends State<MyCart> {
                                                   cartItem.productId);
                                           ratingController
                                               .getReviews(cartItem.productId);
+                                          productDetailsController
+                                              .getSimilarProduct(
+                                                  cartItem.productId);
+                                                  trendingproductscontroller.getAllProducts();
                                           Navigator.push(
                                             context,
                                             MaterialPageRoute(
