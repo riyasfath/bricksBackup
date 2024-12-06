@@ -6,6 +6,7 @@ import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
 import '../../generated/appColors.dart';
 
@@ -29,6 +30,7 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
 
     return SizedBox(
       width: double.infinity,
+      height: MediaQuery.of(context).size.width / 1.40,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -46,8 +48,8 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                       ConstrainedBox(
                         constraints: BoxConstraints(
                           maxHeight: isExpanded
-                              ? MediaQuery.of(context).size.height * 0.6
-                              : MediaQuery.of(context).size.height * 0.3,
+                              ? MediaQuery.of(context).size.height * 0.8
+                              : MediaQuery.of(context).size.height * 0.6,
                         ),
                         child: GridView.builder(
                           shrinkWrap: true,
@@ -55,8 +57,8 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                           gridDelegate:
                               const SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 2,
-                            mainAxisSpacing: 4.0,
-                            crossAxisSpacing: 4.0,
+                            mainAxisSpacing: 2.0,
+                            crossAxisSpacing: 2.0,
                           ),
                           itemCount: isExpanded
                               ? fastmovingItemsController.productList.length
@@ -75,9 +77,6 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                                   child: Container(
                                     width: ResponsiveInfo.isMobile(context)
                                         ? 150
-                                        : 180,
-                                    height: ResponsiveInfo.isMobile(context)
-                                        ? 160
                                         : 170,
                                     padding: const EdgeInsets.only(
                                       left: 10,
@@ -92,7 +91,7 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                                       borderRadius: const BorderRadius.all(
                                         Radius.circular(10),
                                       ),
-                                      color: Colors.white,
+                                      color: Appcolors.pureWhite,
                                     ),
                                     child: Column(
                                       mainAxisAlignment:
@@ -100,146 +99,168 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.center,
                                       children: [
-                                        Expanded(
-                                          flex: 2,
-                                          child: Stack(
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                            left: 8.0,
+                                            right: 5.0,
+                                          ),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
                                             children: [
-                                              Center(
-                                                child: SizedBox(
-                                                  height: 90,
-                                                  width: 90,
-                                                  child: fastmovingItemsController
-                                                              .productList[
-                                                                  index]
-                                                              .productImages
-                                                              .isNotEmpty &&
-                                                          fastmovingItemsController
-                                                              .productList[
-                                                                  index]
-                                                              .productImages[0]
-                                                              .imageUrl
-                                                              .isNotEmpty
-                                                      ? Image.network(
-                                                          Uri.tryParse(fastmovingItemsController
-                                                                          .productList[
-                                                                              index]
-                                                                          .productImages[
-                                                                              0]
-                                                                          .imageUrl)
-                                                                      ?.isAbsolute ==
-                                                                  true
-                                                              ? fastmovingItemsController
-                                                                  .productList[
-                                                                      index]
-                                                                  .productImages[
-                                                                      0]
-                                                                  .imageUrl
-                                                              : Uri.parse(fastmovingItemsController
-                                                                      .productList[
-                                                                          index]
-                                                                      .productImages[
-                                                                          0]
-                                                                      .imageUrl
-                                                                      .replaceFirst(
-                                                                          RegExp(
-                                                                              r'^/+'),
-                                                                          ""))
-                                                                  .toString(),
-                                                          fit: BoxFit.cover,
-                                                          loadingBuilder: (context,
-                                                              child,
-                                                              loadingProgress) {
-                                                            if (loadingProgress ==
-                                                                null) {
-                                                              return child;
-                                                            } else {
-                                                              return const Center(
-                                                                  child:
-                                                                      CircularProgressIndicator());
-                                                            }
-                                                          },
-                                                          errorBuilder:
-                                                              (context, error,
-                                                                  stackTrace) {
-                                                            return Image.asset(
-                                                                Assets
-                                                                    .noImageAvailable);
-                                                          },
-                                                        )
-                                                      : Image.asset(Assets
-                                                          .noImageAvailable),
-                                                ),
-                                              ),
-                                              Align(
-                                                alignment:
-                                                    FractionalOffset.topRight,
-                                                child: Padding(
+                                              Padding(
+                                                padding:
+                                                    const EdgeInsets.all(8.0),
+                                                child: Container(
+                                                  width:
+                                                      ResponsiveInfo.isMobile(
+                                                              context)
+                                                          ? 40
+                                                          : 50,
                                                   padding: EdgeInsets.all(
-                                                    ResponsiveInfo.isMobile(
-                                                            context)
-                                                        ? 5
-                                                        : 8,
-                                                  ),
-                                                  child: Container(
-                                                    width:
-                                                        ResponsiveInfo.isMobile(
-                                                                context)
-                                                            ? 40
-                                                            : 50,
-                                                    height: 22,
-                                                    padding: EdgeInsets.all(
                                                       ResponsiveInfo.isMobile(
                                                               context)
                                                           ? 3
-                                                          : 5,
-                                                    ),
-                                                    decoration: BoxDecoration(
-                                                      color: Colors.red,
-                                                      border: Border.all(
-                                                        color: Colors.red,
-                                                      ),
-                                                      borderRadius:
-                                                          const BorderRadius
-                                                              .all(
-                                                        Radius.circular(5),
-                                                      ),
-                                                    ),
-                                                    child: Center(
-                                                      child: Text(
-                                                        fastmovingItemsController
-                                                                    .productList[
-                                                                        index]
-                                                                    .offerPercent !=
-                                                                null
-                                                            ? fastmovingItemsController
-                                                                .productList[
-                                                                    index]
-                                                                .offerPercent
-                                                                .toString()
-                                                            : '0',
-                                                        textAlign:
-                                                            TextAlign.center,
-                                                        style: const TextStyle(
-                                                          fontSize: 10,
-                                                          color: Colors.white,
-                                                        ),
-                                                      ),
+                                                          : 5),
+                                                  decoration: BoxDecoration(
+                                                    color: Appcolors.red,
+                                                    border: Border.all(
+                                                        color: Appcolors.red),
+                                                    borderRadius:
+                                                        const BorderRadius.all(
+                                                            Radius.circular(5)),
+                                                  ),
+                                                  child: Text(
+                                                    fastmovingItemsController
+                                                            .productList[index]
+                                                            .offerPercent
+                                                            ?.toString() ??
+                                                        '0',
+                                                    textAlign: TextAlign.center,
+                                                    style: TextStyle(
+                                                      fontSize: ResponsiveInfo
+                                                              .isMobile(context)
+                                                          ? 7
+                                                          : 10,
+                                                      color: Colors.white,
                                                     ),
                                                   ),
                                                 ),
-                                              )
+                                              ),
+                                              IconButton(
+                                                icon: Icon(
+                                                  fastmovingItemsController
+                                                          .productList[index]
+                                                          .isWishlisted
+                                                      ? Icons.favorite
+                                                      : Icons.favorite_border,
+                                                  color:
+                                                      fastmovingItemsController
+                                                              .productList[
+                                                                  index]
+                                                              .isWishlisted
+                                                          ? Appcolors.red
+                                                          : Appcolors.black,
+                                                ),
+                                                onPressed: () {
+                                                  setState(() {
+                                                    if (fastmovingItemsController
+                                                        .productList[index]
+                                                        .isWishlisted) {
+                                                      productDetailsController
+                                                          .deleteFromWishlist(
+                                                              fastmovingItemsController
+                                                                  .productList[
+                                                                      index]
+                                                                  .id);
+                                                    } else {
+                                                      productDetailsController
+                                                          .addToWishlist(
+                                                              fastmovingItemsController
+                                                                  .productList[
+                                                                      index]
+                                                                  .id);
+                                                    }
+                                                    fastmovingItemsController
+                                                            .productList[index]
+                                                            .isWishlisted =
+                                                        !fastmovingItemsController
+                                                            .productList[index]
+                                                            .isWishlisted;
+                                                    productDetailsController
+                                                        .productList
+                                                        .refresh();
+                                                  });
+                                                },
+                                              ),
                                             ],
+                                          ),
+                                        ),
+                                        Center(
+                                          child: SizedBox(
+                                            height: 50,
+                                            width: 90,
+                                            child: fastmovingItemsController
+                                                        .productList[index]
+                                                        .productImages
+                                                        .isNotEmpty &&
+                                                    fastmovingItemsController
+                                                        .productList[index]
+                                                        .productImages[0]
+                                                        .imageUrl
+                                                        .isNotEmpty
+                                                ? Image.network(
+                                                    Uri.tryParse(fastmovingItemsController
+                                                                    .productList[
+                                                                        index]
+                                                                    .productImages[
+                                                                        0]
+                                                                    .imageUrl)
+                                                                ?.isAbsolute ==
+                                                            true
+                                                        ? fastmovingItemsController
+                                                            .productList[index]
+                                                            .productImages[0]
+                                                            .imageUrl
+                                                        : Uri.parse(fastmovingItemsController
+                                                                .productList[
+                                                                    index]
+                                                                .productImages[
+                                                                    0]
+                                                                .imageUrl
+                                                                .replaceFirst(
+                                                                    RegExp(
+                                                                        r'^/+'),
+                                                                    ""))
+                                                            .toString(),
+                                                    fit: BoxFit.cover,
+                                                    loadingBuilder: (context,
+                                                        child,
+                                                        loadingProgress) {
+                                                      if (loadingProgress ==
+                                                          null) {
+                                                        return child;
+                                                      } else {
+                                                        return const Center(
+                                                            child:
+                                                                CircularProgressIndicator());
+                                                      }
+                                                    },
+                                                    errorBuilder: (context,
+                                                        error, stackTrace) {
+                                                      return Image.asset(Assets
+                                                          .noImageAvailable);
+                                                    },
+                                                  )
+                                                : Image.asset(
+                                                    Assets.noImageAvailable),
                                           ),
                                         ),
                                         Expanded(
                                           child: Padding(
-                                            padding: EdgeInsets.fromLTRB(
-                                              ResponsiveInfo.isMobile(context)
-                                                  ? 5
-                                                  : 8,
-                                              0,
-                                              0,
-                                              0,
+                                            padding: const EdgeInsets.only(
+                                              left: 18,
+                                              right: 12,
                                             ),
                                             child: Column(
                                               mainAxisAlignment:
@@ -249,9 +270,20 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                                               children: [
                                                 Text(
                                                   fastmovingItemsController
-                                                      .productList[index].name,
-                                                  maxLines: 2,
+                                                              .productList[
+                                                                  index]
+                                                              .name
+                                                              .length >
+                                                          9
+                                                      ? '${fastmovingItemsController.productList[index].name.substring(0, 7)}..'
+                                                      : fastmovingItemsController
+                                                          .productList[index]
+                                                          .name,
+                                                  maxLines: 1,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
                                                   style: TextStyle(
+                                                    color: Appcolors.black,
                                                     fontSize:
                                                         ResponsiveInfo.isMobile(
                                                                 context)
@@ -260,6 +292,34 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                                                     fontWeight: FontWeight.bold,
                                                   ),
                                                   textAlign: TextAlign.center,
+                                                ),
+                                                RatingBar.builder(
+                                                  initialRating:
+                                                      fastmovingItemsController
+                                                              .productList[0]
+                                                              .productRating ??
+                                                          0.0,
+                                                  minRating: 1,
+                                                  direction: Axis.horizontal,
+                                                  allowHalfRating: true,
+                                                  itemCount: 5,
+                                                  ignoreGestures: true,
+                                                  itemSize: 14,
+                                                  itemBuilder: (context, _) =>
+                                                      const Icon(
+                                                    Icons.star,
+                                                    color:
+                                                        Appcolors.forestGreen,
+                                                  ),
+                                                  onRatingUpdate: (rating) {},
+                                                ),
+                                                Text(
+                                                  '(${fastmovingItemsController.productList[index].productReviewCount} Reviews)',
+                                                  style: const TextStyle(
+                                                    fontSize: 10,
+                                                    color: Appcolors.textGrey,
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
                                                 ),
                                                 Row(
                                                   mainAxisAlignment:
@@ -272,7 +332,8 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                                                                       index]
                                                                   .price !=
                                                               null
-                                                          ? "\$ ${fastmovingItemsController.productList[index].price}"
+                                                          ? "\$ ${double.parse(fastmovingItemsController.productList[index].price.toStringAsFixed(1))}"
+                                                          // ? "\$ ${fastmovingItemsController.productList[index].price}"
                                                           : "0",
                                                       maxLines: 2,
                                                       style: TextStyle(

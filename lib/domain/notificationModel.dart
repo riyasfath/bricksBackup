@@ -3,10 +3,12 @@ import 'dart:convert';
 class NotificationModel {
   String message;
   bool isRead;
+  DateTime createdAt;
 
   NotificationModel({
     required this.message,
     required this.isRead,
+    required this.createdAt,
   });
 
   factory NotificationModel.fromRawJson(String str) =>
@@ -18,10 +20,12 @@ class NotificationModel {
       NotificationModel(
         message: json["message"] ?? '',
         isRead: json["is_read"],
+        createdAt: DateTime.parse(json["created_at"]),
       );
 
   Map<String, dynamic> toJson() => {
         "message": message,
         "is_read": isRead,
+        "created_at": createdAt.toIso8601String(),
       };
 }

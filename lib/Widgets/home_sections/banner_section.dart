@@ -47,89 +47,72 @@ class _BannerSectionState extends State<BannerSection> {
   @override
   Widget build(BuildContext context) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Obx(
           () => bannerController.isLoading.isTrue
               ? const SizedBox(
                   height: 130,
-                  width: double.infinity,
                   child: Center(
                     child: CircularProgressIndicator(),
                   ),
                 )
-              : CarouselSlider(
+              : CarouselSlider.builder(
+                  itemCount: bannerImg.length,
+                  itemBuilder: (context, index, realIdx) {
+                    return Container(
+                      // Adjust margin for closer spacing
+                      margin: const EdgeInsets.symmetric(horizontal: 4),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(15),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.2),
+                            blurRadius: 3,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      child: Image.network(
+                        bannerImg[index],
+                        fit: BoxFit.cover,
+                        width: double.infinity,
+                        errorBuilder: (context, error, stackTrace) {
+                          return Image.asset(
+                            Assets.noImageAvailable,
+                            fit: BoxFit.cover,
+                          );
+                        },
+                      ),
+                    );
+                  },
                   options: CarouselOptions(
-                    autoPlayCurve: Curves.fastOutSlowIn,
-                    autoPlayAnimationDuration:
-                        const Duration(milliseconds: 800),
-                    autoPlayInterval: const Duration(seconds: 2),
+                    height: 80, // Reduced height for tighter layout
                     autoPlay: true,
+                    // enlargeCenterPage: false,
                     enlargeCenterPage: true,
-                    aspectRatio: 2.3,
+                    autoPlayCurve: Curves.easeInOut,
+                    viewportFraction: 0.7, // Adjust to control visible spacing
                     onPageChanged: (index, reason) {
                       setState(() {
                         AdsCurrentIndex = index;
                       });
                     },
                   ),
-                  items: bannerImg.map((imageUrl) {
-                    return Center(
-                      child: Container(
-                        height: 150,
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(17.8),
-                          shape: BoxShape.rectangle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.3),
-                              blurRadius: 2.4,
-                              offset: const Offset(0, 2),
-                              spreadRadius: 1.2,
-                            )
-                          ],
-                        ),
-                        clipBehavior: Clip.antiAlias,
-                        child: Uri.tryParse(imageUrl)?.isAbsolute == true
-                            ? Image.network(
-                                imageUrl,
-                                fit: BoxFit.cover,
-                                errorBuilder: (context, error, stackTrace) {
-                                  print(
-                                      'Error loading image from network: $error');
-                                  return Image.asset(
-                                    Assets.noImageAvailable,
-                                    fit: BoxFit.cover,
-                                  );
-                                },
-                              )
-                            : Image.asset(
-                                Assets.noImageAvailable,
-                                fit: BoxFit.cover,
-                                errorBuilder: (context, error, stackTrace) {
-                                  print(
-                                      'Error loading image from assets: $error');
-                                  return const Icon(Icons.error);
-                                },
-                              ),
-                      ),
-                    );
-                  }).toList(),
                 ),
         ),
-        const SizedBox(height: 8),
-        if (bannerImg.isNotEmpty)
-          AnimatedSmoothIndicator(
-            activeIndex: AdsCurrentIndex,
-            count: bannerImg.length,
-            effect: const WormEffect(
-              dotWidth: 10,
-              dotHeight: 10,
-              dotColor: Colors.grey,
-              activeDotColor: Colors.black,
-              paintStyle: PaintingStyle.fill,
-            ),
+        const SizedBox(height: 8), // Reduce spacing here
+        AnimatedSmoothIndicator(
+          activeIndex: AdsCurrentIndex,
+          count: bannerImg.length,
+          effect: const WormEffect(
+            dotWidth: 8,
+            dotHeight: 8,
+            dotColor: Colors.grey,
+            activeDotColor: Colors.black,
           ),
+        ),
       ],
     );
   }

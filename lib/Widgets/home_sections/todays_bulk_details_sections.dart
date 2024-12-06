@@ -4,9 +4,10 @@ import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+// ignore: must_be_immutable
 class TodaysBulkDetailsSections extends StatelessWidget {
   TodaysBulkDetailsSections({super.key});
-  List<String> datas = ['bulk1.png', 'bulk1.png'];
+  List<String> datas = ['bulk1.png', 'bulkscrollimage.png'];
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +38,7 @@ class TodaysBulkDetailsSections extends StatelessWidget {
                 child: Image.asset(
                   'assets/homecategory/blackarrow.png',
                   width: 30,
-                  height: 30,
+                  height: 27,
                   fit: BoxFit.fill,
                 ),
               ),

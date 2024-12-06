@@ -42,8 +42,8 @@ class NearestSuppliers extends StatelessWidget {
                 children: List.generate(
                   10,
                   (i) => SizedBox(
-                    width: 90,
-                    height: 100,
+                    width: 80,
+                    height: 80,
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.center,

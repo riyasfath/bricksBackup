@@ -1,6 +1,7 @@
-import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Screens/auth/login.dart';
+import 'package:bricksnmix/Screens/cart/user_cart.dart';
+
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -13,6 +14,7 @@ class CartLocationBar extends StatefulWidget {
 }
 
 class _CartLocationBarState extends State<CartLocationBar> {
+  final LoginController loginController = Get.put(LoginController());
   final List<String> items = ['Option 1', 'Option 2', 'Option 3', 'Option 4'];
   String? selectedValue;
   @override
@@ -36,7 +38,11 @@ class _CartLocationBarState extends State<CartLocationBar> {
                 ),
                 DropdownButton<String>(
                   value: selectedValue,
-                  hint: const Text('Kerala,india'),
+                  hint: const Text(
+                    'Kerala,india',
+                    style: TextStyle(
+                        fontWeight: FontWeight.bold, color: Appcolors.black),
+                  ),
                   items: items.map((String item) {
                     return DropdownMenuItem<String>(
                       value: item,
@@ -52,6 +58,23 @@ class _CartLocationBarState extends State<CartLocationBar> {
               ],
             ),
           ),
+          InkWell(
+            onTap: () {
+              if (loginController.isLoggedIn.isTrue) {
+                Get.to(() => const MyCart());
+              } else {
+                Get.to(() => const Login());
+              }
+            },
+            child: const Padding(
+              padding: EdgeInsets.only(right: 15.0),
+              child: Icon(
+                Icons.shopping_cart,
+                color: Appcolors.black,
+              ),
+            ),
+          )
+
           // Container(
           //   width: width * 0.12,
           //   alignment: Alignment.centerRight,

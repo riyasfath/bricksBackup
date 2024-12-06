@@ -22,7 +22,6 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
   Widget build(BuildContext context) {
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
-    var height = screenSize.height;
 
     return GestureDetector(
       onTap: () {
@@ -30,23 +29,35 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
       },
       child: Container(
         width: width * 0.9,
-        height: height * 0.06,
+        height: 40,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
             width: 1,
-            color: Appcolors.grey,
+            color: Colors.grey,
             style: BorderStyle.solid,
           ),
         ),
-        child: TextField(
-          onChanged: widget.onSearch,
-          enabled: false,
-          decoration: const InputDecoration(
-            hintText: 'Search for Products',
-            prefixIcon: Icon(Icons.search),
-            border: InputBorder.none,
-          ),
+        child: Row(
+          children: [
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 8.0),
+              child: Icon(Icons.search, size: 24),
+            ),
+            Expanded(
+              child: TextField(
+                autofocus: true,
+                onChanged: widget.onSearch,
+                enabled: false,
+                style: const TextStyle(fontSize: 14),
+                decoration: const InputDecoration(
+                  hintText: 'Search',
+                  hintStyle: TextStyle(fontSize: 14),
+                  border: InputBorder.none,
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

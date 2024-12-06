@@ -6,6 +6,8 @@ import 'package:bricksnmix/Widgets/home_sections/app_bar_widget.dart';
 import 'package:bricksnmix/Widgets/home_sections/cart_location_bar.dart';
 import 'package:bricksnmix/Widgets/home_sections/category_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/fast_moving_items_section.dart';
+import 'package:bricksnmix/Widgets/home_sections/home_poster.dart';
+import 'package:bricksnmix/Widgets/home_sections/home_poster_last.dart';
 import 'package:bricksnmix/Widgets/home_sections/nearest_suppliers.dart';
 import 'package:bricksnmix/Widgets/home_sections/banner_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/search_bar_widget.dart';
@@ -77,8 +79,8 @@ class _DashboardState extends State<Dashboard> {
     var width = screenSize.width;
     var height = screenSize.height;
 
-    HomeController homeController = Get.put(HomeController());
-    final BannerController bannerController = Get.put(BannerController());
+    Get.put(HomeController());
+    Get.put(BannerController());
 
     return Scaffold(
       body: SafeArea(
@@ -106,13 +108,12 @@ class _DashboardState extends State<Dashboard> {
                             children: [
                               const CartLocationBar(),
                               SizedBox(height: height * 0.01),
-                              // const SearchBarWidget(),
                               SearchBarWidget(
                                 onSearch: (query) {},
                               ),
-
                               SizedBox(height: height * 0.01),
                               const NearestSuppliers(),
+                              SizedBox(height: height * 0.01),
                               GetBuilder(
                                 init: BannerController(),
                                 builder: (controller) {
@@ -134,11 +135,11 @@ class _DashboardState extends State<Dashboard> {
                                   );
                                 },
                               ),
-                              SizedBox(height: height * 0.01),
+                              SizedBox(height: height * 0.001),
                               CategorySection(),
-                              SizedBox(height: height * 0.01),
+                              SizedBox(height: height * 0.001),
                               const SubCategorySection(),
-                              SizedBox(height: height * 0.01),
+                              SizedBox(height: height * 0.001),
                               // GetBuilder(
                               //   init: TrendingBrandController(),
                               //   builder: (controller) {
@@ -164,20 +165,9 @@ class _DashboardState extends State<Dashboard> {
                               const TrendingProductsSections(),
                               SizedBox(height: height * 0.01),
                               TodaysBulkDetailsSections(),
-                              Image.asset(
-                                Assets.homecategoryHirenow,
-                                width: double.infinity,
-                                height:
-                                    MediaQuery.of(context).size.width / 1.95,
-                              ),
-                              SizedBox(height: height * 0.001),
+                              const HomePoster(),
                               const TodaysSpecialOfferSection(),
-                              Image.asset(
-                                Assets.homecategoryRewardpoints,
-                                width: double.infinity,
-                                height:
-                                    MediaQuery.of(context).size.width / 1.97,
-                              ),
+                              const LastHomePoster(),
                               Text(
                                 "Fast Moving Items",
                                 maxLines: 1,
@@ -189,13 +179,8 @@ class _DashboardState extends State<Dashboard> {
                                   color: Colors.black,
                                 ),
                               ),
+                              SizedBox(height: height * 0.01),
                               const FastMovingItemsSection(),
-                              Image.asset(
-                                Assets.homecategoryLastposter,
-                                width: double.infinity,
-                              ),
-
-                              // Additional sections...
                             ],
                           ),
                         ),

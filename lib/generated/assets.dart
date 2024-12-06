@@ -43,7 +43,10 @@ class Assets {
   static const String homecategoryLandscapeRemovebgPreview =
       'assets/homecategory/landscape-removebg-preview.png';
   static const String homecategoryLastposter =
-      'assets/homecategory/lastposter.png';
+      'assets/homecategory/lastscrollimg.png';
+  static const String homecategoryscrollLastposter =
+      'assets/homecategory/lastscrollposter.png';
+
   static const String homecategoryMasonryRemovebgPreview =
       'assets/homecategory/masonry-removebg-preview.png';
   static const String homecategoryMetalimage =
