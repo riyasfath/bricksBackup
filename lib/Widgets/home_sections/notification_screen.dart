@@ -2,6 +2,7 @@ import 'package:bricksnmix/Controller/home_controller/NotificationController.dar
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 const arr = [
   "haiii",
@@ -15,9 +16,9 @@ class NotificationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    
     final NotificationController notificationController =
         Get.put(NotificationController());
+
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
     var height = screenSize.height;
@@ -41,92 +42,88 @@ class NotificationScreen extends StatelessWidget {
         },
         child: Padding(
           padding: const EdgeInsets.all(12.0),
-          child: GetBuilder(
-            init: NotificationController(),
-            builder: (controller) {
-              return Obx(
-                () {
-                  if (controller.isLoading.isTrue) {
-                    return const Center(
-                      child: CircularProgressIndicator(),
-                    );
-                  }
-
-                  if (controller.notificationList.isEmpty) {
-                    return const Expanded(
-                      child: Center(
-                        child: Text(
-                          "No Notifications Found",
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    );
-                  } else {
-                    return ListView.separated(
-                      itemBuilder: (context, index) {
-                        return Container(
-                          width: width * width,
-                          decoration: BoxDecoration(
-                            color: Appcolors.pureWhite,
-                            border: Border.all(color: Appcolors.grey),
-                            borderRadius: BorderRadius.circular(12),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.grey.withOpacity(0.5),
-                                spreadRadius: 0,
-                                blurRadius: 2,
-                                offset: const Offset(0, 6),
-                              ),
-                            ],
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.all(10.0),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                const Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text(
-                                      "heading section",
-                                      style: TextStyle(
-                                        fontSize: 16,
-                                        color: Appcolors.black,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                    Text(
-                                      "Dec 01",
-                                      style: TextStyle(
-                                        color: Appcolors.forestGreen,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    )
-                                  ],
-                                ),
-                                SizedBox(
-                                  height: height * 0.01,
-                                ),
-                                Text(controller.notificationList[index].message)
-                              ],
-                            ),
-                          ),
-                        );
-                      },
-                      separatorBuilder: (context, index) => SizedBox(
-                        height: height * 0.02,
-                      ),
-                      itemCount: controller.notificationList.length,
-                    );
-                  }
-                },
+          child: Obx(() {
+            if (notificationController.isLoading.isTrue) {
+              return const Center(
+                child: CircularProgressIndicator(),
               );
-            },
-          ),
+            }
+
+            if (notificationController.notificationList.isEmpty) {
+              return const Center(
+                child: Text(
+                  "No Notifications Found",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              );
+            }
+            return ListView.separated(
+              itemBuilder: (context, index) {
+                final notification =
+                    notificationController.notificationList[index];
+                String formattedDate =
+                    DateFormat('MMM dd').format(notification.createdAt);
+
+                return Container(
+                  width: width * width,
+                  decoration: BoxDecoration(
+                    color: Appcolors.pureWhite,
+                    border: Border.all(color: Appcolors.grey),
+                    borderRadius: BorderRadius.circular(12),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.grey.withOpacity(0.5),
+                        spreadRadius: 0,
+                        blurRadius: 2,
+                        offset: const Offset(0, 6),
+                      ),
+                    ],
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(10.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              notification.message.length > 15
+                                  ? '${notification.message.substring(0, 15)}...'
+                                  : notification.message,
+                              style: const TextStyle(
+                                fontSize: 16,
+                                color: Appcolors.black,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            Text(
+                              formattedDate,
+                              style: const TextStyle(
+                                color: Appcolors.forestGreen,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(
+                          height: height * 0.01,
+                        ),
+                        Text(notification.message),
+                      ],
+                    ),
+                  ),
+                );
+              },
+              separatorBuilder: (context, index) => SizedBox(
+                height: height * 0.02,
+              ),
+              itemCount: notificationController.notificationList.length,
+            );
+          }),
         ),
       ),
     );
