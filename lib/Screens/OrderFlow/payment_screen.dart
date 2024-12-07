@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Controller/PaymentController.dart';
 import 'package:bricksnmix/Custom_Widget/showEmptyAlert.dart';
+import 'package:bricksnmix/Screens/OrderFlow/order_confirmation_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
@@ -222,7 +223,8 @@ class PaymentScreen extends StatelessWidget {
                       .setErrorMessage('This feature is currently unavailable');
                 } else {
                   paymentController.setErrorMessage('');
-                  paymentController.placeOrder();
+                  Get.to(() => const OrderConfirmationPage());
+                  // paymentController.placeOrder();
                 }
               },
               style: ElevatedButton.styleFrom(
@@ -238,7 +240,7 @@ class PaymentScreen extends StatelessWidget {
               child: paymentController.isLoading.isTrue
                   ? const CircularProgressIndicator()
                   : const Text(
-                      'Place Order',
+                      'Pay Now',
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,

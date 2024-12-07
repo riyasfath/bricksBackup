@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Controller/OrderSummaryController.dart';
+import 'package:bricksnmix/Controller/PaymentController.dart';
 import 'package:bricksnmix/Custom_Widget/showEmptyAlert.dart';
 import 'package:bricksnmix/Screens/OrderFlow/order_requested_page.dart';
 import 'package:bricksnmix/Screens/OrderFlow/payment_screen.dart';
@@ -24,6 +25,7 @@ class _OrderSummaryState extends State<OrderSummary> {
   bool isLoading = false;
   final OrderSummaryController orderSummaryController =
       Get.put(OrderSummaryController());
+  final PaymentController paymentController = Get.put(PaymentController());
 
   @override
   Widget build(BuildContext context) {
@@ -658,14 +660,16 @@ class _OrderSummaryState extends State<OrderSummary> {
                             if (orderSummaryController.addressList.isEmpty) {
                               showErrorDialog(context, "Please add address");
                             } else {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => PaymentScreen(
-                                      totalPrice: orderSummaryController
-                                          .totalPrice.value),
-                                ),
-                              );
+                              paymentController.placeOrder();
+                              Get.to(() => const OrderRequestedPage());
+                              // Navigator.push(
+                              //   context,
+                              //   MaterialPageRoute(
+                              //     builder: (context) => PaymentScreen(
+                              //         totalPrice: orderSummaryController
+                              //             .totalPrice.value),
+                              //   ),
+                              // );
                             }
                             // setState(() {
                             //   isLoading = true;
@@ -705,7 +709,7 @@ class _OrderSummaryState extends State<OrderSummary> {
                                                   Appcolors.navyBlue),
                                         )
                                       : Text(
-                                          "Continue",
+                                          "Place Order",
                                           style: TextStyle(
                                             fontSize:
                                                 ResponsiveInfo.isMobile(context)
@@ -729,5 +733,3 @@ class _OrderSummaryState extends State<OrderSummary> {
     );
   }
 }
-
-

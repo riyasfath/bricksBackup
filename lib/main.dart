@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/LoginController.dart';
+import 'package:bricksnmix/Screens/OrderFlow/payment_screen.dart';
 import 'package:bricksnmix/Screens/splash.dart';
 import 'package:bricksnmix/domain/Hive/cartcount_items.dart';
 import 'package:bricksnmix/domain/Hive/cart_item.dart';
@@ -53,17 +54,23 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       title: 'Bricksnmix',
       debugShowCheckedModeBanner: false,
+      navigatorKey: navigatorKey,
+      initialRoute: '/',
+      routes: {
+        '/': (context) => const Splash(),
+        '/payment': (context) => const PaymentScreen(
+              totalPrice: 10.0,
+            ),
+      },
       theme: ThemeData(
         scaffoldBackgroundColor: Appcolors.pureWhite,
-        // primaryColor: Appcolors.pureWhite,
         appBarTheme: const AppBarTheme(
           backgroundColor: Appcolors.pureWhite,
         ),
         fontFamily: GoogleFonts.montserrat().fontFamily,
-        // colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      home: const Splash(),
+      //home: const Splash(),
     );
   }
 }

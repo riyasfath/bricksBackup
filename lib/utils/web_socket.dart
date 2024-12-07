@@ -1,6 +1,9 @@
 import 'dart:async';
+import 'dart:convert';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'dart:io' as io;
+
+import 'package:bricksnmix/utils/notifications/notification.dart';
 
 class WebSocketService {
   static const String wsUrl = 'ws://93.127.167.39:8000/ws/orders/';
@@ -25,6 +28,12 @@ class WebSocketService {
 
       _socket?.listen(
         (message) {
+          String jsonString = message;
+
+          Map<String, dynamic> jsonObject = jsonDecode(jsonString);
+          String messageValue = jsonObject['message'];
+
+          showNotification(messageValue);
           print("Message received: $message");
           _socket?.add('received!');
         },

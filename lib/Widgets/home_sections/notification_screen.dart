@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Controller/home_controller/NotificationController.dart';
+import 'package:bricksnmix/Screens/OrderFlow/payment_screen.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -67,6 +68,9 @@ class NotificationScreen extends StatelessWidget {
                     DateFormat('MMM dd').format(notification.createdAt);
                 return GestureDetector(
                   onTap: () async {
+                    Get.to(() => const PaymentScreen(
+                          totalPrice: 500,
+                        ));
                     if (!notification.isRead) {
                       print('Notification tapped: ${notification.id}');
                       await notificationController.markAsRead(notification.id);

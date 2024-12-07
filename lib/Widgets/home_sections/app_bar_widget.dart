@@ -43,14 +43,9 @@ class _AppBarWidgetState extends State<AppBarWidget> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        InkWell(
-          onTap: () {
-            showNotification();
-          },
-          child: const CircleAvatar(
-            foregroundImage: AssetImage(
-              Assets.logo,
-            ),
+        const CircleAvatar(
+          foregroundImage: AssetImage(
+            Assets.logo,
           ),
         ),
         SizedBox(
@@ -61,7 +56,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
               // Notification
               InkWell(
                 onTap: () {
-                  if (loginController.isLoggedIn.isTrue) {
+                  if (loginController.checkingIsLoggedIn.isTrue) {
                     Get.to(() => const NotificationScreen());
                   } else {
                     Get.to(() => const Login());
@@ -85,7 +80,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
 
               InkWell(
                 onTap: () {
-                  if (loginController.isLoggedIn.isTrue) {
+                  if (loginController.checkingIsLoggedIn.isTrue) {
                     // Handle Sign Out
                     loginController.userLogout();
                   } else {

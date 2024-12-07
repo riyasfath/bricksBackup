@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Custom_Widget/snackbar/failure_snackbar.dart';
 import 'package:bricksnmix/Screens/OrderFlow/order_confirmation_page.dart';
+import 'package:bricksnmix/Screens/OrderFlow/order_requested_page.dart';
 import 'package:bricksnmix/services/place_order_services.dart';
 import 'package:get/get.dart';
 
@@ -27,7 +28,7 @@ class PaymentController extends GetxController {
       if (errorMessage == null) {
         // showCustomSnackbar('New Address Created');
 
-        Get.to(() => const OrderConfirmationPage());
+        Get.to(() => const OrderRequestedPage());
       } else {
         showFailureSnackbar('Error', errorMessage);
       }
