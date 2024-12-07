@@ -8,6 +8,7 @@ import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
 
 class FastMovingItems extends StatefulWidget {
@@ -49,7 +50,8 @@ class _FastMovingItemsState extends State<FastMovingItems> {
                       removeTop: false,
                       child: SizedBox(
                         width: double.infinity,
-                        height: ResponsiveInfo.isMobile(context) ? 165 : 165,
+                        // height: ResponsiveInfo.isMobile(context) ? 165 : 165,
+                        height: ResponsiveInfo.isMobile(context) ? 190 : 190,
                         child: ListView.builder(
                           controller:
                               fastmovingItemsController.scrollController,
@@ -219,6 +221,23 @@ class _FastMovingItemsState extends State<FastMovingItems> {
                                                   fontWeight: FontWeight.bold,
                                                 ),
                                                 textAlign: TextAlign.center,
+                                              ),
+                                              RatingBar.builder(
+                                                initialRating:
+                                                    product.productRating ??
+                                                        0.0,
+                                                minRating: 1,
+                                                direction: Axis.horizontal,
+                                                allowHalfRating: true,
+                                                itemCount: 5,
+                                                ignoreGestures: true,
+                                                itemSize: 14,
+                                                itemBuilder: (context, _) =>
+                                                    const Icon(
+                                                  Icons.star,
+                                                  color: Appcolors.forestGreen,
+                                                ),
+                                                onRatingUpdate: (rating) {},
                                               ),
                                               Row(
                                                 mainAxisAlignment:

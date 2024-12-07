@@ -279,7 +279,7 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                                               RatingBar.builder(
                                                 initialRating:
                                                     fastmovingItemsController
-                                                            .productList[0]
+                                                            .productList[index]
                                                             .productRating ??
                                                         0.0,
                                                 minRating: 1,
