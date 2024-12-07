@@ -1,7 +1,7 @@
 import 'package:bricksnmix/Controller/LoginController.dart';
+import 'package:bricksnmix/Custom_Widget/popups/logout_popup.dart';
 import 'package:bricksnmix/Screens/auth/login.dart';
 import 'package:bricksnmix/Widgets/home_sections/notification_screen.dart';
-import 'package:bricksnmix/utils/notifications/notification.dart';
 import 'package:flutter/material.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -81,8 +81,12 @@ class _AppBarWidgetState extends State<AppBarWidget> {
               InkWell(
                 onTap: () {
                   if (loginController.checkingIsLoggedIn.isTrue) {
-                    // Handle Sign Out
-                    loginController.userLogout();
+                    showLogoutDialog(
+                      context,
+                      onConfirmLogout: () {
+                        loginController.isLogout();
+                      },
+                    );
                   } else {
                     Navigator.push(
                       context,
@@ -100,7 +104,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(
                         width: 2,
-                        color: loginController.isLoggedIn.isTrue
+                        color: loginController.checkingIsLoggedIn.isTrue
                             ? Appcolors.red
                             : Appcolors.grey,
                         style: BorderStyle.solid,
@@ -110,28 +114,20 @@ class _AppBarWidgetState extends State<AppBarWidget> {
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
                         Icon(
-                          loginController.isLoggedIn.isTrue
+                          loginController.checkingIsLoggedIn.isTrue
                               ? Icons.logout
                               : Icons.person_add,
                           size: 16,
-                          color: loginController.isLoggedIn.isTrue
+                          color: loginController.checkingIsLoggedIn.isTrue
                               ? Appcolors.red
                               : Appcolors.grey,
                         ),
-                        // Image.asset(
-                        //   loginController.isLoggedIn.isTrue
-                        //       ? Assets
-                        //           .homeSigninIconGrey // Replace with your "Sign Out" icon asset
-                        //       : Assets.homeSigninIconGrey, // "Sign In" icon
-                        //   height: 20,
-                        //   width: 20,
-                        // ),
                         Text(
-                          loginController.isLoggedIn.isTrue
+                          loginController.checkingIsLoggedIn.isTrue
                               ? "SIGN OUT"
                               : "SIGN IN",
                           style: TextStyle(
-                            color: loginController.isLoggedIn.isTrue
+                            color: loginController.checkingIsLoggedIn.isTrue
                                 ? Colors.red // Red for "Sign Out" text
                                 : Appcolors.grey, // Grey for "Sign In" text
                             fontWeight: FontWeight.bold,

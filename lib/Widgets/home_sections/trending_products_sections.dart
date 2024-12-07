@@ -64,21 +64,21 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
                       ],
                     ),
                   )),
-              InkWell(
-                onTap: () {
-                  trendingproductscontroller.scrollToRight();
-                },
-                child: Padding(
-                  padding:
-                      EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 8 : 12),
-                  child: Image.asset(
-                    'assets/homecategory/rightcirclearrow.png',
-                    width: 30,
-                    height: 27,
-                    fit: BoxFit.fill,
-                  ),
-                ),
-              ),
+              // InkWell(
+              //   onTap: () {
+              //     trendingproductscontroller.scrollToRight();
+              //   },
+              //   child: Padding(
+              //     padding:
+              //         EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 8 : 12),
+              //     child: Image.asset(
+              //       'assets/homecategory/rightcirclearrow.png',
+              //       width: 30,
+              //       height: 27,
+              //       fit: BoxFit.fill,
+              //     ),
+              //   ),
+              // ),
             ],
           ),
           GetBuilder(
@@ -306,7 +306,7 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
                                                   ),
                                                   RatingBar.builder(
                                                     initialRating: controller
-                                                            .productList[i]
+                                                            .productList[0]
                                                             .productRating ??
                                                         0.0,
                                                     minRating: 1,
