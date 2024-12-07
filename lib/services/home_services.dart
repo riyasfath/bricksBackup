@@ -415,4 +415,37 @@ class HomeServices {
       throw Exception(e);
     }
   }
+  // mark read
+
+  static Future<bool> markNotificationAsRead(int notificationId) async {
+    try {
+      final dio = Dio();
+      final token = await getToken();
+
+      if (token == null) {
+        print('No token found');
+        return false;
+      }
+
+      final options = Options(
+        headers: {
+          'Authorization': 'Token $token',
+        },
+      );
+
+      final response = await dio.post(
+        ApiConstants.readUnreadnotifiEndpoint(notificationId),
+        options: options,
+      );
+
+      if (response.statusCode == 200 && response.data['Status'] == "1") {
+        return true;
+      } else {
+        throw Exception('Failed to mark notification as read');
+      }
+    } catch (e) {
+      print('Error: $e');
+      return false;
+    }
+  }
 }

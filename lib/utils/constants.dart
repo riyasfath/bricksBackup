@@ -18,7 +18,11 @@ class ApiConstants {
   static String fastMovingProductsEndpoint =
       '$SERVER_URL/products/fast-moving/';
   static String offerProductsEndpoint = '$SERVER_URL/products/offers/';
+
+  // Notification
   static String notificationEndpoint = '$SERVER_URL/orders/notifications/';
+  static String readUnreadnotifiEndpoint(int notificationId) =>
+      '$SERVER_URL/orders/notifications/mark-as-read/$notificationId/';
 
   // Category
   static String getCategoriesbottomEndpoint = '$SERVER_URL/categories/';

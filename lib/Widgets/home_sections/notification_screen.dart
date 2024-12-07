@@ -65,55 +65,70 @@ class NotificationScreen extends StatelessWidget {
                     notificationController.notificationList[index];
                 String formattedDate =
                     DateFormat('MMM dd').format(notification.createdAt);
-
-                return Container(
-                  width: width * width,
-                  decoration: BoxDecoration(
-                    color: Appcolors.pureWhite,
-                    border: Border.all(color: Appcolors.grey),
-                    borderRadius: BorderRadius.circular(12),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.grey.withOpacity(0.5),
-                        spreadRadius: 0,
-                        blurRadius: 2,
-                        offset: const Offset(0, 6),
-                      ),
-                    ],
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(10.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              notification.message.length > 15
-                                  ? '${notification.message.substring(0, 15)}...'
-                                  : notification.message,
-                              style: const TextStyle(
-                                fontSize: 16,
-                                color: Appcolors.black,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            Text(
-                              formattedDate,
-                              style: const TextStyle(
-                                color: Appcolors.forestGreen,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
+                return GestureDetector(
+                  onTap: () async {
+                    // if (!notification.isRead) {
+                    //   await notificationController.markAsRead(notification.id);
+                    // }
+                    if (!notification.isRead) {
+                      print(
+                          'Notification tapped: ${notification.id}'); // Debug log
+                      await notificationController.markAsRead(notification.id);
+                    } else {
+                      print('Notification already read: ${notification.id}');
+                    }
+                  },
+                  child: Container(
+                    width: width * width,
+                    decoration: BoxDecoration(
+                      color: notification.isRead
+                          ? Appcolors.pureWhite // read
+                          : const Color.fromARGB(255, 170, 193, 234), // unread
+                      border: Border.all(color: Appcolors.grey),
+                      borderRadius: BorderRadius.circular(12),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.grey.withOpacity(0.5),
+                          spreadRadius: 0,
+                          blurRadius: 2,
+                          offset: const Offset(0, 6),
                         ),
-                        SizedBox(
-                          height: height * 0.01,
-                        ),
-                        Text(notification.message),
                       ],
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(10.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                notification.message.length > 15
+                                    ? '${notification.message.substring(0, 15)}...'
+                                    : notification.message,
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  color: Appcolors.black,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              Text(
+                                formattedDate,
+                                style: const TextStyle(
+                                  color: Appcolors.forestGreen,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(
+                            height: height * 0.01,
+                          ),
+                          Text(notification.message),
+                        ],
+                      ),
                     ),
                   ),
                 );
