@@ -82,44 +82,69 @@ class _AppBarWidgetState extends State<AppBarWidget> {
                   width: 20,
                 ),
               ),
-              // Sign in Button
+
               InkWell(
                 onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const Login(),
-                    ),
-                  );
-                },
-                child: Container(
-                  height: height * 0.04,
-                  width: width * 0.24,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      width: 2,
-                      color: Appcolors.grey,
-                      style: BorderStyle.solid,
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      Image.asset(
-                        Assets.homeSigninIconGrey,
-                        height: 20,
-                        width: 20,
+                  if (loginController.isLoggedIn.isTrue) {
+                    // Handle Sign Out
+                    loginController.userLogout();
+                  } else {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const Login(),
                       ),
-                      const Text(
-                        "SIGN IN",
-                        style: TextStyle(
-                          color: Appcolors.grey,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 12,
+                    );
+                  }
+                },
+                child: Obx(
+                  () => Container(
+                    height: height * 0.04,
+                    width: width * 0.24,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                        width: 2,
+                        color: loginController.isLoggedIn.isTrue
+                            ? Appcolors.red
+                            : Appcolors.grey,
+                        style: BorderStyle.solid,
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        Icon(
+                          loginController.isLoggedIn.isTrue
+                              ? Icons.logout
+                              : Icons.person_add,
+                          size: 16,
+                          color: loginController.isLoggedIn.isTrue
+                              ? Appcolors.red
+                              : Appcolors.grey,
                         ),
-                      )
-                    ],
+                        // Image.asset(
+                        //   loginController.isLoggedIn.isTrue
+                        //       ? Assets
+                        //           .homeSigninIconGrey // Replace with your "Sign Out" icon asset
+                        //       : Assets.homeSigninIconGrey, // "Sign In" icon
+                        //   height: 20,
+                        //   width: 20,
+                        // ),
+                        Text(
+                          loginController.isLoggedIn.isTrue
+                              ? "SIGN OUT"
+                              : "SIGN IN",
+                          style: TextStyle(
+                            color: loginController.isLoggedIn.isTrue
+                                ? Colors.red // Red for "Sign Out" text
+                                : Appcolors.grey, // Grey for "Sign In" text
+                            fontWeight: FontWeight.bold,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),

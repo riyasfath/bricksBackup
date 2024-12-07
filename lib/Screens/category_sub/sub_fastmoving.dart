@@ -64,7 +64,7 @@ class _FastMovingItemsState extends State<FastMovingItems> {
                                 ratingController.getReviews(product.id);
                                 productDetailsController
                                     .getSimilarProduct(product.id);
-                                    trendingproductscontroller.getAllProducts();
+                                trendingproductscontroller.getAllProducts();
                                 Navigator.push(
                                   context,
                                   MaterialPageRoute(
@@ -79,8 +79,8 @@ class _FastMovingItemsState extends State<FastMovingItems> {
                                     ? 130
                                     : 170,
                                 height: ResponsiveInfo.isMobile(context)
-                                    ? 165
-                                    : 195,
+                                    ? 180
+                                    : 210,
                                 child: Card(
                                   color: Appcolors.pureWhite,
                                   elevation:

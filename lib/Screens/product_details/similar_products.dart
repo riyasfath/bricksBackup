@@ -2,6 +2,7 @@ import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/RatingController.dart';
 import 'package:bricksnmix/Controller/home_controller/TodaySpecialOfferController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
+import 'package:bricksnmix/Screens/cart/add_to_cart_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -19,6 +20,7 @@ class SimilarProductSection extends StatefulWidget {
 }
 
 class _SimilarProductSectionState extends State<SimilarProductSection> {
+  double commonPadding = 8.0;
   @override
   void initState() {
     super.initState();
@@ -83,7 +85,7 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                         removeTop: false,
                         child: SizedBox(
                           width: double.infinity,
-                          height: ResponsiveInfo.isMobile(context) ? 200 : 220,
+                          height: ResponsiveInfo.isMobile(context) ? 200 : 200,
                           child: ListView.builder(
                             controller:
                                 todaySpecialOfferController.scrollController,
@@ -104,7 +106,7 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                   ratingController.getReviews(product.id);
                                   productDetailsController
                                       .getSimilarProduct(product.id);
-                                      trendingproductscontroller.getAllProducts();
+                                  trendingproductscontroller.getAllProducts();
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
@@ -114,20 +116,25 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                     ),
                                   );
                                 },
-                                child: Padding(
-                                  padding: EdgeInsets.fromLTRB(
-                                    ResponsiveInfo.isMobile(context) ? 5 : 10,
-                                    0,
-                                    ResponsiveInfo.isMobile(context) ? 5 : 10,
-                                    0,
-                                  ),
-                                  child: SizedBox(
-                                    width: ResponsiveInfo.isMobile(context)
-                                        ? 140
-                                        : 173,
-                                    height: ResponsiveInfo.isMobile(context)
-                                        ? 165
-                                        : 195,
+                                child: SizedBox(
+                                  width: ResponsiveInfo.isMobile(context)
+                                      ? 130
+                                      : 170,
+                                  height: ResponsiveInfo.isMobile(context)
+                                      ? 165
+                                      : 195,
+                                  child: Card(
+                                    color: Appcolors.pureWhite,
+                                    elevation: ResponsiveInfo.isMobile(context)
+                                        ? 5
+                                        : 10,
+                                    shape: RoundedRectangleBorder(
+                                      side: const BorderSide(
+                                        color: Appcolors.grey,
+                                        width: 1,
+                                      ),
+                                      borderRadius: BorderRadius.circular(8.0),
+                                    ),
                                     child: Column(
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
@@ -171,20 +178,19 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                                   ),
                                                 ),
                                               ),
-                                              Positioned(
-                                                top: 4,
-                                                left: 5,
-                                                right: 5,
+                                              Padding(
+                                               padding: EdgeInsets.fromLTRB(commonPadding, 0, 0, 0),
                                                 child: Row(
                                                   mainAxisAlignment:
                                                       MainAxisAlignment
                                                           .spaceBetween,
                                                   children: [
                                                     Container(
-                                                      width: ResponsiveInfo
-                                                              .isMobile(context)
-                                                          ? 30
-                                                          : 50,
+                                                      width:
+                                                          ResponsiveInfo.isMobile(
+                                                                  context)
+                                                              ? 30
+                                                              : 50,
                                                       padding: EdgeInsets.all(
                                                         ResponsiveInfo.isMobile(
                                                                 context)
@@ -194,8 +200,7 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                                       decoration: BoxDecoration(
                                                         color: Appcolors.red,
                                                         border: Border.all(
-                                                            color:
-                                                                Appcolors.red),
+                                                            color: Appcolors.red),
                                                         borderRadius:
                                                             const BorderRadius
                                                                 .all(
@@ -224,10 +229,10 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                                             ? Icons.favorite
                                                             : Icons
                                                                 .favorite_border,
-                                                        color: product
-                                                                .isWishlisted
-                                                            ? Appcolors.red
-                                                            : Appcolors.black,
+                                                        color:
+                                                            product.isWishlisted
+                                                                ? Appcolors.red
+                                                                : Appcolors.black,
                                                       ),
                                                       onPressed: () {
                                                         setState(() {
@@ -263,13 +268,7 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                         Expanded(
                                           child: Padding(
                                             padding: EdgeInsets.fromLTRB(
-                                              ResponsiveInfo.isMobile(context)
-                                                  ? 5
-                                                  : 8,
-                                              0,
-                                              0,
-                                              0,
-                                            ),
+                                                commonPadding, 0, 0, 0),
                                             child: Column(
                                               mainAxisAlignment:
                                                   MainAxisAlignment.start,
@@ -313,8 +312,7 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                                 ),
                                                 Row(
                                                   mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
+                                                      MainAxisAlignment.start,
                                                   children: [
                                                     Text(
                                                       product.price != null
@@ -334,16 +332,67 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                                       textAlign:
                                                           TextAlign.center,
                                                     ),
-                                                    Expanded(
-                                                      flex: 1,
-                                                      child: Icon(
-                                                        Icons.add_box_rounded,
-                                                        color: Colors.green,
-                                                        size: ResponsiveInfo
-                                                                .isMobile(
-                                                                    context)
-                                                            ? 18
-                                                            : 23,
+                                                    const SizedBox(
+                                                      width: 20,
+                                                    ),
+                                                    InkWell(
+                                                      onTap: () {
+                                                        productDetailsController
+                                                            .getMinimumQuantity(
+                                                                controller
+                                                                    .productList[
+                                                                        i]
+                                                                    .id);
+                                                        showAddToCartFromHomeBottomSheet(
+                                                          context,
+                                                          controller
+                                                              .productList[i]
+                                                              .productImages[0]
+                                                              .imageUrl,
+                                                          controller
+                                                              .productList[i]
+                                                              .name,
+                                                          controller
+                                                              .productList[i]
+                                                              .price,
+                                                          controller
+                                                              .productList[i]
+                                                              .id,
+                                                          controller
+                                                              .productList[i]
+                                                              .minOrderQuantity,
+                                                          controller
+                                                              .productList[i]
+                                                              .productRating
+                                                              .toString(),
+                                                        );
+                                                      },
+                                                      child: Container(
+                                                        height: 15,
+                                                        width: 35,
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          color: Appcolors
+                                                              .forestGreen,
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(
+                                                            2,
+                                                          ),
+                                                        ),
+                                                        child: const Center(
+                                                          child: Text(
+                                                            "Add",
+                                                            style: TextStyle(
+                                                              color: Appcolors
+                                                                  .pureWhite,
+                                                              fontSize: 10,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .bold,
+                                                            ),
+                                                          ),
+                                                        ),
                                                       ),
                                                     ),
                                                   ],

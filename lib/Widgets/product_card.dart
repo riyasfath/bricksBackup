@@ -55,8 +55,12 @@ class _ProductCardState extends State<ProductCard> {
             children: [
               Container(
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: Appcolors.pureWhite,
                   borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: Appcolors.grey,
+                    width: 1,
+                  ),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.grey.withOpacity(0.2),

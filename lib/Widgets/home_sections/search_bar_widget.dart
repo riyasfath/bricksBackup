@@ -40,10 +40,15 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
           ),
         ),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 8.0),
-              child: Icon(Icons.search, size: 24),
+              child: Icon(
+                Icons.search,
+                size: 20,
+                color: Appcolors.grey,
+              ),
             ),
             Expanded(
               child: TextField(
@@ -52,8 +57,10 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
                 enabled: false,
                 style: const TextStyle(fontSize: 14),
                 decoration: const InputDecoration(
+                  isCollapsed: true,
+                  contentPadding: EdgeInsets.zero,
                   hintText: 'Search',
-                  hintStyle: TextStyle(fontSize: 14),
+                  hintStyle: TextStyle(fontSize: 14, color: Appcolors.grey),
                   border: InputBorder.none,
                 ),
               ),
@@ -100,15 +107,17 @@ class _SearchScreenState extends State<SearchScreen> {
               style: BorderStyle.solid,
             ),
           ),
-          child: TextField(
-            autofocus: true,
-            onChanged: (query) {
-              searchController.searchProducts(query);
-            },
-            decoration: const InputDecoration(
-              hintText: 'Search for products',
-              prefixIcon: Icon(Icons.search),
-              border: InputBorder.none,
+          child: Expanded(
+            child: TextField(
+              autofocus: true,
+              onChanged: (query) {
+                searchController.searchProducts(query);
+              },
+              decoration: const InputDecoration(
+                hintText: 'Search for products',
+                prefixIcon: Icon(Icons.search),
+                border: InputBorder.none,
+              ),
             ),
           ),
         ),
@@ -131,9 +140,9 @@ class _SearchScreenState extends State<SearchScreen> {
                   child: product.productImages.isNotEmpty &&
                           Uri.tryParse(product.productImages[0].imageUrl)
                                   ?.isAbsolute ==
-                              false
+                              true
                       ? Image.network(
-                          '$SERVER_URL${product.productImages[0].imageUrl}',
+                          product.productImages[0].imageUrl,
                           fit: BoxFit.cover,
                           errorBuilder: (context, error, stackTrace) =>
                               Image.asset(Assets.noImageAvailable),
