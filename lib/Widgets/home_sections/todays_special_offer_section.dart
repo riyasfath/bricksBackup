@@ -296,7 +296,7 @@ class _TodaysSpecialOfferSectionState extends State<TodaysSpecialOfferSection> {
                                                 ),
                                                 RatingBar.builder(
                                                   initialRating: controller
-                                                          .productList[0]
+                                                          .productList[i]
                                                           .productRating ??
                                                       0.0,
                                                   minRating: 1,

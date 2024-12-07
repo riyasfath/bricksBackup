@@ -306,7 +306,7 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
                                                   ),
                                                   RatingBar.builder(
                                                     initialRating: controller
-                                                            .productList[0]
+                                                            .productList[i]
                                                             .productRating ??
                                                         0.0,
                                                     minRating: 1,
