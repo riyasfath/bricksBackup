@@ -75,9 +75,11 @@ class _DashboardState extends State<Dashboard> {
   @override
   void initState() {
     super.initState();
-    trendingproductscontroller.getAllProducts();
-    todaySpecialOfferController.getAllProducts();
-    fastmovingItemsController.getAllProducts();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      trendingproductscontroller.getAllProducts();
+      todaySpecialOfferController.getAllProducts();
+      fastmovingItemsController.getAllProducts();
+    });
     searchController = Get.put(HomeSearchController());
   }
 

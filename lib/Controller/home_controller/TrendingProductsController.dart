@@ -27,16 +27,14 @@ class Trendingproductscontroller extends GetxController {
   void getAllProducts() async {
     try {
       isLoading(true);
-      List<ProductModel> products =
-          await HomeServices.getTrendingProducts(loginController);
-
+      final products = await HomeServices.getTrendingProducts(loginController);
       if (products.isNotEmpty) {
-        productList.value = products;
+        productList.assignAll(products);
       }
     } catch (e) {
-      print(e);
+      print("Error fetching products: $e");
     } finally {
-      isLoading(false);
+      isLoading(false); // Ends the loading state
     }
   }
 }

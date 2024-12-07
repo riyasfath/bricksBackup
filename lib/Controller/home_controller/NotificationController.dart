@@ -28,28 +28,8 @@ class NotificationController extends GetxController {
     }
   }
 
-  // Mark notification as read
-  // Future<void> markAsRead(int notificationId) async {
-  //   try {
-  //     bool isSuccess =
-  //         await HomeServices.markNotificationAsRead(notificationId);
-  //     if (isSuccess) {
-  //       // Update notification locally
-  //       var notification = notificationList.firstWhere(
-  //         (n) => n.id == notificationId,
-  //       );
-  //       if (notification != null) {
-  //         notification.isRead = true;
-  //         notificationList.refresh();
-  //       }
-  //     }
-  //   } catch (e) {
-  //     print('Error marking notification as read: $e');
-  //   }
-  //}
   Future<void> markAsRead(int notificationId) async {
     try {
-      print('Marking notification as read: $notificationId'); // Debug log
       bool isSuccess =
           await HomeServices.markNotificationAsRead(notificationId);
 

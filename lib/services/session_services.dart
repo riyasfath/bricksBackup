@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/domain/Hive/cartcount_items.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/utils/config.dart';
@@ -24,27 +25,45 @@ class SessionServices {
     }
   }
 
-  static Future<String?> getSessionId() async {
+  static Future<String?> getSessionId(
+    LoginController loginController,
+  ) async {
     final dioInstance = dio.Dio();
-    final dio.Response response;
+    late final dio.Response response;
 
-    // Ensure cartBox is initialized
     await _ensureCartBoxInitialized();
 
-    final sessionId = await getStoredSessionId();
+    if (loginController.checkingIsLoggedIn.value) {
+      final token = await getToken();
 
-    if (sessionId == null) {
-      response = await dioInstance.get(ApiConstants.getSessionIdEndPoint);
-    } else {
+      if (token == null) {
+        print("No token found for this user");
+        return 'No Token Found';
+      }
+
       final options = Options(
         headers: {
-          'Cookie': 'sessionid=$sessionId',
+          'Authorization': 'Token $token',
         },
       );
       response = await dioInstance.get(
         ApiConstants.getSessionIdEndPoint,
         options: options,
       );
+    } else {
+      final sessionId = await getStoredSessionId();
+      if (sessionId == null) {
+      } else {
+        final options = Options(
+          headers: {
+            'Cookie': 'sessionid=$sessionId',
+          },
+        );
+        response = await dioInstance.get(
+          ApiConstants.getSessionIdEndPoint,
+          options: options,
+        );
+      }
     }
 
     if (response.statusCode == 200) {

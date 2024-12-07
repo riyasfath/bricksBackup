@@ -33,6 +33,8 @@ void main() async {
 
   Get.put(LoginController());
   Get.put(CartController());
+  final CartController cartController = Get.find();
+  cartController.loadCartCount();
 
   // WebSocketService.webSocket();
 

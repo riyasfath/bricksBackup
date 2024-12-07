@@ -67,12 +67,8 @@ class NotificationScreen extends StatelessWidget {
                     DateFormat('MMM dd').format(notification.createdAt);
                 return GestureDetector(
                   onTap: () async {
-                    // if (!notification.isRead) {
-                    //   await notificationController.markAsRead(notification.id);
-                    // }
                     if (!notification.isRead) {
-                      print(
-                          'Notification tapped: ${notification.id}'); // Debug log
+                      print('Notification tapped: ${notification.id}');
                       await notificationController.markAsRead(notification.id);
                     } else {
                       print('Notification already read: ${notification.id}');

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/Screens/UserInfoScreen/getStartedPage.dart';
 import 'package:bricksnmix/Widgets/no_internet_screen.dart';
@@ -7,6 +8,7 @@ import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/services/session_services.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 class Splash extends StatefulWidget {
@@ -28,6 +30,7 @@ class _SplashState extends State<Splash> {
     var box = await Hive.openBox('userBox');
     String? email = box.get('email');
     String? phone = box.get('phone');
+    final LoginController loginController = Get.find();
 
     if (connectionResult == ConnectivityResult.none) {
       Timer(
@@ -38,7 +41,9 @@ class _SplashState extends State<Splash> {
         ),
       );
     } else {
-      SessionServices.getSessionId();
+      SessionServices.getSessionId(
+        loginController,
+      );
 
       Timer(
         const Duration(seconds: 3),

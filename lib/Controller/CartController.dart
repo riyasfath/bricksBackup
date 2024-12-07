@@ -59,9 +59,9 @@ class CartController extends GetxController {
 
   @override
   void onInit() {
-    getCartProduct();
+    Future.microtask(() => getCartProduct());
     cartBox = Hive.box<CartCountItems>('cartCountBox');
-    loadCartCount();
+    // loadCartCount();
     super.onInit();
   }
 
@@ -138,7 +138,6 @@ class CartController extends GetxController {
       print(e);
     } finally {
       cartDataLoading(false);
-      update();
     }
   }
 
@@ -153,7 +152,6 @@ class CartController extends GetxController {
         removeCartCount();
         showCustomSnackbar('Item removed from cart');
         decreaseCartCount();
-        update();
         getCartProduct();
       } else {
         showFailureSnackbar('Error', 'failed to Delete');
@@ -200,12 +198,10 @@ class CartController extends GetxController {
       } else {
         hiveCartList.clear();
       }
-      // update();
     } catch (e) {
       print(e);
     } finally {
       cartDataLoading(false);
-      update();
     }
   }
 
@@ -269,7 +265,6 @@ class CartController extends GetxController {
       if (result == null) {
         showCustomSnackbar('Item removed from cart');
         decreaseCartCount();
-        update();
         getAllHiveCartItems();
       } else {
         showFailureSnackbar('Error', 'failed to Delete');

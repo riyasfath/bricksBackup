@@ -145,24 +145,6 @@ class _HomeScreenState extends State<HomeScreen> {
                       label: 'Cart',
                     ),
 
-                    // ---- end ----
-
-                    // BottomNavigationBarItem(
-                    //   icon: ColorFiltered(
-                    //     colorFilter: ColorFilter.mode(
-                    //       (_selectedIndex == 2)
-                    //           ? Appcolors.forestGreen
-                    //           : Appcolors.black26,
-                    //       BlendMode.srcIn,
-                    //     ),
-                    //     child: Image.asset(
-                    //       Assets.iconsCart,
-                    //       width: ResponsiveInfo.isMobile(context) ? 30 : 40,
-                    //       height: ResponsiveInfo.isMobile(context) ? 30 : 40,
-                    //     ),
-                    //   ),
-                    //   label: 'Cart',
-                    // ),
                     BottomNavigationBarItem(
                       icon: ColorFiltered(
                         colorFilter: ColorFilter.mode(

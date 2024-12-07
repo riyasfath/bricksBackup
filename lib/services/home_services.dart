@@ -415,8 +415,8 @@ class HomeServices {
       throw Exception(e);
     }
   }
-  // mark read
 
+  // mark read
   static Future<bool> markNotificationAsRead(int notificationId) async {
     try {
       final dio = Dio();
@@ -433,7 +433,7 @@ class HomeServices {
         },
       );
 
-      final response = await dio.post(
+      final response = await dio.get(
         ApiConstants.readUnreadnotifiEndpoint(notificationId),
         options: options,
       );
