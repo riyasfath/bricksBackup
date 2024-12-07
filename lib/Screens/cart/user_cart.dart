@@ -110,7 +110,7 @@ class _MyCartState extends State<MyCart> {
               if (controller.cartDataLoading.isTrue) {
                 return const Center(child: CircularProgressIndicator());
               }
-                initializeControllers();
+              initializeControllers();
               if (controller.cartList.isEmpty) {
                 // controller.onInit();
                 return const EmptyCart();
@@ -217,12 +217,8 @@ class _MyCartState extends State<MyCart> {
                                     int enteredQuantity = int.tryParse(
                                             quantityControllers[index].text) ??
                                         0;
-                                    print(
-                                        "entered quantity ---> $enteredQuantity");
-                                    bool isFreeShipping = enteredQuantity >= 50;
-                                    // productDetailsController
-                                    //     .minimumQuantityList[0]
-                                    //     .quantityCount;
+                                    bool isFreeShipping = enteredQuantity >=
+                                        cartItem.minOrderQuantity;
 
                                     double deliveryCharge = cartController
                                         .cartList[0].deliveryCharge;

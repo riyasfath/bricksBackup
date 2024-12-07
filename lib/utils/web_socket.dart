@@ -8,6 +8,7 @@ class WebSocketService {
   static Timer? _reconnectTimer;
 
   static Future<void> webSocket() async {
+    print("---- web socket function called");
     final token = await getToken();
     if (token == null) {
       print('No Token Found');

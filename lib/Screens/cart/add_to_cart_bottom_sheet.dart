@@ -81,7 +81,6 @@ void showAddToCartFromHomeBottomSheet(
                     SizedBox(
                       width: width * 0.02,
                     ),
-
                     SizedBox(
                       height: double.infinity,
                       width: width * 0.33,
@@ -113,45 +112,6 @@ void showAddToCartFromHomeBottomSheet(
                               ),
                             ),
                     ),
-
-                    // SizedBox(
-                    //   height: double.infinity,
-                    //   width: width * 0.33,
-                    //   child: Uri.tryParse(productImages!)?.isAbsolute == false
-                    //       ? isServerUrl
-                    //           ? Image.network(
-                    //               '$SERVER_URL$productImages',
-                    //               height: 100,
-                    //               width: 100,
-                    //               fit: BoxFit.cover,
-                    //               errorBuilder: (context, error, stackTrace) =>
-                    //                   Image.asset(
-                    //                 Assets.noImageAvailable,
-                    //                 height: 100,
-                    //                 width: 100,
-                    //                 fit: BoxFit.fill,
-                    //               ),
-                    //             )
-                    //           : Image.network(
-                    //               productImages,
-                    //               height: 100,
-                    //               width: 100,
-                    //               fit: BoxFit.cover,
-                    //               errorBuilder: (context, error, stackTrace) =>
-                    //                   Image.asset(
-                    //                 Assets.noImageAvailable,
-                    //                 height: 100,
-                    //                 width: 100,
-                    //                 fit: BoxFit.fill,
-                    //               ),
-                    //             )
-                    //       : Image.asset(
-                    //           Assets.noImageAvailable,
-                    //           height: 100,
-                    //           width: 100,
-                    //           fit: BoxFit.fill,
-                    //         ),
-                    // ),
                     const SizedBox(
                       width: 15,
                     ),

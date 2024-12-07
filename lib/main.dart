@@ -36,7 +36,7 @@ void main() async {
   final CartController cartController = Get.find();
   cartController.loadCartCount();
 
-  // WebSocketService.webSocket();
+  WebSocketService.webSocket();
 
   runApp(
     const InternetCheckerApp(child: MyApp()),

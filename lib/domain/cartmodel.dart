@@ -36,7 +36,7 @@ class CartModel {
         totalPrice: json["total_price"]?.toDouble() ?? 0.0,
         productImages: json["product_images"],
         deliveryCharge: json["delivery_charge"]?.toDouble() ?? 0.0,
-        minOrderQuantity: json["min_order_quantity"] ?? 0,
+        minOrderQuantity: json["minimum_order_quantity"] ?? 0,
         createdAt: json["created_at"] ?? '',
       );
 
@@ -48,7 +48,7 @@ class CartModel {
         "total_price": totalPrice,
         "product_images": productImages,
         "delivery_charge": deliveryCharge,
-        "min_order_quantity": minOrderQuantity,
+        "minimum_order_quantity": minOrderQuantity,
         "created_at": createdAt,
       };
 }
