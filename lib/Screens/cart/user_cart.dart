@@ -32,7 +32,7 @@ class _MyCartState extends State<MyCart> {
       Get.put(ProductDetailsController());
   final RatingController ratingController = Get.put(RatingController());
   Trendingproductscontroller trendingproductscontroller =
-        Get.put(Trendingproductscontroller());
+      Get.put(Trendingproductscontroller());
 
   void initializeControllers() {
     // final currentCartList = loginController.checkingIsLoggedIn.isTrue
@@ -182,7 +182,8 @@ class _MyCartState extends State<MyCart> {
                                           productDetailsController
                                               .getSimilarProduct(
                                                   cartItem.productId);
-                                                  trendingproductscontroller.getAllProducts();
+                                          trendingproductscontroller
+                                              .getAllProducts();
                                           Navigator.push(
                                             context,
                                             MaterialPageRoute(
@@ -220,16 +221,13 @@ class _MyCartState extends State<MyCart> {
                                                 quantityControllers[index]
                                                     .text) ??
                                             0;
-                                        bool isFreeShipping = enteredQuantity >=
-                                            productDetailsController
-                                                .minimumQuantityList[0]
-                                                .quantityCount;
-                                        // double deliveryCharge =
-                                        //     productDetailsController
-                                        //         .productList[0].deliveryCharge;
-                                        // bool isFreeShipping = enteredQuantity >=
-                                        //     cartController
-                                        //         .cartList[0].minOrderQuantity;
+                                        print(
+                                            "entered quantity ---> $enteredQuantity");
+                                        bool isFreeShipping =
+                                            enteredQuantity >= 50;
+                                        // productDetailsController
+                                        //     .minimumQuantityList[0]
+                                        //     .quantityCount;
 
                                         double deliveryCharge = cartController
                                             .cartList[0].deliveryCharge;
@@ -356,7 +354,7 @@ class _MyCartState extends State<MyCart> {
                                 ),
                                 SizedBox(
                                   height: double.infinity,
-                                  width: width * 0.02,
+                                  width: width * 0.035,
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.end,
                                     children: [

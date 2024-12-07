@@ -52,6 +52,8 @@ class SessionServices {
 
       int dataValue = response.data['Data'];
 
+      print("--------------- > cart count $dataValue");
+
       await cartBox.put(
         'cartCountKey',
         CartCountItems(cartCount: dataValue),

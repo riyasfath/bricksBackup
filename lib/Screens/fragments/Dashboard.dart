@@ -1,6 +1,9 @@
 import 'package:bricksnmix/Controller/HomeController.dart';
 import 'package:bricksnmix/Controller/home_controller/BannerController.dart';
 import 'package:bricksnmix/Controller/home_controller/ConnectOptionController.dart';
+import 'package:bricksnmix/Controller/home_controller/FastMovingItemsController.dart';
+import 'package:bricksnmix/Controller/home_controller/TodaySpecialOfferController.dart';
+import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Controller/searchController.dart';
 import 'package:bricksnmix/Widgets/home_sections/app_bar_widget.dart';
 import 'package:bricksnmix/Widgets/home_sections/cart_location_bar.dart';
@@ -34,6 +37,12 @@ class Dashboard extends StatefulWidget {
 class _DashboardState extends State<Dashboard> {
   bool isContainerExpanded = false;
   late HomeSearchController searchController;
+  Trendingproductscontroller trendingproductscontroller =
+      Get.put(Trendingproductscontroller());
+  TodaySpecialOfferController todaySpecialOfferController =
+      Get.put(TodaySpecialOfferController());
+  FastmovingItemsController fastmovingItemsController =
+      Get.put(FastmovingItemsController());
 
   Future<List<String>> fetchPhoneNumbers() async {
     // Simulate an API call
@@ -63,13 +72,12 @@ class _DashboardState extends State<Dashboard> {
     });
   }
 
-  // @override
-  // void initState() {
-  //   super.initState();
-  // }
   @override
   void initState() {
     super.initState();
+    trendingproductscontroller.getAllProducts();
+    todaySpecialOfferController.getAllProducts();
+    fastmovingItemsController.getAllProducts();
     searchController = Get.put(HomeSearchController());
   }
 

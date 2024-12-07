@@ -47,17 +47,17 @@ class _SplashState extends State<Splash> {
             context,
             MaterialPageRoute(builder: (context) => const HomeScreen()),
           );
-          // if (email == null || phone == null) {
-          //   Navigator.pushReplacement(
-          //     context,
-          //     MaterialPageRoute(builder: (context) => const GetStartedPage()),
-          //   );
-          // } else {
-          //   Navigator.pushReplacement(
-          //     context,
-          //     MaterialPageRoute(builder: (context) => const HomeScreen()),
-          //   );
-          // }
+          if (email == null || phone == null) {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (context) => const GetStartedPage()),
+            );
+          } else {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (context) => const HomeScreen()),
+            );
+          }
         },
       );
     }

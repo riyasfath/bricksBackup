@@ -23,7 +23,6 @@ class FastmovingItemsController extends GetxController {
   }
 
   void getAllProducts() async {
-    print("fast moving items all products function called");
     try {
       isLoading(true);
       List<ProductModel> products = await HomeServices.getFastMovingProducts();

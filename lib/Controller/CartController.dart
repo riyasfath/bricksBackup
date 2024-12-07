@@ -138,6 +138,7 @@ class CartController extends GetxController {
       print(e);
     } finally {
       cartDataLoading(false);
+      update();
     }
   }
 
