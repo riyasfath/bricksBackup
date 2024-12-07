@@ -29,7 +29,7 @@ class SessionServices {
     LoginController loginController,
   ) async {
     final dioInstance = dio.Dio();
-    late final dio.Response response;
+    dio.Response? response; // Make response nullable
 
     await _ensureCartBoxInitialized();
 
@@ -53,6 +53,8 @@ class SessionServices {
     } else {
       final sessionId = await getStoredSessionId();
       if (sessionId == null) {
+        print("Session ID not found.");
+        return 'Session ID Missing';
       } else {
         final options = Options(
           headers: {
@@ -66,7 +68,7 @@ class SessionServices {
       }
     }
 
-    if (response.statusCode == 200) {
+    if (response?.statusCode == 200) {
       final cookies = response.headers['set-cookie'];
 
       int dataValue = response.data['Data'];

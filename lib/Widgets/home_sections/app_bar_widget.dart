@@ -1,6 +1,7 @@
 import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Screens/auth/login.dart';
 import 'package:bricksnmix/Widgets/home_sections/notification_screen.dart';
+import 'package:bricksnmix/utils/notifications/notification.dart';
 import 'package:flutter/material.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -42,9 +43,14 @@ class _AppBarWidgetState extends State<AppBarWidget> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const CircleAvatar(
-          foregroundImage: AssetImage(
-            Assets.logo,
+        InkWell(
+          onTap: () {
+            showNotification();
+          },
+          child: const CircleAvatar(
+            foregroundImage: AssetImage(
+              Assets.logo,
+            ),
           ),
         ),
         SizedBox(

@@ -7,6 +7,7 @@ import 'package:bricksnmix/domain/Hive/wishlist_item.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/services/session_services.dart';
 import 'package:bricksnmix/utils/internet_checker/internet_checker_app.dart';
+import 'package:bricksnmix/utils/notifications/notification.dart';
 import 'package:bricksnmix/utils/web_socket.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -38,6 +39,7 @@ void main() async {
 
   WebSocketService.webSocket();
 
+  initializeNotifications();
   runApp(
     const InternetCheckerApp(child: MyApp()),
   );
