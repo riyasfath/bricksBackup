@@ -338,7 +338,10 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
                                                             .spaceBetween,
                                                     children: [
                                                       Text(
-                                                        controller.productList[i]
+                                                        controller
+                                                                    .productList[
+                                                                        i]
+                                                                    // ignore: unnecessary_null_comparison
                                                                     .price !=
                                                                 null
                                                             ? "\$ ${double.parse(controller.productList[i].price.toStringAsFixed(1))}"

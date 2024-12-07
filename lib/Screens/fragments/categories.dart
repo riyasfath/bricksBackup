@@ -27,7 +27,6 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
           'Categories',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
-        centerTitle: true,
       ),
       body: Padding(
         padding: const EdgeInsets.all(10),
@@ -36,10 +35,12 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
             Padding(
               padding: const EdgeInsets.all(10.0),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   SizedBox(
-                    width: width * 0.76,
+                    // width: width * 0.76,
+                    // height: height * 0.05,
+                    width: width * 0.88,
                     height: height * 0.05,
                     child: TextFormField(
                       decoration: InputDecoration(
@@ -78,19 +79,19 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(
-                        color: Appcolors.grey,
-                        width: 1,
-                      ),
-                      color: Appcolors.pureWhite,
-                    ),
-                    width: width * 0.10,
-                    height: height * 0.047,
-                    child: Image.asset("assets/filtericon.png"),
-                  ),
+                  // Container(
+                  //   decoration: BoxDecoration(
+                  //     borderRadius: BorderRadius.circular(10),
+                  //     border: Border.all(
+                  //       color: Appcolors.grey,
+                  //       width: 1,
+                  //     ),
+                  //     color: Appcolors.pureWhite,
+                  //   ),
+                  //   width: width * 0.10,
+                  //   height: height * 0.047,
+                  //   child: Image.asset("assets/filtericon.png"),
+                  // ),
                 ],
               ),
             ),

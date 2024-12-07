@@ -2,6 +2,7 @@ import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/RatingController.dart';
 import 'package:bricksnmix/Controller/home_controller/TodaySpecialOfferController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
+import 'package:bricksnmix/Screens/cart/add_to_cart_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -19,6 +20,7 @@ class MakeYourOrderSection extends StatefulWidget {
 }
 
 class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
+  double commonPadding = 8.0;
   @override
   void initState() {
     super.initState();
@@ -49,7 +51,7 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
             children: [
               Padding(
                 padding:
-                    EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 4 : 6),
+                    EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 8 : 12),
                 child: Text(
                   "Trending Products",
                   maxLines: 1,
@@ -80,7 +82,7 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
                         removeTop: false,
                         child: SizedBox(
                           width: double.infinity,
-                          height: ResponsiveInfo.isMobile(context) ? 200 : 220,
+                          height: ResponsiveInfo.isMobile(context) ? 200 : 200,
                           child: ListView.builder(
                             controller:
                                 todaySpecialOfferController.scrollController,
@@ -111,20 +113,25 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
                                     ),
                                   );
                                 },
-                                child: Padding(
-                                  padding: EdgeInsets.fromLTRB(
-                                    ResponsiveInfo.isMobile(context) ? 5 : 10,
-                                    0,
-                                    ResponsiveInfo.isMobile(context) ? 5 : 10,
-                                    0,
-                                  ),
-                                  child: SizedBox(
-                                    width: ResponsiveInfo.isMobile(context)
-                                        ? 140
-                                        : 173,
-                                    height: ResponsiveInfo.isMobile(context)
-                                        ? 165
-                                        : 195,
+                                child: SizedBox(
+                                  width: ResponsiveInfo.isMobile(context)
+                                      ? 130
+                                      : 170,
+                                  height: ResponsiveInfo.isMobile(context)
+                                      ? 165
+                                      : 195,
+                                  child: Card(
+                                    color: Appcolors.pureWhite,
+                                    elevation: ResponsiveInfo.isMobile(context)
+                                        ? 5
+                                        : 10,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                      side: const BorderSide(
+                                        color: Appcolors.grey,
+                                        width: 1,
+                                      ),
+                                    ),
                                     child: Column(
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
@@ -168,10 +175,9 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
                                                   ),
                                                 ),
                                               ),
-                                              Positioned(
-                                                top: 4,
-                                                left: 5,
-                                                right: 5,
+                                              Padding(
+                                                padding: EdgeInsets.fromLTRB(
+                                                    commonPadding, 0, 0, 0),
                                                 child: Row(
                                                   mainAxisAlignment:
                                                       MainAxisAlignment
@@ -260,13 +266,7 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
                                         Expanded(
                                           child: Padding(
                                             padding: EdgeInsets.fromLTRB(
-                                              ResponsiveInfo.isMobile(context)
-                                                  ? 5
-                                                  : 8,
-                                              0,
-                                              0,
-                                              0,
-                                            ),
+                                                commonPadding, 0, 0, 0),
                                             child: Column(
                                               mainAxisAlignment:
                                                   MainAxisAlignment.start,
@@ -288,7 +288,7 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
                                                     fontWeight: FontWeight.bold,
                                                     color: Appcolors.black,
                                                   ),
-                                                  // textAlign: TextAlign.center,
+                                                  textAlign: TextAlign.center,
                                                 ),
                                                 RatingBar.builder(
                                                   initialRating:
@@ -309,39 +309,88 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
                                                   onRatingUpdate: (rating) {},
                                                 ),
                                                 Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.start,
                                                   children: [
-                                                    Expanded(
-                                                      flex: 1,
-                                                      child: Text(
-                                                        product.price != null
-                                                            ? " \$ ${product.price}"
-                                                            : "\$ 0",
-                                                        maxLines: 2,
-                                                        style: TextStyle(
-                                                          fontSize: ResponsiveInfo
-                                                                  .isMobile(
-                                                                      context)
-                                                              ? 13
-                                                              : 15,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          color:
-                                                              Appcolors.black,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    Expanded(
-                                                      flex: 1,
-                                                      child: Icon(
-                                                        Icons.add_box_rounded,
-                                                        color: Colors.green,
-                                                        size: ResponsiveInfo
+                                                    Text(
+                                                      product.price != null
+                                                          ? " \$ ${product.price}"
+                                                          : "\$ 0",
+                                                      maxLines: 2,
+                                                      style: TextStyle(
+                                                        fontSize: ResponsiveInfo
                                                                 .isMobile(
                                                                     context)
-                                                            ? 18
-                                                            : 23,
+                                                            ? 13
+                                                            : 15,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        color: Appcolors.black,
                                                       ),
                                                     ),
+                                                    const SizedBox(
+                                                      width: 20,
+                                                    ),
+                                                    InkWell(
+                                                      onTap: () {
+                                                        productDetailsController
+                                                            .getMinimumQuantity(
+                                                                controller
+                                                                    .productList[
+                                                                        i]
+                                                                    .id);
+                                                        showAddToCartFromHomeBottomSheet(
+                                                          context,
+                                                          controller
+                                                              .productList[i]
+                                                              .productImages[0]
+                                                              .imageUrl,
+                                                          controller
+                                                              .productList[i]
+                                                              .name,
+                                                          controller
+                                                              .productList[i]
+                                                              .price,
+                                                          controller
+                                                              .productList[i]
+                                                              .id,
+                                                          controller
+                                                              .productList[i]
+                                                              .minOrderQuantity,
+                                                          controller
+                                                              .productList[i]
+                                                              .productRating
+                                                              .toString(),
+                                                        );
+                                                      },
+                                                      child: Container(
+                                                        height: 15,
+                                                        width: 35,
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          color: Appcolors
+                                                              .forestGreen,
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(
+                                                            2,
+                                                          ),
+                                                        ),
+                                                        child: const Center(
+                                                          child: Text(
+                                                            "Add",
+                                                            style: TextStyle(
+                                                              color: Appcolors
+                                                                  .pureWhite,
+                                                              fontSize: 10,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .bold,
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    )
                                                   ],
                                                 ),
                                               ],

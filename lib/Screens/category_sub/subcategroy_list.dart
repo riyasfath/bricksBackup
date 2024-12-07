@@ -8,6 +8,7 @@ import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
 
 class ProductGridSection extends StatefulWidget {
@@ -69,7 +70,7 @@ class _ProductGridSectionState extends State<ProductGridSection> {
                                   ratingController.getReviews(product.id);
                                   productDetailsController
                                       .getSimilarProduct(product.id);
-                                      trendingproductscontroller.getAllProducts();
+                                  trendingproductscontroller.getAllProducts();
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
@@ -192,6 +193,22 @@ class _ProductGridSectionState extends State<ProductGridSection> {
                                             fontSize: 14,
                                             fontWeight: FontWeight.bold,
                                           ),
+                                        ),
+                                        RatingBar.builder(
+                                          initialRating:
+                                              product.productRating ?? 0.0,
+                                          minRating: 1,
+                                          direction: Axis.horizontal,
+                                          allowHalfRating: true,
+                                          itemCount: 5,
+                                          ignoreGestures: true,
+                                          itemSize: 14,
+                                          itemBuilder: (context, _) =>
+                                              const Icon(
+                                            Icons.star,
+                                            color: Appcolors.forestGreen,
+                                          ),
+                                          onRatingUpdate: (rating) {},
                                         ),
                                         Row(
                                           mainAxisAlignment:
