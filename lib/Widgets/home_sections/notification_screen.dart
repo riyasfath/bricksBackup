@@ -105,9 +105,9 @@ class NotificationScreen extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                notification.message.length > 15
-                                    ? '${notification.message.substring(0, 15)}...'
-                                    : notification.message,
+                                notification.heading.length > 21
+                                    ? '${notification.heading.substring(0, 21)}...'
+                                    : notification.heading,
                                 style: const TextStyle(
                                   fontSize: 16,
                                   color: Appcolors.black,

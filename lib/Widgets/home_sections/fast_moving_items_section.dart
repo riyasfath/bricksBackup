@@ -33,7 +33,7 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
 
     return SizedBox(
       width: double.infinity,
-      height: MediaQuery.of(context).size.width / 1.40,
+      height: MediaQuery.of(context).size.width / 1.50,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -81,11 +81,14 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                                     width: ResponsiveInfo.isMobile(context)
                                         ? 150
                                         : 170,
+                                    height: ResponsiveInfo.isMobile(context)
+                                        ? 220
+                                        : 250, // Increase the height here
                                     padding: const EdgeInsets.only(
                                       left: 10,
                                       right: 10,
-                                      // top: 1,
-                                      bottom: 2,
+                                      top: 0,
+                                      // bottom: 2,
                                     ),
                                     decoration: BoxDecoration(
                                       border: Border.all(
@@ -287,7 +290,7 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                                                 allowHalfRating: true,
                                                 itemCount: 5,
                                                 ignoreGestures: true,
-                                                itemSize: 14,
+                                                itemSize: 10,
                                                 itemBuilder: (context, _) =>
                                                     const Icon(
                                                   Icons.star,
