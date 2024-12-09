@@ -136,9 +136,7 @@ void showDeleteBottomSheet(
                       Get.back();
                       await Future.delayed(const Duration(milliseconds: 200));
                       await cartController.deleteCart(productId);
-                      // loginController.checkingIsLoggedIn.isTrue
-                      //     ? await cartController.deleteCart(productId)
-                      //     : await cartController.deleteHiveCart(productId);
+
                       Get.back();
                     },
                     child: Container(

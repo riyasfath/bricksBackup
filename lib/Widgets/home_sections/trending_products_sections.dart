@@ -29,7 +29,7 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
 
     return Container(
       width: double.infinity,
-      height: MediaQuery.of(context).size.width / 1.60,
+      height: MediaQuery.of(context).size.width / 1.50,
       color: const Color(0xffEAFFC8),
       child: Column(
         children: [

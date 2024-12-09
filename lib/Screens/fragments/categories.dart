@@ -38,9 +38,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   SizedBox(
-                    // width: width * 0.76,
-                    // height: height * 0.05,
-                    width: width * 0.88,
+                    width: width * 0.85,
                     height: height * 0.05,
                     child: TextFormField(
                       decoration: InputDecoration(

@@ -40,18 +40,13 @@ class _ProductGridSectionState extends State<ProductGridSection> {
                       child: Center(child: CircularProgressIndicator()),
                     )
                   : SizedBox(
-                      height: ResponsiveInfo.isMobile(context)
-                          ? 370
-                          : 370, // Adjust height
+                      height: ResponsiveInfo.isMobile(context) ? 370 : 370,
                       child: LayoutBuilder(
                         builder: (context, constraints) {
-                          // Calculate the number of items per row based on screen width
-                          int crossAxisCount = constraints.maxWidth ~/
-                              200; // Adjust item width dynamically
+                          int crossAxisCount = constraints.maxWidth ~/ 200;
 
                           return GridView.builder(
-                            scrollDirection:
-                                Axis.horizontal, // Horizontal scroll
+                            scrollDirection: Axis.horizontal,
                             gridDelegate:
                                 SliverGridDelegateWithFixedCrossAxisCount(
                               crossAxisCount: 2,
@@ -89,7 +84,9 @@ class _ProductGridSectionState extends State<ProductGridSection> {
                                   ),
                                   child: Padding(
                                     padding: const EdgeInsets.only(
-                                        left: 8.0, right: 5.0),
+                                      left: 8.0,
+                                      right: 5.0,
+                                    ),
                                     child: Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
@@ -117,7 +114,8 @@ class _ProductGridSectionState extends State<ProductGridSection> {
                                                       color: Appcolors.red),
                                                   borderRadius:
                                                       const BorderRadius.all(
-                                                          Radius.circular(5)),
+                                                    Radius.circular(5),
+                                                  ),
                                                 ),
                                                 child: Text(
                                                   product.offerPercent
@@ -168,7 +166,7 @@ class _ProductGridSectionState extends State<ProductGridSection> {
                                         ),
                                         Center(
                                           child: SizedBox(
-                                            height: 70,
+                                            height: 65,
                                             width: 100,
                                             child: product
                                                     .productImages.isNotEmpty

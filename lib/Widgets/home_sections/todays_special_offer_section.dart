@@ -35,7 +35,7 @@ class _TodaysSpecialOfferSectionState extends State<TodaysSpecialOfferSection> {
 
     return Container(
       width: double.infinity,
-      height: MediaQuery.of(context).size.width / 1.60,
+      height: MediaQuery.of(context).size.width / 1.50,
       color: const Color(0xffFFCF86),
       child: Column(
         children: [
@@ -57,21 +57,6 @@ class _TodaysSpecialOfferSectionState extends State<TodaysSpecialOfferSection> {
                   textAlign: TextAlign.center,
                 ),
               ),
-              // InkWell(
-              //   onTap: () {
-              //     todaySpecialOfferController.scrollToRight();
-              //   },
-              //   child: Padding(
-              //     padding:
-              //         EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 8 : 12),
-              //     child: Image.asset(
-              //       'assets/homecategory/redarrow.png',
-              //       width: 30,
-              //       height: 27,
-              //       fit: BoxFit.fill,
-              //     ),
-              //   ),
-              // )
             ],
           ),
           GetBuilder<TodaySpecialOfferController>(

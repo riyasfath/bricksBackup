@@ -3,8 +3,8 @@ import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
-import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
 
 class ProductCard extends StatefulWidget {
@@ -22,7 +22,6 @@ class ProductCard extends StatefulWidget {
 class _ProductCardState extends State<ProductCard> {
   @override
   Widget build(BuildContext context) {
-    String SERVER_URL = ApiConfig.baseUrl;
     HomeCategoryController homeCategoryController =
         Get.put(HomeCategoryController());
     ProductDetailsController productDetailsController =
@@ -75,17 +74,19 @@ class _ProductCardState extends State<ProductCard> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      SizedBox(height: height * 0.03),
+                      SizedBox(
+                        height: height * 0.015,
+                      ),
                       Center(
                         child: Container(
                           height: height * 0.15,
-                          width: width * 0.3,
+                          width: width * 0.35,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(16),
                           ),
                           child: Center(
                             child: SizedBox(
-                              width: width * 0.3,
+                              width: width * 0.35,
                               height: height * 0.15,
                               child: homeCategoryController
                                           .productList[widget.index]
@@ -97,7 +98,6 @@ class _ProductCardState extends State<ProductCard> {
                                           .imageUrl
                                           .isNotEmpty
                                   ? Image.network(
-                                      // '$SERVER_URL${homeCategoryController.productList[widget.index].productImages[0].imageUrl}',
                                       homeCategoryController
                                           .productList[widget.index]
                                           .productImages[0]
@@ -114,64 +114,79 @@ class _ProductCardState extends State<ProductCard> {
                           ),
                         ),
                       ),
-                      Padding(
-                        padding: const EdgeInsets.all(10.0),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              homeCategoryController
-                                  .productList[widget.index].name,
-                              style: TextStyle(
-                                fontSize: width * 0.04,
-                                fontWeight: FontWeight.bold,
-                              ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            homeCategoryController
+                                .productList[widget.index].name,
+                            style: TextStyle(
+                              fontSize: width * 0.04,
+                              fontWeight: FontWeight.bold,
                             ),
-                            SizedBox(height: height * 0.001),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                Text(
-                                  '\$${homeCategoryController.productList[widget.index].price}',
-                                  style: TextStyle(
-                                    fontSize: width * 0.04,
-                                    fontWeight: FontWeight.bold,
-                                    color: Appcolors.black,
-                                  ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          SizedBox(height: height * 0.001),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Text(
+                                '\$${homeCategoryController.productList[widget.index].price}',
+                                style: TextStyle(
+                                  fontSize: width * 0.04,
+                                  fontWeight: FontWeight.bold,
+                                  color: Appcolors.black,
                                 ),
-                                SizedBox(width: width * 0.02),
-                                Text(
-                                  '\$${homeCategoryController.productList[widget.index].actualPrice}',
-                                  style: TextStyle(
-                                    fontSize: width * 0.032,
-                                    fontWeight: FontWeight.bold,
-                                    color: Appcolors.grey,
-                                    decoration: TextDecoration.lineThrough,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            SizedBox(height: height * 0.001),
-                            Text(
-                              '${homeCategoryController.productList[widget.index].offerPercent} off',
-                              style: TextStyle(
-                                fontSize: width * 0.04,
-                                fontWeight: FontWeight.bold,
-                                color: Appcolors.forestGreen,
                               ),
+                              SizedBox(width: width * 0.02),
+                              Text(
+                                '\$${homeCategoryController.productList[widget.index].actualPrice}',
+                                style: TextStyle(
+                                  fontSize: width * 0.032,
+                                  fontWeight: FontWeight.bold,
+                                  color: Appcolors.grey,
+                                  decoration: TextDecoration.lineThrough,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(
+                            height: height * 0.001,
+                          ),
+                          RatingBar.builder(
+                            initialRating: homeCategoryController
+                                    .productList[widget.index].productRating ??
+                                0.0,
+                            minRating: 1,
+                            direction: Axis.horizontal,
+                            allowHalfRating: true,
+                            itemCount: 5,
+                            ignoreGestures: true,
+                            itemSize: 14,
+                            itemBuilder: (context, _) => const Icon(
+                              Icons.star,
+                              color: Appcolors.forestGreen,
                             ),
-                          ],
-                        ),
+                            onRatingUpdate: (rating) {},
+                          ),
+                          Text(
+                            '${homeCategoryController.productList[widget.index].offerPercent} off',
+                            style: TextStyle(
+                              fontSize: width * 0.04,
+                              fontWeight: FontWeight.bold,
+                              color: Appcolors.forestGreen,
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
                 ),
               ),
               Positioned(
-                top: 3,
-                right: 2,
+                top: -7,
+                right: -7,
                 child: IconButton(
                   icon: Icon(
                     isWishlisted ? Icons.favorite : Icons.favorite_border,
