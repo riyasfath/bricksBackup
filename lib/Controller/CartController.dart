@@ -79,6 +79,14 @@ class CartController extends GetxController {
     );
   }
 
+  void makeCartCountZero() async {
+    hiveCartCount.value = 0;
+    await cartBox.put(
+      'cartCountKey',
+      CartCountItems(cartCount: hiveCartCount.value),
+    );
+  }
+
   void removeCartCount() async {
     hiveCartCount.value =
         (hiveCartCount.value > 0) ? hiveCartCount.value - 1 : 0;

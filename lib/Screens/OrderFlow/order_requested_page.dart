@@ -76,7 +76,8 @@ class OrderRequestedPage extends StatelessWidget {
               width: width * width,
               child: ElevatedButton(
                 onPressed: () {
-                  Get.to(() => const HomeScreen());
+                  Get.offAll(() => const HomeScreen());
+                  // Get.to(() => const HomeScreen());
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Appcolors.forestGreen,

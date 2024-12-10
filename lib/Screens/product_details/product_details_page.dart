@@ -423,7 +423,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                       ),
                                       SizedBox(height: height * 0.01),
                                       const MakeYourOrderSection(),
-                                      SizedBox(height: height * 0.015),
+                                      SizedBox(height: height * 0.02),
                                       const SimilarProductSection(),
                                       SizedBox(height: height * 0.01),
                                       const Text(
