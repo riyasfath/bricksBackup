@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Controller/home_controller/BannerController.dart';
+import 'package:bricksnmix/Widgets/home_sections/banner_details/banner_details_page.dart';
 import 'package:bricksnmix/domain/bannerModel.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/utils/config.dart';
@@ -60,30 +61,37 @@ class _BannerSectionState extends State<BannerSection> {
               : CarouselSlider.builder(
                   itemCount: bannerImg.length,
                   itemBuilder: (context, index, realIdx) {
-                    return Container(
-                      // Adjust margin for closer spacing
-                      margin: const EdgeInsets.symmetric(horizontal: 4),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(15),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.2),
-                            blurRadius: 3,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                      clipBehavior: Clip.antiAlias,
-                      child: Image.network(
-                        bannerImg[index],
-                        fit: BoxFit.cover,
-                        width: double.infinity,
-                        errorBuilder: (context, error, stackTrace) {
-                          return Image.asset(
-                            Assets.noImageAvailable,
-                            fit: BoxFit.cover,
-                          );
-                        },
+                    return InkWell(
+                      onTap: () {
+                        Get.to(() => BannerDetailsPage(
+                              bannerImage: bannerImg[index],
+                            ));
+                      },
+                      child: Container(
+                        // Adjust margin for closer spacing
+                        margin: const EdgeInsets.symmetric(horizontal: 4),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(15),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.2),
+                              blurRadius: 3,
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
+                        ),
+                        clipBehavior: Clip.antiAlias,
+                        child: Image.network(
+                          bannerImg[index],
+                          fit: BoxFit.cover,
+                          width: double.infinity,
+                          errorBuilder: (context, error, stackTrace) {
+                            return Image.asset(
+                              Assets.noImageAvailable,
+                              fit: BoxFit.cover,
+                            );
+                          },
+                        ),
                       ),
                     );
                   },
