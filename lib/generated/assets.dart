@@ -119,4 +119,5 @@ class Assets {
   static const String homeSigninIconGrey = 'assets/images/home_signin_grey.png';
   static const String notificationIconGrey =
       'assets/images/notification_icon.png';
+  static const String christmasOfferPoster = 'assets/christmas_offer_poster.jpg';
 }

@@ -37,6 +37,7 @@ class Appcolors {
   static const textfieldColor = Color(0xffF0F2F5);
   static const textGrey = Color(0xff6F6F6F);
   static const grey = Colors.grey;
+  static const shadowGrey = Color.fromARGB(255, 220, 220, 220);
   static final pastelOrange = Colors.orange[100];
   static const darkMagenta = Color(0x59566245);
   static const pureWhite = Colors.white;

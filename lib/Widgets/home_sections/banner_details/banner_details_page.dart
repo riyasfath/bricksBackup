@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Screens/search/category_search_page.dart';
+import 'package:bricksnmix/Widgets/home_sections/banner_details/old_single_product_tile.dart';
 import 'package:bricksnmix/Widgets/home_sections/banner_details/single_product_tile.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -94,18 +95,30 @@ class BannerDetailsPage extends StatelessWidget {
               height: height * 0.02,
             ),
             Expanded(
-              child: GridView.builder(
-                itemCount: 50,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 3,
-                  crossAxisSpacing: 4.0,
-                  mainAxisSpacing: 4.0,
-                ),
-                itemBuilder: (BuildContext context, int index) {
+              child: ListView.separated(
+                itemBuilder: (context, index) {
                   return const SingleProductTile();
                 },
+                separatorBuilder: (context, index) => const SizedBox(
+                  height: 15,
+                ),
+                itemCount: 2,
               ),
-            ),
+            )
+            // Expanded(
+            //   child: GridView.builder(
+            //     itemCount: 6,
+            //     gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            //       crossAxisCount: 2,
+            //       crossAxisSpacing: 4.0,
+            //       mainAxisSpacing: 12.0,
+            //       childAspectRatio: 0.65,
+            //     ),
+            //     itemBuilder: (BuildContext context, int index) {
+            //       return const OldSingleProductTile();
+            //     },
+            //   ),
+            // ),
           ],
         ),
       ),
