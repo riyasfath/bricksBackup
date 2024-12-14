@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/domain/bannerModel.dart';
+import 'package:bricksnmix/domain/bannerProductModel.dart';
 import 'package:bricksnmix/domain/connect_option_model.dart';
 import 'package:bricksnmix/domain/minimumQuantityModel.dart';
 import 'package:bricksnmix/domain/notificationModel.dart';
@@ -515,6 +516,29 @@ class HomeServices {
     } catch (e) {
       print('Error: $e');
       return false;
+    }
+  }
+
+  static Future<List<BannerProductModel>> getBannerProduct(int bannerId) async {
+    final dio = Dio();
+    final response =
+        await dio.get(ApiConstants.bannerProductEndpoint(bannerId));
+
+    if (response.statusCode == 200) {
+      final jsonResponse = response.data;
+
+      if (jsonResponse["Status"] == "1") {
+        List<BannerProductModel> bannerProductData =
+            (jsonResponse["Data"] as List)
+                .map((json) => BannerProductModel.fromJson(json))
+                .toList();
+
+        return bannerProductData;
+      } else {
+        throw Exception('Error: ${jsonResponse["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load products');
     }
   }
 }

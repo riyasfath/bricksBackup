@@ -1,9 +1,10 @@
+import 'package:bricksnmix/Controller/home_controller/BannerController.dart';
 import 'package:bricksnmix/Screens/search/category_search_page.dart';
-import 'package:bricksnmix/Widgets/home_sections/banner_details/old_single_product_tile.dart';
 import 'package:bricksnmix/Widgets/home_sections/banner_details/single_product_tile.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class BannerDetailsPage extends StatelessWidget {
   final String bannerImage;
@@ -14,13 +15,14 @@ class BannerDetailsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final BannerController bannerController = Get.put(BannerController());
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
     var height = screenSize.height;
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'Banner Details',
+          'Banner',
           style: TextStyle(fontWeight: FontWeight.w600),
         ),
         centerTitle: false,
@@ -94,17 +96,25 @@ class BannerDetailsPage extends StatelessWidget {
             SizedBox(
               height: height * 0.02,
             ),
-            Expanded(
-              child: ListView.separated(
-                itemBuilder: (context, index) {
-                  return const SingleProductTile();
-                },
-                separatorBuilder: (context, index) => const SizedBox(
-                  height: 15,
-                ),
-                itemCount: 2,
-              ),
-            )
+            Obx(() {
+              return bannerController.isBannerProductLoading.isTrue
+                  ? const Expanded(
+                      child: Center(
+                        child: CircularProgressIndicator(),
+                      ),
+                    )
+                  : Expanded(
+                      child: ListView.separated(
+                        itemBuilder: (context, index) {
+                          return SingleProductTile(index: index);
+                        },
+                        separatorBuilder: (context, index) => const SizedBox(
+                          height: 15,
+                        ),
+                        itemCount: bannerController.bannerProductList.length,
+                      ),
+                    );
+            })
             // Expanded(
             //   child: GridView.builder(
             //     itemCount: 6,

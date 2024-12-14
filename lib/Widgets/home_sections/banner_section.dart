@@ -63,6 +63,9 @@ class _BannerSectionState extends State<BannerSection> {
                   itemBuilder: (context, index, realIdx) {
                     return InkWell(
                       onTap: () {
+                        bannerController.getProductWithBanner(
+                          widget.productList[index].id,
+                        );
                         Get.to(() => BannerDetailsPage(
                               bannerImage: bannerImg[index],
                             ));

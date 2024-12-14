@@ -101,6 +101,7 @@ class ProductDetailsController extends GetxController {
 
   Future<void> getMinimumQuantity(prodId) async {
     try {
+      print("----------- getMinimumQuantity api called ---- $prodId");
       isMinimumQuantityLoading(true);
       List<MinimumQuantityModel> minimumQuantity =
           await HomeServices.getMinimumQuantityDetails(prodId);
