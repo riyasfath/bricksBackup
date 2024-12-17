@@ -253,84 +253,108 @@ class _MyCartState extends State<MyCart> {
                                   SizedBox(
                                     height: height * 0.01,
                                   ),
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    children: [
-                                      SizedBox(
-                                        height: height * 0.035,
-                                        width: width * 0.20,
-                                        child: TextField(
-                                          controller:
-                                              quantityControllers[index],
-                                          decoration: InputDecoration(
-                                            border: const OutlineInputBorder(),
-                                            isDense: true,
-                                            contentPadding:
-                                                const EdgeInsets.symmetric(
-                                                    vertical: 2.0),
-                                            suffixIcon: IconButton(
-                                              icon: const Icon(
-                                                  Icons.arrow_drop_down),
-                                              onPressed: () {
-                                                productDetailsController
-                                                    .getMinimumQuantity(
-                                                        cartItem.productId);
-                                                showModalBottomSheet(
-                                                  context: context,
-                                                  isScrollControlled: true,
-                                                  shape:
-                                                      const RoundedRectangleBorder(
-                                                    borderRadius:
-                                                        BorderRadius.vertical(
-                                                      top:
-                                                          Radius.circular(16.0),
-                                                    ),
-                                                  ),
-                                                  builder:
-                                                      (BuildContext context) {
-                                                    return UpdateBottomSheet(
-                                                      dialogController:
-                                                          TextEditingController(),
-                                                      onUpdate:
-                                                          (selectedQuantity) {
-                                                        setState(() {
-                                                          quantityControllers[
-                                                                      index]
-                                                                  .text =
-                                                              selectedQuantity
-                                                                  .toString();
-                                                          buttonVisibility[
-                                                              index] = true;
-                                                        });
-                                                      },
-                                                      productId:
-                                                          cartItem.productId,
-                                                    );
-                                                  },
-                                                );
-                                              },
+                                  SizedBox(
+                                    height: height * 0.035,
+                                    width: width * 0.20,
+                                    child: GestureDetector(
+                                      onTap: () {
+                                        productDetailsController
+                                            .getMinimumQuantity(
+                                                cartItem.productId);
+                                        showModalBottomSheet(
+                                          context: context,
+                                          isScrollControlled: true,
+                                          shape: const RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.vertical(
+                                              top: Radius.circular(16.0),
                                             ),
                                           ),
-                                          keyboardType: TextInputType.number,
-                                          inputFormatters: [
-                                            FilteringTextInputFormatter
-                                                .digitsOnly,
-                                          ],
-                                          textAlign: TextAlign.center,
-                                          onChanged: (value) {
-                                            setState(() {
-                                              buttonVisibility[index] = value
-                                                      .isNotEmpty &&
-                                                  int.tryParse(value) != null &&
-                                                  int.parse(value) !=
-                                                      cartItem.quantity;
-                                            });
+                                          builder: (BuildContext context) {
+                                            return UpdateBottomSheet(
+                                              dialogController:
+                                                  TextEditingController(),
+                                              onUpdate: (selectedQuantity) {
+                                                setState(() {
+                                                  quantityControllers[index]
+                                                          .text =
+                                                      selectedQuantity
+                                                          .toString();
+                                                  buttonVisibility[index] =
+                                                      true;
+                                                });
+                                              },
+                                              productId: cartItem.productId,
+                                            );
                                           },
+                                        );
+                                      },
+                                      child: TextField(
+                                        controller: quantityControllers[index],
+                                        decoration: InputDecoration(
+                                          border: const OutlineInputBorder(),
+                                          isDense: true,
+                                          contentPadding:
+                                              const EdgeInsets.symmetric(
+                                                  vertical: 2.0),
+                                          suffixIcon: IconButton(
+                                            icon: const Icon(
+                                                Icons.arrow_drop_down),
+                                            onPressed: () {
+                                              productDetailsController
+                                                  .getMinimumQuantity(
+                                                      cartItem.productId);
+                                              showModalBottomSheet(
+                                                context: context,
+                                                isScrollControlled: true,
+                                                shape:
+                                                    const RoundedRectangleBorder(
+                                                  borderRadius:
+                                                      BorderRadius.vertical(
+                                                    top: Radius.circular(16.0),
+                                                  ),
+                                                ),
+                                                builder:
+                                                    (BuildContext context) {
+                                                  return UpdateBottomSheet(
+                                                    dialogController:
+                                                        TextEditingController(),
+                                                    onUpdate:
+                                                        (selectedQuantity) {
+                                                      setState(() {
+                                                        quantityControllers[
+                                                                    index]
+                                                                .text =
+                                                            selectedQuantity
+                                                                .toString();
+                                                        buttonVisibility[
+                                                            index] = true;
+                                                      });
+                                                    },
+                                                    productId:
+                                                        cartItem.productId,
+                                                  );
+                                                },
+                                              );
+                                            },
+                                          ),
                                         ),
+                                        keyboardType: TextInputType.number,
+                                        inputFormatters: [
+                                          FilteringTextInputFormatter
+                                              .digitsOnly,
+                                        ],
+                                        textAlign: TextAlign.center,
+                                        onChanged: (value) {
+                                          setState(() {
+                                            buttonVisibility[index] = value
+                                                    .isNotEmpty &&
+                                                int.tryParse(value) != null &&
+                                                int.parse(value) !=
+                                                    cartItem.quantity;
+                                          });
+                                        },
                                       ),
-                                    ],
+                                    ),
                                   ),
                                 ],
                               ),

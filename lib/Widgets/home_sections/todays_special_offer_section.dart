@@ -54,21 +54,6 @@ class _TodaysSpecialOfferSectionState extends State<TodaysSpecialOfferSection> {
                   textAlign: TextAlign.center,
                 ),
               ),
-              //  InkWell(
-              //   onTap: () {
-              //     todaySpecialOfferController.scrollToRight();
-              //   },
-              //   child: Padding(
-              //     padding:
-              //         EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 8 : 12),
-              //     child: Image.asset(
-              //       'assets/homecategory/redarrow.png',
-              //       width: 30,
-              //       height: 27,
-              //       fit: BoxFit.fill,
-              //     ),
-              //   ),
-              // )
             ],
           ),
           Expanded(

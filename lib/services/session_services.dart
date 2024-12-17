@@ -33,28 +33,14 @@ class SessionServices {
 
     await _ensureCartBoxInitialized();
 
-    if (loginController.checkingIsLoggedIn.value) {
-      final token = await getToken();
+    final token = await getToken();
 
-      if (token == null) {
-        print("No token found for this user");
-        return 'No Token Found';
-      }
-
-      final options = Options(
-        headers: {
-          'Authorization': 'Token $token',
-        },
-      );
-      response = await dioInstance.get(
-        ApiConstants.getSessionIdEndPoint,
-        options: options,
-      );
-    } else {
+    if (token == null) {
       final sessionId = await getStoredSessionId();
       if (sessionId == null) {
-        print("Session ID not found.");
-        return 'Session ID Missing';
+        response = await dioInstance.get(
+          ApiConstants.getSessionIdEndPoint,
+        );
       } else {
         final options = Options(
           headers: {
@@ -66,9 +52,22 @@ class SessionServices {
           options: options,
         );
       }
+    } else {
+      final options = Options(
+        headers: {
+          'Authorization': 'Token $token',
+        },
+      );
+      response = await dioInstance.get(
+        ApiConstants.getSessionIdEndPoint,
+        options: options,
+      );
     }
 
-    if (response?.statusCode == 200) {
+    print("response = ${response.statusCode}");
+
+    if (response.statusCode == 200) {
+      print("---------------------- WWWWWxxxx");
       final cookies = response.headers['set-cookie'];
 
       int dataValue = response.data['Data'];

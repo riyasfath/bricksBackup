@@ -10,6 +10,8 @@ class ApiConstants {
   static String homePageContactDetailsEndpoint =
       '$SERVER_URL/accounts/superadmin-contacts/';
   static String bannersEndpoint = '$SERVER_URL/accounts/banners/';
+  static String bannerProductEndpoint(int bannerId) =>
+      '$SERVER_URL/products/offers/special/$bannerId/';
 
   // Homepage
   static String trendingBrandsEndpoint =

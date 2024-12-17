@@ -30,8 +30,6 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
 
   @override
   Widget build(BuildContext context) {
-    String SERVER_URL = ApiConfig.baseUrl;
-
     final TodaySpecialOfferController todaySpecialOfferController =
         Get.put(TodaySpecialOfferController());
 

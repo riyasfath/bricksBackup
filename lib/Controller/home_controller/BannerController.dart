@@ -1,12 +1,15 @@
 import 'package:bricksnmix/domain/bannerModel.dart';
+import 'package:bricksnmix/domain/bannerProductModel.dart';
 import 'package:bricksnmix/services/home_services.dart';
 import 'package:get/get.dart';
 
 class BannerController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool isCategoryBannerLoading = false.obs;
+  RxBool isBannerProductLoading = false.obs;
   var productList = <BannerModel>[].obs;
   var categoryBannerList = <BannerModel>[].obs;
+  var bannerProductList = <BannerProductModel>[].obs;
 
   @override
   void onInit() {
@@ -42,6 +45,23 @@ class BannerController extends GetxController {
       print(e);
     } finally {
       isCategoryBannerLoading(false);
+    }
+  }
+
+  void getProductWithBanner(bannerId) async {
+    try {
+      isBannerProductLoading(true);
+      List<BannerProductModel> products =
+          await HomeServices.getBannerProduct(bannerId);
+
+      if (products.isNotEmpty) {
+       
+        bannerProductList.value = products;
+      }
+    } catch (e) {
+      print(e);
+    } finally {
+      isBannerProductLoading(false);
     }
   }
 }

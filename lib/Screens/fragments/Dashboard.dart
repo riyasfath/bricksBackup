@@ -5,10 +5,12 @@ import 'package:bricksnmix/Controller/home_controller/FastMovingItemsController.
 import 'package:bricksnmix/Controller/home_controller/TodaySpecialOfferController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Controller/searchController.dart';
+import 'package:bricksnmix/Screens/category_sub/sub_fastmoving.dart';
 import 'package:bricksnmix/Widgets/home_sections/app_bar_widget.dart';
 import 'package:bricksnmix/Widgets/home_sections/cart_location_bar.dart';
 import 'package:bricksnmix/Widgets/home_sections/category_section.dart';
-import 'package:bricksnmix/Widgets/home_sections/fast_moving_items_section.dart';
+import 'package:bricksnmix/Widgets/home_sections/fast_moving_items.dart';
+import 'package:bricksnmix/Widgets/home_sections/old_fast_moving_items_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/home_poster.dart';
 import 'package:bricksnmix/Widgets/home_sections/home_poster_last.dart';
 import 'package:bricksnmix/Widgets/home_sections/nearest_suppliers.dart';
@@ -178,19 +180,20 @@ class _DashboardState extends State<Dashboard> {
                               const HomePoster(),
                               const TodaysSpecialOfferSection(),
                               const LastHomePoster(),
-                              Text(
-                                "Fast Moving Items",
-                                maxLines: 1,
-                                style: TextStyle(
-                                  fontSize: ResponsiveInfo.isMobile(context)
-                                      ? 17
-                                      : 20,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.black,
-                                ),
-                              ),
-                              SizedBox(height: height * 0.01),
-                              const FastMovingItemsSection(),
+                              const FastMovingItemSection(),
+                              // Text(
+                              //   "Fast Moving Items",
+                              //   maxLines: 1,
+                              //   style: TextStyle(
+                              //     fontSize: ResponsiveInfo.isMobile(context)
+                              //         ? 17
+                              //         : 20,
+                              //     fontWeight: FontWeight.bold,
+                              //     color: Colors.black,
+                              //   ),
+                              // ),
+                              // SizedBox(height: height * 0.01),
+                              // const FastMovingItemsSection(),
                             ],
                           ),
                         ),

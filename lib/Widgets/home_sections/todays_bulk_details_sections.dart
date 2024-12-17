@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Controller/BulkDealsController.dart';
+import 'package:bricksnmix/Widgets/home_sections/sponsored/sponsored_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
@@ -88,12 +89,7 @@ class TodaysBulkDetailsSections extends StatelessWidget {
                           ),
                         ),
                         onTap: () {
-                          // Navigator.push(
-                          //   context,
-                          //   MaterialPageRoute(
-                          //     builder: (context) => const ProductDetailsPage(),
-                          //   ),
-                          // );
+                          Get.to(() => const SponsoredPage());
                         },
                       ),
                     ),

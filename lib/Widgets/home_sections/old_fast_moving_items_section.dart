@@ -23,6 +23,9 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
 
   @override
   Widget build(BuildContext context) {
+    var screenSize = MediaQuery.of(context).size;
+    var width = screenSize.width;
+    var height = screenSize.height;
     final FastmovingItemsController fastmovingItemsController =
         Get.put(FastmovingItemsController());
     final ProductDetailsController productDetailsController =
@@ -78,12 +81,8 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                                           ? 5
                                           : 10),
                                   child: Container(
-                                    width: ResponsiveInfo.isMobile(context)
-                                        ? 150
-                                        : 170,
-                                    height: ResponsiveInfo.isMobile(context)
-                                        ? 220
-                                        : 250, // Increase the height here
+                                    height: height * 0.4,
+                                    width: width * 0.4,
                                     padding: const EdgeInsets.only(
                                       left: 10,
                                       right: 10,
@@ -298,14 +297,14 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                                                 ),
                                                 onRatingUpdate: (rating) {},
                                               ),
-                                              Text(
-                                                '(${fastmovingItemsController.productList[index].productReviewCount} Reviews)',
-                                                style: const TextStyle(
-                                                  fontSize: 10,
-                                                  color: Appcolors.textGrey,
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                              ),
+                                              // Text(
+                                              //   '(${fastmovingItemsController.productList[index].productReviewCount} Reviews)',
+                                              //   style: const TextStyle(
+                                              //     fontSize: 10,
+                                              //     color: Appcolors.textGrey,
+                                              //     fontWeight: FontWeight.bold,
+                                              //   ),
+                                              // ),
                                               Row(
                                                 mainAxisAlignment:
                                                     MainAxisAlignment
@@ -390,7 +389,7 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                                                     ),
                                                   ),
                                                 ],
-                                              )
+                                              ),
                                             ],
                                           ),
                                         )

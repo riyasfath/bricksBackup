@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/domain/bannerModel.dart';
+import 'package:bricksnmix/domain/bannerProductModel.dart';
 import 'package:bricksnmix/domain/connect_option_model.dart';
 import 'package:bricksnmix/domain/minimumQuantityModel.dart';
 import 'package:bricksnmix/domain/notificationModel.dart';
@@ -18,6 +19,8 @@ class HomeServices {
       LoginController loginController) async {
     final dioInstance = Dio();
     final dio.Response response;
+    final token = await getToken();
+    print("token --=> $token");
 
     if (loginController.checkingIsLoggedIn.value) {
       final token = await getToken();
@@ -94,8 +97,9 @@ class HomeServices {
         },
       );
       response = await dioInstance.get(
-          '${ApiConstants.getSingleProductEndpoint}$productId',
-          options: options);
+        '${ApiConstants.getSingleProductEndpoint}$productId',
+        options: options,
+      );
     } else {
       final sessionId = await getStoredSessionId();
 
@@ -134,8 +138,41 @@ class HomeServices {
   }
 
   static Future<List<ProductModel>> getFastMovingProducts() async {
-    final dio = Dio();
-    final response = await dio.get(ApiConstants.fastMovingProductsEndpoint);
+    final dioInstance = dio.Dio();
+    final dio.Response response;
+
+    final token = await getToken();
+
+    if (token == null) {
+      final sessionId = await getStoredSessionId();
+
+      if (sessionId == null) {
+        print("No session id found for this user");
+        return [];
+      }
+
+      final options = Options(
+        headers: {
+          'Cookie': 'sessionid=$sessionId',
+        },
+      );
+
+      response = await dioInstance.get(
+        ApiConstants.fastMovingProductsEndpoint,
+        options: options,
+      );
+    } else {
+      final options = Options(
+        headers: {
+          'Authorization': 'Bearer $token',
+        },
+      );
+
+      response = await dioInstance.get(
+        ApiConstants.fastMovingProductsEndpoint,
+        options: options,
+      );
+    }
 
     if (response.statusCode == 200) {
       final jsonResponse = response.data;
@@ -156,8 +193,41 @@ class HomeServices {
   }
 
   static Future<List<ProductModel>> getOfferProducts() async {
-    final dio = Dio();
-    final response = await dio.get(ApiConstants.offerProductsEndpoint);
+    final dioInstance = dio.Dio();
+    final dio.Response response;
+
+    final token = await getToken();
+
+    if (token == null) {
+      final sessionId = await getStoredSessionId();
+
+      if (sessionId == null) {
+        print("No session id found for this user");
+        return [];
+      }
+
+      final options = Options(
+        headers: {
+          'Cookie': 'sessionid=$sessionId',
+        },
+      );
+
+      response = await dioInstance.get(
+        ApiConstants.offerProductsEndpoint,
+        options: options,
+      );
+    } else {
+      final options = Options(
+        headers: {
+          'Authorization': 'Bearer $token',
+        },
+      );
+
+      response = await dioInstance.get(
+        ApiConstants.offerProductsEndpoint,
+        options: options,
+      );
+    }
 
     if (response.statusCode == 200) {
       final jsonResponse = response.data;
@@ -446,6 +516,29 @@ class HomeServices {
     } catch (e) {
       print('Error: $e');
       return false;
+    }
+  }
+
+  static Future<List<BannerProductModel>> getBannerProduct(int bannerId) async {
+    final dio = Dio();
+    final response =
+        await dio.get(ApiConstants.bannerProductEndpoint(bannerId));
+
+    if (response.statusCode == 200) {
+      final jsonResponse = response.data;
+
+      if (jsonResponse["Status"] == "1") {
+        List<BannerProductModel> bannerProductData =
+            (jsonResponse["Data"] as List)
+                .map((json) => BannerProductModel.fromJson(json))
+                .toList();
+
+        return bannerProductData;
+      } else {
+        throw Exception('Error: ${jsonResponse["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load products');
     }
   }
 }

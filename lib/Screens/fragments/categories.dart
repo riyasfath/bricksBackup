@@ -37,47 +37,43 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: SizedBox(
-                      // width: width * 0.76,
-                      // height: height * 0.05,
-                      width: width * 0.9,
-                      height: height * 0.05,
-                      child: TextFormField(
-                        decoration: InputDecoration(
-                          hintText: 'Search',
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(9.0),
-                            borderSide: const BorderSide(
-                              color: Appcolors.grey,
-                              width: 1,
-                            ),
-                          ),
-                          filled: true,
-                          fillColor: Appcolors.pureWhite,
-                          suffixIcon: const Icon(Icons.search),
-                          focusedBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8.0),
-                            borderSide: const BorderSide(
-                              color: Appcolors.grey,
-                              style: BorderStyle.solid,
-                              width: 1,
-                            ),
-                          ),
-                          contentPadding: const EdgeInsets.symmetric(
-                            vertical: 8.0,
-                            horizontal: 10.0,
+                  SizedBox(
+                    width: width * 0.85,
+                    height: height * 0.05,
+                    child: TextFormField(
+                      decoration: InputDecoration(
+                        hintText: 'Search',
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(9.0),
+                          borderSide: const BorderSide(
+                            color: Appcolors.grey,
+                            width: 1,
                           ),
                         ),
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const CategorySearchPage(),
-                            ),
-                          );
-                        },
+                        filled: true,
+                        fillColor: Appcolors.pureWhite,
+                        suffixIcon: const Icon(Icons.search),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(8.0),
+                          borderSide: const BorderSide(
+                            color: Appcolors.grey,
+                            style: BorderStyle.solid,
+                            width: 1,
+                          ),
+                        ),
+                        contentPadding: const EdgeInsets.symmetric(
+                          vertical: 8.0,
+                          horizontal: 10.0,
+                        ),
                       ),
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const CategorySearchPage(),
+                          ),
+                        );
+                      },
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -126,6 +122,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
     );
   }
 }
+
 
 // class TabBarSection extends StatelessWidget {
 //   const TabBarSection({super.key});

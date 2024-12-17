@@ -44,7 +44,7 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
 
     return Container(
       width: double.infinity,
-      height: MediaQuery.of(context).size.width / 1.60,
+      height: MediaQuery.of(context).size.width / 1.50,
       color: const Color(0xFFF2FAFF),
       child: Column(
         children: [

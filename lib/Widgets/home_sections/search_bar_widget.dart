@@ -35,38 +35,47 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
             width: 1,
-            color: Colors.grey,
+            color: Appcolors.grey,
             style: BorderStyle.solid,
           ),
         ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 8.0),
-              child: Icon(
-                Icons.search,
-                size: 20,
-                color: Appcolors.grey,
-              ),
-            ),
-            Expanded(
-              child: TextField(
-                autofocus: true,
-                onChanged: widget.onSearch,
-                enabled: false,
-                style: const TextStyle(fontSize: 14),
-                decoration: const InputDecoration(
-                  isCollapsed: true,
-                  contentPadding: EdgeInsets.zero,
-                  hintText: 'Search',
-                  hintStyle: TextStyle(fontSize: 14, color: Appcolors.grey),
-                  border: InputBorder.none,
-                ),
-              ),
-            ),
-          ],
+        child: TextField(
+          onChanged: widget.onSearch,
+          enabled: false,
+          decoration: const InputDecoration(
+            hintText: 'Search for Products',
+            prefixIcon: Icon(Icons.search),
+            border: InputBorder.none,
+          ),
         ),
+        // child: Row(
+        //   crossAxisAlignment: CrossAxisAlignment.center,
+        //   children: [
+        //     const Padding(
+        //       padding: EdgeInsets.symmetric(horizontal: 8.0),
+        //       child: Icon(
+        //         Icons.search,
+        //         size: 20,
+        //         color: Appcolors.grey,
+        //       ),
+        //     ),
+        //     Expanded(
+        //       child: TextField(
+        //         autofocus: true,
+        //         onChanged: widget.onSearch,
+        //         enabled: false,
+        //         style: const TextStyle(fontSize: 14),
+        //         decoration: const InputDecoration(
+        //           isCollapsed: true,
+        //           contentPadding: EdgeInsets.zero,
+        //           hintText: 'Search',
+        //           hintStyle: TextStyle(fontSize: 14, color: Appcolors.grey),
+        //           border: InputBorder.none,
+        //         ),
+        //       ),
+        //     ),
+        //   ],
+        // ),
       ),
     );
   }
@@ -107,17 +116,15 @@ class _SearchScreenState extends State<SearchScreen> {
               style: BorderStyle.solid,
             ),
           ),
-          child: Expanded(
-            child: TextField(
-              autofocus: true,
-              onChanged: (query) {
-                searchController.searchProducts(query);
-              },
-              decoration: const InputDecoration(
-                hintText: 'Search for products',
-                prefixIcon: Icon(Icons.search),
-                border: InputBorder.none,
-              ),
+          child: TextField(
+            autofocus: true,
+            onChanged: (query) {
+              searchController.searchProducts(query);
+            },
+            decoration: const InputDecoration(
+              hintText: 'Search for products',
+              prefixIcon: Icon(Icons.search),
+              border: InputBorder.none,
             ),
           ),
         ),

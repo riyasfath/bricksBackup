@@ -2,7 +2,6 @@ import 'package:bricksnmix/Controller/home_controller/TrendingBrandController.da
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
-import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -13,7 +12,6 @@ class TrendingBrandSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    String SERVER_URL = ApiConfig.baseUrl;
     double containerHeight = 100;
     double avatarSize = ResponsiveInfo.isMobile(context) ? 50 : 60;
 
