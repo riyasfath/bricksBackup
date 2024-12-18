@@ -3,6 +3,7 @@ import 'package:bricksnmix/Controller/RatingController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Screens/cart/add_to_cart_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
+import 'package:bricksnmix/Widgets/home_sections/offer_page/offer_banner.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -64,6 +65,25 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
                       ],
                     ),
                   )),
+              Transform.translate(
+                offset: const Offset(-5, 5),
+                child: InkWell(
+                  onTap: () {
+                    Get.to(() => const OfferBannerPage(
+                          bannerImage: '',
+                        ));
+                  },
+                  child: const CircleAvatar(
+                    radius: 10,
+                    backgroundColor: Color(0xFF233FA3),
+                    child: Icon(
+                      Icons.arrow_forward,
+                      color: Appcolors.white,
+                      size: 16,
+                    ),
+                  ),
+                ),
+              ),
               // InkWell(
               //   onTap: () {
               //     trendingproductscontroller.scrollToRight();

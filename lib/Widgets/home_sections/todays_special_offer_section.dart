@@ -4,6 +4,7 @@ import 'package:bricksnmix/Controller/home_controller/TodaySpecialOfferControlle
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Screens/cart/add_to_cart_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
+import 'package:bricksnmix/Widgets/home_sections/offer_page/offer_banner.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -44,7 +45,7 @@ class _TodaysSpecialOfferSectionState extends State<TodaysSpecialOfferSection> {
                 padding:
                     EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 8 : 12),
                 child: Text(
-                  "Today’s Special Offer",
+                  "Offer Products",
                   maxLines: 1,
                   style: TextStyle(
                     fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
@@ -52,6 +53,25 @@ class _TodaysSpecialOfferSectionState extends State<TodaysSpecialOfferSection> {
                     color: const Color(0xffB6545A),
                   ),
                   textAlign: TextAlign.center,
+                ),
+              ),
+              Transform.translate(
+                offset: const Offset(-5, 5),
+                child: InkWell(
+                  onTap: () {
+                    Get.to(() => const OfferBannerPage(
+                          bannerImage: '',
+                        ));
+                  },
+                  child: const CircleAvatar(
+                    radius: 10,
+                    backgroundColor: Color(0xffB6545A),
+                    child: Icon(
+                      Icons.arrow_forward,
+                      color: Appcolors.white,
+                      size: 16,
+                    ),
+                  ),
                 ),
               ),
             ],
