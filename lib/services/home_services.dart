@@ -5,6 +5,8 @@ import 'package:bricksnmix/domain/connect_option_model.dart';
 import 'package:bricksnmix/domain/minimumQuantityModel.dart';
 import 'package:bricksnmix/domain/notificationModel.dart';
 import 'package:bricksnmix/domain/productModel.dart';
+import 'package:bricksnmix/domain/sponsorModel.dart';
+import 'package:bricksnmix/domain/sponsorProductModel.dart';
 import 'package:bricksnmix/domain/trendingBrandModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/utils/config.dart';
@@ -534,6 +536,54 @@ class HomeServices {
                 .toList();
 
         return bannerProductData;
+      } else {
+        throw Exception('Error: ${jsonResponse["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load products');
+    }
+  }
+
+  static Future<List<SponsorModel>> getSponsors() async {
+    final dio = Dio();
+    final response = await dio.get(ApiConstants.sponsorsEndpoint);
+
+    if (response.statusCode == 200) {
+      final jsonResponse = response.data;
+
+      if (jsonResponse["Status"] == "1") {
+        List<SponsorModel> sponsorData = (jsonResponse["data"] as List)
+            .map((json) => SponsorModel.fromJson(json))
+            .toList();
+
+        return sponsorData;
+      } else {
+        throw Exception('Error: ${jsonResponse["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load Sponsor list');
+    }
+  }
+
+  static Future<List<SponsorProductModel>> getSponsorProduct(
+    int sponsorId,
+  ) async {
+    print("sponsorId - $sponsorId");
+    final dio = Dio();
+    final response =
+        await dio.get(ApiConstants.sponsorProductEndpoint(sponsorId));
+
+    if (response.statusCode == 200) {
+      final jsonResponse = response.data;
+
+      if (jsonResponse["Status"] == "1") {
+        print("--------------- get sponsor by id completed ------");
+        List<SponsorProductModel> sponsorProductData =
+            (jsonResponse["data"] as List)
+                .map((json) => SponsorProductModel.fromJson(json))
+                .toList();
+
+        return sponsorProductData;
       } else {
         throw Exception('Error: ${jsonResponse["message"]}');
       }

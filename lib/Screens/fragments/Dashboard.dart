@@ -2,6 +2,7 @@ import 'package:bricksnmix/Controller/HomeController.dart';
 import 'package:bricksnmix/Controller/home_controller/BannerController.dart';
 import 'package:bricksnmix/Controller/home_controller/ConnectOptionController.dart';
 import 'package:bricksnmix/Controller/home_controller/FastMovingItemsController.dart';
+import 'package:bricksnmix/Controller/home_controller/SponsorController.dart';
 import 'package:bricksnmix/Controller/home_controller/TodaySpecialOfferController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Controller/searchController.dart';
@@ -174,7 +175,7 @@ class _DashboardState extends State<Dashboard> {
                               const TrendingProductsSections(),
                               SizedBox(height: height * 0.015),
                               GetBuilder(
-                                init: BannerController(),
+                                init: SponsorController(),
                                 builder: (controller) {
                                   return Obx(
                                     () => controller.isLoading.isTrue
@@ -189,7 +190,8 @@ class _DashboardState extends State<Dashboard> {
                                             ),
                                           )
                                         : SponsoredSectionPage(
-                                            productList: controller.productList,
+                                            productList:
+                                                controller.sponsorListList,
                                           ),
                                   );
                                 },

@@ -1,7 +1,9 @@
+import 'package:bricksnmix/Controller/home_controller/SponsorController.dart';
 import 'package:bricksnmix/Screens/search/category_search_page.dart';
 import 'package:bricksnmix/Widgets/home_sections/sponsored/single_product_tile.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class SponsoredPage extends StatelessWidget {
   const SponsoredPage({super.key});
@@ -11,6 +13,8 @@ class SponsoredPage extends StatelessWidget {
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
     var height = screenSize.height;
+    final SponsorController sponsorController = Get.put(SponsorController());
+
     return Scaffold(
       appBar: AppBar(
         title: const Text(
@@ -80,17 +84,25 @@ class SponsoredPage extends StatelessWidget {
             SizedBox(
               height: height * 0.01,
             ),
-            Expanded(
-              child: ListView.separated(
-                itemBuilder: (context, index) {
-                  return SingleSponsorProductTile(index: index);
-                },
-                separatorBuilder: (context, index) => const SizedBox(
-                  height: 15,
-                ),
-                itemCount: 5,
-              ),
-            )
+            Obx(() {
+              if (sponsorController.isSponsorProductLoading.isTrue) {
+                return const Expanded(
+                  child: Center(child: CircularProgressIndicator()),
+                );
+              } else {
+                return Expanded(
+                  child: ListView.separated(
+                    itemBuilder: (context, index) {
+                      return SingleSponsorProductTile(index: index);
+                    },
+                    separatorBuilder: (context, index) => const SizedBox(
+                      height: 15,
+                    ),
+                    itemCount: sponsorController.sponsorProductList.length,
+                  ),
+                );
+              }
+            })
           ],
         ),
       ),

@@ -1,9 +1,8 @@
 import 'package:bricksnmix/Controller/BulkDealsController.dart';
-import 'package:bricksnmix/Controller/home_controller/BannerController.dart';
-import 'package:bricksnmix/Widgets/home_sections/banner_details/banner_details_page.dart';
+import 'package:bricksnmix/Controller/home_controller/SponsorController.dart';
 import 'package:bricksnmix/Widgets/home_sections/sponsored/sponsored_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
-import 'package:bricksnmix/domain/bannerModel.dart';
+import 'package:bricksnmix/domain/sponsorModel.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/utils/config.dart';
@@ -21,8 +20,8 @@ class SponsoredSectionPage extends StatefulWidget {
 
 class _SponsoredSectionPageState extends State<SponsoredSectionPage> {
   int AdsCurrentIndex = 0;
-  late List<String> bannerImg;
-  final BannerController bannerController = Get.put(BannerController());
+  late List<String> sponsorImg;
+  final SponsorController sponsorController = Get.put(SponsorController());
   Bulkdealscontroller bulkdealscontroller = Get.put(Bulkdealscontroller());
 
   @override
@@ -31,9 +30,9 @@ class _SponsoredSectionPageState extends State<SponsoredSectionPage> {
 
     String SERVER_URL = ApiConfig.baseUrl;
 
-    bannerImg = widget.productList
+    sponsorImg = widget.productList
         .map((product) {
-          if (product is BannerModel) {
+          if (product is SponsorModel) {
             final imageUrl = product.image ?? '';
             if (imageUrl.isNotEmpty) {
               if (Uri.tryParse(imageUrl)?.isAbsolute == true) {
@@ -51,6 +50,9 @@ class _SponsoredSectionPageState extends State<SponsoredSectionPage> {
 
   @override
   Widget build(BuildContext context) {
+    var screenSize = MediaQuery.of(context).size;
+    var width = screenSize.width;
+    var height = screenSize.height;
     return Column(
       children: [
         Row(
@@ -67,24 +69,13 @@ class _SponsoredSectionPageState extends State<SponsoredSectionPage> {
               ),
               textAlign: TextAlign.center,
             ),
-            // InkWell(
-            //   onTap: () {
-            //     bulkdealscontroller.scrollToRight();
-            //   },
-            //   child: Image.asset(
-            //     'assets/homecategory/blackarrow.png',
-            //     width: 30,
-            //     height: 27,
-            //     fit: BoxFit.fill,
-            //   ),
-            // ),
           ],
         ),
         const SizedBox(
           height: 10,
         ),
         Obx(
-          () => bannerController.isLoading.isTrue
+          () => sponsorController.isLoading.isTrue
               ? const SizedBox(
                   height: 130,
                   child: Center(
@@ -92,47 +83,96 @@ class _SponsoredSectionPageState extends State<SponsoredSectionPage> {
                   ),
                 )
               : CarouselSlider.builder(
-                  itemCount: bannerImg.length,
+                  itemCount: sponsorImg.length,
                   itemBuilder: (context, index, realIdx) {
                     return InkWell(
                       onTap: () {
-                        bannerController.getProductWithBanner(
-                          widget.productList[index].id,
+                        sponsorController.getProductWithSponsor(
+                          widget.productList[index].sponsorId,
                         );
-                        Get.to(() => BannerDetailsPage(
-                              bannerImage: bannerImg[index],
-                            ));
+                        Get.to(() => const SponsoredPage());
                       },
                       child: Container(
-                        // Adjust margin for closer spacing
-                        margin: const EdgeInsets.symmetric(horizontal: 4),
+                        height: height * 0.2,
+                        width: width * width,
                         decoration: BoxDecoration(
+                          gradient: const LinearGradient(
+                            colors: [
+                              Appcolors.ordercolor,
+                              Appcolors.yellow,
+                            ],
+                            begin: Alignment.centerLeft,
+                            end: Alignment.centerRight,
+                          ),
                           borderRadius: BorderRadius.circular(10),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.2),
-                              blurRadius: 3,
-                              offset: const Offset(0, 2),
+                          border: Border.all(color: Appcolors.shadowGrey),
+                        ),
+                        child: Row(
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                left: 12,
+                                top: 8,
+                                right: 8,
+                                bottom: 8,
+                              ),
+                              child: SizedBox(
+                                height: height * height,
+                                width: width * 0.45,
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text(
+                                      widget.productList[index].sponsorName,
+                                      style: const TextStyle(
+                                        color: Appcolors.black,
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 16,
+                                      ),
+                                    ),
+                                    Text(
+                                      widget.productList[index].sponsorName,
+                                      style: const TextStyle(
+                                        color: Appcolors.black,
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 10,
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      height: height * 0.02,
+                                    ),
+                                    const Text(
+                                      "Starting From",
+                                      style: TextStyle(
+                                        color: Appcolors.black,
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 16,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            Center(
+                              child: SizedBox(
+                                width: width * 0.2,
+                                height: height * height,
+                                child: Image.network(
+                                  fit: BoxFit.contain,
+                                  sponsorImg[index],
+                                  errorBuilder: (context, error, stackTrace) =>
+                                      Image.asset(Assets.noImageAvailable),
+                                ),
+                              ),
                             ),
                           ],
-                        ),
-                        clipBehavior: Clip.antiAlias,
-                        child: Image.network(
-                          bannerImg[index],
-                          fit: BoxFit.cover,
-                          width: double.infinity,
-                          errorBuilder: (context, error, stackTrace) {
-                            return Image.asset(
-                              Assets.noImageAvailable,
-                              fit: BoxFit.cover,
-                            );
-                          },
                         ),
                       ),
                     );
                   },
                   options: CarouselOptions(
-                    height: 120,
+                    height: 130,
                     autoPlay: true,
                     enlargeCenterPage: true,
                     autoPlayCurve: Curves.easeInOut,
@@ -149,98 +189,3 @@ class _SponsoredSectionPageState extends State<SponsoredSectionPage> {
     );
   }
 }
-
-// class TodaysBulkDetailsSections extends StatelessWidget {
-//   TodaysBulkDetailsSections({super.key});
-//   // List<String> datas = ['bulk1.png', 'bulkscrollimage.png'];
-
-//   @override
-//   Widget build(BuildContext context) {
-//     Bulkdealscontroller bulkdealscontroller = Get.put(Bulkdealscontroller());
-//     return SizedBox(
-//       width: double.infinity,
-//       //height: MediaQuery.of(context).size.width / 2.3,
-//       child: Column(
-//         children: [
-//           Row(
-//             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//             crossAxisAlignment: CrossAxisAlignment.start,
-//             children: [
-//               Text(
-//                 "Sponsored",
-//                 maxLines: 1,
-//                 style: TextStyle(
-//                   color: Appcolors.black,
-//                   fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
-//                   fontWeight: FontWeight.bold,
-//                 ),
-//                 textAlign: TextAlign.center,
-//               ),
-//               InkWell(
-//                 onTap: () {
-//                   bulkdealscontroller.scrollToRight();
-//                 },
-//                 child: Image.asset(
-//                   'assets/homecategory/blackarrow.png',
-//                   width: 30,
-//                   height: 27,
-//                   fit: BoxFit.fill,
-//                 ),
-//               ),
-//             ],
-//           ),
-//           Obx(
-//             () => bulkdealscontroller.isLoading.isTrue
-//                 ? const Center(child: CircularProgressIndicator())
-//                 : MediaQuery.removePadding(
-//                     context: context,
-//                     removeBottom: false,
-//                     removeLeft: false,
-//                     removeRight: false,
-//                     removeTop: false,
-//                     child: SizedBox(
-//                       width: double.infinity,
-//                       height: ResponsiveInfo.isMobile(context) ? 100 : 110,
-//                       child: GestureDetector(
-//                         child: ListView(
-//                           controller: bulkdealscontroller.scrollController,
-//                           scrollDirection: Axis.horizontal,
-//                           padding: EdgeInsets.fromLTRB(
-//                             ResponsiveInfo.isMobile(context) ? 10 : 15,
-//                             0,
-//                             ResponsiveInfo.isMobile(context) ? 10 : 15,
-//                             0,
-//                           ),
-//                           children: List.generate(
-//                             datas.length,
-//                             (i) => Padding(
-//                               padding: EdgeInsets.fromLTRB(
-//                                 ResponsiveInfo.isMobile(context) ? 5 : 10,
-//                                 0,
-//                                 ResponsiveInfo.isMobile(context) ? 5 : 10,
-//                                 0,
-//                               ),
-//                               child: Image.asset(
-//                                 'assets/homecategory/${datas[i]}',
-//                                 width: ResponsiveInfo.isMobile(context)
-//                                     ? 237
-//                                     : 300,
-//                                 height:
-//                                     ResponsiveInfo.isMobile(context) ? 98 : 105,
-//                                 fit: BoxFit.fill,
-//                               ),
-//                             ),
-//                           ),
-//                         ),
-//                         onTap: () {
-//                           Get.to(() => const SponsoredPage());
-//                         },
-//                       ),
-//                     ),
-//                   ),
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }

@@ -1,6 +1,9 @@
+import 'package:bricksnmix/Controller/home_controller/SponsorController.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
+import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class SingleSponsorProductTile extends StatelessWidget {
   final int index;
@@ -14,6 +17,9 @@ class SingleSponsorProductTile extends StatelessWidget {
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
     var height = screenSize.height;
+    String SERVER_URL = ApiConfig.baseUrl;
+    final SponsorController sponsorController = Get.put(SponsorController());
+    var sponsorList = sponsorController.sponsorProductList[index];
     return Container(
       height: height * 0.2,
       width: width * width,
@@ -53,20 +59,20 @@ class SingleSponsorProductTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text(
-                    "Cement Bags",
-                    style: TextStyle(
+                  Text(
+                    sponsorController.sponsorProductList[index].name,
+                    style: const TextStyle(
                       color: Appcolors.pureWhite,
                       fontWeight: FontWeight.bold,
                       fontSize: 16,
                     ),
                   ),
-                  const Text(
-                    "ABC Cement",
-                    style: TextStyle(
+                  Text(
+                    sponsorController.sponsorProductList[index].name,
+                    style: const TextStyle(
                       color: Appcolors.pureWhite,
                       fontWeight: FontWeight.bold,
-                      fontSize: 12,
+                      fontSize: 10,
                     ),
                   ),
                   SizedBox(
@@ -80,9 +86,10 @@ class SingleSponsorProductTile extends StatelessWidget {
                       fontSize: 16,
                     ),
                   ),
-                  const Text(
-                    "1.50",
-                    style: TextStyle(
+                  Text(
+                    sponsorController.sponsorProductList[index].price
+                        .toString(),
+                    style: const TextStyle(
                       color: Appcolors.pureWhite,
                       fontWeight: FontWeight.bold,
                       fontSize: 12,
@@ -92,11 +99,17 @@ class SingleSponsorProductTile extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(
-            width: width * 0.4,
-            height: height * height,
-            child: Image.asset(
-              Assets.sampleImageSteel,
+          Center(
+            child: SizedBox(
+              width: width * 0.2,
+              height: height * height,
+              child: Image.network(
+                fit: BoxFit.contain,
+                sponsorController
+                    .sponsorProductList[index].productImages[0].imageUrl,
+                errorBuilder: (context, error, stackTrace) =>
+                    Image.asset(Assets.noImageAvailable),
+              ),
             ),
           ),
         ],
