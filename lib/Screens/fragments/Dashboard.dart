@@ -10,7 +10,11 @@ import 'package:bricksnmix/Widgets/home_sections/app_bar_widget.dart';
 import 'package:bricksnmix/Widgets/home_sections/cart_location_bar.dart';
 import 'package:bricksnmix/Widgets/home_sections/category_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/fast_moving_items.dart';
-import 'package:bricksnmix/Widgets/home_sections/home_poster.dart';
+import 'package:bricksnmix/Widgets/home_sections/home_img_section/emi_option_poster.dart';
+import 'package:bricksnmix/Widgets/home_sections/home_img_section/extra_percentage_poster.dart';
+import 'package:bricksnmix/Widgets/home_sections/home_img_section/hire_pickup_poster.dart';
+import 'package:bricksnmix/Widgets/home_sections/home_img_section/reward_point_poster.dart';
+import 'package:bricksnmix/Widgets/home_sections/home_img_section/trust_poster.dart';
 import 'package:bricksnmix/Widgets/home_sections/home_poster_last.dart';
 import 'package:bricksnmix/Widgets/home_sections/nearest_suppliers.dart';
 import 'package:bricksnmix/Widgets/home_sections/banner_section.dart';
@@ -198,9 +202,16 @@ class _DashboardState extends State<Dashboard> {
                               ),
                               SizedBox(height: height * 0.015),
                               const OfferProductSection(),
-                              const HomePoster(),
-                              const LastHomePoster(),
+                              SizedBox(height: height * 0.015),
+                              const HirePickupPoster(),
+                              const ExtraPercentagePoster(),
                               const FastMovingItemSection(),
+                              SizedBox(height: height * 0.015),
+                              const RewardPointPoster(),
+                              SizedBox(height: height * 0.015),
+                              const TrustPoster(),
+                              const EmiOptionPoster(),
+                              
                               // Text(
                               //   "Fast Moving Items",
                               //   maxLines: 1,

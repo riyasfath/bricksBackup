@@ -4,7 +4,6 @@ import 'package:bricksnmix/Controller/home_controller/FastMovingItemsController.
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Screens/cart/add_to_cart_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
-import 'package:bricksnmix/Widgets/home_sections/offer_page/offer_banner.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -33,7 +32,7 @@ class _FastMovingItemSectionState extends State<FastMovingItemSection> {
     return Container(
       width: double.infinity,
       height: MediaQuery.of(context).size.width / 1.50,
-      color: const Color(0xFFF3E5F5),
+      color: Appcolors.forestGreenDisableColor,
       child: Column(
         children: [
           Row(
@@ -49,49 +48,23 @@ class _FastMovingItemSectionState extends State<FastMovingItemSection> {
                   style: TextStyle(
                     fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
                     fontWeight: FontWeight.bold,
-                    color: const Color(0xffB6545A),
+                    color: Appcolors.black,
                   ),
                   textAlign: TextAlign.center,
                 ),
               ),
               Transform.translate(
-                offset: const Offset(-5, 8),
-                child: InkWell(
-                  onTap: () {
-                    Get.to(() => const OfferBannerPage(
-                          bannerImage: '',
-                        ));
-                  },
-                  child: const Text(
-                    'View All',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.bold,
-                      color: Appcolors.textGrey,
-                    ),
+                offset: const Offset(-8, 8),
+                child: const CircleAvatar(
+                  radius: 10,
+                  backgroundColor: Appcolors.black,
+                  child: Icon(
+                    Icons.arrow_forward,
+                    color: Appcolors.white,
+                    size: 16,
                   ),
                 ),
               ),
-
-              // Transform.translate(
-              //   offset: const Offset(-5, 5),
-              //   child: InkWell(
-              //     onTap: () {
-              //       Get.to(() => const OfferBannerPage(
-              //             bannerImage: '',
-              //           ));
-              //     },
-              //     child: const CircleAvatar(
-              //       radius: 10,
-              //       backgroundColor: Color(0xffB6545A),
-              //       child: Icon(
-              //         Icons.arrow_forward,
-              //         color: Appcolors.white,
-              //         size: 16,
-              //       ),
-              //     ),
-              //   ),
-              // ),
             ],
           ),
           GetBuilder<FastmovingItemsController>(

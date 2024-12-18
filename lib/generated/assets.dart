@@ -122,4 +122,9 @@ class Assets {
   static const String christmasOfferPoster =
       'assets/christmas_offer_poster.jpg';
   static const String sampleImageSteel = 'assets/sample_image_steel.png';
+  static const String hirePickupImg = 'assets/hire_pickup_img.png';
+  static const String extraPercentageImg = 'assets/homecategory/extra_percentage_img.png';
+  static const String rewardPoingImg = 'assets/homecategory/reward_point_img.png';
+  static const String trustImg = 'assets/homecategory/trust_img.png';
+  static const String emiOptionImg = 'assets/homecategory/emi_option_img.png';
 }
