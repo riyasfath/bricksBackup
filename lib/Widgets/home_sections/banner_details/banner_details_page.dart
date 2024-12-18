@@ -5,6 +5,7 @@ import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:bricksnmix/Widgets/home_sections/banner_details/old_single_product_tile.dart';
 
 class BannerDetailsPage extends StatelessWidget {
   final String bannerImage;
@@ -96,39 +97,39 @@ class BannerDetailsPage extends StatelessWidget {
             SizedBox(
               height: height * 0.02,
             ),
-            Obx(() {
-              return bannerController.isBannerProductLoading.isTrue
-                  ? const Expanded(
-                      child: Center(
-                        child: CircularProgressIndicator(),
-                      ),
-                    )
-                  : Expanded(
-                      child: ListView.separated(
-                        itemBuilder: (context, index) {
-                          return SingleProductTile(index: index);
-                        },
-                        separatorBuilder: (context, index) => const SizedBox(
-                          height: 15,
-                        ),
-                        itemCount: bannerController.bannerProductList.length,
-                      ),
-                    );
-            })
-            // Expanded(
-            //   child: GridView.builder(
-            //     itemCount: 6,
-            //     gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            //       crossAxisCount: 2,
-            //       crossAxisSpacing: 4.0,
-            //       mainAxisSpacing: 12.0,
-            //       childAspectRatio: 0.65,
-            //     ),
-            //     itemBuilder: (BuildContext context, int index) {
-            //       return const OldSingleProductTile();
-            //     },
-            //   ),
-            // ),
+            // Obx(() {
+            //   return bannerController.isBannerProductLoading.isTrue
+            //       ? const Expanded(
+            //           child: Center(
+            //             child: CircularProgressIndicator(),
+            //           ),
+            //         )
+            //       : Expanded(
+            //           child: ListView.separated(
+            //             itemBuilder: (context, index) {
+            //               return SingleProductTile(index: index);
+            //             },
+            //             separatorBuilder: (context, index) => const SizedBox(
+            //               height: 15,
+            //             ),
+            //             itemCount: bannerController.bannerProductList.length,
+            //           ),
+            //         );
+            // })
+            Expanded(
+              child: GridView.builder(
+                itemCount: 6,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 4.0,
+                  mainAxisSpacing: 12.0,
+                  childAspectRatio: 0.65,
+                ),
+                itemBuilder: (BuildContext context, int index) {
+                  return const OldSingleProductTile();
+                },
+              ),
+            ),
           ],
         ),
       ),

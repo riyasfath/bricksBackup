@@ -67,6 +67,7 @@ dependencies:
   intl: ^0.20.1
   flutter_local_notifications: ^18.0.1
   firebase_messaging: ^15.1.6
+  flutter_custom_clippers: ^2.1.0
   # carousel_slider_plus:
 
 
