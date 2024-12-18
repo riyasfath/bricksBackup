@@ -30,7 +30,7 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
     return Container(
       width: double.infinity,
       height: MediaQuery.of(context).size.width / 1.50,
-      color: const Color(0xffEAFFC8),
+      color: Appcolors.forestGreenDisableColor,
       child: Column(
         children: [
           Row(
@@ -38,47 +38,34 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                  padding:
-                      EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 8 : 12),
-                  child: RichText(
-                    maxLines: 1,
-                    textAlign: TextAlign.center,
-                    text: TextSpan(
-                      children: [
-                        TextSpan(
-                          text: 'Trending ',
-                          style: TextStyle(
-                              fontSize:
-                                  ResponsiveInfo.isMobile(context) ? 19 : 22,
-                              fontWeight: FontWeight.bold,
-                              color: const Color(0xFF233FA3)),
-                        ),
-                        TextSpan(
-                          text: 'Products',
-                          style: TextStyle(
-                              fontSize:
-                                  ResponsiveInfo.isMobile(context) ? 19 : 22,
-                              fontWeight: FontWeight.bold,
-                              color: const Color(0xFF233FA3)),
-                        ),
-                      ],
+                padding:
+                    EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 8 : 12),
+                child: const Text(
+                  "Trending Products",
+                  style: TextStyle(
+                    fontWeight: FontWeight.w900,
+                    color: Appcolors.black,
+                    fontSize: 16,
+                  ),
+                ),
+              ),
+              InkWell(
+                onTap: () {
+                  trendingproductscontroller.scrollToRight();
+                },
+                child: Padding(
+                  padding: EdgeInsets.all(
+                    ResponsiveInfo.isMobile(context) ? 8 : 12,
+                  ),
+                  child: const Text(
+                    "View all",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Appcolors.grey,
                     ),
-                  )),
-              // InkWell(
-              //   onTap: () {
-              //     trendingproductscontroller.scrollToRight();
-              //   },
-              //   child: Padding(
-              //     padding:
-              //         EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 8 : 12),
-              //     child: Image.asset(
-              //       'assets/homecategory/rightcirclearrow.png',
-              //       width: 30,
-              //       height: 27,
-              //       fit: BoxFit.fill,
-              //     ),
-              //   ),
-              // ),
+                  ),
+                ),
+              ),
             ],
           ),
           GetBuilder(

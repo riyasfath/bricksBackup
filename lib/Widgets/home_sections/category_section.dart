@@ -28,9 +28,9 @@ class CategorySection extends StatelessWidget {
       const int columns = 5;
       int rows = (homeCategoryController.categories.length <= columns) ? 1 : 2;
 
-      return Container(
+      return SizedBox(
         width: double.infinity,
-        color: const Color.fromARGB(255, 239, 249, 255),
+        // color: const Color.fromARGB(255, 239, 249, 255),
         child: Padding(
           padding: const EdgeInsets.all(5.0),
           child: Column(
@@ -116,72 +116,92 @@ class CategorySection extends StatelessWidget {
                                                         context)
                                                     ? 50
                                                     : 70,
-                                                decoration: const BoxDecoration(
+                                                decoration: BoxDecoration(
+                                                  border: Border.all(
+                                                    color: Appcolors.grey,
+                                                    width: 1.5,
+                                                  ),
                                                   shape: BoxShape.circle,
-                                                  gradient:
-                                                      LinearGradient(colors: [
-                                                    Color(0xFF9FDDFF),
-                                                    Color(0xFF9FDDFF),
-
-                                                    // Color.fromARGB(255, 51, 180, 141),
-                                                    // Color.fromARGB(255, 63, 237, 71),
-                                                  ]),
                                                 ),
                                                 child: Center(
-                                                  child: homeCategoryController
-                                                                  .categories[
-                                                                      index]
-                                                                  .image !=
-                                                              null &&
-                                                          homeCategoryController
-                                                              .categories[index]
-                                                              .image!
-                                                              .isNotEmpty
-                                                      ? Image.network(
-                                                          Uri.tryParse(homeCategoryController
-                                                                          .categories[
-                                                                              index]
-                                                                          .image!)
-                                                                      ?.isAbsolute ==
-                                                                  true
-                                                              ? homeCategoryController
-                                                                  .categories[
-                                                                      index]
-                                                                  .image!
-                                                              : Uri.parse(homeCategoryController
+                                                  child: Container(
+                                                    height: 35,
+                                                    width: 35,
+                                                    decoration: BoxDecoration(
+                                                      shape: BoxShape.circle,
+                                                      color: Colors.grey[200],
+                                                    ),
+                                                    child: homeCategoryController
+                                                                    .categories[
+                                                                        index]
+                                                                    .image !=
+                                                                null &&
+                                                            homeCategoryController
+                                                                .categories[
+                                                                    index]
+                                                                .image!
+                                                                .isNotEmpty
+                                                        ? ClipRRect(
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                                        8),
+                                                            child:
+                                                                Image.network(
+                                                              Uri.tryParse(homeCategoryController
+                                                                              .categories[
+                                                                                  index]
+                                                                              .image!)
+                                                                          ?.isAbsolute ==
+                                                                      true
+                                                                  ? homeCategoryController
                                                                       .categories[
                                                                           index]
                                                                       .image!
-                                                                      .replaceFirst(
-                                                                          RegExp(
-                                                                              r'^/+'),
-                                                                          ""))
-                                                                  .toString(),
-                                                          height: 30,
-                                                          width: 35,
-                                                          fit: BoxFit.fill,
-                                                          loadingBuilder: (context,
-                                                              child,
-                                                              loadingProgress) {
-                                                            if (loadingProgress ==
-                                                                null) {
-                                                              return child;
-                                                            } else {
-                                                              return const Center(
-                                                                  child:
-                                                                      CircularProgressIndicator());
-                                                            }
-                                                          },
-                                                          errorBuilder:
-                                                              (context, error,
-                                                                  stackTrace) {
-                                                            return Image.asset(
-                                                                Assets
-                                                                    .noImageAvailable);
-                                                          },
-                                                        )
-                                                      : Image.asset(Assets
-                                                          .noImageAvailable),
+                                                                  : Uri.parse(homeCategoryController
+                                                                          .categories[
+                                                                              index]
+                                                                          .image!
+                                                                          .replaceFirst(
+                                                                              RegExp(r'^/+'),
+                                                                              ""))
+                                                                      .toString(),
+                                                              fit: BoxFit
+                                                                  .contain,
+                                                              loadingBuilder:
+                                                                  (context,
+                                                                      child,
+                                                                      loadingProgress) {
+                                                                if (loadingProgress ==
+                                                                    null) {
+                                                                  return child;
+                                                                } else {
+                                                                  return const Center(
+                                                                    child:
+                                                                        CircularProgressIndicator(),
+                                                                  );
+                                                                }
+                                                              },
+                                                              errorBuilder:
+                                                                  (context,
+                                                                      error,
+                                                                      stackTrace) {
+                                                                return Image
+                                                                    .asset(
+                                                                  Assets
+                                                                      .noImageAvailable,
+                                                                  fit: BoxFit
+                                                                      .contain,
+                                                                );
+                                                              },
+                                                            ),
+                                                          )
+                                                        : Image.asset(
+                                                            Assets
+                                                                .noImageAvailable,
+                                                            fit: BoxFit.contain,
+                                                          ),
+                                                  ),
                                                 ),
                                               ),
                                             ),

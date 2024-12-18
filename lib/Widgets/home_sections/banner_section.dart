@@ -74,7 +74,7 @@ class _BannerSectionState extends State<BannerSection> {
                         // Adjust margin for closer spacing
                         margin: const EdgeInsets.symmetric(horizontal: 4),
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(15),
+                          borderRadius: BorderRadius.circular(10),
                           boxShadow: [
                             BoxShadow(
                               color: Colors.black.withOpacity(0.2),
@@ -99,12 +99,11 @@ class _BannerSectionState extends State<BannerSection> {
                     );
                   },
                   options: CarouselOptions(
-                    height: 80, // Reduced height for tighter layout
+                    height: 120,
                     autoPlay: true,
-                    // enlargeCenterPage: false,
                     enlargeCenterPage: true,
                     autoPlayCurve: Curves.easeInOut,
-                    viewportFraction: 0.7, // Adjust to control visible spacing
+                    viewportFraction: 1.0, 
                     onPageChanged: (index, reason) {
                       setState(() {
                         AdsCurrentIndex = index;

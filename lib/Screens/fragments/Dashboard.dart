@@ -5,12 +5,10 @@ import 'package:bricksnmix/Controller/home_controller/FastMovingItemsController.
 import 'package:bricksnmix/Controller/home_controller/TodaySpecialOfferController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Controller/searchController.dart';
-import 'package:bricksnmix/Screens/category_sub/sub_fastmoving.dart';
 import 'package:bricksnmix/Widgets/home_sections/app_bar_widget.dart';
 import 'package:bricksnmix/Widgets/home_sections/cart_location_bar.dart';
 import 'package:bricksnmix/Widgets/home_sections/category_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/fast_moving_items.dart';
-import 'package:bricksnmix/Widgets/home_sections/old_fast_moving_items_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/home_poster.dart';
 import 'package:bricksnmix/Widgets/home_sections/home_poster_last.dart';
 import 'package:bricksnmix/Widgets/home_sections/nearest_suppliers.dart';
@@ -25,7 +23,6 @@ import 'package:bricksnmix/utils/call_and_message/call_service.dart';
 import 'package:bricksnmix/utils/call_and_message/whatsapp_service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../designs/ResponsiveInfo.dart';
 import '../../generated/appColors.dart';
 import '../../generated/assets.dart';
 
