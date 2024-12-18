@@ -11,15 +11,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
 
-class TodaysSpecialOfferSection extends StatefulWidget {
-  const TodaysSpecialOfferSection({super.key});
+class OfferProductSection extends StatefulWidget {
+  const OfferProductSection({super.key});
 
   @override
-  State<TodaysSpecialOfferSection> createState() =>
-      _TodaysSpecialOfferSectionState();
+  State<OfferProductSection> createState() => _OfferProductSectionState();
 }
 
-class _TodaysSpecialOfferSectionState extends State<TodaysSpecialOfferSection> {
+class _OfferProductSectionState extends State<OfferProductSection> {
   @override
   Widget build(BuildContext context) {
     TodaySpecialOfferController todaySpecialOfferController =
@@ -36,7 +35,7 @@ class _TodaysSpecialOfferSectionState extends State<TodaysSpecialOfferSection> {
     return Container(
       width: double.infinity,
       height: MediaQuery.of(context).size.width / 1.50,
-      color: const Color(0xffFFCF86),
+      color: Appcolors.forestGreenDisableColor,
       child: Column(
         children: [
           Row(
@@ -47,12 +46,12 @@ class _TodaysSpecialOfferSectionState extends State<TodaysSpecialOfferSection> {
                 padding:
                     EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 8 : 12),
                 child: Text(
-                  "Today’s Special Offer",
+                  "Offer Product",
                   maxLines: 1,
                   style: TextStyle(
                     fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
                     fontWeight: FontWeight.bold,
-                    color: const Color(0xffB6545A),
+                    color: Appcolors.black,
                   ),
                   textAlign: TextAlign.center,
                 ),

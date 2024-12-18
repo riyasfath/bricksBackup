@@ -15,8 +15,8 @@ import 'package:bricksnmix/Widgets/home_sections/nearest_suppliers.dart';
 import 'package:bricksnmix/Widgets/home_sections/banner_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/search_bar_widget.dart';
 import 'package:bricksnmix/Widgets/home_sections/subCategory.dart';
-import 'package:bricksnmix/Widgets/home_sections/todays_bulk_details_sections.dart';
-import 'package:bricksnmix/Widgets/home_sections/todays_special_offer_section.dart';
+import 'package:bricksnmix/Widgets/home_sections/sponsored_section.dart';
+import 'package:bricksnmix/Widgets/home_sections/offer_product_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/trending_products_sections.dart';
 import 'package:bricksnmix/domain/connect_option_model.dart';
 import 'package:bricksnmix/utils/call_and_message/call_service.dart';
@@ -172,10 +172,31 @@ class _DashboardState extends State<Dashboard> {
                               //   },
                               // ),
                               const TrendingProductsSections(),
-                              SizedBox(height: height * 0.01),
-                              TodaysBulkDetailsSections(),
+                              SizedBox(height: height * 0.015),
+                              GetBuilder(
+                                init: BannerController(),
+                                builder: (controller) {
+                                  return Obx(
+                                    () => controller.isLoading.isTrue
+                                        ? const SizedBox(
+                                            height: 130,
+                                            width: double.infinity,
+                                            child: Center(
+                                              child: CircularProgressIndicator(
+                                                color: Appcolors
+                                                    .circularprogressindicator,
+                                              ),
+                                            ),
+                                          )
+                                        : SponsoredSectionPage(
+                                            productList: controller.productList,
+                                          ),
+                                  );
+                                },
+                              ),
+                              SizedBox(height: height * 0.015),
+                              const OfferProductSection(),
                               const HomePoster(),
-                              const TodaysSpecialOfferSection(),
                               const LastHomePoster(),
                               const FastMovingItemSection(),
                               // Text(
