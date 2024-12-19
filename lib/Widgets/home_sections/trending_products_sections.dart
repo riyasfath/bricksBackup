@@ -308,7 +308,7 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
                                                   onRatingUpdate: (rating) {},
                                                 ),
                                                 Text(
-                                                  '(${controller.productList[0].productReviewCount} Reviews)',
+                                                  '(${controller.productList[i].productReviewCount} Reviews)',
                                                   style: const TextStyle(
                                                     fontSize: 10,
                                                     color: Appcolors.textGrey,
