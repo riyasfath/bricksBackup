@@ -78,6 +78,68 @@ class HomeServices {
     }
   }
 
+//Top Rated
+  static Future<List<ProductModel>> getTopRatedProducts(
+      LoginController loginController) async {
+    final dioInstance = Dio();
+    final dio.Response response;
+    final token = await getToken();
+    print("token --=> $token");
+
+    if (loginController.checkingIsLoggedIn.value) {
+      final token = await getToken();
+
+      if (token == null) {
+        print("No token found for this user");
+        return [];
+      }
+
+      final options = Options(
+        headers: {
+          'Authorization': 'Token $token',
+        },
+      );
+
+      response = await dioInstance.get(
+        ApiConstants.topRatedProductsEndpoint,
+        options: options,
+      );
+    } else {
+      final sessionId = await getStoredSessionId();
+
+      if (sessionId == null) {
+        print("No session id found for this user");
+        return [];
+      }
+
+      final options = Options(
+        headers: {
+          'Cookie': 'sessionid=$sessionId',
+        },
+      );
+
+      response = await dioInstance.get(
+        ApiConstants.topRatedProductsEndpoint,
+        options: options,
+      );
+    }
+    if (response.statusCode == 200) {
+      final jsonResponse = response.data;
+
+      if (jsonResponse["Status"] == "1") {
+        List<ProductModel> productsList = (jsonResponse["Data"] as List)
+            .map((json) => ProductModel.fromJson(json))
+            .toList();
+
+        return productsList;
+      } else {
+        throw Exception('Error: ${jsonResponse["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load products');
+    }
+  }
+
   static Future<List<ProductModel>> getSingleProduct(
     int productId,
     LoginController loginController,
@@ -576,7 +638,7 @@ class HomeServices {
     if (response.statusCode == 200) {
       final jsonResponse = response.data;
 
-        print("--------------- get sponsor by id completed ------");
+      print("--------------- get sponsor by id completed ------");
       if (jsonResponse["Status"] == "1") {
         List<SponsorProductModel> sponsorProductData =
             (jsonResponse["data"] as List)

@@ -179,18 +179,18 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                                 ),
                                               ),
                                               Padding(
-                                               padding: EdgeInsets.fromLTRB(commonPadding, 0, 0, 0),
+                                                padding: EdgeInsets.fromLTRB(
+                                                    commonPadding, 0, 0, 0),
                                                 child: Row(
                                                   mainAxisAlignment:
                                                       MainAxisAlignment
                                                           .spaceBetween,
                                                   children: [
                                                     Container(
-                                                      width:
-                                                          ResponsiveInfo.isMobile(
-                                                                  context)
-                                                              ? 30
-                                                              : 50,
+                                                      width: ResponsiveInfo
+                                                              .isMobile(context)
+                                                          ? 30
+                                                          : 50,
                                                       padding: EdgeInsets.all(
                                                         ResponsiveInfo.isMobile(
                                                                 context)
@@ -200,7 +200,8 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                                       decoration: BoxDecoration(
                                                         color: Appcolors.red,
                                                         border: Border.all(
-                                                            color: Appcolors.red),
+                                                            color:
+                                                                Appcolors.red),
                                                         borderRadius:
                                                             const BorderRadius
                                                                 .all(
@@ -229,10 +230,10 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                                             ? Icons.favorite
                                                             : Icons
                                                                 .favorite_border,
-                                                        color:
-                                                            product.isWishlisted
-                                                                ? Appcolors.red
-                                                                : Appcolors.black,
+                                                        color: product
+                                                                .isWishlisted
+                                                            ? Appcolors.red
+                                                            : Appcolors.black,
                                                       ),
                                                       onPressed: () {
                                                         setState(() {
@@ -279,8 +280,13 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                                   height: 6,
                                                 ),
                                                 Text(
-                                                  product.name,
-                                                  maxLines: 2,
+                                                  // product.name,
+                                                  product.name.length > 9
+                                                      ? '${product.name.substring(0, 9)}..'
+                                                      : product.name,
+                                                  maxLines: 1,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
                                                   style: TextStyle(
                                                     fontSize:
                                                         ResponsiveInfo.isMobile(
@@ -333,7 +339,7 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                                           TextAlign.center,
                                                     ),
                                                     const SizedBox(
-                                                      width: 20,
+                                                      width: 14,
                                                     ),
                                                     InkWell(
                                                       onTap: () {

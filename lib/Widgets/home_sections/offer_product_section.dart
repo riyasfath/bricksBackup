@@ -312,7 +312,7 @@ class _OfferProductSectionState extends State<OfferProductSection> {
                                                   onRatingUpdate: (rating) {},
                                                 ),
                                                 Text(
-                                                  '(${controller.productList[0].productReviewCount} Reviews)',
+                                                  '(${controller.productList[i].productReviewCount} Reviews)',
                                                   style: const TextStyle(
                                                     fontSize: 10,
                                                     color: Appcolors.textGrey,

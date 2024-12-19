@@ -1,6 +1,6 @@
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/RatingController.dart';
-import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
+import 'package:bricksnmix/Controller/home_controller/TopRatedProductController.dart';
 import 'package:bricksnmix/Screens/cart/add_to_cart_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
@@ -19,9 +19,10 @@ class TopRatedProductSections extends StatefulWidget {
 }
 
 class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
-  Trendingproductscontroller trendingproductscontroller =
-      Get.put(Trendingproductscontroller());
+  // Trendingproductscontroller trendingproductscontroller =
+  //     Get.put(Trendingproductscontroller());
 
+  TopRatedController topratedproductscontroller = Get.put(TopRatedController());
   ProductDetailsController productDetailsController =
       Get.put(ProductDetailsController());
 
@@ -30,17 +31,17 @@ class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      if (trendingproductscontroller.isLoading.value) {
+      if (topratedproductscontroller.isLoading.value) {
         return const Center(child: CircularProgressIndicator());
       }
 
-      if (trendingproductscontroller.productList.isEmpty) {
-        return const Center(child: Text('No categories found'));
+      if (topratedproductscontroller.productList.isEmpty) {
+        return const Center(child: Text('Not found'));
       }
 
       const int columns = 3;
       int rows =
-          (trendingproductscontroller.productList.length <= columns) ? 1 : 2;
+          (topratedproductscontroller.productList.length <= columns) ? 1 : 2;
 
       return Container(
         width: double.infinity,
@@ -95,7 +96,7 @@ class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
                   children: [
                     for (int i = 0;
                         i <
-                            (trendingproductscontroller.productList.length /
+                            (topratedproductscontroller.productList.length /
                                     (rows * columns))
                                 .ceil();
                         i++)
@@ -123,22 +124,22 @@ class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
                                       row * columns +
                                       index;
                                   if (categoryIndex <
-                                      trendingproductscontroller
+                                      topratedproductscontroller
                                           .productList.length) {
                                     return GestureDetector(
                                       onTap: () {
                                         productDetailsController
                                             .getSingleProduct(
-                                                trendingproductscontroller
+                                                topratedproductscontroller
                                                     .productList[i].id);
                                         ratingController.getReviews(
-                                            trendingproductscontroller
+                                            topratedproductscontroller
                                                 .productList[i].id);
                                         productDetailsController
                                             .getSimilarProduct(
-                                                trendingproductscontroller
+                                                topratedproductscontroller
                                                     .productList[i].id);
-                                        trendingproductscontroller
+                                        topratedproductscontroller
                                             .getAllProducts();
                                         Navigator.push(
                                           context,
@@ -146,7 +147,7 @@ class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
                                             builder: (context) =>
                                                 ProductDetailsPage(
                                                     prodId:
-                                                        trendingproductscontroller
+                                                        topratedproductscontroller
                                                             .productList[i].id),
                                           ),
                                         );
@@ -205,7 +206,7 @@ class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
                                                                     5)),
                                                       ),
                                                       child: Text(
-                                                        trendingproductscontroller
+                                                        topratedproductscontroller
                                                                 .productList[i]
                                                                 .offerPercent
                                                                 ?.toString() ??
@@ -225,14 +226,14 @@ class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
                                                   ),
                                                   IconButton(
                                                     icon: Icon(
-                                                      trendingproductscontroller
+                                                      topratedproductscontroller
                                                               .productList[i]
                                                               .isWishlisted
                                                           ? Icons.favorite
                                                           : Icons
                                                               .favorite_border,
                                                       color:
-                                                          trendingproductscontroller
+                                                          topratedproductscontroller
                                                                   .productList[
                                                                       i]
                                                                   .isWishlisted
@@ -241,27 +242,27 @@ class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
                                                     ),
                                                     onPressed: () {
                                                       setState(() {
-                                                        if (trendingproductscontroller
+                                                        if (topratedproductscontroller
                                                             .productList[i]
                                                             .isWishlisted) {
                                                           productDetailsController
                                                               .deleteFromWishlist(
-                                                                  trendingproductscontroller
+                                                                  topratedproductscontroller
                                                                       .productList[
                                                                           i]
                                                                       .id);
                                                         } else {
                                                           productDetailsController
                                                               .addToWishlist(
-                                                                  trendingproductscontroller
+                                                                  topratedproductscontroller
                                                                       .productList[
                                                                           i]
                                                                       .id);
                                                         }
-                                                        trendingproductscontroller
+                                                        topratedproductscontroller
                                                                 .productList[i]
                                                                 .isWishlisted =
-                                                            !trendingproductscontroller
+                                                            !topratedproductscontroller
                                                                 .productList[i]
                                                                 .isWishlisted;
                                                         productDetailsController
@@ -277,7 +278,7 @@ class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
                                               child: SizedBox(
                                                 height: 70,
                                                 width: 90,
-                                                child: Uri.tryParse(trendingproductscontroller
+                                                child: Uri.tryParse(topratedproductscontroller
                                                                 .productList[i]
                                                                 .productImages[
                                                                     0]
@@ -285,7 +286,7 @@ class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
                                                             ?.isAbsolute ==
                                                         true
                                                     ? Image.network(
-                                                        trendingproductscontroller
+                                                        topratedproductscontroller
                                                             .productList[i]
                                                             .productImages[0]
                                                             .imageUrl,
@@ -312,14 +313,14 @@ class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
                                                             .start,
                                                     children: [
                                                       Text(
-                                                        trendingproductscontroller
+                                                        topratedproductscontroller
                                                                     .productList[
                                                                         i]
                                                                     .name
                                                                     .length >
                                                                 9
-                                                            ? '${trendingproductscontroller.productList[i].name.substring(0, 7)}..'
-                                                            : trendingproductscontroller
+                                                            ? '${topratedproductscontroller.productList[i].name.substring(0, 7)}..'
+                                                            : topratedproductscontroller
                                                                 .productList[i]
                                                                 .name,
                                                         maxLines: 1,
@@ -341,7 +342,7 @@ class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
                                                       ),
                                                       RatingBar.builder(
                                                         initialRating:
-                                                            trendingproductscontroller
+                                                            topratedproductscontroller
                                                                     .productList[
                                                                         i]
                                                                     .productRating ??
@@ -363,7 +364,7 @@ class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
                                                             (rating) {},
                                                       ),
                                                       Text(
-                                                        '(${trendingproductscontroller.productList[i].productReviewCount} Reviews)',
+                                                        '(${topratedproductscontroller.productList[i].productReviewCount} Reviews)',
                                                         style: const TextStyle(
                                                           fontSize: 10,
                                                           color: Appcolors
@@ -378,12 +379,12 @@ class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
                                                                 .spaceBetween,
                                                         children: [
                                                           Text(
-                                                            trendingproductscontroller
+                                                            topratedproductscontroller
                                                                         .productList[
                                                                             i]
                                                                         .price !=
                                                                     null
-                                                                ? "\$ ${double.parse(trendingproductscontroller.productList[i].price.toStringAsFixed(1))}"
+                                                                ? "\$ ${double.parse(topratedproductscontroller.productList[i].price.toStringAsFixed(1))}"
                                                                 : "\$ 0",
                                                             maxLines: 2,
                                                             style: TextStyle(
@@ -404,34 +405,34 @@ class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
                                                               onTap: () {
                                                                 productDetailsController
                                                                     .getMinimumQuantity(
-                                                                        trendingproductscontroller
+                                                                        topratedproductscontroller
                                                                             .productList[i]
                                                                             .id);
                                                                 showAddToCartFromHomeBottomSheet(
                                                                   context,
-                                                                  trendingproductscontroller
+                                                                  topratedproductscontroller
                                                                       .productList[
                                                                           i]
                                                                       .productImages[
                                                                           0]
                                                                       .imageUrl,
-                                                                  trendingproductscontroller
+                                                                  topratedproductscontroller
                                                                       .productList[
                                                                           i]
                                                                       .name,
-                                                                  trendingproductscontroller
+                                                                  topratedproductscontroller
                                                                       .productList[
                                                                           i]
                                                                       .price,
-                                                                  trendingproductscontroller
+                                                                  topratedproductscontroller
                                                                       .productList[
                                                                           i]
                                                                       .id,
-                                                                  trendingproductscontroller
+                                                                  topratedproductscontroller
                                                                       .productList[
                                                                           i]
                                                                       .minOrderQuantity,
-                                                                  trendingproductscontroller
+                                                                  topratedproductscontroller
                                                                       .productList[
                                                                           i]
                                                                       .productRating

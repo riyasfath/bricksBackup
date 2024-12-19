@@ -275,8 +275,13 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
                                                   height: 6,
                                                 ),
                                                 Text(
-                                                  product.name,
-                                                  maxLines: 2,
+                                                  // product.name,
+                                                  product.name.length > 9
+                                                      ? '${product.name.substring(0, 9)}..'
+                                                      : product.name,
+                                                  maxLines: 1,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
                                                   style: TextStyle(
                                                     fontSize:
                                                         ResponsiveInfo.isMobile(
@@ -327,7 +332,7 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
                                                       ),
                                                     ),
                                                     const SizedBox(
-                                                      width: 20,
+                                                      width: 14,
                                                     ),
                                                     InkWell(
                                                       onTap: () {
