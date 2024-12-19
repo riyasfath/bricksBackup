@@ -2,12 +2,12 @@ import 'dart:convert';
 
 class BannerModel {
   int id;
-  String brandName;
+  String title;
   String? image;
 
   BannerModel({
     required this.id,
-    required this.brandName,
+    required this.title,
     required this.image,
   });
 
@@ -20,13 +20,13 @@ class BannerModel {
   factory BannerModel.fromJson(Map<String, dynamic> json) =>
       BannerModel(
         id: json["id"] ?? 0,
-        brandName: json["brandName"] ?? '',
-        image: json["image"],
+        title: json["title"] ?? '',
+        image: json["banner"],
       );
 
   Map<String, dynamic> toJson() => {
         "id": id,
-        "brandName": brandName,
-        "image": image,
+        "title": title,
+        "banner": image,
       };
 }

@@ -283,7 +283,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                         children: [
                                           Expanded(
                                             child: Text(
-                                              controller.productList[0].name,
+                                              "${controller.productList[0].name} (${controller.productList[0].brand})",
                                               style: const TextStyle(
                                                 fontSize: 20,
                                                 fontWeight: FontWeight.bold,
