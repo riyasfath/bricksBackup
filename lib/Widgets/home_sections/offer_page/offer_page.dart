@@ -1,22 +1,38 @@
+import 'package:bricksnmix/Controller/ProductDetailsController.dart';
+import 'package:bricksnmix/Controller/home_controller/TodaySpecialOfferController.dart';
+import 'package:bricksnmix/Screens/cart/add_to_cart_bottom_sheet.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_custom_clippers/flutter_custom_clippers.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:get/get.dart';
 
-class OfferProductPage extends StatelessWidget {
-  const OfferProductPage({super.key});
+class OfferProductPage extends StatefulWidget {
+  final int index;
+  const OfferProductPage({
+    super.key,
+    required this.index,
+  });
 
+  @override
+  State<OfferProductPage> createState() => _OfferProductPageState();
+}
+
+class _OfferProductPageState extends State<OfferProductPage> {
   @override
   Widget build(BuildContext context) {
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
     var height = screenSize.height;
+    final TodaySpecialOfferController todaySpecialOfferController =
+        Get.put(TodaySpecialOfferController());
+    final ProductDetailsController productDetailsController =
+        Get.put(ProductDetailsController());
 
     return Padding(
       padding: const EdgeInsets.all(4.0),
       child: Container(
-        height: height * 0.28,
         width: width * 0.45,
         decoration: BoxDecoration(
           boxShadow: [
@@ -42,73 +58,114 @@ class OfferProductPage extends StatelessWidget {
                   ClipPath(
                     clipper: WavyCircleClipper(32),
                     child: Container(
-                      width: 22,
-                      height: 22,
+                      width: 30,
+                      height: 30,
                       color: Appcolors.red,
-                      child: const Center(
+                      child: Center(
                         child: Text(
-                          "-50%",
+                          todaySpecialOfferController
+                              .productList[widget.index].offerPercent
+                              .toString(),
                           textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 6,
+                          style: const TextStyle(
+                            fontSize: 8,
                             color: Appcolors.pureWhite,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
                       ),
                     ),
                   ),
-                  InkWell(
-                    onTap: () {},
-                    child: const Icon(
-                      Icons.favorite,
-                      color: Appcolors.red,
-                      size: 18,
+                  IconButton(
+                    icon: Icon(
+                      todaySpecialOfferController
+                              .productList[widget.index].isWishlisted
+                          ? Icons.favorite
+                          : Icons.favorite_border,
+                      color: todaySpecialOfferController
+                              .productList[widget.index].isWishlisted
+                          ? Appcolors.red
+                          : Appcolors.black,
                     ),
+                    onPressed: () {
+                      setState(() {
+                        if (todaySpecialOfferController
+                            .productList[widget.index].isWishlisted) {
+                          productDetailsController.deleteFromWishlist(
+                              todaySpecialOfferController
+                                  .productList[widget.index].id);
+                        } else {
+                          productDetailsController.addToWishlist(
+                              todaySpecialOfferController
+                                  .productList[widget.index].id);
+                        }
+                        todaySpecialOfferController
+                                .productList[widget.index].isWishlisted =
+                            !todaySpecialOfferController
+                                .productList[widget.index].isWishlisted;
+                        productDetailsController.productList.refresh();
+                      });
+                    },
                   ),
                 ],
               ),
               Center(
-                child: Image.asset(
-                  Assets.singleProductDummy,
+                child: SizedBox(
                   height: 70,
-                  fit: BoxFit.contain,
+                  width: 90,
+                  child: todaySpecialOfferController.productList[widget.index]
+                              .productImages.isNotEmpty &&
+                          todaySpecialOfferController.productList[widget.index]
+                              .productImages[0].imageUrl.isNotEmpty
+                      ? Image.network(
+                          todaySpecialOfferController.productList[widget.index]
+                              .productImages[0].imageUrl,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) =>
+                              Image.asset(Assets.noImageAvailable),
+                        )
+                      : Image.asset(Assets.noImageAvailable),
                 ),
               ),
-              const Text(
-                "Cement Bags",
-                style: TextStyle(
+              SizedBox(height: height * 0.005),
+              Text(
+                todaySpecialOfferController.productList[widget.index].name,
+                style: const TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 13,
                 ),
                 overflow: TextOverflow.ellipsis,
                 maxLines: 1,
               ),
-              const SizedBox(height: 4),
-              const Text(
-                "This is the best product ",
-                style: TextStyle(
+              SizedBox(height: height * 0.005),
+              Text(
+                todaySpecialOfferController
+                    .productList[widget.index].description,
+                style: const TextStyle(
                   fontSize: 10,
                   color: Appcolors.grey,
                 ),
                 overflow: TextOverflow.ellipsis,
                 maxLines: 1,
               ),
-              const SizedBox(height: 4),
+              SizedBox(height: height * 0.005),
               Row(
                 children: [
-                  const Text(
-                    "\$2.50",
-                    style: TextStyle(
+                  Text(
+                    "\$ ${todaySpecialOfferController.productList[widget.index].price}",
+                    style: const TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 10,
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  SizedBox(width: width * 0.05),
                   Expanded(
                     child: Row(
                       children: [
                         RatingBar.builder(
-                          initialRating: 2,
+                          initialRating: todaySpecialOfferController
+                                  .productList[widget.index].productRating ??
+                              0.0,
                           minRating: 1,
                           direction: Axis.horizontal,
                           allowHalfRating: true,
@@ -121,10 +178,12 @@ class OfferProductPage extends StatelessWidget {
                           ),
                           onRatingUpdate: (rating) {},
                         ),
-                        const SizedBox(width: 4),
-                        const Text(
-                          "4.9",
-                          style: TextStyle(
+                        SizedBox(width: width * 0.04),
+                        Text(
+                          todaySpecialOfferController
+                              .productList[widget.index].productRating
+                              .toString(),
+                          style: const TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 10,
                           ),
@@ -134,12 +193,30 @@ class OfferProductPage extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 6),
+              SizedBox(height: height * 0.005),
               InkWell(
-                onTap: () {},
+                onTap: () {
+                  productDetailsController.getMinimumQuantity(
+                    todaySpecialOfferController.productList[widget.index].id,
+                  );
+
+                  showAddToCartFromHomeBottomSheet(
+                    context,
+                    todaySpecialOfferController
+                        .productList[widget.index].productImages[0].imageUrl,
+                    todaySpecialOfferController.productList[widget.index].name,
+                    todaySpecialOfferController.productList[widget.index].price,
+                    todaySpecialOfferController.productList[widget.index].id,
+                    todaySpecialOfferController
+                        .productList[widget.index].minOrderQuantity,
+                    todaySpecialOfferController
+                        .productList[widget.index].productRating
+                        .toString(),
+                  );
+                },
                 child: Container(
                   height: height * 0.04,
-                  width: width * 0.3,
+                  width: width * width,
                   decoration: BoxDecoration(
                     color: Appcolors.forestGreen,
                     borderRadius: BorderRadius.circular(5),

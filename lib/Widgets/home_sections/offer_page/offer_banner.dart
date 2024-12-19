@@ -1,26 +1,29 @@
+import 'package:bricksnmix/Controller/home_controller/TodaySpecialOfferController.dart';
 import 'package:bricksnmix/Screens/search/category_search_page.dart';
 import 'package:bricksnmix/Widgets/home_sections/offer_page/offer_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
-import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class OfferBannerPage extends StatelessWidget {
-  final String bannerImage;
   const OfferBannerPage({
     super.key,
-    required this.bannerImage,
   });
 
   @override
   Widget build(BuildContext context) {
     var screenSize = MediaQuery.of(context).size;
-    var width = screenSize.width;
     var height = screenSize.height;
+    final TodaySpecialOfferController todaySpecialOfferController =
+        Get.put(TodaySpecialOfferController());
     return Scaffold(
       appBar: AppBar(
         title: const Text(
           'Offer',
-          style: TextStyle(fontWeight: FontWeight.bold, color: Appcolors.black),
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: Appcolors.black,
+          ),
         ),
         centerTitle: false,
       ),
@@ -69,53 +72,69 @@ class OfferBannerPage extends StatelessWidget {
             SizedBox(
               height: height * 0.02,
             ),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(10),
-              child: SizedBox(
-                height: 100,
-                width: width,
-                child: Image.network(
-                  bannerImage,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) => Image.asset(
-                    Assets.noImageAvailable,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ),
-            ),
+            // ClipRRect(
+            //   borderRadius: BorderRadius.circular(10),
+            //   child: SizedBox(
+            //     height: 100,
+            //     width: width,
+            //     child: Image.network(
+            //       bannerImage,
+            //       fit: BoxFit.cover,
+            //       errorBuilder: (context, error, stackTrace) => Image.asset(
+            //         Assets.noImageAvailable,
+            //         fit: BoxFit.cover,
+            //       ),
+            //     ),
+            //   ),
+            // ),
             SizedBox(
               height: height * 0.02,
             ),
             Expanded(
               child: Container(
                 color: Appcolors.buttonDisableColor,
-                child: Column(
-                  children: [
-                    const Text(
-                      "Offer Sales",
-                      style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          color: Appcolors.black),
-                    ),
-                    SizedBox(height: height * 0.01),
-                    Expanded(
-                      child: GridView.builder(
-                        itemCount: 6,
-                        gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 3,
-                          crossAxisSpacing: 2.0,
-                          mainAxisSpacing: 2.0,
-                          childAspectRatio: 0.6,
-                        ),
-                        itemBuilder: (BuildContext context, int index) {
-                          return const OfferProductPage();
-                        },
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Column(
+                    children: [
+                      const Row(
+                        children: [
+                          Text(
+                            "Offer Sales",
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                              color: Appcolors.black,
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                  ],
+                      SizedBox(height: height * 0.01),
+                      Obx(() {
+                        if (todaySpecialOfferController.isLoading.isTrue) {
+                          return const Expanded(
+                            child: Center(child: CircularProgressIndicator()),
+                          );
+                        } else {
+                          return Expanded(
+                            child: GridView.builder(
+                              itemCount: 14,
+                              gridDelegate:
+                                  const SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 2,
+                                crossAxisSpacing: 2.0,
+                                mainAxisSpacing: 2.0,
+                                childAspectRatio: 0.71,
+                              ),
+                              itemBuilder: (BuildContext context, int index) {
+                                return OfferProductPage(index: index);
+                              },
+                            ),
+                          );
+                        }
+                      })
+                    ],
+                  ),
                 ),
               ),
             ),

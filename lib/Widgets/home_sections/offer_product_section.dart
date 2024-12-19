@@ -5,6 +5,7 @@ import 'package:bricksnmix/Controller/home_controller/TodaySpecialOfferControlle
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Screens/cart/add_to_cart_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
+import 'package:bricksnmix/Widgets/home_sections/offer_page/offer_banner.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -56,7 +57,7 @@ class _OfferProductSectionState extends State<OfferProductSection> {
               ),
               InkWell(
                 onTap: () {
-                  print("button pressed");
+                  Get.to(() => const OfferBannerPage());
                 },
                 child: Transform.translate(
                   offset: const Offset(-10, 10),
