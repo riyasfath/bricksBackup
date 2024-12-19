@@ -31,7 +31,6 @@ class SponsorController extends GetxController {
   }
 
   void getProductWithSponsor(sponsorId) async {
-    print("sponsorId-----> $sponsorId");
     try {
       isSponsorProductLoading(true);
       List<SponsorProductModel> products =

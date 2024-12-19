@@ -90,17 +90,31 @@ class SponsoredPage extends StatelessWidget {
                   child: Center(child: CircularProgressIndicator()),
                 );
               } else {
-                return Expanded(
-                  child: ListView.separated(
-                    itemBuilder: (context, index) {
-                      return SingleSponsorProductTile(index: index);
-                    },
-                    separatorBuilder: (context, index) => const SizedBox(
-                      height: 15,
+                if (sponsorController.sponsorProductList.isEmpty) {
+                  return const Expanded(
+                    child: Center(
+                      child: Text(
+                        "No Product Found",
+                        style: TextStyle(
+                          color: Appcolors.black,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                     ),
-                    itemCount: sponsorController.sponsorProductList.length,
-                  ),
-                );
+                  );
+                } else {
+                  return Expanded(
+                    child: ListView.separated(
+                      itemBuilder: (context, index) {
+                        return SingleSponsorProductTile(index: index);
+                      },
+                      separatorBuilder: (context, index) => const SizedBox(
+                        height: 15,
+                      ),
+                      itemCount: sponsorController.sponsorProductList.length,
+                    ),
+                  );
+                }
               }
             })
           ],

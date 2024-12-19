@@ -576,8 +576,8 @@ class HomeServices {
     if (response.statusCode == 200) {
       final jsonResponse = response.data;
 
-      if (jsonResponse["Status"] == "1") {
         print("--------------- get sponsor by id completed ------");
+      if (jsonResponse["Status"] == "1") {
         List<SponsorProductModel> sponsorProductData =
             (jsonResponse["data"] as List)
                 .map((json) => SponsorProductModel.fromJson(json))
