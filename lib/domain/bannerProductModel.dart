@@ -3,7 +3,7 @@ class BannerProductModel {
   int vendor;
   int category;
   int subcategory;
-  int brand;
+  String brand;
   String name;
   double price;
   double? offerPercent;
@@ -18,7 +18,7 @@ class BannerProductModel {
   int productReviewCount;
   int deliveryTime;
   bool isWishlisted;
-  String offerProductImage;
+  String? offerProductImage;
 
   BannerProductModel({
     required this.id,
@@ -40,7 +40,7 @@ class BannerProductModel {
     required this.productReviewCount,
     required this.deliveryTime,
     required this.isWishlisted,
-    required this.offerProductImage,
+    this.offerProductImage,
   });
 
   factory BannerProductModel.fromJson(Map<String, dynamic> json) {
@@ -49,7 +49,7 @@ class BannerProductModel {
       vendor: json['vendor'],
       category: json['category'],
       subcategory: json['subcategory'],
-      brand: json['brand'] ?? 0,
+      brand: json['brand'] ?? '',
       name: json['name'],
       price: json['price'].toDouble(),
       offerPercent: json['offer_percent'].toDouble(),

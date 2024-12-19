@@ -49,6 +49,7 @@ class BannerController extends GetxController {
   }
 
   void getProductWithBanner(bannerId) async {
+    print("banner id ==> $bannerId");
     try {
       isBannerProductLoading(true);
       List<BannerProductModel> products =

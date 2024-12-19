@@ -5,7 +5,6 @@ import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:bricksnmix/Widgets/home_sections/banner_details/old_single_product_tile.dart';
 
 class BannerDetailsPage extends StatelessWidget {
   final String bannerImage;

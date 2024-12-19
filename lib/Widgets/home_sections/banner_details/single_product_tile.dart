@@ -213,13 +213,14 @@ class SingleProductTile extends StatelessWidget {
                 child: SizedBox(
                   height: height * 1,
                   width: 80,
-                  child: bannerController.bannerProductList[index]
-                              .offerProductImage.isNotEmpty &&
+                  child: bannerController
+                                  .bannerProductList[index].offerProductImage !=
+                              null &&
                           bannerController.bannerProductList[index]
-                              .offerProductImage.isNotEmpty
+                              .offerProductImage!.isNotEmpty
                       ? Image.network(
                           bannerController
-                              .bannerProductList[index].offerProductImage,
+                              .bannerProductList[index].offerProductImage!,
                           fit: BoxFit.fill,
                           errorBuilder: (context, error, stackTrace) =>
                               Image.asset(Assets.noImageAvailable),
@@ -227,6 +228,7 @@ class SingleProductTile extends StatelessWidget {
                       : Image.asset(Assets.noImageAvailable),
                 ),
               ),
+
               // SizedBox(
               //   height: height * 1,
               //   width: 70,

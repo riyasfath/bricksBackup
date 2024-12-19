@@ -14,7 +14,7 @@ class ApiConstants {
   static String sponsorProductEndpoint(int sponsorId) =>
       '$SERVER_URL/products/all-sellers/$sponsorId/';
   static String bannerProductEndpoint(int bannerId) =>
-      '$SERVER_URL/products/offers/special/$bannerId/';
+      '$SERVER_URL/products/banners/$bannerId/';
 
   // Homepage
   static String trendingBrandsEndpoint =

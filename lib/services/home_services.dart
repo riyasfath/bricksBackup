@@ -596,6 +596,7 @@ class HomeServices {
             (jsonResponse["Data"] as List)
                 .map((json) => BannerProductModel.fromJson(json))
                 .toList();
+        print("---------- > get banner product product completed --------> ");
 
         return bannerProductData;
       } else {
