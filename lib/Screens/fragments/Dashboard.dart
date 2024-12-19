@@ -22,6 +22,7 @@ import 'package:bricksnmix/Widgets/home_sections/search_bar_widget.dart';
 import 'package:bricksnmix/Widgets/home_sections/subCategory.dart';
 import 'package:bricksnmix/Widgets/home_sections/sponsored_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/offer_product_section.dart';
+import 'package:bricksnmix/Widgets/home_sections/top_rated_product.dart';
 import 'package:bricksnmix/Widgets/home_sections/trending_products_sections.dart';
 import 'package:bricksnmix/domain/connect_option_model.dart';
 import 'package:bricksnmix/utils/call_and_message/call_service.dart';
@@ -204,6 +205,7 @@ class _DashboardState extends State<Dashboard> {
                               const OfferProductSection(),
                               SizedBox(height: height * 0.015),
                               const HirePickupPoster(),
+                              const TopRatedProductSections(),
                               const ExtraPercentagePoster(),
                               const FastMovingItemSection(),
                               SizedBox(height: height * 0.015),
