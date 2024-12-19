@@ -80,8 +80,9 @@ class ApiConstants {
 
   // Orders
   static String getAllOrdersEndpoint = '$SERVER_URL/orders/';
-  static String getPendingOrdersEndpoint = '$SERVER_URL/orders/pending/';
-  static String getDeliveredOrdersEndpoint = '$SERVER_URL/orders/delivered/';
+  static String getPendingOrdersEndpoint = '$SERVER_URL/orders/?status=pending';
+  static String getDeliveredOrdersEndpoint =
+      '$SERVER_URL/orders/?status=delivered';
   static String getOrderByIdEndpoint(int orderId) =>
       '$SERVER_URL/orders/$orderId';
   static String orderSummaryEndpoint = '$SERVER_URL/orders/checkout/';
