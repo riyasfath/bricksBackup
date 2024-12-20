@@ -105,8 +105,9 @@ class SingleSponsorProductTile extends StatelessWidget {
               height: height * height,
               child: Image.network(
                 fit: BoxFit.contain,
-                sponsorController
-                    .sponsorProductList[index].productImages[0].imageUrl,
+                '$SERVER_URL${sponsorController.sponsorProductList[index].productImages[0].imageUrl}',
+                // sponsorController
+                //     .sponsorProductList[index].productImages[0].imageUrl,
                 errorBuilder: (context, error, stackTrace) =>
                     Image.asset(Assets.noImageAvailable),
               ),

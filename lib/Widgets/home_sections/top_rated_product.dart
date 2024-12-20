@@ -6,6 +6,7 @@ import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
+import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
@@ -27,6 +28,7 @@ class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
       Get.put(ProductDetailsController());
 
   final RatingController ratingController = Get.put(RatingController());
+  String SERVER_URL = ApiConfig.baseUrl;
 
   @override
   Widget build(BuildContext context) {
@@ -284,12 +286,9 @@ class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
                                                                     0]
                                                                 .imageUrl)
                                                             ?.isAbsolute ==
-                                                        true
+                                                        false
                                                     ? Image.network(
-                                                        topratedproductscontroller
-                                                            .productList[i]
-                                                            .productImages[0]
-                                                            .imageUrl,
+                                                        '$SERVER_URL${topratedproductscontroller.productList[i].productImages[0].imageUrl}',
                                                         fit: BoxFit.cover,
                                                         errorBuilder: (context,
                                                                 error,
