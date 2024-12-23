@@ -1,7 +1,6 @@
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/RatingController.dart';
-import 'package:bricksnmix/Controller/home_controller/FastMovingItemsController.dart';
-import 'package:bricksnmix/Controller/home_controller/TodaySpecialOfferController.dart';
+import 'package:bricksnmix/Controller/home_controller/OfferProductController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Screens/cart/add_to_cart_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
@@ -9,6 +8,7 @@ import 'package:bricksnmix/Widgets/home_sections/offer_page/offer_banner.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
+import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
@@ -23,8 +23,9 @@ class OfferProductSection extends StatefulWidget {
 class _OfferProductSectionState extends State<OfferProductSection> {
   @override
   Widget build(BuildContext context) {
-    final TodaySpecialOfferController todaySpecialOfferController =
-        Get.put(TodaySpecialOfferController());
+    String SERVER_URL = ApiConfig.baseUrl;
+    final OfferProductController todaySpecialOfferController =
+        Get.put(OfferProductController());
     final ProductDetailsController productDetailsController =
         Get.put(ProductDetailsController());
     final RatingController ratingController = Get.put(RatingController());
@@ -72,8 +73,8 @@ class _OfferProductSectionState extends State<OfferProductSection> {
               ),
             ],
           ),
-          GetBuilder<TodaySpecialOfferController>(
-            init: TodaySpecialOfferController(),
+          GetBuilder<OfferProductController>(
+            init: OfferProductController(),
             builder: (controller) {
               return Obx(
                 () => controller.isLoading.isTrue
@@ -100,22 +101,24 @@ class _OfferProductSectionState extends State<OfferProductSection> {
                               ResponsiveInfo.isMobile(context) ? 10 : 15,
                               0,
                             ),
-                            itemCount: controller.productList.length,
+                            itemCount: controller.productList[0].product.length,
                             itemBuilder: (context, i) {
-                              final product = controller.productList[i];
+                              final product = controller.productList[0];
+
                               return GestureDetector(
                                 onTap: () {
                                   productDetailsController
-                                      .getSingleProduct(product.id);
-                                  ratingController.getReviews(product.id);
+                                      .getSingleProduct(product.product[i].id);
+                                  ratingController
+                                      .getReviews(product.product[i].id);
                                   productDetailsController
-                                      .getSimilarProduct(product.id);
+                                      .getSimilarProduct(product.product[i].id);
                                   trendingproductscontroller.getAllProducts();
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
                                       builder: (context) => ProductDetailsPage(
-                                        prodId: product.id,
+                                        prodId: product.product[i].id,
                                       ),
                                     ),
                                   );
@@ -177,7 +180,7 @@ class _OfferProductSectionState extends State<OfferProductSection> {
                                                             Radius.circular(5)),
                                                   ),
                                                   child: Text(
-                                                    controller.productList[i]
+                                                    product.product[i]
                                                             .offerPercent
                                                             ?.toString() ??
                                                         '0',
@@ -194,39 +197,31 @@ class _OfferProductSectionState extends State<OfferProductSection> {
                                               ),
                                               IconButton(
                                                 icon: Icon(
-                                                  controller.productList[i]
+                                                  product.product[i]
                                                           .isWishlisted
                                                       ? Icons.favorite
                                                       : Icons.favorite_border,
-                                                  color: controller
-                                                          .productList[i]
+                                                  color: product.product[i]
                                                           .isWishlisted
                                                       ? Appcolors.red
                                                       : Appcolors.black,
                                                 ),
                                                 onPressed: () {
                                                   setState(() {
-                                                    if (controller
-                                                        .productList[i]
+                                                    if (product.product[i]
                                                         .isWishlisted) {
                                                       productDetailsController
                                                           .deleteFromWishlist(
-                                                              controller
-                                                                  .productList[
-                                                                      i]
+                                                              product.product[i]
                                                                   .id);
                                                     } else {
                                                       productDetailsController
-                                                          .addToWishlist(
-                                                              controller
-                                                                  .productList[
-                                                                      i]
-                                                                  .id);
+                                                          .addToWishlist(product
+                                                              .product[i].id);
                                                     }
-                                                    controller.productList[i]
+                                                    product.product[i]
                                                             .isWishlisted =
-                                                        !controller
-                                                            .productList[i]
+                                                        !product.product[i]
                                                             .isWishlisted;
                                                     productDetailsController
                                                         .productList
@@ -241,19 +236,29 @@ class _OfferProductSectionState extends State<OfferProductSection> {
                                           child: SizedBox(
                                             height: 70,
                                             width: 90,
-                                            child: product.productImages
+                                            child: product
+                                                        .product[0]
+                                                        .productImages
                                                         .isNotEmpty &&
-                                                    product.productImages[0]
-                                                        .imageUrl.isNotEmpty
+                                                    product
+                                                        .product[0]
+                                                        .productImages[0]
+                                                        .imageUrl
+                                                        .isNotEmpty
                                                 ? Image.network(
-                                                    product.productImages[0]
-                                                        .imageUrl,
+                                                    '$SERVER_URL${product.product[0].productImages[0].imageUrl}',
+                                                    height: 100,
+                                                    width: 100,
                                                     fit: BoxFit.cover,
                                                     errorBuilder: (context,
                                                             error,
                                                             stackTrace) =>
-                                                        Image.asset(Assets
-                                                            .noImageAvailable),
+                                                        Image.asset(
+                                                      Assets.noImageAvailable,
+                                                      height: 100,
+                                                      width: 100,
+                                                      fit: BoxFit.fill,
+                                                    ),
                                                   )
                                                 : Image.asset(
                                                     Assets.noImageAvailable),
@@ -272,12 +277,11 @@ class _OfferProductSectionState extends State<OfferProductSection> {
                                                   CrossAxisAlignment.start,
                                               children: [
                                                 Text(
-                                                  controller.productList[i].name
+                                                  product.product[i].name
                                                               .length >
                                                           9
-                                                      ? '${controller.productList[i].name.substring(0, 7)}..'
-                                                      : controller
-                                                          .productList[i].name,
+                                                      ? '${product.product[i].name.substring(0, 7)}..'
+                                                      : product.product[i].name,
                                                   maxLines: 1,
                                                   overflow:
                                                       TextOverflow.ellipsis,
@@ -293,8 +297,8 @@ class _OfferProductSectionState extends State<OfferProductSection> {
                                                   textAlign: TextAlign.center,
                                                 ),
                                                 RatingBar.builder(
-                                                  initialRating: controller
-                                                          .productList[i]
+                                                  initialRating: product
+                                                          .product[i]
                                                           .productRating ??
                                                       0.0,
                                                   minRating: 1,
@@ -312,7 +316,7 @@ class _OfferProductSectionState extends State<OfferProductSection> {
                                                   onRatingUpdate: (rating) {},
                                                 ),
                                                 Text(
-                                                  '(${controller.productList[i].productReviewCount} Reviews)',
+                                                  '(${product.product[i].productReviewCount} Reviews)',
                                                   style: const TextStyle(
                                                     fontSize: 10,
                                                     color: Appcolors.textGrey,
@@ -325,8 +329,10 @@ class _OfferProductSectionState extends State<OfferProductSection> {
                                                           .spaceBetween,
                                                   children: [
                                                     Text(
-                                                      product.price != null
-                                                          ? "\$ ${double.parse(product.price.toStringAsFixed(1))}"
+                                                      product.product[i]
+                                                                  .price !=
+                                                              null
+                                                          ? "\$ ${double.parse(product.product[i].price.toStringAsFixed(1))}"
                                                           : "\$ 0",
                                                       maxLines: 2,
                                                       style: TextStyle(
@@ -345,30 +351,23 @@ class _OfferProductSectionState extends State<OfferProductSection> {
                                                       onTap: () {
                                                         productDetailsController
                                                             .getMinimumQuantity(
-                                                                controller
-                                                                    .productList[
-                                                                        i]
+                                                                product
+                                                                    .product[i]
                                                                     .id);
                                                         showAddToCartFromHomeBottomSheet(
                                                           context,
-                                                          controller
-                                                              .productList[i]
+                                                          product
+                                                              .product[i]
                                                               .productImages[0]
                                                               .imageUrl,
-                                                          controller
-                                                              .productList[i]
-                                                              .name,
-                                                          controller
-                                                              .productList[i]
-                                                              .price,
-                                                          controller
-                                                              .productList[i]
-                                                              .id,
-                                                          controller
-                                                              .productList[i]
+                                                          product
+                                                              .product[i].name,
+                                                          product
+                                                              .product[i].price,
+                                                          product.product[i].id,
+                                                          product.product[i]
                                                               .minOrderQuantity,
-                                                          controller
-                                                              .productList[i]
+                                                          product.product[i]
                                                               .productRating
                                                               .toString(),
                                                         );

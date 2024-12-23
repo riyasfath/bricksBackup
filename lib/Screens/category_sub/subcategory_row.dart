@@ -1,5 +1,5 @@
 import 'package:bricksnmix/Controller/HomeCategoryController.dart';
-import 'package:bricksnmix/Controller/home_controller/TodaySpecialOfferController.dart';
+import 'package:bricksnmix/Controller/home_controller/OfferProductController.dart';
 import 'package:bricksnmix/Screens/shopping_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -14,8 +14,8 @@ class SubCategoryRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String SERVER_URL = ApiConfig.baseUrl;
-    TodaySpecialOfferController todaySpecialOfferController =
-        Get.put(TodaySpecialOfferController());
+    OfferProductController todaySpecialOfferController =
+        Get.put(OfferProductController());
 
     return Container(
       width: double.infinity,

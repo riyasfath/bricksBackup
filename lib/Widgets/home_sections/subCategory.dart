@@ -1,5 +1,5 @@
 import 'package:bricksnmix/Controller/HomeCategoryController.dart';
-import 'package:bricksnmix/Controller/home_controller/TodaySpecialOfferController.dart';
+import 'package:bricksnmix/Controller/home_controller/OfferProductController.dart';
 import 'package:bricksnmix/Screens/shopping_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -12,8 +12,8 @@ class SubCategorySection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    TodaySpecialOfferController todaySpecialOfferController =
-        Get.put(TodaySpecialOfferController());
+    OfferProductController todaySpecialOfferController =
+        Get.put(OfferProductController());
 
     return SizedBox(
       width: double.infinity,

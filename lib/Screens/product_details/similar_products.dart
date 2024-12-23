@@ -1,6 +1,6 @@
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/RatingController.dart';
-import 'package:bricksnmix/Controller/home_controller/TodaySpecialOfferController.dart';
+import 'package:bricksnmix/Controller/home_controller/OfferProductController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Screens/cart/add_to_cart_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
@@ -32,8 +32,8 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
   Widget build(BuildContext context) {
     String SERVER_URL = ApiConfig.baseUrl;
 
-    final TodaySpecialOfferController todaySpecialOfferController =
-        Get.put(TodaySpecialOfferController());
+    final OfferProductController todaySpecialOfferController =
+        Get.put(OfferProductController());
 
     final ProductDetailsController productDetailsController =
         Get.put(ProductDetailsController());

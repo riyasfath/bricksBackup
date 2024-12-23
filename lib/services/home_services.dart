@@ -5,6 +5,7 @@ import 'package:bricksnmix/domain/connect_option_model.dart';
 import 'package:bricksnmix/domain/minimumQuantityModel.dart';
 import 'package:bricksnmix/domain/notificationModel.dart';
 import 'package:bricksnmix/domain/productModel.dart';
+import 'package:bricksnmix/domain/offerProductModel.dart';
 import 'package:bricksnmix/domain/sponsorModel.dart';
 import 'package:bricksnmix/domain/sponsorProductModel.dart';
 import 'package:bricksnmix/domain/trendingBrandModel.dart';
@@ -256,7 +257,7 @@ class HomeServices {
     }
   }
 
-  static Future<List<ProductModel>> getOfferProducts() async {
+  static Future<List<OfferProductModel>> getOfferProducts() async {
     final dioInstance = dio.Dio();
     final dio.Response response;
 
@@ -297,9 +298,10 @@ class HomeServices {
       final jsonResponse = response.data;
 
       if (jsonResponse["Status"] == "1") {
-        List<ProductModel> specialOfferProducts = (jsonResponse["Data"] as List)
-            .map((json) => ProductModel.fromJson(json))
-            .toList();
+        List<OfferProductModel> specialOfferProducts =
+            (jsonResponse["data"] as List)
+                .map((json) => OfferProductModel.fromJson(json))
+                .toList();
 
         return specialOfferProducts;
       } else {
@@ -596,7 +598,6 @@ class HomeServices {
             (jsonResponse["Data"] as List)
                 .map((json) => BannerProductModel.fromJson(json))
                 .toList();
-        print("---------- > get banner product product completed --------> ");
 
         return bannerProductData;
       } else {

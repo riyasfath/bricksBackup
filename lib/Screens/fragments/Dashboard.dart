@@ -3,7 +3,7 @@ import 'package:bricksnmix/Controller/home_controller/BannerController.dart';
 import 'package:bricksnmix/Controller/home_controller/ConnectOptionController.dart';
 import 'package:bricksnmix/Controller/home_controller/FastMovingItemsController.dart';
 import 'package:bricksnmix/Controller/home_controller/SponsorController.dart';
-import 'package:bricksnmix/Controller/home_controller/TodaySpecialOfferController.dart';
+import 'package:bricksnmix/Controller/home_controller/OfferProductController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Controller/searchController.dart';
 import 'package:bricksnmix/Widgets/home_sections/app_bar_widget.dart';
@@ -44,8 +44,8 @@ class _DashboardState extends State<Dashboard> {
   late HomeSearchController searchController;
   Trendingproductscontroller trendingproductscontroller =
       Get.put(Trendingproductscontroller());
-  TodaySpecialOfferController todaySpecialOfferController =
-      Get.put(TodaySpecialOfferController());
+  OfferProductController todaySpecialOfferController =
+      Get.put(OfferProductController());
   FastmovingItemsController fastmovingItemsController =
       Get.put(FastmovingItemsController());
 

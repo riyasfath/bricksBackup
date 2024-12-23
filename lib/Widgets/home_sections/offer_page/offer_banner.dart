@@ -1,7 +1,9 @@
-import 'package:bricksnmix/Controller/home_controller/TodaySpecialOfferController.dart';
+import 'package:bricksnmix/Controller/home_controller/OfferProductController.dart';
 import 'package:bricksnmix/Screens/search/category_search_page.dart';
 import 'package:bricksnmix/Widgets/home_sections/offer_page/offer_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
+import 'package:bricksnmix/generated/assets.dart';
+import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -12,10 +14,11 @@ class OfferBannerPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    String SERVER_URL = ApiConfig.baseUrl;
     var screenSize = MediaQuery.of(context).size;
     var height = screenSize.height;
-    final TodaySpecialOfferController todaySpecialOfferController =
-        Get.put(TodaySpecialOfferController());
+    final OfferProductController offerProductController =
+        Get.put(OfferProductController());
     return Scaffold(
       appBar: AppBar(
         title: const Text(
@@ -72,21 +75,21 @@ class OfferBannerPage extends StatelessWidget {
             SizedBox(
               height: height * 0.02,
             ),
-            // ClipRRect(
-            //   borderRadius: BorderRadius.circular(10),
-            //   child: SizedBox(
-            //     height: 100,
-            //     width: width,
-            //     child: Image.network(
-            //       bannerImage,
-            //       fit: BoxFit.cover,
-            //       errorBuilder: (context, error, stackTrace) => Image.asset(
-            //         Assets.noImageAvailable,
-            //         fit: BoxFit.cover,
-            //       ),
-            //     ),
-            //   ),
-            // ),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: SizedBox(
+                height: 100,
+                width: MediaQuery.of(context).size.width,
+                child: Image.network(
+                  '$SERVER_URL${offerProductController.productList[0].banner}',
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) => Image.asset(
+                    Assets.noImageAvailable,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ),
+            ),
             SizedBox(
               height: height * 0.02,
             ),
@@ -111,14 +114,15 @@ class OfferBannerPage extends StatelessWidget {
                       ),
                       SizedBox(height: height * 0.01),
                       Obx(() {
-                        if (todaySpecialOfferController.isLoading.isTrue) {
+                        if (offerProductController.isLoading.isTrue) {
                           return const Expanded(
                             child: Center(child: CircularProgressIndicator()),
                           );
                         } else {
                           return Expanded(
                             child: GridView.builder(
-                              itemCount: 14,
+                              itemCount: offerProductController
+                                  .productList[0].product.length,
                               gridDelegate:
                                   const SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: 2,

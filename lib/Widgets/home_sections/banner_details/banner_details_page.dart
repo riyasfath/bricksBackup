@@ -1,7 +1,5 @@
 import 'package:bricksnmix/Controller/home_controller/BannerController.dart';
-import 'package:bricksnmix/Screens/search/category_search_page.dart';
 import 'package:bricksnmix/Widgets/home_sections/banner_details/single_product_tile.dart';
-import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -17,7 +15,6 @@ class BannerDetailsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final BannerController bannerController = Get.put(BannerController());
     var screenSize = MediaQuery.of(context).size;
-    var width = screenSize.width;
     var height = screenSize.height;
     return Scaffold(
       appBar: AppBar(

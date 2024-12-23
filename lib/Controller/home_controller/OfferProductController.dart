@@ -1,11 +1,11 @@
-import 'package:bricksnmix/domain/productModel.dart';
+import 'package:bricksnmix/domain/offerProductModel.dart';
 import 'package:bricksnmix/services/home_services.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class TodaySpecialOfferController extends GetxController {
+class OfferProductController extends GetxController {
   RxBool isLoading = false.obs;
-  var productList = <ProductModel>[].obs;
+  var productList = <OfferProductModel>[].obs;
   final ScrollController scrollController = ScrollController();
 
   @override
@@ -25,7 +25,7 @@ class TodaySpecialOfferController extends GetxController {
   void getAllProducts() async {
     try {
       isLoading(true);
-      List<ProductModel> products = await HomeServices.getOfferProducts();
+      List<OfferProductModel> products = await HomeServices.getOfferProducts();
 
       if (products.isNotEmpty) {
         productList.value = products;
