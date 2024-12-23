@@ -10,9 +10,9 @@ class ApiConstants {
   static String homePageContactDetailsEndpoint =
       '$SERVER_URL/accounts/superadmin-contacts/';
   static String bannersEndpoint = '$SERVER_URL/products/banners/';
-  static String sponsorsEndpoint = '$SERVER_URL/products/all-sellers/';
+  static String sponsorsEndpoint = '$SERVER_URL/products/sponsored/';
   static String sponsorProductEndpoint(int sponsorId) =>
-      '$SERVER_URL/products/all-sellers/$sponsorId/';
+      '$SERVER_URL/products/sponsored/$sponsorId/';
   static String bannerProductEndpoint(int bannerId) =>
       '$SERVER_URL/products/banners/$bannerId/';
 

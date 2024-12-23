@@ -124,7 +124,7 @@ class _SponsoredSectionPageState extends State<SponsoredSectionPage> {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Text(
-                                      widget.productList[index].sponsorName,
+                                      widget.productList[index].title,
                                       style: const TextStyle(
                                         color: Appcolors.black,
                                         fontWeight: FontWeight.bold,
@@ -132,7 +132,7 @@ class _SponsoredSectionPageState extends State<SponsoredSectionPage> {
                                       ),
                                     ),
                                     Text(
-                                      widget.productList[index].sponsorName,
+                                      widget.productList[index].title,
                                       style: const TextStyle(
                                         color: Appcolors.black,
                                         fontWeight: FontWeight.bold,

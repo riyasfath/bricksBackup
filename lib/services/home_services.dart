@@ -106,14 +106,12 @@ class HomeServices {
   static Future<List<BrandProductModel>> getBrandProduct(
     int brandId,
   ) async {
-    print("brandId - $brandId");
     final dio = Dio();
     final response = await dio.get(ApiConstants.brandProductEndpoint(brandId));
 
     if (response.statusCode == 200) {
       final jsonResponse = response.data;
 
-      print("--------------- get brand by id completed ------");
       if (jsonResponse["Status"] == "1") {
         List<BrandProductModel> brandProductData =
             (jsonResponse["data"] as List)
@@ -666,7 +664,7 @@ class HomeServices {
       final jsonResponse = response.data;
 
       if (jsonResponse["Status"] == "1") {
-        List<SponsorModel> sponsorData = (jsonResponse["data"] as List)
+        List<SponsorModel> sponsorData = (jsonResponse["Data"] as List)
             .map((json) => SponsorModel.fromJson(json))
             .toList();
 
@@ -682,7 +680,6 @@ class HomeServices {
   static Future<List<SponsorProductModel>> getSponsorProduct(
     int sponsorId,
   ) async {
-    print("sponsorId - $sponsorId");
     final dio = Dio();
     final response =
         await dio.get(ApiConstants.sponsorProductEndpoint(sponsorId));
@@ -692,7 +689,7 @@ class HomeServices {
 
       if (jsonResponse["Status"] == "1") {
         List<SponsorProductModel> sponsorProductData =
-            (jsonResponse["data"] as List)
+            (jsonResponse["Data"] as List)
                 .map((json) => SponsorProductModel.fromJson(json))
                 .toList();
 

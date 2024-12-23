@@ -2,12 +2,12 @@ import 'dart:convert';
 
 class SponsorModel {
   int sponsorId;
-  String sponsorName;
+  String title;
   String? image;
 
   SponsorModel({
     required this.sponsorId,
-    required this.sponsorName,
+    required this.title,
     required this.image,
   });
 
@@ -17,14 +17,14 @@ class SponsorModel {
   String toRawJson() => json.encode(toJson());
 
   factory SponsorModel.fromJson(Map<String, dynamic> json) => SponsorModel(
-        sponsorId: json["seller_id"] ?? 0,
-        sponsorName: json["name"] ?? '',
-        image: json["logo"],
+        sponsorId: json["id"] ?? 0,
+        title: json["title"] ?? '',
+        image: json["sponsored_banner"],
       );
 
   Map<String, dynamic> toJson() => {
-        "seller_id": sponsorId,
-        "name": sponsorName,
-        "logo": image,
+        "id": sponsorId,
+        "title": title,
+        "sponsored_banner": image,
       };
 }
