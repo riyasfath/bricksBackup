@@ -4,8 +4,10 @@ import 'package:bricksnmix/Controller/home_controller/ConnectOptionController.da
 import 'package:bricksnmix/Controller/home_controller/FastMovingItemsController.dart';
 import 'package:bricksnmix/Controller/home_controller/SponsorController.dart';
 import 'package:bricksnmix/Controller/home_controller/OfferProductController.dart';
+import 'package:bricksnmix/Controller/home_controller/TrendingBrandController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Controller/searchController.dart';
+import 'package:bricksnmix/Widgets/brands_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/app_bar_widget.dart';
 import 'package:bricksnmix/Widgets/home_sections/cart_location_bar.dart';
 import 'package:bricksnmix/Widgets/home_sections/category_section.dart';
@@ -23,12 +25,14 @@ import 'package:bricksnmix/Widgets/home_sections/subCategory.dart';
 import 'package:bricksnmix/Widgets/home_sections/sponsored_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/offer_product_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/top_rated_product.dart';
+import 'package:bricksnmix/Widgets/home_sections/trending_brand_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/trending_products_sections.dart';
 import 'package:bricksnmix/domain/connect_option_model.dart';
 import 'package:bricksnmix/utils/call_and_message/call_service.dart';
 import 'package:bricksnmix/utils/call_and_message/whatsapp_service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 import '../../generated/appColors.dart';
 import '../../generated/assets.dart';
 
@@ -177,6 +181,29 @@ class _DashboardState extends State<Dashboard> {
                               //     );
                               //   },
                               // ),
+                              GetBuilder(
+                                init: TrendingBrandController(),
+                                builder: (controller) {
+                                  return Obx(
+                                    () => controller.isLoading.isTrue
+                                        ? SizedBox(
+                                            height: 200,
+                                            child: Center(
+                                              child: LoadingAnimationWidget
+                                                  .staggeredDotsWave(
+                                                color: Appcolors
+                                                    .circularprogressindicator,
+                                                size: 35,
+                                              ),
+                                            ),
+                                          )
+                                        : BrandSection(
+                                            // productList: controller.productList,
+                                            ),
+                                  );
+                                },
+                              ),
+
                               const TrendingProductsSections(),
                               SizedBox(height: height * 0.015),
                               GetBuilder(
@@ -213,7 +240,7 @@ class _DashboardState extends State<Dashboard> {
                               SizedBox(height: height * 0.015),
                               const TrustPoster(),
                               const EmiOptionPoster(),
-                              
+
                               // Text(
                               //   "Fast Moving Items",
                               //   maxLines: 1,
