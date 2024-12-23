@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Controller/home_controller/BrandController.dart';
+import 'package:bricksnmix/Screens/brands/brand_product_section.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -7,7 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class BrandSection extends StatelessWidget {
-  const BrandSection({super.key});
+  final List<dynamic> productList;
+  const BrandSection({super.key, required this.productList});
 
   @override
   Widget build(BuildContext context) {
@@ -50,15 +52,17 @@ class BrandSection extends StatelessWidget {
                         child: ListView.builder(
                           scrollDirection: Axis.horizontal,
                           itemCount: brandController.brandsListList.length,
-                          itemBuilder: (context, i) {
-                            final brand = brandController.brandsListList[i];
+                          itemBuilder: (context, index) {
+                            final brand = brandController.brandsListList[index];
                             final imageUri = brand.image;
                             final isValidUri =
                                 imageUri != null && imageUri.isNotEmpty;
                             return InkWell(
                               onTap: () {
-                                // Add navigation or functionality for brand tap
-                                print('Brand tapped: ${brand.brandName}');
+                                brandController.getProductWithBrand(
+                                  productList[index].brandId,
+                                );
+                                Get.to(() => const BrandProductSection());
                               },
                               child: SizedBox(
                                 width: avatarSize + 20,

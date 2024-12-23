@@ -2,6 +2,7 @@ import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/domain/bannerModel.dart';
 import 'package:bricksnmix/domain/bannerProductModel.dart';
 import 'package:bricksnmix/domain/brandModel.dart';
+import 'package:bricksnmix/domain/brandProductModel.dart';
 import 'package:bricksnmix/domain/connect_option_model.dart';
 import 'package:bricksnmix/domain/minimumQuantityModel.dart';
 import 'package:bricksnmix/domain/notificationModel.dart';
@@ -80,7 +81,6 @@ class HomeServices {
   }
 
   //Brand
-
   static Future<List<BrandModel>> getbrands() async {
     final dio = Dio();
     final response = await dio.get(ApiConstants.BrandEndpoint);
@@ -99,6 +99,32 @@ class HomeServices {
       }
     } else {
       throw Exception('Failed to load Sponsor list');
+    }
+  }
+
+  static Future<List<BrandProductModel>> getBrandProduct(
+    int brandId,
+  ) async {
+    print("brandId - $brandId");
+    final dio = Dio();
+    final response = await dio.get(ApiConstants.brandProductEndpoint(brandId));
+
+    if (response.statusCode == 200) {
+      final jsonResponse = response.data;
+
+      print("--------------- get brand by id completed ------");
+      if (jsonResponse["Status"] == "1") {
+        List<BrandProductModel> brandProductData =
+            (jsonResponse["data"] as List)
+                .map((json) => BrandProductModel.fromJson(json))
+                .toList();
+
+        return brandProductData;
+      } else {
+        throw Exception('Error: ${jsonResponse["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load products');
     }
   }
 
