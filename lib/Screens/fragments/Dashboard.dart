@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Controller/HomeController.dart';
 import 'package:bricksnmix/Controller/home_controller/BannerController.dart';
+import 'package:bricksnmix/Controller/home_controller/BrandController.dart';
 import 'package:bricksnmix/Controller/home_controller/ConnectOptionController.dart';
 import 'package:bricksnmix/Controller/home_controller/FastMovingItemsController.dart';
 import 'package:bricksnmix/Controller/home_controller/SponsorController.dart';
@@ -159,30 +160,8 @@ class _DashboardState extends State<Dashboard> {
                               SizedBox(height: height * 0.001),
                               const SubCategorySection(),
                               SizedBox(height: height * 0.001),
-                              // GetBuilder(
-                              //   init: TrendingBrandController(),
-                              //   builder: (controller) {
-                              //     return Obx(
-                              //       () => controller.isLoading.isTrue
-                              //           ? SizedBox(
-                              //               height: 200,
-                              //               child: Center(
-                              //                 child: LoadingAnimationWidget
-                              //                     .staggeredDotsWave(
-                              //                   color: Appcolors
-                              //                       .circularprogressindicator,
-                              //                   size: 35,
-                              //                 ),
-                              //               ),
-                              //             )
-                              //           : TrendingBrandSection(
-                              //               productList: controller.productList,
-                              //             ),
-                              //     );
-                              //   },
-                              // ),
                               GetBuilder(
-                                init: TrendingBrandController(),
+                                init: Brandcontroller(),
                                 builder: (controller) {
                                   return Obx(
                                     () => controller.isLoading.isTrue
@@ -198,8 +177,9 @@ class _DashboardState extends State<Dashboard> {
                                             ),
                                           )
                                         : BrandSection(
-                                            // productList: controller.productList,
-                                            ),
+                                            productList:
+                                                controller.brandsListList,
+                                          ),
                                   );
                                 },
                               ),
