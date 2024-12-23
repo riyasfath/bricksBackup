@@ -96,4 +96,34 @@ class SearchService {
       throw Exception('Error fetching search results: $e');
     }
   }
+
+  static Future<List<SearchModel>> searchOfferProduct(String query) async {
+    final dio = Dio();
+
+    final data = {"search_word": query};
+
+    try {
+      final response = await dio.post(
+        ApiConstants.searchOfferProductEndpoint,
+        data: data,
+      );
+
+      if (response.statusCode == 200) {
+        Map<String, dynamic> jsonData = response.data;
+        List<dynamic> offerProductJson = jsonData["data"];
+
+        if (jsonData["Status"] == "1") {
+          return offerProductJson
+              .map((json) => SearchModel.fromJson(json))
+              .toList();
+        } else {
+          throw Exception('Error: ${jsonData["message"]}');
+        }
+      } else {
+        throw Exception('Failed to load Offer search results');
+      }
+    } catch (e) {
+      throw Exception('Error fetching search results: $e');
+    }
+  }
 }

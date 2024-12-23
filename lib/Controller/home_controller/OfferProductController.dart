@@ -1,12 +1,17 @@
 import 'package:bricksnmix/domain/offerProductModel.dart';
+import 'package:bricksnmix/domain/searchModel.dart';
 import 'package:bricksnmix/services/home_services.dart';
+import 'package:bricksnmix/services/search_services.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class OfferProductController extends GetxController {
   RxBool isLoading = false.obs;
+  RxBool searchLoading = false.obs;
   var productList = <OfferProductModel>[].obs;
+  var SearchProductList = <SearchModel>[].obs;
   final ScrollController scrollController = ScrollController();
+  var errorMessage = ''.obs;
 
   @override
   void onInit() {
@@ -34,6 +39,22 @@ class OfferProductController extends GetxController {
       print(e);
     } finally {
       isLoading(false);
+    }
+  }
+
+  Future<void> searchOfferProduct(String query) async {
+    if (query.isEmpty) {
+      SearchProductList.clear();
+      return;
+    }
+    try {
+      final response = await SearchService.searchOfferProduct(query);
+      SearchProductList.value = response;
+      errorMessage.value = '';
+    } catch (error) {
+      errorMessage.value = 'Failed to fetch categories: $error';
+    } finally {
+      isLoading.value = false;
     }
   }
 }

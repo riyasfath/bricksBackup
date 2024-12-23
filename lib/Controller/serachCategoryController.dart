@@ -8,12 +8,10 @@ class CategorySearchController extends GetxController {
   var errorMessage = ''.obs;
 
   Future<void> searchCategories(String query) async {
-    // isLoading.value = true;
     if (query.isEmpty) {
       categories.clear();
       return;
     }
-
     try {
       final response = await SearchService.searchCategories(query);
       categories.value = response;

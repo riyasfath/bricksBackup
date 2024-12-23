@@ -56,12 +56,12 @@ class _OfferProductSectionState extends State<OfferProductSection> {
                   textAlign: TextAlign.center,
                 ),
               ),
-              InkWell(
-                onTap: () {
-                  Get.to(() => const OfferBannerPage());
-                },
-                child: Transform.translate(
-                  offset: const Offset(-10, 10),
+              Transform.translate(
+                offset: const Offset(-10, 10),
+                child: InkWell(
+                  onTap: () {
+                    Get.to(() => const OfferBannerPage());
+                  },
                   child: const Text(
                     "View all",
                     style: TextStyle(

@@ -97,6 +97,8 @@ class ApiConstants {
   static String searchCategoriesEndpoint = '$SERVER_URL/products/search/';
   static String searchShoppingCategoriesEndpoint =
       '$SERVER_URL/products/search/';
+  static String searchOfferProductEndpoint =
+      '$SERVER_URL/products/search/special-offers/';
 
   // Wishlist
   static String addToWishlistEndpoint = '$SERVER_URL/products/wishlist/';
