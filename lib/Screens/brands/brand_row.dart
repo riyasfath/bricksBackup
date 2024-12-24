@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Controller/home_controller/BrandController.dart';
+import 'package:bricksnmix/Screens/brands/brand_product_section.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -7,7 +8,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class BrandRow extends StatelessWidget {
-  const BrandRow({super.key});
+  final int index;
+  const BrandRow({
+    super.key,
+    required this.index,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -55,58 +60,81 @@ class BrandRow extends StatelessWidget {
                             final imageUri = brand.image;
                             final isValidUri =
                                 imageUri != null && imageUri.isNotEmpty;
+
                             return InkWell(
-                              onTap: () {},
+                              onTap: () {
+                                brandController.selectedIndex.value = i;
+
+                                brandController.getProductWithBrand(
+                                  brandController.brandsListList[i].brandId,
+                                );
+                                Get.to(() => BrandProductSection(
+                                      index: brandController
+                                          .brandsListList[i].brandId,
+                                    ));
+                              },
                               child: SizedBox(
                                 width: avatarSize + 20,
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
-                                    Container(
-                                      height: avatarSize + 20,
-                                      width: avatarSize + 15,
-                                      decoration: BoxDecoration(
-                                        color: Appcolors.pureWhite,
-                                        borderRadius: BorderRadius.circular(10),
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color: Appcolors.textGrey
-                                                .withOpacity(0.3),
-                                            blurRadius: 5,
-                                            spreadRadius: 2,
-                                            offset: const Offset(0, 3),
-                                          ),
-                                        ],
-                                        border: Border.all(
-                                          color: Appcolors.textGrey
-                                              .withOpacity(0.4),
-                                          width: 1.5,
-                                        ),
-                                      ),
-                                      child: isValidUri
-                                          ? Center(
-                                              child: SizedBox(
-                                                width: 30,
-                                                height: 30,
-                                                child: Image.network(
-                                                  '$SERVER_URL$imageUri',
-                                                  fit: BoxFit.fill,
-                                                  errorBuilder: (context, error,
-                                                      stackTrace) {
-                                                    return Image.asset(
-                                                      Assets.noImageAvailable,
-                                                      fit: BoxFit.cover,
-                                                    );
-                                                  },
-                                                ),
-                                              ),
-                                            )
-                                          : Image.asset(
-                                              Assets.noImageAvailable,
-                                              fit: BoxFit.cover,
+                                    Obx(() {
+                                      return Container(
+                                        height: avatarSize + 20,
+                                        width: avatarSize + 15,
+                                        decoration: BoxDecoration(
+                                          color: Appcolors.pureWhite,
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color: brandController
+                                                          .selectedIndex
+                                                          .value ==
+                                                      i
+                                                  ? Appcolors.forestGreen
+                                                  : Appcolors.textGrey
+                                                      .withOpacity(0.3),
+                                              blurRadius: 3,
+                                              spreadRadius: 0.5,
+                                              offset: const Offset(0, 1),
                                             ),
-                                    ),
+                                          ],
+                                          border: Border.all(
+                                            color: brandController
+                                                        .selectedIndex.value ==
+                                                    i
+                                                ? Appcolors.forestGreen
+                                                : Appcolors.textGrey
+                                                    .withOpacity(0.4),
+                                            width: 1.5,
+                                          ),
+                                        ),
+                                        child: isValidUri
+                                            ? Center(
+                                                child: SizedBox(
+                                                  width: 30,
+                                                  height: 30,
+                                                  child: Image.network(
+                                                    '$SERVER_URL$imageUri',
+                                                    fit: BoxFit.fill,
+                                                    errorBuilder: (context,
+                                                        error, stackTrace) {
+                                                      return Image.asset(
+                                                        Assets.noImageAvailable,
+                                                        fit: BoxFit.cover,
+                                                      );
+                                                    },
+                                                  ),
+                                                ),
+                                              )
+                                            : Image.asset(
+                                                Assets.noImageAvailable,
+                                                fit: BoxFit.cover,
+                                              ),
+                                      );
+                                    })
                                   ],
                                 ),
                               ),

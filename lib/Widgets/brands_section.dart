@@ -59,10 +59,17 @@ class BrandSection extends StatelessWidget {
                                 imageUri != null && imageUri.isNotEmpty;
                             return InkWell(
                               onTap: () {
+                                brandController.selectedIndex.value = index;
+
+                                print(
+                                    "selectedIndex => ${brandController.selectedIndex.value}");
+
                                 brandController.getProductWithBrand(
                                   productList[index].brandId,
                                 );
-                                Get.to(() => const BrandProductSection());
+                                Get.to(() => BrandProductSection(
+                                      index: index,
+                                    ));
                               },
                               child: SizedBox(
                                 width: avatarSize + 20,
@@ -113,7 +120,7 @@ class BrandSection extends StatelessWidget {
                                               Assets.noImageAvailable,
                                               fit: BoxFit.cover,
                                             ),
-                                    ),
+                                    )
                                   ],
                                 ),
                               ),

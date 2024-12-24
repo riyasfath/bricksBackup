@@ -30,7 +30,6 @@ class _BrandProductListSectionState extends State<BrandProductListSection> {
   @override
   void initState() {
     super.initState();
-    brandController.getProductWithBrand(widget.brandId);
   }
 
   @override
@@ -41,7 +40,15 @@ class _BrandProductListSectionState extends State<BrandProductListSection> {
       }
 
       if (brandController.brandProductList.isEmpty) {
-        return const Center(child: Text('Not found'));
+        return const Center(
+          child: Text(
+            'No Product Available For this Brand !!',
+            style: TextStyle(
+              color: Appcolors.black,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        );
       }
 
       const int columns = 3;

@@ -8,6 +8,7 @@ class Brandcontroller extends GetxController {
   RxBool isbrandProductLoading = false.obs;
   var brandsListList = <BrandModel>[].obs;
   var brandProductList = <BrandProductModel>[].obs;
+  var selectedIndex = (-1).obs;
 
   @override
   void onInit() {
@@ -33,6 +34,7 @@ class Brandcontroller extends GetxController {
   void getProductWithBrand(brandId) async {
     try {
       isbrandProductLoading(true);
+      brandProductList.clear();
       List<BrandProductModel> products =
           await HomeServices.getBrandProduct(brandId);
 
