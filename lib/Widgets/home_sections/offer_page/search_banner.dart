@@ -4,6 +4,7 @@ import 'package:bricksnmix/Controller/home_controller/OfferProductController.dar
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
+import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -88,35 +89,77 @@ class _BannerSearchPageState extends State<BannerSearchPage> {
                   ),
                   child: InkWell(
                     onTap: () {
-                      productDetailsController.getSingleProduct(product.id);
-                      ratingController.getReviews(product.id);
-                      productDetailsController.getSimilarProduct(product.id);
+                      productDetailsController
+                          .getSingleProduct(product.product[index].id);
+                      ratingController.getReviews(product.product[index].id);
+                      productDetailsController
+                          .getSimilarProduct(product.product[index].id);
                       trendingproductscontroller.getAllProducts();
-                      Get.to(() => ProductDetailsPage(prodId: product.id));
+                      Get.to(() => ProductDetailsPage(
+                          prodId: product.product[index].id));
                     },
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(left: 16.0),
-                          child: Text(
-                            product.name,
-                            style: const TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.bold,
-                              color: Appcolors.black,
-                            ),
+                    child: Padding(
+                      padding: const EdgeInsets.only(
+                        top: 2,
+                        bottom: 2,
+                        left: 10,
+                        right: 10,
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment
+                            .spaceBetween, // Ensures spacing between items
+                        children: [
+                          Row(
+                            children: [
+                              SizedBox(
+                                height: 50,
+                                width: 50,
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(40),
+                                  child: product.product[0].productImages
+                                              .isNotEmpty &&
+                                          product.product[0].productImages[0]
+                                              .imageUrl.isNotEmpty
+                                      ? Image.network(
+                                          '$SERVER_URL${product.product[0].productImages[0].imageUrl}',
+                                          height: 100,
+                                          width: 100,
+                                          fit: BoxFit.cover,
+                                          errorBuilder:
+                                              (context, error, stackTrace) =>
+                                                  Image.asset(
+                                            Assets.noImageAvailable,
+                                            height: 100,
+                                            width: 100,
+                                            fit: BoxFit.fill,
+                                          ),
+                                        )
+                                      : Image.asset(
+                                          Assets.noImageAvailable,
+                                          height: 100,
+                                          width: 100,
+                                          fit: BoxFit.fill,
+                                        ),
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              Text(
+                                product.product[index].name,
+                                style: const TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.bold,
+                                  color: Appcolors.black,
+                                ),
+                              ),
+                            ],
                           ),
-                        ),
-                        const Padding(
-                          padding: EdgeInsets.only(right: 16.0),
-                          child: Icon(
+                          const Icon(
                             Icons.arrow_forward_ios,
                             size: 16,
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),

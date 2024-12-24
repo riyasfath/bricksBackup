@@ -183,7 +183,6 @@ class _DashboardState extends State<Dashboard> {
                                   );
                                 },
                               ),
-
                               const TrendingProductsSections(),
                               SizedBox(height: height * 0.015),
                               GetBuilder(
@@ -220,20 +219,6 @@ class _DashboardState extends State<Dashboard> {
                               SizedBox(height: height * 0.015),
                               const TrustPoster(),
                               const EmiOptionPoster(),
-
-                              // Text(
-                              //   "Fast Moving Items",
-                              //   maxLines: 1,
-                              //   style: TextStyle(
-                              //     fontSize: ResponsiveInfo.isMobile(context)
-                              //         ? 17
-                              //         : 20,
-                              //     fontWeight: FontWeight.bold,
-                              //     color: Colors.black,
-                              //   ),
-                              // ),
-                              // SizedBox(height: height * 0.01),
-                              // const FastMovingItemsSection(),
                             ],
                           ),
                         ),

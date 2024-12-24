@@ -1,3 +1,4 @@
+import 'package:bricksnmix/domain/offerProductModel.dart';
 import 'package:bricksnmix/utils/constants.dart';
 import 'package:dio/dio.dart';
 import 'package:bricksnmix/domain/searchModel.dart';
@@ -97,7 +98,8 @@ class SearchService {
     }
   }
 
-  static Future<List<SearchModel>> searchOfferProduct(String query) async {
+  static Future<List<OfferProductModel>> searchOfferProduct(
+      String query) async {
     final dio = Dio();
 
     final data = {"search_word": query};
@@ -114,7 +116,7 @@ class SearchService {
 
         if (jsonData["Status"] == "1") {
           return offerProductJson
-              .map((json) => SearchModel.fromJson(json))
+              .map((json) => OfferProductModel.fromJson(json))
               .toList();
         } else {
           throw Exception('Error: ${jsonData["message"]}');

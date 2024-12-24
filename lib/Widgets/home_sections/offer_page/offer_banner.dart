@@ -1,6 +1,6 @@
 import 'package:bricksnmix/Controller/home_controller/OfferProductController.dart';
-import 'package:bricksnmix/Screens/search/category_search_page.dart';
 import 'package:bricksnmix/Widgets/home_sections/offer_page/offer_page.dart';
+import 'package:bricksnmix/Widgets/home_sections/offer_page/search_banner.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/utils/config.dart';
@@ -66,7 +66,7 @@ class OfferBannerPage extends StatelessWidget {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => const CategorySearchPage(),
+                      builder: (context) => const BannerSearchPage(),
                     ),
                   );
                 },
