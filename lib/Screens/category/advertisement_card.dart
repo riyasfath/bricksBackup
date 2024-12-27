@@ -25,7 +25,7 @@ class _AdvertisementCardState extends State<AdvertisementCard> {
     super.initState();
 
     String SERVER_URL = ApiConfig.baseUrl;
-
+    print('Product List: ${widget.productList}');
     bannerImg = widget.productList
         .map((product) {
           if (product is BannerModel) {
@@ -42,6 +42,7 @@ class _AdvertisementCardState extends State<AdvertisementCard> {
         })
         .where((imageUrl) => imageUrl.isNotEmpty)
         .toList();
+    print('Banner Images: $bannerImg');
   }
 
   @override
