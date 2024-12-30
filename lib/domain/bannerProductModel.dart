@@ -18,7 +18,7 @@ class BannerProductModel {
   int productReviewCount;
   int deliveryTime;
   bool isWishlisted;
-  String? offerProductImage;
+  String offerProductImage;
 
   BannerProductModel({
     required this.id,
@@ -40,7 +40,7 @@ class BannerProductModel {
     required this.productReviewCount,
     required this.deliveryTime,
     required this.isWishlisted,
-    this.offerProductImage,
+    required this.offerProductImage,
   });
 
   factory BannerProductModel.fromJson(Map<String, dynamic> json) {
@@ -67,7 +67,7 @@ class BannerProductModel {
       productReviewCount: json["product_review_count"],
       deliveryTime: json["delivery_time"],
       isWishlisted: json["wishlisted"],
-      offerProductImage: json["offer_product_image"],
+      offerProductImage: json['product_banner_image'],
     );
   }
 
@@ -93,7 +93,7 @@ class BannerProductModel {
       "product_review_count": productReviewCount,
       "delivery_time": deliveryTime,
       "wishlisted": isWishlisted,
-      "offer_product_image": offerProductImage
+      'product_banner_image': offerProductImage
     };
   }
 }

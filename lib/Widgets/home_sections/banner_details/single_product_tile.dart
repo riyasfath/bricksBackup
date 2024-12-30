@@ -95,6 +95,9 @@ class SingleProductTile extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    SizedBox(
+                      height: height * 0.010,
+                    ),
                     Text(
                       bannerController.bannerProductList[index].name,
                       style: const TextStyle(
@@ -187,7 +190,7 @@ class SingleProductTile extends StatelessWidget {
                       },
                       child: Container(
                         height: height * 0.05,
-                        width: width * width,
+                        // width: width * width,
                         decoration: BoxDecoration(
                           color: Appcolors.forestGreen,
                           borderRadius: BorderRadius.circular(6),
@@ -210,34 +213,24 @@ class SingleProductTile extends StatelessWidget {
                 width: width * 0.015,
               ),
               Center(
-                child: SizedBox(
-                  height: height * 1,
-                  width: 80,
-                  child: bannerController
-                                  .bannerProductList[index].offerProductImage !=
-                              null &&
-                          bannerController.bannerProductList[index]
-                              .offerProductImage!.isNotEmpty
-                      ? Image.network(
-                          bannerController
-                              .bannerProductList[index].offerProductImage!,
-                          fit: BoxFit.fill,
-                          errorBuilder: (context, error, stackTrace) =>
-                              Image.asset(Assets.noImageAvailable),
-                        )
-                      : Image.asset(Assets.noImageAvailable),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(15),
+                  child: SizedBox(
+                    height: height * 1,
+                    width: 80,
+                    child: bannerController.bannerProductList[index]
+                            .offerProductImage.isNotEmpty
+                        ? Image.network(
+                            bannerController
+                                .bannerProductList[index].offerProductImage,
+                            fit: BoxFit.fill,
+                            errorBuilder: (context, error, stackTrace) =>
+                                Image.asset(Assets.noImageAvailable),
+                          )
+                        : Image.asset(Assets.noImageAvailable),
+                  ),
                 ),
               ),
-
-              // SizedBox(
-              //   height: height * 1,
-              //   width: 70,
-              //   child: Image.asset(
-              //     Assets.christmasOfferPoster,
-              //     height: height * 1,
-              //     width: 70,
-              //   ),
-              // ),
             ],
           ),
         ),

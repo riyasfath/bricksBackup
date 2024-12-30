@@ -71,7 +71,6 @@ class _BannerSectionState extends State<BannerSection> {
                             ));
                       },
                       child: Container(
-                        // Adjust margin for closer spacing
                         margin: const EdgeInsets.symmetric(horizontal: 4),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(10),
@@ -103,7 +102,7 @@ class _BannerSectionState extends State<BannerSection> {
                     autoPlay: true,
                     enlargeCenterPage: true,
                     autoPlayCurve: Curves.easeInOut,
-                    viewportFraction: 1.0, 
+                    viewportFraction: 1.0,
                     onPageChanged: (index, reason) {
                       setState(() {
                         AdsCurrentIndex = index;
@@ -112,7 +111,7 @@ class _BannerSectionState extends State<BannerSection> {
                   ),
                 ),
         ),
-        const SizedBox(height: 8), // Reduce spacing here
+        const SizedBox(height: 8),
         AnimatedSmoothIndicator(
           activeIndex: AdsCurrentIndex,
           count: bannerImg.length,

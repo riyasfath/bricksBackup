@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Screens/nearest_suppliers/1_nearest_suppliers_details.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -41,36 +42,48 @@ class NearestSuppliers extends StatelessWidget {
                 scrollDirection: Axis.horizontal,
                 children: List.generate(
                   10,
-                  (i) => SizedBox(
-                    width: 80,
-                    height: 80,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        SizedBox(
-                          width: ResponsiveInfo.isMobile(context) ? 50 : 70,
-                          height: ResponsiveInfo.isMobile(context) ? 50 : 70,
-                          child: Center(
-                            child: Image.asset(
-                              Assets.nearestSuppliersTestImg,
-                              width: ResponsiveInfo.isMobile(context) ? 50 : 60,
-                              height:
-                                  ResponsiveInfo.isMobile(context) ? 50 : 60,
+                  (i) => InkWell(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              const NearestSuppliersDetailsPage(),
+                        ),
+                      );
+                    },
+                    child: SizedBox(
+                      width: 80,
+                      height: 80,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          SizedBox(
+                            width: ResponsiveInfo.isMobile(context) ? 50 : 70,
+                            height: ResponsiveInfo.isMobile(context) ? 50 : 70,
+                            child: Center(
+                              child: Image.asset(
+                                Assets.nearestSuppliersTestImg,
+                                width:
+                                    ResponsiveInfo.isMobile(context) ? 50 : 60,
+                                height:
+                                    ResponsiveInfo.isMobile(context) ? 50 : 60,
+                              ),
                             ),
                           ),
-                        ),
-                        Text(
-                          "A&J Goods",
-                          maxLines: 2,
-                          style: TextStyle(
-                            fontSize:
-                                ResponsiveInfo.isMobile(context) ? 10 : 13,
-                            fontWeight: FontWeight.bold,
+                          Text(
+                            "A&J Goods",
+                            maxLines: 2,
+                            style: TextStyle(
+                              fontSize:
+                                  ResponsiveInfo.isMobile(context) ? 10 : 13,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            textAlign: TextAlign.center,
                           ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),

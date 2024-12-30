@@ -106,7 +106,7 @@ class BannerDetailsPage extends StatelessWidget {
                           return SingleProductTile(index: index);
                         },
                         separatorBuilder: (context, index) => const SizedBox(
-                          height: 15,
+                          height: 10,
                         ),
                         itemCount: bannerController.bannerProductList.length,
                       ),

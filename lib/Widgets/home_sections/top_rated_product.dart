@@ -76,22 +76,9 @@ class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
                       ),
                     ),
                   ),
-                  // Transform.translate(
-                  //   offset: const Offset(-5, 5),
-                  //   child: InkWell(
-                  //     onTap: () {},
-                  //     child: const Text(
-                  //       'View All',
-                  //       style: TextStyle(
-                  //         fontSize: 13,
-                  //         fontWeight: FontWeight.bold,
-                  //         color: Appcolors.textGrey,
-                  //       ),
-                  //     ),
-                  //   ),
-                  // ),
                 ],
               ),
+              const SizedBox(height: 5),
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(
@@ -116,9 +103,9 @@ class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
                                 gridDelegate:
                                     const SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: columns,
-                                  crossAxisSpacing: 0.2,
+                                  crossAxisSpacing: 0.4,
                                   mainAxisSpacing: 0.2,
-                                  childAspectRatio: 0.65,
+                                  childAspectRatio: 0.60,
                                 ),
                                 itemCount: columns,
                                 itemBuilder: (context, index) {
@@ -166,7 +153,6 @@ class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
                                           side: const BorderSide(
                                               color: Appcolors.grey, width: 1),
                                         ),
-                                        // margin: const EdgeInsets.all(8.0),
                                         child: Column(
                                           mainAxisAlignment:
                                               MainAxisAlignment.center,
@@ -226,52 +212,56 @@ class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
                                                       ),
                                                     ),
                                                   ),
-                                                  IconButton(
-                                                    icon: Icon(
-                                                      topratedproductscontroller
-                                                              .productList[i]
-                                                              .isWishlisted
-                                                          ? Icons.favorite
-                                                          : Icons
-                                                              .favorite_border,
-                                                      color:
-                                                          topratedproductscontroller
-                                                                  .productList[
-                                                                      i]
-                                                                  .isWishlisted
-                                                              ? Appcolors.red
-                                                              : Appcolors.black,
-                                                    ),
-                                                    onPressed: () {
-                                                      setState(() {
-                                                        if (topratedproductscontroller
-                                                            .productList[i]
-                                                            .isWishlisted) {
-                                                          productDetailsController
-                                                              .deleteFromWishlist(
-                                                                  topratedproductscontroller
-                                                                      .productList[
-                                                                          i]
-                                                                      .id);
-                                                        } else {
-                                                          productDetailsController
-                                                              .addToWishlist(
-                                                                  topratedproductscontroller
-                                                                      .productList[
-                                                                          i]
-                                                                      .id);
-                                                        }
+                                                  Expanded(
+                                                    child: IconButton(
+                                                      icon: Icon(
                                                         topratedproductscontroller
                                                                 .productList[i]
-                                                                .isWishlisted =
-                                                            !topratedproductscontroller
-                                                                .productList[i]
-                                                                .isWishlisted;
-                                                        productDetailsController
-                                                            .productList
-                                                            .refresh();
-                                                      });
-                                                    },
+                                                                .isWishlisted
+                                                            ? Icons.favorite
+                                                            : Icons
+                                                                .favorite_border,
+                                                        color:
+                                                            topratedproductscontroller
+                                                                    .productList[
+                                                                        i]
+                                                                    .isWishlisted
+                                                                ? Appcolors.red
+                                                                : Appcolors
+                                                                    .black,
+                                                      ),
+                                                      onPressed: () {
+                                                        setState(() {
+                                                          if (topratedproductscontroller
+                                                              .productList[i]
+                                                              .isWishlisted) {
+                                                            productDetailsController
+                                                                .deleteFromWishlist(
+                                                                    topratedproductscontroller
+                                                                        .productList[
+                                                                            i]
+                                                                        .id);
+                                                          } else {
+                                                            productDetailsController
+                                                                .addToWishlist(
+                                                                    topratedproductscontroller
+                                                                        .productList[
+                                                                            i]
+                                                                        .id);
+                                                          }
+                                                          topratedproductscontroller
+                                                                  .productList[i]
+                                                                  .isWishlisted =
+                                                              !topratedproductscontroller
+                                                                  .productList[
+                                                                      i]
+                                                                  .isWishlisted;
+                                                          productDetailsController
+                                                              .productList
+                                                              .refresh();
+                                                        });
+                                                      },
+                                                    ),
                                                   ),
                                                 ],
                                               ),
@@ -441,8 +431,6 @@ class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
                                                               child: Container(
                                                                 height: 15,
                                                                 width: 30,
-                                                                // width:
-                                                                //     double.infinity,
                                                                 decoration:
                                                                     BoxDecoration(
                                                                   color: Appcolors

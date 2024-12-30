@@ -156,13 +156,23 @@ class _SponsoredSectionPageState extends State<SponsoredSectionPage> {
                             ),
                             Center(
                               child: SizedBox(
-                                width: width * 0.2,
-                                height: height * height,
-                                child: Image.network(
-                                  fit: BoxFit.contain,
-                                  sponsorImg[index],
-                                  errorBuilder: (context, error, stackTrace) =>
-                                      Image.asset(Assets.noImageAvailable),
+                                width: width * 0.4,
+                                height: height * 0.25,
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: AspectRatio(
+                                    aspectRatio: 1.5,
+                                    child: FittedBox(
+                                      fit: BoxFit.fill,
+                                      child: Image.network(
+                                        sponsorImg[index],
+                                        errorBuilder:
+                                            (context, error, stackTrace) =>
+                                                Image.asset(
+                                                    Assets.noImageAvailable),
+                                      ),
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),
