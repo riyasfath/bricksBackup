@@ -53,18 +53,6 @@ class _FastMovingItemSectionState extends State<FastMovingItemSection> {
                   textAlign: TextAlign.center,
                 ),
               ),
-              Transform.translate(
-                offset: const Offset(-8, 8),
-                child: const CircleAvatar(
-                  radius: 10,
-                  backgroundColor: Appcolors.black,
-                  child: Icon(
-                    Icons.arrow_forward,
-                    color: Appcolors.white,
-                    size: 16,
-                  ),
-                ),
-              ),
             ],
           ),
           GetBuilder<FastmovingItemsController>(

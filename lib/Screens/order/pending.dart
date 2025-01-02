@@ -133,9 +133,12 @@ class _PendingState extends State<Pending> {
                                 children: [
                                   Icon(Icons.local_shipping,
                                       size: width * 0.04),
-                                  SizedBox(width: width * 0.02),
+                                  SizedBox(width: width * 0.01),
                                   Text(
-                                    order.deliveryFrom,
+                                    // order.deliveryFrom,
+                                    order.deliveryFrom.length > 9
+                                        ? '${order.deliveryFrom.substring(0, 9)}...'
+                                        : order.deliveryFrom,
                                     style: TextStyle(
                                       fontSize: width * 0.03,
                                       fontWeight: FontWeight.bold,
@@ -162,7 +165,9 @@ class _PendingState extends State<Pending> {
                                   Icon(Icons.location_on, size: width * 0.04),
                                   SizedBox(width: width * 0.02),
                                   Text(
-                                    order.deliveryTo,
+                                    order.deliveryTo.length > 7
+                                        ? '${order.deliveryTo.substring(0, 7)}...'
+                                        : order.deliveryTo,
                                     style: TextStyle(
                                       fontSize: width * 0.03,
                                       fontWeight: FontWeight.bold,

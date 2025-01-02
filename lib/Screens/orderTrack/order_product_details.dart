@@ -54,6 +54,11 @@ class OrderProductDetailsPage extends StatelessWidget {
                   children: [
                     TextSpan(
                       text: order.orderNumber,
+                      style: const TextStyle(
+                        color: Appcolors.textGrey,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 13,
+                      ),
                     )
                   ],
                 ),
@@ -108,7 +113,7 @@ class OrderProductDetailsPage extends StatelessWidget {
                     "Quantity - ${order.quantity}",
                     style: const TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: Appcolors.grey,
+                      color: Appcolors.textGrey,
                     ),
                   ),
                   Text(
@@ -135,7 +140,7 @@ class OrderProductDetailsPage extends StatelessWidget {
                 order.deliveryDate,
                 style: const TextStyle(
                   fontWeight: FontWeight.bold,
-                  color: Appcolors.grey,
+                  color: Appcolors.textGrey,
                 ),
               ),
             ],
@@ -158,35 +163,35 @@ class OrderProductDetailsPage extends StatelessWidget {
                     order.address[0].name,
                     style: const TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: Appcolors.grey,
+                      color: Appcolors.textGrey,
                     ),
                   ),
                   Text(
                     order.address[0].houseName,
                     style: const TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: Appcolors.grey,
+                      color: Appcolors.textGrey,
                     ),
                   ),
                   Text(
                     '${order.address[0].city}, ${order.address[0].state}',
                     style: const TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: Appcolors.grey,
+                      color: Appcolors.textGrey,
                     ),
                   ),
                   Text(
                     order.address[0].pincode.toString(),
                     style: const TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: Appcolors.grey,
+                      color: Appcolors.textGrey,
                     ),
                   ),
                   Text(
                     order.address[0].mobileNumber,
                     style: const TextStyle(
                       fontWeight: FontWeight.bold,
-                      color: Appcolors.grey,
+                      color: Appcolors.textGrey,
                     ),
                   ),
                 ],

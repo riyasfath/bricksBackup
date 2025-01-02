@@ -53,18 +53,36 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
                   textAlign: TextAlign.center,
                 ),
               ),
-              Transform.translate(
-                offset: const Offset(-8, 8),
-                child: const CircleAvatar(
-                  radius: 10,
-                  backgroundColor: Appcolors.black,
-                  child: Icon(
-                    Icons.arrow_forward,
-                    color: Appcolors.white,
-                    size: 16,
+              GestureDetector(
+                onTap: () {
+                  trendingproductscontroller.scrollToRight();
+                },
+                child: Transform.translate(
+                  offset: const Offset(-8, 10),
+                  child: const Icon(
+                    Icons.arrow_forward_ios,
+                    color: Appcolors.textGrey,
+                    size: 17,
                   ),
                 ),
               ),
+              // GestureDetector(
+              //   onTap: () {
+              //     trendingproductscontroller.scrollToRight();
+              //   },
+              //   child: Transform.translate(
+              //     offset: const Offset(-8, 8),
+              //     child: const CircleAvatar(
+              //       radius: 10,
+              //       backgroundColor: Appcolors.black,
+              //       child: Icon(
+              //         Icons.arrow_forward,
+              //         color: Appcolors.white,
+              //         size: 16,
+              //       ),
+              //     ),
+              //   ),
+              // ),
             ],
           ),
           GetBuilder<Trendingproductscontroller>(

@@ -31,7 +31,7 @@ class _CategoryFastMovingState extends State<CategoryFastMoving> {
 
     return Container(
       width: double.infinity,
-      height: MediaQuery.of(context).size.width / 1.50,
+      height: MediaQuery.of(context).size.width / 1.55,
       color: Appcolors.pureWhite,
       child: Column(
         children: [

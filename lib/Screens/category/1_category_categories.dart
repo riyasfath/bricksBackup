@@ -30,7 +30,6 @@ class CategorySectionItems extends StatelessWidget {
 
       return SizedBox(
         width: double.infinity,
-        // color: const Color.fromARGB(255, 239, 249, 255),
         child: Padding(
           padding: const EdgeInsets.all(5.0),
           child: Column(
@@ -123,13 +122,7 @@ class CategorySectionItems extends StatelessWidget {
                                                   ),
                                                   shape: BoxShape.circle,
                                                 ),
-                                                child: Container(
-                                                  height: 35,
-                                                  width: 35,
-                                                  decoration: BoxDecoration(
-                                                    shape: BoxShape.circle,
-                                                    color: Colors.grey[200],
-                                                  ),
+                                                child: Center(
                                                   child: homeCategoryController
                                                                   .categories[
                                                                       index]

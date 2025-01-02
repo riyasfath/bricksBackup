@@ -45,6 +45,9 @@ class _ShoppingPageState extends State<ShoppingPage> {
       appBar: AppBar(
         title: Column(
           children: [
+            const SizedBox(
+              height: 10,
+            ),
             Container(
               width: width * 0.80,
               height: height * 0.05,
@@ -57,11 +60,26 @@ class _ShoppingPageState extends State<ShoppingPage> {
                   hintText: 'Search',
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8.0),
-                    borderSide: BorderSide.none,
+                    borderSide: const BorderSide(
+                      color: Appcolors.grey,
+                      width: 1,
+                    ),
                   ),
                   filled: true,
                   fillColor: Appcolors.filltextfield,
                   suffixIcon: const Icon(Icons.search),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8.0),
+                    borderSide: const BorderSide(
+                      color: Appcolors.grey,
+                      style: BorderStyle.solid,
+                      width: 1,
+                    ),
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(
+                    vertical: 8.0,
+                    horizontal: 10.0,
+                  ),
                 ),
                 onTap: () {
                   Navigator.push(
@@ -86,6 +104,10 @@ class _ShoppingPageState extends State<ShoppingPage> {
         padding: EdgeInsets.all(width * 0.02),
         child: Column(
           children: [
+            const Divider(
+              color: Color.fromARGB(255, 205, 204, 204),
+              thickness: 1,
+            ),
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Padding(

@@ -20,9 +20,6 @@ class TopRatedProductSections extends StatefulWidget {
 }
 
 class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
-  // Trendingproductscontroller trendingproductscontroller =
-  //     Get.put(Trendingproductscontroller());
-
   TopRatedController topratedproductscontroller = Get.put(TopRatedController());
   ProductDetailsController productDetailsController =
       Get.put(ProductDetailsController());
@@ -57,25 +54,43 @@ class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "Top Rated Product",
+                    "Top Rated Products",
                     style: TextStyle(
                       color: Appcolors.black,
                       fontWeight: FontWeight.bold,
                       fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
                     ),
                   ),
-                  Transform.translate(
-                    offset: const Offset(-5, 3),
-                    child: const CircleAvatar(
-                      radius: 10,
-                      backgroundColor: Appcolors.black,
-                      child: Icon(
-                        Icons.arrow_forward,
-                        color: Appcolors.white,
-                        size: 16,
+                  GestureDetector(
+                    onTap: () {
+                      topratedproductscontroller.scrollToRight();
+                    },
+                    child: Transform.translate(
+                      offset: const Offset(-5, 4),
+                      child: const Icon(
+                        Icons.arrow_forward_ios,
+                        color: Appcolors.textGrey,
+                        size: 17,
                       ),
                     ),
                   ),
+                  // GestureDetector(
+                  //   onTap: () {
+                  //     topratedproductscontroller.scrollToRight();
+                  //   },
+                  //   child: Transform.translate(
+                  //     offset: const Offset(-5, 3),
+                  //     child: const CircleAvatar(
+                  //       radius: 10,
+                  //       backgroundColor: Appcolors.black,
+                  //       child: Icon(
+                  //         Icons.arrow_forward,
+                  //         color: Appcolors.white,
+                  //         size: 16,
+                  //       ),
+                  //     ),
+                  //   ),
+                  // ),
                 ],
               ),
               const SizedBox(height: 5),

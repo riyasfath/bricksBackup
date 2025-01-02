@@ -22,7 +22,7 @@ class OfferBannerPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'Offer',
+          'Offers',
           style: TextStyle(
             fontWeight: FontWeight.bold,
             color: Appcolors.black,
@@ -115,14 +115,14 @@ class OfferBannerPage extends StatelessWidget {
                     children: [
                       const Row(
                         children: [
-                          Text(
-                            "Offer Sales",
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                              color: Appcolors.black,
-                            ),
-                          ),
+                          // Text(
+                          //   "Offer Sales",
+                          //   style: TextStyle(
+                          //     fontSize: 18,
+                          //     fontWeight: FontWeight.bold,
+                          //     color: Appcolors.black,
+                          //   ),
+                          // ),
                         ],
                       ),
                       SizedBox(height: height * 0.01),

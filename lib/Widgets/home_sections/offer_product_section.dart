@@ -46,7 +46,7 @@ class _OfferProductSectionState extends State<OfferProductSection> {
                 padding:
                     EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 8 : 12),
                 child: Text(
-                  "Offer Product",
+                  "Offer Products",
                   maxLines: 1,
                   style: TextStyle(
                     fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,

@@ -114,71 +114,90 @@ class _ProductCardState extends State<ProductCard> {
                           ),
                         ),
                       ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            homeCategoryController
-                                .productList[widget.index].name,
-                            style: TextStyle(
-                              fontSize: width * 0.04,
-                              fontWeight: FontWeight.bold,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          SizedBox(height: height * 0.001),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              Text(
-                                '\$${homeCategoryController.productList[widget.index].price}',
-                                style: TextStyle(
-                                  fontSize: width * 0.04,
-                                  fontWeight: FontWeight.bold,
-                                  color: Appcolors.black,
-                                ),
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              homeCategoryController
+                                  .productList[widget.index].name,
+                              style: TextStyle(
+                                fontSize: width * 0.04,
+                                fontWeight: FontWeight.bold,
                               ),
-                              SizedBox(width: width * 0.02),
-                              Text(
-                                '\$${homeCategoryController.productList[widget.index].actualPrice}',
-                                style: TextStyle(
-                                  fontSize: width * 0.032,
-                                  fontWeight: FontWeight.bold,
-                                  color: Appcolors.grey,
-                                  decoration: TextDecoration.lineThrough,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            SizedBox(height: height * 0.001),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Text(
+                                  '\$${homeCategoryController.productList[widget.index].price}',
+                                  style: TextStyle(
+                                    fontSize: width * 0.04,
+                                    fontWeight: FontWeight.bold,
+                                    color: Appcolors.black,
+                                  ),
                                 ),
+                                SizedBox(width: width * 0.02),
+                                Text(
+                                  '\$${homeCategoryController.productList[widget.index].actualPrice}',
+                                  style: TextStyle(
+                                    fontSize: width * 0.032,
+                                    fontWeight: FontWeight.bold,
+                                    color: Appcolors.grey,
+                                    decoration: TextDecoration.lineThrough,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            SizedBox(
+                              height: height * 0.001,
+                            ),
+                            Row(
+                              children: [
+                                RatingBar.builder(
+                                  initialRating: homeCategoryController
+                                          .productList[widget.index]
+                                          .productRating ??
+                                      0.0,
+                                  minRating: 1,
+                                  direction: Axis.horizontal,
+                                  allowHalfRating: true,
+                                  itemCount: 5,
+                                  ignoreGestures: true,
+                                  itemSize: 14,
+                                  itemBuilder: (context, _) => const Icon(
+                                    Icons.star,
+                                    color: Appcolors.forestGreen,
+                                  ),
+                                  onRatingUpdate: (rating) {},
+                                ),
+                                SizedBox(
+                                  width: width * 0.01,
+                                ),
+                                Text(
+                                  '(${homeCategoryController.productList[widget.index].productReviewCount} Reviews)',
+                                  style: const TextStyle(
+                                    fontSize: 10,
+                                    color: Appcolors.textGrey,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            Text(
+                              '${homeCategoryController.productList[widget.index].offerPercent} off',
+                              style: TextStyle(
+                                fontSize: width * 0.04,
+                                fontWeight: FontWeight.bold,
+                                color: Appcolors.forestGreen,
                               ),
-                            ],
-                          ),
-                          SizedBox(
-                            height: height * 0.001,
-                          ),
-                          RatingBar.builder(
-                            initialRating: homeCategoryController
-                                    .productList[widget.index].productRating ??
-                                0.0,
-                            minRating: 1,
-                            direction: Axis.horizontal,
-                            allowHalfRating: true,
-                            itemCount: 5,
-                            ignoreGestures: true,
-                            itemSize: 14,
-                            itemBuilder: (context, _) => const Icon(
-                              Icons.star,
-                              color: Appcolors.forestGreen,
                             ),
-                            onRatingUpdate: (rating) {},
-                          ),
-                          Text(
-                            '${homeCategoryController.productList[widget.index].offerPercent} off',
-                            style: TextStyle(
-                              fontSize: width * 0.04,
-                              fontWeight: FontWeight.bold,
-                              color: Appcolors.forestGreen,
-                            ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ],
                   ),
