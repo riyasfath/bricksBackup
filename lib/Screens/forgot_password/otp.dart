@@ -91,7 +91,7 @@ class _OtpScreenState extends State<OtpScreen> {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: List.generate(5, (index) {
+                      children: List.generate(6, (index) {
                         return SizedBox(
                           width: 50,
                           height: 50,
