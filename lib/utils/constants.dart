@@ -126,4 +126,8 @@ class ApiConstants {
   static String getCategoriesEndpoint = '$SERVER_URL/accounts/categories/';
   static String getSubcategoriesEndpoint(int categoryId) =>
       '$SERVER_URL/accounts/categories/$categoryId/';
+
+  // Forgot password
+  static String requestOtpEndpoint =
+      '$SERVER_URL/accounts/password-reset/request-otp/';
 }

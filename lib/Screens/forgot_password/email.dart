@@ -1,5 +1,5 @@
+import 'package:bricksnmix/Controller/ForgotPasswordController.dart';
 import 'package:bricksnmix/Controller/GetStartedPageController.dart';
-import 'package:bricksnmix/Screens/forgot_password/otp.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
@@ -15,15 +15,19 @@ class EmailScreenSection extends StatefulWidget {
 class _EmailScreenSectionState extends State<EmailScreenSection> {
   final Getstartedpagecontroller getstartedpagecontroller =
       Get.put(Getstartedpagecontroller());
+  final ForgotPasswordController forgotPasswordController =
+      Get.put(ForgotPasswordController());
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _emailController = TextEditingController();
 
   @override
-  Widget build(BuildContext context) {
-    var screenSize = MediaQuery.of(context).size;
-    var width = screenSize.width;
-    var height = screenSize.height;
+  void initState() {
+    _emailController.clear();
+    super.initState();
+  }
 
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -38,13 +42,13 @@ class _EmailScreenSectionState extends State<EmailScreenSection> {
       resizeToAvoidBottomInset: true,
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: width * 0.06),
+          padding: const EdgeInsets.symmetric(horizontal: 15.0),
           child: Column(
             children: [
-              SizedBox(height: height * 0.03), // Space below app bar
+              const SizedBox(height: 15),
               Container(
-                width: width * 0.25,
-                height: height * 0.12,
+                width: 70,
+                height: 70,
                 decoration: BoxDecoration(
                   color: Appcolors.backgroundsplash,
                   borderRadius: BorderRadius.circular(20),
@@ -57,7 +61,7 @@ class _EmailScreenSectionState extends State<EmailScreenSection> {
                   ),
                 ),
               ),
-              SizedBox(height: height * 0.02),
+              const SizedBox(height: 20),
               const Text(
                 'Bricksnmix',
                 style: TextStyle(
@@ -65,7 +69,7 @@ class _EmailScreenSectionState extends State<EmailScreenSection> {
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              SizedBox(height: height * 0.05),
+              const SizedBox(height: 15),
               Form(
                 key: _formKey,
                 child: Column(
@@ -79,25 +83,25 @@ class _EmailScreenSectionState extends State<EmailScreenSection> {
                         color: Appcolors.black,
                       ),
                     ),
-                    SizedBox(height: height * 0.005),
+                    const SizedBox(height: 15),
                     const Text(
                       "Enter your Email ID",
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
-                        color: Appcolors.black,
+                        color: Appcolors.grey,
                       ),
                     ),
-                    SizedBox(height: height * 0.03),
-                    const Text(
-                      "Email",
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: Appcolors.textGrey,
-                      ),
-                    ),
-                    SizedBox(height: height * 0.01),
+                    // const SizedBox(height: 10),
+                    // const Text(
+                    //   "Email",
+                    //   style: TextStyle(
+                    //     fontSize: 16,
+                    //     fontWeight: FontWeight.bold,
+                    //     color: Appcolors.textGrey,
+                    //   ),
+                    // ),
+                    const SizedBox(height: 10),
                     TextFormField(
                       cursorColor: Appcolors.black,
                       controller: _emailController,
@@ -121,17 +125,16 @@ class _EmailScreenSectionState extends State<EmailScreenSection> {
                         return null;
                       },
                     ),
-                    SizedBox(height: height * 0.03),
+                    const SizedBox(height: 20),
                     SizedBox(
                       width: double.infinity,
-                      height: height * 0.07,
+                      height: 50,
                       child: Obx(
                         () => ElevatedButton(
                           onPressed: () async {
                             if (_formKey.currentState!.validate()) {
-                              Get.to(
-                                () => const OtpScreen(),
-                              );
+                              forgotPasswordController.postRequestOtp(
+                                  _emailController.text, context);
                             } else {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(content: Text("Invalid")),
@@ -146,8 +149,7 @@ class _EmailScreenSectionState extends State<EmailScreenSection> {
                               borderRadius: BorderRadius.circular(10),
                             ),
                           ),
-                          child: getstartedpagecontroller
-                                  .exploreButtonLoading.isTrue
+                          child: forgotPasswordController.isLoading.isTrue
                               ? const CircularProgressIndicator()
                               : const Text(
                                   'Confirm',
@@ -160,7 +162,7 @@ class _EmailScreenSectionState extends State<EmailScreenSection> {
                         ),
                       ),
                     ),
-                    SizedBox(height: height * 0.03),
+                    const SizedBox(height: 20),
                   ],
                 ),
               ),

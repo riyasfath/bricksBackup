@@ -370,4 +370,26 @@ class UserService {
       throw Exception('Failed to load Simple User Profile');
     }
   }
+
+  static Future<String?> requestOtp(String pEmailId) async {
+    final dio = Dio();
+    try {
+      var data = {'email': pEmailId};
+
+      final response = await dio.post(
+        ApiConstants.requestOtpEndpoint,
+        data: data,
+      );
+
+      if (response.statusCode == 200) {
+        return null;
+      } else {
+        return formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
 }
