@@ -1,12 +1,14 @@
+import 'package:bricksnmix/Controller/ForgotPasswordController.dart';
 import 'package:bricksnmix/Controller/GetStartedPageController.dart';
-import 'package:bricksnmix/Screens/forgot_password/verification.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 class OtpScreen extends StatefulWidget {
-  const OtpScreen({super.key});
+  final String enteredEmailId;
+  const OtpScreen({super.key, required this.enteredEmailId});
 
   @override
   State<OtpScreen> createState() => _OtpScreenState();
@@ -15,7 +17,10 @@ class OtpScreen extends StatefulWidget {
 class _OtpScreenState extends State<OtpScreen> {
   final Getstartedpagecontroller getstartedpagecontroller =
       Get.put(Getstartedpagecontroller());
+  final ForgotPasswordController forgotPasswordController =
+      Get.put(ForgotPasswordController());
   final _formKey = GlobalKey<FormState>();
+  final List<String> otpValues = List.generate(6, (_) => '');
 
   @override
   Widget build(BuildContext context) {
@@ -103,6 +108,9 @@ class _OtpScreenState extends State<OtpScreen> {
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
                             ),
+                            inputFormatters: [
+                              FilteringTextInputFormatter.digitsOnly
+                            ],
                             decoration: InputDecoration(
                               counterText: '',
                               border: OutlineInputBorder(
@@ -116,7 +124,12 @@ class _OtpScreenState extends State<OtpScreen> {
                             ),
                             onChanged: (value) {
                               if (value.isNotEmpty) {
+                                setState(() {
+                                  otpValues[index] = value;
+                                });
                                 FocusScope.of(context).nextFocus();
+                              } else {
+                                FocusScope.of(context).previousFocus();
                               }
                             },
                           ),
@@ -158,8 +171,12 @@ class _OtpScreenState extends State<OtpScreen> {
                         () => ElevatedButton(
                           onPressed: () async {
                             if (_formKey.currentState!.validate()) {
-                              Get.to(
-                                () => const VerificationScreen(),
+                              String otp = otpValues.join();
+
+                              forgotPasswordController.postVerifyOtp(
+                                widget.enteredEmailId,
+                                otp,
+                                context,
                               );
                             } else {
                               ScaffoldMessenger.of(context).showSnackBar(
@@ -175,8 +192,7 @@ class _OtpScreenState extends State<OtpScreen> {
                               borderRadius: BorderRadius.circular(10),
                             ),
                           ),
-                          child: getstartedpagecontroller
-                                  .exploreButtonLoading.isTrue
+                          child: forgotPasswordController.isOtpLoading.isTrue
                               ? const CircularProgressIndicator()
                               : const Text(
                                   'Confirm',

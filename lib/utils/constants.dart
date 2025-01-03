@@ -130,4 +130,6 @@ class ApiConstants {
   // Forgot password
   static String requestOtpEndpoint =
       '$SERVER_URL/accounts/password-reset/request-otp/';
+  static String verifyOtpEndpoint =
+      '$SERVER_URL/accounts/password-reset/verify-otp/';
 }

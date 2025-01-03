@@ -392,4 +392,29 @@ class UserService {
       return 'An unexpected error occurred';
     }
   }
+
+  static Future<String?> verifyOtp(
+    String pEmailId,
+    String pOtp,
+  ) async {
+    final dio = Dio();
+    try {
+      var data = {'email': pEmailId, 'otp': pOtp};
+
+      final response = await dio.post(
+        ApiConstants.verifyOtpEndpoint,
+        data: data,
+      );
+
+      if (response.statusCode == 200) {
+        return null;
+      } else {
+        return formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
 }
