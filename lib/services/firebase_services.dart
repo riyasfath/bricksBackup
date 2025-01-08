@@ -22,12 +22,8 @@ class PushNotificationService {
     }
 
     // Get the device token
-    try {
-      String? token = await _firebaseMessaging.getToken();
-      print('Firebase Messaging Token: $token');
-    } catch (e) {
-      print('Failed to get Firebase token: $e');
-    }
+    String? token = await _firebaseMessaging.getToken();
+    print("FCM Token: $token");
 
     // Handle foreground messages
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {

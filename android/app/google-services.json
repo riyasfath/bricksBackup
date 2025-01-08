@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "709349689102",
-    "project_id": "bricksnmix-29854",
-    "storage_bucket": "bricksnmix-29854.firebasestorage.app"
+    "project_number": "367411680736",
+    "project_id": "bricksnmix-100b2",
+    "storage_bucket": "bricksnmix-100b2.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:709349689102:android:4cc8ed0cea3a6a41fff95f",
+        "mobilesdk_app_id": "1:367411680736:android:960f7ce5aab40f1a1c8785",
         "android_client_info": {
           "package_name": "com.bricksnmix.app"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCQ8l7VBFDwK0V_caD7G4XvowgB4cv2iyo"
+          "current_key": "AIzaSyAC9SQPzHFW3DevBmcJfrA0pTOIUFWm5cs"
         }
       ],
       "services": {

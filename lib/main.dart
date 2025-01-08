@@ -19,18 +19,30 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  // Handles background messages
+  print('Handling a background message: ${message.messageId}');
+}
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load(fileName: "assets/.env");
-  await Firebase.initializeApp(
-    options: const FirebaseOptions(
-      apiKey: "AIzaSyCQ8l7VBFDwK0V_caD7G4XvowgB4cv2iyo",
-      appId: "1:709349689102:android:4cc8ed0cea3a6a41fff95f",
-      messagingSenderId: "",
-      projectId: "bricksnmix-29854",
-      storageBucket: "bricksnmix-29854.firebasestorage.app",
-    ),
-  );
+  await Firebase.initializeApp();
+
+  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+  PushNotificationService().initialize();
+
+  // await Firebase.initializeApp();
+  // FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+  //PushNotificationService().initialize();
+  // options: const FirebaseOptions(
+  //   apiKey: "AIzaSyCQ8l7VBFDwK0V_caD7G4XvowgB4cv2iyo",
+  //   appId: "1:709349689102:android:4cc8ed0cea3a6a41fff95f",
+  //   messagingSenderId: "",
+  //   projectId: "bricksnmix-29854",
+  //   storageBucket: "bricksnmix-29854.firebasestorage.app",
+  // ),
+  //);
 
   // Initialize Hive
   await Hive.initFlutter();
@@ -52,19 +64,16 @@ Future<void> main() async {
 
   WebSocketService.webSocket();
 
-  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
-  PushNotificationService().initialize();
-
   initializeNotifications();
   runApp(
     const InternetCheckerApp(child: MyApp()),
   );
 }
 
-Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  // Handles background messages
-  print('Handling a background message: ${message.messageId}');
-}
+// Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+//   // Handles background messages
+//   print('Handling a background message: ${message.messageId}');
+// }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
