@@ -208,7 +208,7 @@ class _DashboardState extends State<Dashboard> {
                                 },
                               ),
                               SizedBox(height: height * 0.015),
-                              const OfferProductSection(),
+                              // const OfferProductSection(),
                               SizedBox(height: height * 0.015),
                               const HirePickupPoster(),
                               const TopRatedProductSections(),
