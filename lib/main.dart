@@ -32,18 +32,6 @@ Future<void> main() async {
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
   PushNotificationService().initialize();
 
-  // await Firebase.initializeApp();
-  // FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
-  //PushNotificationService().initialize();
-  // options: const FirebaseOptions(
-  //   apiKey: "AIzaSyCQ8l7VBFDwK0V_caD7G4XvowgB4cv2iyo",
-  //   appId: "1:709349689102:android:4cc8ed0cea3a6a41fff95f",
-  //   messagingSenderId: "",
-  //   projectId: "bricksnmix-29854",
-  //   storageBucket: "bricksnmix-29854.firebasestorage.app",
-  // ),
-  //);
-
   // Initialize Hive
   await Hive.initFlutter();
   Hive.registerAdapter(CartItemAdapter());
