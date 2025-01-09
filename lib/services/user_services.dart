@@ -375,11 +375,14 @@ class UserService {
     final dio = Dio();
     try {
       var data = {'email': pEmailId};
+      
 
       final response = await dio.post(
         ApiConstants.requestOtpEndpoint,
         data: data,
       );
+
+      print("response.statusCode ${response.statusCode}");
 
       if (response.statusCode == 200) {
         return null;

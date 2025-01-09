@@ -34,7 +34,7 @@ class ForgotPasswordController extends GetxController {
     } catch (e) {
       Get.snackbar(
         'Error',
-        'Signup Failed',
+        'email validation failed',
         backgroundColor: Appcolors.red,
         colorText: Appcolors.white,
       );
@@ -68,7 +68,7 @@ class ForgotPasswordController extends GetxController {
     } catch (e) {
       Get.snackbar(
         'Error',
-        'Signup Failed',
+        'OTP validation Failed',
         backgroundColor: Appcolors.red,
         colorText: Appcolors.white,
       );
