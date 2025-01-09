@@ -2,7 +2,14 @@ import 'package:geolocator/geolocator.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 
 class LocationController extends GetxController {
+  @override
+  void onInit() {
+    getCurrentLocation();
+    super.onInit();
+  }
+
   Future<void> getCurrentLocation() async {
+    print("getCurrentLocation function called in location controller ---? ");
     await requestLocationPermission();
     const LocationSettings locationSettings = LocationSettings(
       accuracy: LocationAccuracy.high,
@@ -35,4 +42,6 @@ class LocationController extends GetxController {
     }
     print('Location permissions granted.');
   }
+
+  // define api function here.....
 }

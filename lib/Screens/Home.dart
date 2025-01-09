@@ -1,6 +1,7 @@
 import 'package:bricksnmix/Bindings/profile_binding.dart';
 import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/ProfileController.dart';
+import 'package:bricksnmix/Controller/home_controller/LocationController.dart';
 import 'package:bricksnmix/Screens/cart/user_cart.dart';
 import 'package:bricksnmix/Screens/fragments/Dashboard.dart';
 import 'package:bricksnmix/Screens/fragments/ProfilePage.dart';
@@ -23,6 +24,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
+  final LocationController locationController = Get.put(LocationController());
 
   static final List<Widget> _widgetOptions = <Widget>[
     const Dashboard(),
