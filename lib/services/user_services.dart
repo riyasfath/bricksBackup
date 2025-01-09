@@ -375,7 +375,6 @@ class UserService {
     final dio = Dio();
     try {
       var data = {'email': pEmailId};
-      
 
       final response = await dio.post(
         ApiConstants.requestOtpEndpoint,
@@ -406,6 +405,36 @@ class UserService {
 
       final response = await dio.post(
         ApiConstants.verifyOtpEndpoint,
+        data: data,
+      );
+
+      if (response.statusCode == 200) {
+        return null;
+      } else {
+        return formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
+
+  static Future<String?> changePassword(
+    String pEmailId,
+    String pOtp,
+    String pNewPassword,
+  ) async {
+    final dio = Dio();
+    try {
+      var data = {
+        'email': pEmailId,
+        'otp': pOtp,
+        'new_password': pNewPassword,
+      };
+
+      final response = await dio.post(
+        ApiConstants.resetPasswordEndpoint,
         data: data,
       );
 

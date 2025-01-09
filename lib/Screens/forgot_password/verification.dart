@@ -1,12 +1,15 @@
+import 'package:bricksnmix/Controller/ForgotPasswordController.dart';
 import 'package:bricksnmix/Controller/GetStartedPageController.dart';
-import 'package:bricksnmix/Screens/auth/login.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class VerificationScreen extends StatefulWidget {
-  const VerificationScreen({super.key});
+  final String enteredEmailId;
+  final String otp;
+  const VerificationScreen(
+      {super.key, required this.enteredEmailId, required this.otp});
 
   @override
   State<VerificationScreen> createState() => _VerificationScreenState();
@@ -15,8 +18,10 @@ class VerificationScreen extends StatefulWidget {
 class _VerificationScreenState extends State<VerificationScreen> {
   final Getstartedpagecontroller getstartedpagecontroller =
       Get.put(Getstartedpagecontroller());
+  final ForgotPasswordController forgotPasswordController =
+      Get.put(ForgotPasswordController());
   final _formKey = GlobalKey<FormState>();
-  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -91,7 +96,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
                     SizedBox(height: height * 0.03),
                     TextFormField(
                       cursorColor: Appcolors.black,
-                      controller: _emailController,
+                      controller: _passwordController,
                       decoration: const InputDecoration(
                         hintText: "Password",
                         filled: true,
@@ -119,8 +124,11 @@ class _VerificationScreenState extends State<VerificationScreen> {
                         () => ElevatedButton(
                           onPressed: () async {
                             if (_formKey.currentState!.validate()) {
-                              Get.to(
-                                () => const Login(),
+                              forgotPasswordController.postChangePassword(
+                                widget.enteredEmailId,
+                                widget.otp,
+                                _passwordController.text,
+                                context,
                               );
                             } else {
                               ScaffoldMessenger.of(context).showSnackBar(
@@ -136,8 +144,8 @@ class _VerificationScreenState extends State<VerificationScreen> {
                               borderRadius: BorderRadius.circular(10),
                             ),
                           ),
-                          child: getstartedpagecontroller
-                                  .exploreButtonLoading.isTrue
+                          child: forgotPasswordController
+                                  .isNewPasswordLoading.isTrue
                               ? const CircularProgressIndicator()
                               : const Text(
                                   'Confirm',
