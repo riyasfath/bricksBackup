@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Controller/LoginController.dart';
+import 'package:bricksnmix/Controller/home_controller/LocationController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/logout_popup.dart';
 import 'package:bricksnmix/Screens/auth/login.dart';
 import 'package:bricksnmix/Widgets/home_sections/notification_screen.dart';
@@ -35,6 +36,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
 
   @override
   Widget build(BuildContext context) {
+    LocationController locationController = Get.put(LocationController());
     final LoginController loginController = Get.put(LoginController());
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
@@ -43,9 +45,14 @@ class _AppBarWidgetState extends State<AppBarWidget> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const CircleAvatar(
-          foregroundImage: AssetImage(
-            Assets.logo,
+        InkWell(
+          onTap: () {
+            locationController.getCurrentLocation();
+          },
+          child: const CircleAvatar(
+            foregroundImage: AssetImage(
+              Assets.logo,
+            ),
           ),
         ),
         SizedBox(
