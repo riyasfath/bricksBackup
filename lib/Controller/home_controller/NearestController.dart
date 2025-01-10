@@ -1,4 +1,5 @@
 import 'package:bricksnmix/domain/nearestsupplierModel.dart';
+import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/domain/sponsorModel.dart';
 import 'package:bricksnmix/domain/supplierBrandModel.dart';
 import 'package:bricksnmix/services/home_services.dart';
@@ -9,9 +10,11 @@ class NearestSuppliersController extends GetxController {
   var nearestSuppliers = <NearestModel>[].obs;
   var supplierBrandList = <SupplierBrandModel>[].obs;
   var supplierSponsorList = <SponsorModel>[].obs;
+  var supplierProductList = <ProductModel>[].obs;
   var nearestSupplierLoading = true.obs;
   var supplierBrandLoading = true.obs;
   var supplierSponsorLoading = true.obs;
+  var supplierProductLoading = true.obs;
   var errorMessage = ''.obs;
 
   @override
@@ -61,7 +64,8 @@ class NearestSuppliersController extends GetxController {
   Future<void> getAllSupplierBrands(supplierId) async {
     try {
       supplierBrandLoading(true);
-      List<SupplierBrandModel> brands = await HomeServices.getSupplierbrands(supplierId);
+      List<SupplierBrandModel> brands =
+          await HomeServices.getSupplierbrands(supplierId);
 
       if (brands.isNotEmpty) {
         supplierBrandList.value = brands;
@@ -73,10 +77,11 @@ class NearestSuppliersController extends GetxController {
     }
   }
 
-    void getAllSponsorsById(int sponsorId) async {
+  void getAllSponsorsById(int sponsorId) async {
     try {
       supplierSponsorLoading(true);
-      List<SponsorModel> sponsors = await HomeServices.getSponsorsById(sponsorId);
+      List<SponsorModel> sponsors =
+          await HomeServices.getSponsorsById(sponsorId);
 
       if (sponsors.isNotEmpty) {
         supplierSponsorList.value = sponsors;
@@ -85,6 +90,24 @@ class NearestSuppliersController extends GetxController {
       print(e);
     } finally {
       supplierSponsorLoading(false);
+    }
+  }
+
+  Future<void> getAllProductsById(int supplierId) async {
+    try {
+      supplierProductLoading(true);
+      List<ProductModel> products =
+          await HomeServices.getAllSupplierProduct(supplierId);
+
+      if (products.isNotEmpty) {
+        supplierProductList.value = products;
+      } else {
+        errorMessage("No products found for this supplier.");
+      }
+    } catch (e) {
+      errorMessage(e.toString());
+    } finally {
+      supplierProductLoading(false);
     }
   }
 

@@ -780,4 +780,27 @@ class HomeServices {
       throw Exception('An error occurred while fetching sponsors: $e');
     }
   }
+
+  static Future<List<ProductModel>> getAllSupplierProduct(
+      int supplierId) async {
+    final dio = Dio();
+    final response = await dio
+        .get(ApiConstants.getAllProductBySupplierIdEndpoint(supplierId));
+
+    if (response.statusCode == 200) {
+      final jsonResponse = response.data;
+
+      if (jsonResponse["Status"] == "1") {
+        List<ProductModel> productData = (jsonResponse["data"] as List)
+            .map((json) => ProductModel.fromJson(json))
+            .toList();
+
+        return productData;
+      } else {
+        throw Exception('Error: ${jsonResponse["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load Sponsor list');
+    }
+  }
 }

@@ -1,12 +1,14 @@
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/RatingController.dart';
 import 'package:bricksnmix/Controller/home_controller/FastMovingItemsController.dart';
+import 'package:bricksnmix/Controller/home_controller/NearestController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Screens/cart/add_to_cart_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
+import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
@@ -28,6 +30,7 @@ class _NearestOurProductState extends State<NearestOurProduct> {
     final RatingController ratingController = Get.put(RatingController());
     Trendingproductscontroller trendingproductscontroller =
         Get.put(Trendingproductscontroller());
+    String SERVER_URL = ApiConfig.baseUrl;
 
     return SizedBox(
       width: double.infinity,
@@ -54,11 +57,11 @@ class _NearestOurProductState extends State<NearestOurProduct> {
               ),
             ],
           ),
-          GetBuilder<FastmovingItemsController>(
-            init: FastmovingItemsController(),
+          GetBuilder<NearestSuppliersController>(
+            init: NearestSuppliersController(),
             builder: (controller) {
               return Obx(
-                () => controller.isLoading.isTrue
+                () => controller.supplierProductLoading.isTrue
                     ? const SizedBox(
                         height: 200,
                         child: Center(child: CircularProgressIndicator()),
@@ -82,9 +85,9 @@ class _NearestOurProductState extends State<NearestOurProduct> {
                               ResponsiveInfo.isMobile(context) ? 10 : 15,
                               0,
                             ),
-                            itemCount: controller.productList.length,
+                            itemCount: controller.supplierProductList.length,
                             itemBuilder: (context, i) {
-                              final product = controller.productList[i];
+                              final product = controller.supplierProductList[i];
                               return GestureDetector(
                                 onTap: () {
                                   productDetailsController
@@ -159,7 +162,9 @@ class _NearestOurProductState extends State<NearestOurProduct> {
                                                             Radius.circular(5)),
                                                   ),
                                                   child: Text(
-                                                    controller.productList[i]
+                                                    controller
+                                                            .supplierProductList[
+                                                                i]
                                                             .offerPercent
                                                             ?.toString() ??
                                                         '0',
@@ -176,12 +181,15 @@ class _NearestOurProductState extends State<NearestOurProduct> {
                                               ),
                                               IconButton(
                                                 icon: Icon(
-                                                  controller.productList[i]
+                                                  controller
+                                                          .supplierProductList[
+                                                              i]
                                                           .isWishlisted
                                                       ? Icons.favorite
                                                       : Icons.favorite_border,
                                                   color: controller
-                                                          .productList[i]
+                                                          .supplierProductList[
+                                                              i]
                                                           .isWishlisted
                                                       ? Appcolors.red
                                                       : Appcolors.black,
@@ -189,26 +197,27 @@ class _NearestOurProductState extends State<NearestOurProduct> {
                                                 onPressed: () {
                                                   setState(() {
                                                     if (controller
-                                                        .productList[i]
+                                                        .supplierProductList[i]
                                                         .isWishlisted) {
                                                       productDetailsController
                                                           .deleteFromWishlist(
                                                               controller
-                                                                  .productList[
+                                                                  .supplierProductList[
                                                                       i]
                                                                   .id);
                                                     } else {
                                                       productDetailsController
-                                                          .addToWishlist(
-                                                              controller
-                                                                  .productList[
-                                                                      i]
-                                                                  .id);
+                                                          .addToWishlist(controller
+                                                              .supplierProductList[
+                                                                  i]
+                                                              .id);
                                                     }
-                                                    controller.productList[i]
+                                                    controller
+                                                            .supplierProductList[i]
                                                             .isWishlisted =
                                                         !controller
-                                                            .productList[i]
+                                                            .supplierProductList[
+                                                                i]
                                                             .isWishlisted;
                                                     productDetailsController
                                                         .productList
@@ -228,8 +237,7 @@ class _NearestOurProductState extends State<NearestOurProduct> {
                                                     product.productImages[0]
                                                         .imageUrl.isNotEmpty
                                                 ? Image.network(
-                                                    product.productImages[0]
-                                                        .imageUrl,
+                                                    '$SERVER_URL${product.productImages[0].imageUrl}',
                                                     fit: BoxFit.cover,
                                                     errorBuilder: (context,
                                                             error,
@@ -254,12 +262,17 @@ class _NearestOurProductState extends State<NearestOurProduct> {
                                                   CrossAxisAlignment.start,
                                               children: [
                                                 Text(
-                                                  controller.productList[i].name
+                                                  controller
+                                                              .supplierProductList[
+                                                                  i]
+                                                              .name
                                                               .length >
                                                           9
-                                                      ? '${controller.productList[i].name.substring(0, 7)}..'
+                                                      ? '${controller.supplierProductList[i].name.substring(0, 7)}..'
                                                       : controller
-                                                          .productList[i].name,
+                                                          .supplierProductList[
+                                                              i]
+                                                          .name,
                                                   maxLines: 1,
                                                   overflow:
                                                       TextOverflow.ellipsis,
@@ -276,7 +289,8 @@ class _NearestOurProductState extends State<NearestOurProduct> {
                                                 ),
                                                 RatingBar.builder(
                                                   initialRating: controller
-                                                          .productList[i]
+                                                          .supplierProductList[
+                                                              i]
                                                           .productRating ??
                                                       0.0,
                                                   minRating: 1,
@@ -294,7 +308,7 @@ class _NearestOurProductState extends State<NearestOurProduct> {
                                                   onRatingUpdate: (rating) {},
                                                 ),
                                                 Text(
-                                                  '(${controller.productList[i].productReviewCount} Reviews)',
+                                                  '(${controller.supplierProductList[i].productReviewCount} Reviews)',
                                                   style: const TextStyle(
                                                     fontSize: 10,
                                                     color: Appcolors.textGrey,
@@ -328,29 +342,35 @@ class _NearestOurProductState extends State<NearestOurProduct> {
                                                         productDetailsController
                                                             .getMinimumQuantity(
                                                                 controller
-                                                                    .productList[
+                                                                    .supplierProductList[
                                                                         i]
                                                                     .id);
                                                         showAddToCartFromHomeBottomSheet(
                                                           context,
                                                           controller
-                                                              .productList[i]
+                                                              .supplierProductList[
+                                                                  i]
                                                               .productImages[0]
                                                               .imageUrl,
                                                           controller
-                                                              .productList[i]
+                                                              .supplierProductList[
+                                                                  i]
                                                               .name,
                                                           controller
-                                                              .productList[i]
+                                                              .supplierProductList[
+                                                                  i]
                                                               .price,
                                                           controller
-                                                              .productList[i]
+                                                              .supplierProductList[
+                                                                  i]
                                                               .id,
                                                           controller
-                                                              .productList[i]
+                                                              .supplierProductList[
+                                                                  i]
                                                               .minOrderQuantity,
                                                           controller
-                                                              .productList[i]
+                                                              .supplierProductList[
+                                                                  i]
                                                               .productRating
                                                               .toString(),
                                                         );

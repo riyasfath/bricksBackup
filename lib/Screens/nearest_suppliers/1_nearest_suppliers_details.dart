@@ -95,6 +95,11 @@ class _NearestSuppliersDetailsPageState
                 },
               ),
               // const NearestSupplierLocation(),
+              // Obx(() {
+              //   return nearestSuppliersController.supplierProductLoading.isTrue
+              //       ? const Center(child: CircularProgressIndicator())
+              //       : const NearestOurProduct();
+              // }),
               const NearestOurProduct(),
               const NearestOurOffers()
             ],

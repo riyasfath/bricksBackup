@@ -59,6 +59,7 @@ class NearestSuppliers extends StatelessWidget {
                           final supplier = controller.nearestSuppliers[i];
                           controller.getAllSupplierBrands(supplier.sellerId);
                           controller.getAllSponsorsById(supplier.sellerId);
+                          controller.getAllProductsById(supplier.sellerId);
                           Navigator.push(
                             context,
                             MaterialPageRoute(
