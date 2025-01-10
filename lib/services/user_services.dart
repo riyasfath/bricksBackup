@@ -449,4 +449,56 @@ class UserService {
       return 'An unexpected error occurred';
     }
   }
+
+  static Future<String?> sendDeviceToken(
+    String pEmailId,
+    String pOtp,
+    String pNewPassword,
+  ) async {
+    final dio = Dio();
+    try {
+      var data = {
+        'email': pEmailId,
+        'otp': pOtp,
+        'new_password': pNewPassword,
+      };
+
+      final response = await dio.post(
+        ApiConstants.resetPasswordEndpoint,
+        data: data,
+      );
+
+      if (response.statusCode == 200) {
+        return null;
+      } else {
+        return formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
+
+  static Future<String?> addDeviceToken(String? token) async {
+    final dio = Dio();
+    try {
+      var data = {'token': token};
+
+      final response = await dio.post(
+        ApiConstants.sendDeviceTokenEndpoint,
+        data: data,
+      );
+
+      if (response.statusCode == 200) {
+        return null;
+      } else {
+        return formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
 }

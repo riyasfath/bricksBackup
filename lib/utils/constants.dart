@@ -5,6 +5,8 @@ class ApiConstants {
 
   // Get Session id
   static String getSessionIdEndPoint = '$SERVER_URL/accounts/create-sessionid/';
+  static String sendDeviceTokenEndpoint =
+      '$SERVER_URL/accounts/register-device-token/';
 
   // HomePage Contact Details
   static String homePageContactDetailsEndpoint =

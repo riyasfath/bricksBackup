@@ -6,6 +6,7 @@ import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/services/user_services.dart';
 import 'package:bricksnmix/utils/web_socket.dart';
 import 'package:dio/dio.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -52,6 +53,7 @@ class LoginController extends GetxController {
       var res = await UserService.userSignIn(pUsername, pPassword, context);
 
       if (res != null && res.username.isNotEmpty) {
+        sendDeviceToken();
         WebSocketService.webSocket();
         username = res.username;
         res.cartCount != null ? cartCount.value = res.cartCount : 0;
@@ -127,5 +129,15 @@ class LoginController extends GetxController {
     }
 
     isLoading.value = false;
+  }
+
+  Future<void> sendDeviceToken() async {
+    try {
+      final FirebaseMessaging firebaseMessaging = FirebaseMessaging.instance;
+      String? token = await firebaseMessaging.getToken();
+      await UserService.addDeviceToken(token);
+    } catch (e) {
+      print(e);
+    }
   }
 }
