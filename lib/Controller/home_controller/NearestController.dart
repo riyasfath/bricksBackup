@@ -1,4 +1,5 @@
 import 'package:bricksnmix/domain/nearestsupplierModel.dart';
+import 'package:bricksnmix/domain/offerProductModel.dart';
 import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/domain/sponsorModel.dart';
 import 'package:bricksnmix/domain/supplierBrandModel.dart';
@@ -11,10 +12,12 @@ class NearestSuppliersController extends GetxController {
   var supplierBrandList = <SupplierBrandModel>[].obs;
   var supplierSponsorList = <SponsorModel>[].obs;
   var supplierProductList = <ProductModel>[].obs;
+  var supplierOfferProductList = <OfferProductModel>[].obs;
   var nearestSupplierLoading = true.obs;
   var supplierBrandLoading = true.obs;
   var supplierSponsorLoading = true.obs;
   var supplierProductLoading = true.obs;
+  var supplierOfferProductLoading = true.obs;
   var errorMessage = ''.obs;
 
   @override
@@ -108,6 +111,24 @@ class NearestSuppliersController extends GetxController {
       errorMessage(e.toString());
     } finally {
       supplierProductLoading(false);
+    }
+  }
+
+  Future<void> getOfferProductsById(int supplierId) async {
+    try {
+      supplierOfferProductLoading(true);
+      List<OfferProductModel> products =
+          await HomeServices.getOfferProductBySupplierId(supplierId);
+
+      if (products.isNotEmpty) {
+        supplierOfferProductList.value = products;
+      } else {
+        errorMessage("No products found for this supplier.");
+      }
+    } catch (e) {
+      errorMessage(e.toString());
+    } finally {
+      supplierOfferProductLoading(false);
     }
   }
 

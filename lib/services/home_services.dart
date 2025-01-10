@@ -782,7 +782,8 @@ class HomeServices {
   }
 
   static Future<List<ProductModel>> getAllSupplierProduct(
-      int supplierId) async {
+    int supplierId,
+  ) async {
     final dio = Dio();
     final response = await dio
         .get(ApiConstants.getAllProductBySupplierIdEndpoint(supplierId));
@@ -793,6 +794,30 @@ class HomeServices {
       if (jsonResponse["Status"] == "1") {
         List<ProductModel> productData = (jsonResponse["data"] as List)
             .map((json) => ProductModel.fromJson(json))
+            .toList();
+
+        return productData;
+      } else {
+        throw Exception('Error: ${jsonResponse["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load Sponsor list');
+    }
+  }
+
+  static Future<List<OfferProductModel>> getOfferProductBySupplierId(
+    int supplierId,
+  ) async {
+    final dio = Dio();
+    final response = await dio
+        .get(ApiConstants.getOfferProductBySupplierIdEndpoint(supplierId));
+
+    if (response.statusCode == 200) {
+      final jsonResponse = response.data;
+
+      if (jsonResponse["Status"] == "1") {
+        List<OfferProductModel> productData = (jsonResponse["Data"] as List)
+            .map((json) => OfferProductModel.fromJson(json))
             .toList();
 
         return productData;
