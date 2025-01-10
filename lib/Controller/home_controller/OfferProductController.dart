@@ -1,4 +1,5 @@
 import 'package:bricksnmix/domain/offerProductModel.dart';
+import 'package:bricksnmix/domain/offerProductSearchModel.dart';
 import 'package:bricksnmix/services/home_services.dart';
 import 'package:bricksnmix/services/search_services.dart';
 import 'package:flutter/material.dart';
@@ -8,7 +9,7 @@ class OfferProductController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool searchLoading = false.obs;
   var productList = <OfferProductModel>[].obs;
-  var SearchProductList = <OfferProductModel>[].obs;
+  var SearchProductList = <OfferProductSearchModel>[].obs;
   final ScrollController scrollController = ScrollController();
   var errorMessage = ''.obs;
 
@@ -30,7 +31,6 @@ class OfferProductController extends GetxController {
     try {
       isLoading(true);
       List<OfferProductModel> products = await HomeServices.getOfferProducts();
-
       if (products.isNotEmpty) {
         productList.value = products;
       }

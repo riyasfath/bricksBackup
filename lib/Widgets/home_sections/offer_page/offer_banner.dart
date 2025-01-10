@@ -81,7 +81,7 @@ class OfferBannerPage extends StatelessWidget {
                 height: 100,
                 width: MediaQuery.of(context).size.width,
                 child: Image.network(
-                  '$SERVER_URL${offerProductController.productList[0].banner}',
+                  '$SERVER_URL${offerProductController.productList[0].offerBanner}',
                   fit: BoxFit.cover,
                   loadingBuilder: (context, child, loadingProgress) {
                     if (loadingProgress == null) {
@@ -134,8 +134,8 @@ class OfferBannerPage extends StatelessWidget {
                         } else {
                           return Expanded(
                             child: GridView.builder(
-                              itemCount: offerProductController
-                                  .productList[0].product.length,
+                              itemCount:
+                                  offerProductController.productList.length,
                               gridDelegate:
                                   const SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: 2,

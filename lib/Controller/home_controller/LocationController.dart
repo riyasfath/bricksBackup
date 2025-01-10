@@ -9,7 +9,6 @@ class LocationController extends GetxController {
   }
 
   Future<void> getCurrentLocation() async {
-    print("getCurrentLocation function called in location controller ---? ");
     await requestLocationPermission();
     const LocationSettings locationSettings = LocationSettings(
       accuracy: LocationAccuracy.high,
@@ -17,11 +16,6 @@ class LocationController extends GetxController {
     );
     Position position =
         await Geolocator.getCurrentPosition(locationSettings: locationSettings);
-
-    print("this is the current location position ---->");
-    print("----------- +++++ ----------------");
-    print(position);
-    print("-------------------- ** -----------------------");
   }
 
   Future<void> requestLocationPermission() async {

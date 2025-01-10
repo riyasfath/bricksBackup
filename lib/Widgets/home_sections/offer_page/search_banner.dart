@@ -107,8 +107,7 @@ class _BannerSearchPageState extends State<BannerSearchPage> {
                       ),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisAlignment: MainAxisAlignment
-                            .spaceBetween, // Ensures spacing between items
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Row(
                             children: [

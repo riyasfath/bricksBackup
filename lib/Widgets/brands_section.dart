@@ -21,7 +21,6 @@ class BrandSection extends StatelessWidget {
     return SafeArea(
       child: SizedBox(
         width: double.infinity,
-        height: containerHeight + 20,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -42,7 +41,8 @@ class BrandSection extends StatelessWidget {
                       height: 200,
                       child: Center(child: CircularProgressIndicator()),
                     )
-                  : Expanded(
+                  : SizedBox(
+                      height: containerHeight, // Explicit height for ListView
                       child: MediaQuery.removePadding(
                         context: context,
                         removeBottom: false,

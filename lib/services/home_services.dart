@@ -347,7 +347,7 @@ class HomeServices {
 
       if (jsonResponse["Status"] == "1") {
         List<OfferProductModel> specialOfferProducts =
-            (jsonResponse["data"] as List)
+            (jsonResponse["Data"] as List)
                 .map((json) => OfferProductModel.fromJson(json))
                 .toList();
 

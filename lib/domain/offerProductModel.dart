@@ -1,31 +1,67 @@
 import 'package:bricksnmix/domain/productModel.dart';
 
 class OfferProductModel {
+  int id;
+  String offerId;
   String offerTitle;
-  String banner;
-  List<ProductModel> product;
+  String offerBanner;
+  int productId;
+  String productName;
+  String description;
+  double productRating;
+  int productReview;
+  String brand;
+  double specialDiscountPercentage;
+  List<ProductImage> productImages;
 
   OfferProductModel({
+    required this.id,
+    required this.offerId,
     required this.offerTitle,
-    required this.banner,
-    required this.product,
+    required this.offerBanner,
+    required this.productId,
+    required this.productName,
+    required this.description,
+    required this.productRating,
+    required this.productReview,
+    required this.brand,
+    required this.specialDiscountPercentage,
+    required this.productImages,
   });
 
   factory OfferProductModel.fromJson(Map<String, dynamic> json) {
     return OfferProductModel(
-      offerTitle: json['offer_title'],
-      banner: json['banner'],
-      product: (json['products'] as List)
-          .map((productJson) => ProductModel.fromJson(productJson))
+      id: json['id'] ?? 0,
+      offerId: json['offer_id'] ?? "",
+      offerTitle: json['offer_title'] ?? "",
+      offerBanner: json['offer_banner'] ?? "",
+      productId: json['product_id'] ?? 0,
+      productName: json['product_name'] ?? "",
+      description: json['description'] ?? "",
+      productRating: json['product_rating'] ?? 0.0,
+      productReview: json['product_review_count'] ?? 0,
+      brand: json['brand'] ?? "",
+      productImages: (json['product_image'] as List)
+          .map((imageJson) => ProductImage.fromJson(imageJson))
           .toList(),
+      specialDiscountPercentage: json['special_discount_percentage'] ?? 0.0,
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
+      'id': id,
+      'offer_id': offerId,
       'offer_title': offerTitle,
-      'banner': banner,
-      'products': product.map((prod) => prod.toJson()).toList()
+      'offer_banner': offerBanner,
+      'product_id': productId,
+      'product_name': productName,
+      'description': description,
+      'product_rating': productRating,
+      'product_review_count': productReview,
+      'brand': brand,
+      'product_image': productImages.map((image) => image.toJson()).toList(),
+      'special_discount_percentage': specialDiscountPercentage,
     };
   }
 }

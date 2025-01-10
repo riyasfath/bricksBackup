@@ -65,8 +65,8 @@ class _OfferProductPageState extends State<OfferProductPage> {
                       color: Appcolors.red,
                       child: Center(
                         child: Text(
-                          offerProductController
-                              .productList[0].product[widget.index].offerPercent
+                          offerProductController.productList[widget.index]
+                              .specialDiscountPercentage
                               .toString(),
                           textAlign: TextAlign.center,
                           style: const TextStyle(
@@ -79,34 +79,35 @@ class _OfferProductPageState extends State<OfferProductPage> {
                     ),
                   ),
                   IconButton(
-                    icon: Icon(
-                      offerProductController
-                              .productList[0].product[widget.index].isWishlisted
-                          ? Icons.favorite
-                          : Icons.favorite_border,
-                      color: offerProductController
-                              .productList[0].product[widget.index].isWishlisted
-                          ? Appcolors.red
-                          : Appcolors.black,
-                    ),
+                    icon: Icon(Icons.favorite),
+                    // icon: Icon(
+                    //   offerProductController
+                    //           .productList[0].product[widget.index].isWishlisted
+                    //       ? Icons.favorite
+                    //       : Icons.favorite_border,
+                    //   color: offerProductController
+                    //           .productList[0].product[widget.index].isWishlisted
+                    //       ? Appcolors.red
+                    //       : Appcolors.black,
+                    // ),
                     onPressed: () {
-                      setState(() {
-                        if (offerProductController.productList[0]
-                            .product[widget.index].isWishlisted) {
-                          productDetailsController.deleteFromWishlist(
-                              offerProductController
-                                  .productList[0].product[widget.index].id);
-                        } else {
-                          productDetailsController.addToWishlist(
-                              offerProductController
-                                  .productList[0].product[widget.index].id);
-                        }
-                        offerProductController.productList[0]
-                                .product[widget.index].isWishlisted =
-                            !offerProductController.productList[0]
-                                .product[widget.index].isWishlisted;
-                        productDetailsController.productList.refresh();
-                      });
+                      // setState(() {
+                      //   if (offerProductController.productList[0]
+                      //       .product[widget.index].isWishlisted) {
+                      //     productDetailsController.deleteFromWishlist(
+                      //         offerProductController
+                      //             .productList[0].product[widget.index].id);
+                      //   } else {
+                      //     productDetailsController.addToWishlist(
+                      //         offerProductController
+                      //             .productList[0].product[widget.index].id);
+                      //   }
+                      //   offerProductController.productList[0]
+                      //           .product[widget.index].isWishlisted =
+                      //       !offerProductController.productList[0]
+                      //           .product[widget.index].isWishlisted;
+                      //   productDetailsController.productList.refresh();
+                      // });
                     },
                   ),
                 ],
@@ -115,16 +116,12 @@ class _OfferProductPageState extends State<OfferProductPage> {
                 child: SizedBox(
                   height: 70,
                   width: 90,
-                  child: offerProductController.productList[0]
-                              .product[widget.index].productImages.isNotEmpty &&
-                          offerProductController
-                              .productList[0]
-                              .product[widget.index]
-                              .productImages[0]
-                              .imageUrl
-                              .isNotEmpty
+                  child: offerProductController.productList[widget.index]
+                              .productImages.isNotEmpty &&
+                          offerProductController.productList[widget.index]
+                              .productImages[0].imageUrl.isNotEmpty
                       ? Image.network(
-                          '$SERVER_URL${offerProductController.productList[0].product[widget.index].productImages[0].imageUrl}',
+                          '$SERVER_URL${offerProductController.productList[widget.index].productImages[0].imageUrl}',
                           fit: BoxFit.cover,
                           errorBuilder: (context, error, stackTrace) =>
                               Image.asset(Assets.noImageAvailable),
@@ -134,8 +131,7 @@ class _OfferProductPageState extends State<OfferProductPage> {
               ),
               SizedBox(height: height * 0.005),
               Text(
-                offerProductController
-                    .productList[0].product[widget.index].name,
+                offerProductController.productList[widget.index].productName,
                 style: const TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 13,
@@ -145,8 +141,7 @@ class _OfferProductPageState extends State<OfferProductPage> {
               ),
               SizedBox(height: height * 0.005),
               Text(
-                offerProductController
-                    .productList[0].product[widget.index].description,
+                offerProductController.productList[widget.index].description,
                 style: const TextStyle(
                   fontSize: 10,
                   color: Appcolors.grey,
@@ -158,7 +153,8 @@ class _OfferProductPageState extends State<OfferProductPage> {
               Row(
                 children: [
                   Text(
-                    "\$ ${offerProductController.productList[0].product[widget.index].price}",
+                    "40.0",
+                    // "\$ ${offerProductController.productList[widget.index].productPrice}",
                     style: const TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 10,
@@ -169,9 +165,8 @@ class _OfferProductPageState extends State<OfferProductPage> {
                     child: Row(
                       children: [
                         RatingBar.builder(
-                          initialRating: offerProductController.productList[0]
-                                  .product[widget.index].productRating ??
-                              0.0,
+                          initialRating: offerProductController
+                              .productList[widget.index].productRating,
                           minRating: 1,
                           direction: Axis.horizontal,
                           allowHalfRating: true,
@@ -186,8 +181,8 @@ class _OfferProductPageState extends State<OfferProductPage> {
                         ),
                         SizedBox(width: width * 0.04),
                         Text(
-                          offerProductController.productList[0]
-                              .product[widget.index].productRating
+                          offerProductController
+                              .productList[widget.index].productRating
                               .toString(),
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
@@ -203,24 +198,24 @@ class _OfferProductPageState extends State<OfferProductPage> {
               InkWell(
                 onTap: () {
                   productDetailsController.getMinimumQuantity(
-                    offerProductController
-                        .productList[0].product[widget.index].id,
+                    offerProductController.productList[widget.index].productId,
                   );
 
                   showAddToCartFromHomeBottomSheet(
                     context,
-                    offerProductController.productList[0].product[widget.index]
-                        .productImages[0].imageUrl,
                     offerProductController
-                        .productList[0].product[widget.index].name,
+                        .productList[widget.index].productImages[0].imageUrl,
                     offerProductController
-                        .productList[0].product[widget.index].price,
+                        .productList[widget.index].productName,
+                    // offerProductController
+                    //     .productList[widget.index].productPrice,
+                    400,
+                    offerProductController.productList[widget.index].productId,
+                    // offerProductController
+                    //     .productList[widget.index].minOrderQuantity,
+                    50,
                     offerProductController
-                        .productList[0].product[widget.index].id,
-                    offerProductController
-                        .productList[0].product[widget.index].minOrderQuantity,
-                    offerProductController
-                        .productList[0].product[widget.index].productRating
+                        .productList[widget.index].productRating
                         .toString(),
                   );
                 },
