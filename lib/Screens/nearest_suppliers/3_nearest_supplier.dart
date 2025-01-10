@@ -4,7 +4,9 @@ import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
 
 class NearestSupplierLocation extends StatelessWidget {
-  const NearestSupplierLocation({super.key});
+  const NearestSupplierLocation({
+    super.key,
+  });
 
   @override
   Widget build(BuildContext context) {

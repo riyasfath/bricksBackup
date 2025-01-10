@@ -12,7 +12,12 @@ import 'package:loading_animation_widget/loading_animation_widget.dart';
 import '2_nearst_banner.dart';
 
 class NearestSuppliersDetailsPage extends StatefulWidget {
-  const NearestSuppliersDetailsPage({super.key});
+  final String supplierName;
+
+  const NearestSuppliersDetailsPage({
+    super.key,
+    required this.supplierName,
+  });
 
   @override
   State<NearestSuppliersDetailsPage> createState() =>
@@ -37,9 +42,10 @@ class _NearestSuppliersDetailsPageState
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Appcolors.pureWhite,
-        title: const Text(
-          'Nearest Suppliers',
-          style: TextStyle(fontWeight: FontWeight.bold),
+        title: Text(
+          // 'Nearest Suppliers',
+          widget.supplierName,
+          style: const TextStyle(fontWeight: FontWeight.bold),
         ),
         leading: IconButton(
           onPressed: () {

@@ -9,6 +9,13 @@ class ApiConstants {
       '$SERVER_URL/accounts/register-device-token/';
 
   // HomePage Contact Details
+  static String nearestSuppliersEndpoint({
+    required double latitude,
+    required double longitude,
+    required int radius,
+  }) =>
+      '$SERVER_URL/products/nearest-supplier/?latitude=$latitude&longitude=$longitude&radius=$radius';
+
   static String homePageContactDetailsEndpoint =
       '$SERVER_URL/accounts/superadmin-contacts/';
   static String bannersEndpoint = '$SERVER_URL/products/banners/';
