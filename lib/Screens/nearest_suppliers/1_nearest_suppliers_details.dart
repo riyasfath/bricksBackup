@@ -2,6 +2,7 @@ import 'package:bricksnmix/Controller/home_controller/BrandController.dart';
 import 'package:bricksnmix/Controller/home_controller/NearestController.dart';
 import 'package:bricksnmix/Controller/home_controller/SponsorController.dart';
 import 'package:bricksnmix/Screens/nearest_suppliers/3_nearest_supplier.dart';
+import 'package:bricksnmix/Screens/nearest_suppliers/5_nearest_brand_section.dart';
 import 'package:bricksnmix/Screens/nearest_suppliers/6_nearest_our_offers.dart';
 import 'package:bricksnmix/Screens/nearest_suppliers/4_nearest_our_product.dart';
 import 'package:bricksnmix/Widgets/brands_section.dart';
@@ -29,6 +30,8 @@ class NearestSuppliersDetailsPage extends StatefulWidget {
 class _NearestSuppliersDetailsPageState
     extends State<NearestSuppliersDetailsPage> {
   final SponsorController sponsorController = Get.put(SponsorController());
+  final NearestSuppliersController nearestSuppliersController =
+      Get.put(NearestSuppliersController());
 
   @override
   Widget build(BuildContext context) {
@@ -54,9 +57,9 @@ class _NearestSuppliersDetailsPageState
         child: SingleChildScrollView(
           child: Column(
             children: [
-              NearestBanner(
-                productList: sponsorController.sponsorListList,
-              ),
+              // NearestBanner(
+              //   productList: nearestSuppliersController.supplierSponsorList,
+              // ),
               SizedBox(height: height * 0.01),
               GetBuilder(
                 init: NearestSuppliersController(),
@@ -72,7 +75,7 @@ class _NearestSuppliersDetailsPageState
                               ),
                             ),
                           )
-                        : BrandSection(
+                        : NearestBrandSection(
                             productList: controller.supplierBrandList,
                           ),
                   );

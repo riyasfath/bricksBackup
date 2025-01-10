@@ -19,12 +19,12 @@ class SponsorModel {
   factory SponsorModel.fromJson(Map<String, dynamic> json) => SponsorModel(
         sponsorId: json["id"] ?? 0,
         title: json["title"] ?? '',
-        image: json["sponsored_banner"],
+        image: json["banner"],
       );
 
   Map<String, dynamic> toJson() => {
         "id": sponsorId,
         "title": title,
-        "sponsored_banner": image,
+        "banner": image,
       };
 }

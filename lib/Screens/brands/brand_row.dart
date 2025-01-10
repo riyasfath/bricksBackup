@@ -40,7 +40,7 @@ class BrandRow extends StatelessWidget {
               textAlign: TextAlign.start,
             ),
             Obx(
-              () => brandController.isLoading.isTrue
+              () => brandController.isBrandApiLoading.isTrue
                   ? const SizedBox(
                       height: 200,
                       child: Center(child: CircularProgressIndicator()),

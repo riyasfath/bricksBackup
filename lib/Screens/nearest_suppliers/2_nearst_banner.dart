@@ -54,22 +54,6 @@ class _NearestBannerState extends State<NearestBanner> {
     var height = screenSize.height;
     return Column(
       children: [
-        // Row(
-        //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        //   crossAxisAlignment: CrossAxisAlignment.start,
-        //   children: [
-        //     Text(
-        //       "Sponsored",
-        //       maxLines: 1,
-        //       style: TextStyle(
-        //         color: Appcolors.black,
-        //         fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
-        //         fontWeight: FontWeight.bold,
-        //       ),
-        //       textAlign: TextAlign.center,
-        //     ),
-        //   ],
-        // ),
         const SizedBox(
           height: 10,
         ),

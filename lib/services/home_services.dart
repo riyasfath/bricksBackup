@@ -95,7 +95,6 @@ class HomeServices {
         List<BrandModel> brandData = (jsonResponse["data"] as List)
             .map((json) => BrandModel.fromJson(json))
             .toList();
-
         return brandData;
       } else {
         throw Exception('Error: ${jsonResponse["message"]}');
@@ -310,7 +309,6 @@ class HomeServices {
   static Future<List<OfferProductModel>> getOfferProducts() async {
     final dioInstance = dio.Dio();
     final dio.Response response;
-
     final token = await getToken();
 
     if (token == null) {
@@ -733,10 +731,11 @@ class HomeServices {
     }
   }
 
-
-  static Future<List<SupplierBrandModel>> getSupplierbrands(int supplierId) async {
+  static Future<List<SupplierBrandModel>> getSupplierbrands(
+      int supplierId) async {
     final dio = Dio();
-    final response = await dio.get(ApiConstants.supplierBrandEndpoint(supplierId));
+    final response =
+        await dio.get(ApiConstants.supplierBrandEndpoint(supplierId));
 
     if (response.statusCode == 200) {
       final jsonResponse = response.data;
@@ -752,6 +751,35 @@ class HomeServices {
       }
     } else {
       throw Exception('Failed to load Sponsor list');
+    }
+  }
+
+  static Future<List<SponsorModel>> getSponsorsById(int supplierId) async {
+    try {
+      final dio = Dio();
+      print("--------- get all sponsor by id api called ===> $supplierId");
+      final response =
+          await dio.get(ApiConstants.sponsorsBySupplierIdEndpoint(supplierId));
+      print(response);
+
+      if (response.statusCode == 200) {
+        final jsonResponse = response.data;
+
+        if (jsonResponse["Status"] == "1") {
+          List<SponsorModel> sponsorData = (jsonResponse["Data"] as List)
+              .map((json) => SponsorModel.fromJson(json))
+              .toList();
+
+          return sponsorData;
+        } else {
+          throw Exception('Error: ${jsonResponse["message"]}');
+        }
+      } else {
+        throw Exception('Failed to load Sponsor list');
+      }
+    } catch (e) {
+      print(e);
+      throw Exception('An error occurred while fetching sponsors: $e');
     }
   }
 }

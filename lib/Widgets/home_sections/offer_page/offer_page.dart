@@ -79,35 +79,34 @@ class _OfferProductPageState extends State<OfferProductPage> {
                     ),
                   ),
                   IconButton(
-                    icon: Icon(Icons.favorite),
-                    // icon: Icon(
-                    //   offerProductController
-                    //           .productList[0].product[widget.index].isWishlisted
-                    //       ? Icons.favorite
-                    //       : Icons.favorite_border,
-                    //   color: offerProductController
-                    //           .productList[0].product[widget.index].isWishlisted
-                    //       ? Appcolors.red
-                    //       : Appcolors.black,
-                    // ),
+                    icon: Icon(
+                      offerProductController
+                              .productList[widget.index].isWishlisted
+                          ? Icons.favorite
+                          : Icons.favorite_border,
+                      color: offerProductController
+                              .productList[widget.index].isWishlisted
+                          ? Appcolors.red
+                          : Appcolors.black,
+                    ),
                     onPressed: () {
-                      // setState(() {
-                      //   if (offerProductController.productList[0]
-                      //       .product[widget.index].isWishlisted) {
-                      //     productDetailsController.deleteFromWishlist(
-                      //         offerProductController
-                      //             .productList[0].product[widget.index].id);
-                      //   } else {
-                      //     productDetailsController.addToWishlist(
-                      //         offerProductController
-                      //             .productList[0].product[widget.index].id);
-                      //   }
-                      //   offerProductController.productList[0]
-                      //           .product[widget.index].isWishlisted =
-                      //       !offerProductController.productList[0]
-                      //           .product[widget.index].isWishlisted;
-                      //   productDetailsController.productList.refresh();
-                      // });
+                      setState(() {
+                        if (offerProductController
+                            .productList[widget.index].isWishlisted) {
+                          productDetailsController.deleteFromWishlist(
+                              offerProductController
+                                  .productList[widget.index].id);
+                        } else {
+                          productDetailsController.addToWishlist(
+                              offerProductController
+                                  .productList[widget.index].id);
+                        }
+                        offerProductController
+                                .productList[widget.index].isWishlisted =
+                            !offerProductController
+                                .productList[widget.index].isWishlisted;
+                        productDetailsController.productList.refresh();
+                      });
                     },
                   ),
                 ],
@@ -131,7 +130,7 @@ class _OfferProductPageState extends State<OfferProductPage> {
               ),
               SizedBox(height: height * 0.005),
               Text(
-                offerProductController.productList[widget.index].productName,
+                offerProductController.productList[widget.index].name,
                 style: const TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 13,
@@ -153,8 +152,7 @@ class _OfferProductPageState extends State<OfferProductPage> {
               Row(
                 children: [
                   Text(
-                    "40.0",
-                    // "\$ ${offerProductController.productList[widget.index].productPrice}",
+                    "\$ ${offerProductController.productList[widget.index].price}",
                     style: const TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 10,
@@ -198,22 +196,18 @@ class _OfferProductPageState extends State<OfferProductPage> {
               InkWell(
                 onTap: () {
                   productDetailsController.getMinimumQuantity(
-                    offerProductController.productList[widget.index].productId,
+                    offerProductController.productList[widget.index].id,
                   );
 
                   showAddToCartFromHomeBottomSheet(
                     context,
                     offerProductController
                         .productList[widget.index].productImages[0].imageUrl,
+                    offerProductController.productList[widget.index].name,
+                    offerProductController.productList[widget.index].price,
+                    offerProductController.productList[widget.index].id,
                     offerProductController
-                        .productList[widget.index].productName,
-                    // offerProductController
-                    //     .productList[widget.index].productPrice,
-                    400,
-                    offerProductController.productList[widget.index].productId,
-                    // offerProductController
-                    //     .productList[widget.index].minOrderQuantity,
-                    50,
+                        .productList[widget.index].minOrderQuantity,
                     offerProductController
                         .productList[widget.index].productRating
                         .toString(),

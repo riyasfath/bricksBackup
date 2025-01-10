@@ -39,7 +39,7 @@ class BrandSection extends StatelessWidget {
               textAlign: TextAlign.start,
             ),
             Obx(
-              () => nearestSuppliersController.supplierBrandLoading.isTrue
+              () => brandcontroller.isBrandApiLoading.isTrue
                   ? const SizedBox(
                       height: 200,
                       child: Center(child: CircularProgressIndicator()),
@@ -54,11 +54,11 @@ class BrandSection extends StatelessWidget {
                         removeTop: false,
                         child: ListView.builder(
                           scrollDirection: Axis.horizontal,
-                          itemCount: nearestSuppliersController
-                              .supplierBrandList.length,
+                          itemCount: brandcontroller
+                              .brandsListList.length,
                           itemBuilder: (context, index) {
-                            final brand = nearestSuppliersController
-                                .supplierBrandList[index];
+                            final brand = brandcontroller
+                                .brandsListList[index];
                             final imageUri = brand.image;
                             final isValidUri =
                                 imageUri != null && imageUri.isNotEmpty;
@@ -104,7 +104,7 @@ class BrandSection extends StatelessWidget {
                                                 width: 30,
                                                 height: 30,
                                                 child: Image.network(
-                                                  imageUri,
+                                                  "$SERVER_URL$imageUri",
                                                   fit: BoxFit.fill,
                                                   errorBuilder: (context, error,
                                                       stackTrace) {

@@ -181,7 +181,7 @@ class _DashboardState extends State<Dashboard> {
                                 init: Brandcontroller(),
                                 builder: (controller) {
                                   return Obx(
-                                    () => controller.isLoading.isTrue
+                                    () => controller.isBrandApiLoading.isTrue
                                         ? SizedBox(
                                             height: 200,
                                             child: Center(

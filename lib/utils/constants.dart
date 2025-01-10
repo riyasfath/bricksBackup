@@ -147,4 +147,6 @@ class ApiConstants {
   // Nearest Suppliers
   static String supplierBrandEndpoint(int supplierId) =>
       '$SERVER_URL/products/nearest-supplier/$supplierId/brands/';
+  static String sponsorsBySupplierIdEndpoint(int supplierId) =>
+      '$SERVER_URL/products/nearest-supplier/$supplierId/banners/';
 }

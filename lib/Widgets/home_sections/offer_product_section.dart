@@ -108,17 +108,16 @@ class _OfferProductSectionState extends State<OfferProductSection> {
                               return GestureDetector(
                                 onTap: () {
                                   productDetailsController
-                                      .getSingleProduct(product.productId);
-                                  ratingController
-                                      .getReviews(product.productId);
+                                      .getSingleProduct(product.id);
+                                  ratingController.getReviews(product.id);
                                   productDetailsController
-                                      .getSimilarProduct(product.productId);
+                                      .getSimilarProduct(product.id);
                                   trendingproductscontroller.getAllProducts();
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
                                       builder: (context) => ProductDetailsPage(
-                                        prodId: product.productId,
+                                        prodId: product.id,
                                       ),
                                     ),
                                   );
@@ -195,38 +194,31 @@ class _OfferProductSectionState extends State<OfferProductSection> {
                                                 ),
                                               ),
                                               IconButton(
-                                                icon: Icon(Icons.favorite),
-                                                // icon: Icon(
-                                                //   product.product[i]
-                                                //           .isWishlisted
-                                                //       ? Icons.favorite
-                                                //       : Icons.favorite_border,
-                                                //   color: product.product[i]
-                                                //           .isWishlisted
-                                                //       ? Appcolors.red
-                                                //       : Appcolors.black,
-                                                // ),
+                                                icon: Icon(
+                                                  product.isWishlisted
+                                                      ? Icons.favorite
+                                                      : Icons.favorite_border,
+                                                  color: product.isWishlisted
+                                                      ? Appcolors.red
+                                                      : Appcolors.black,
+                                                ),
                                                 onPressed: () {
-                                                  // setState(() {
-                                                  //   if (product.product[i]
-                                                  //       .isWishlisted) {
-                                                  //     productDetailsController
-                                                  //         .deleteFromWishlist(
-                                                  //             product.product[i]
-                                                  //                 .id);
-                                                  //   } else {
-                                                  //     productDetailsController
-                                                  //         .addToWishlist(product
-                                                  //             .product[i].id);
-                                                  //   }
-                                                  //   product.product[i]
-                                                  //           .isWishlisted =
-                                                  //       !product.product[i]
-                                                  //           .isWishlisted;
-                                                  //   productDetailsController
-                                                  //       .productList
-                                                  //       .refresh();
-                                                  // });
+                                                  setState(() {
+                                                    if (product.isWishlisted) {
+                                                      productDetailsController
+                                                          .deleteFromWishlist(
+                                                              product.id);
+                                                    } else {
+                                                      productDetailsController
+                                                          .addToWishlist(
+                                                              product.id);
+                                                    }
+                                                    product.isWishlisted =
+                                                        !product.isWishlisted;
+                                                    productDetailsController
+                                                        .productList
+                                                        .refresh();
+                                                  });
                                                 },
                                               ),
                                             ],
@@ -272,9 +264,9 @@ class _OfferProductSectionState extends State<OfferProductSection> {
                                                   CrossAxisAlignment.start,
                                               children: [
                                                 Text(
-                                                  product.productName.length > 9
-                                                      ? '${product.productName.substring(0, 7)}..'
-                                                      : product.productName,
+                                                  product.name.length > 9
+                                                      ? '${product.name.substring(0, 7)}..'
+                                                      : product.name,
                                                   maxLines: 1,
                                                   overflow:
                                                       TextOverflow.ellipsis,
@@ -307,7 +299,7 @@ class _OfferProductSectionState extends State<OfferProductSection> {
                                                   onRatingUpdate: (rating) {},
                                                 ),
                                                 Text(
-                                                  '(${product.productReview} Reviews)',
+                                                  '(${product.productReviewCount} Reviews)',
                                                   style: const TextStyle(
                                                     fontSize: 10,
                                                     color: Appcolors.textGrey,
@@ -320,12 +312,9 @@ class _OfferProductSectionState extends State<OfferProductSection> {
                                                           .spaceBetween,
                                                   children: [
                                                     Text(
-                                                      '0.0',
-                                                      // product.product[i]
-                                                      //             .price !=
-                                                      //         null
-                                                      //     ? "\$ ${double.parse(product.product[i].price.toStringAsFixed(1))}"
-                                                      //     : "\$ 0",
+                                                      product.price != null
+                                                          ? "\$ ${double.parse(product.price.toStringAsFixed(1))}"
+                                                          : "\$ 0",
                                                       maxLines: 2,
                                                       style: TextStyle(
                                                         fontSize: ResponsiveInfo
@@ -343,20 +332,17 @@ class _OfferProductSectionState extends State<OfferProductSection> {
                                                       onTap: () {
                                                         productDetailsController
                                                             .getMinimumQuantity(
-                                                                product
-                                                                    .productId);
+                                                                product.id);
                                                         showAddToCartFromHomeBottomSheet(
                                                           context,
                                                           product
                                                               .productImages[0]
                                                               .imageUrl,
-                                                          product.productName,
-                                                          // product.productPrice,
-                                                          10.5,
-                                                          product.productId,
-                                                          // product.product[i]
-                                                          //     .minOrderQuantity,
-                                                          40,
+                                                          product.name,
+                                                          product.price,
+                                                          product.id,
+                                                          product
+                                                              .minOrderQuantity,
                                                           product.productRating
                                                               .toString(),
                                                         );

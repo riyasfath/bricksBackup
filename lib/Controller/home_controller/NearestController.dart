@@ -1,4 +1,5 @@
 import 'package:bricksnmix/domain/nearestsupplierModel.dart';
+import 'package:bricksnmix/domain/sponsorModel.dart';
 import 'package:bricksnmix/domain/supplierBrandModel.dart';
 import 'package:bricksnmix/services/home_services.dart';
 import 'package:geolocator/geolocator.dart';
@@ -7,8 +8,10 @@ import 'package:get/get.dart';
 class NearestSuppliersController extends GetxController {
   var nearestSuppliers = <NearestModel>[].obs;
   var supplierBrandList = <SupplierBrandModel>[].obs;
+  var supplierSponsorList = <SponsorModel>[].obs;
   var nearestSupplierLoading = true.obs;
   var supplierBrandLoading = true.obs;
+  var supplierSponsorLoading = true.obs;
   var errorMessage = ''.obs;
 
   @override
@@ -67,6 +70,22 @@ class NearestSuppliersController extends GetxController {
       print(e);
     } finally {
       supplierBrandLoading(false);
+    }
+  }
+
+    void getAllSponsorsById(int sponsorId) async {
+      
+    try {
+      supplierSponsorLoading(true);
+      List<SponsorModel> sponsors = await HomeServices.getSponsorsById(sponsorId);
+
+      if (sponsors.isNotEmpty) {
+        supplierSponsorList.value = sponsors;
+      }
+    } catch (e) {
+      print(e);
+    } finally {
+      supplierSponsorLoading(false);
     }
   }
 
