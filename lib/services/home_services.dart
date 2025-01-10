@@ -5,6 +5,7 @@ import 'package:bricksnmix/domain/brandModel.dart';
 import 'package:bricksnmix/domain/brandProductModel.dart';
 import 'package:bricksnmix/domain/connect_option_model.dart';
 import 'package:bricksnmix/domain/minimumQuantityModel.dart';
+import 'package:bricksnmix/domain/nearestsupplierModel.dart';
 import 'package:bricksnmix/domain/notificationModel.dart';
 import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/domain/offerProductModel.dart';
@@ -699,6 +700,35 @@ class HomeServices {
       }
     } else {
       throw Exception('Failed to load products');
+    }
+  }
+
+  static Future<List<NearestModel>> getNearestSuppliers({
+    required double latitude,
+    required double longitude,
+    required int radius,
+  }) async {
+    final dio = Dio();
+    final response = await dio.get(ApiConstants.nearestSuppliersEndpoint(
+      latitude: latitude,
+      longitude: longitude,
+      radius: radius,
+    ));
+
+    if (response.statusCode == 200) {
+      final jsonResponse = response.data;
+
+      if (jsonResponse["Status"] == "1") {
+        List<NearestModel> nearestSuppliers = (jsonResponse["Data"] as List)
+            .map((json) => NearestModel.fromJson(json))
+            .toList();
+
+        return nearestSuppliers;
+      } else {
+        throw Exception('Error: ${jsonResponse["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load nearest suppliers');
     }
   }
 }
