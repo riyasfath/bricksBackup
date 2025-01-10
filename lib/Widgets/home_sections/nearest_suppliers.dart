@@ -11,19 +11,9 @@ class NearestSuppliers extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var screeenSize = MediaQuery.of(context).size;
-    var width = screeenSize.width;
-    var height = screeenSize.height;
     String SERVER_URL = ApiConfig.baseUrl;
     final NearestSuppliersController controller =
         Get.put(NearestSuppliersController());
-
-    controller.fetchNearestSuppliers(
-      latitude: 11.8745,
-      longitude: 75.3704,
-      radius: 15,
-    );
-    // controller.fetchNearestSuppliers();
 
     return SizedBox(
       width: double.infinity,
@@ -52,7 +42,6 @@ class NearestSuppliers extends StatelessWidget {
               height: ResponsiveInfo.isMobile(context) ? 80 : 100,
               child: Obx(() {
                 if (controller.isLoadingState) {
-                  //  if (controller.isLoadingState.value)
                   return const Center(child: CircularProgressIndicator());
                 } else if (controller.getErrorMessage.isNotEmpty) {
                   return Center(
@@ -68,18 +57,13 @@ class NearestSuppliers extends StatelessWidget {
                       return InkWell(
                         onTap: () {
                           final supplier = controller.nearestSuppliers[i];
-                          // Navigator.push(
-                          //   context,
-                          //   MaterialPageRoute(
-                          //     builder: (context) =>
-                          //         const NearestSuppliersDetailsPage(),
-                          //   ),
-                          // );
+                          controller.getAllSupplierBrands(supplier.sellerId);
                           Navigator.push(
                             context,
                             MaterialPageRoute(
                               builder: (context) => NearestSuppliersDetailsPage(
                                 supplierName: supplier.name,
+                                supplierId: supplier.sellerId,
                               ),
                             ),
                           );

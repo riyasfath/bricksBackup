@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Controller/home_controller/BrandController.dart';
+import 'package:bricksnmix/Controller/home_controller/NearestController.dart';
 import 'package:bricksnmix/Controller/home_controller/SponsorController.dart';
 import 'package:bricksnmix/Screens/nearest_suppliers/3_nearest_supplier.dart';
 import 'package:bricksnmix/Screens/nearest_suppliers/6_nearest_our_offers.dart';
@@ -8,15 +9,16 @@ import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
-
 import '2_nearst_banner.dart';
 
 class NearestSuppliersDetailsPage extends StatefulWidget {
   final String supplierName;
+  final int supplierId;
 
   const NearestSuppliersDetailsPage({
     super.key,
     required this.supplierName,
+    required this.supplierId,
   });
 
   @override
@@ -27,23 +29,16 @@ class NearestSuppliersDetailsPage extends StatefulWidget {
 class _NearestSuppliersDetailsPageState
     extends State<NearestSuppliersDetailsPage> {
   final SponsorController sponsorController = Get.put(SponsorController());
-  @override
-  void initState() {
-    super.initState();
-    sponsorController.getAllSponsors();
-  }
 
   @override
   Widget build(BuildContext context) {
     var screenSize = MediaQuery.of(context).size;
-    var width = screenSize.width;
     var height = screenSize.height;
 
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Appcolors.pureWhite,
         title: Text(
-          // 'Nearest Suppliers',
           widget.supplierName,
           style: const TextStyle(fontWeight: FontWeight.bold),
         ),
@@ -64,10 +59,10 @@ class _NearestSuppliersDetailsPageState
               ),
               SizedBox(height: height * 0.01),
               GetBuilder(
-                init: Brandcontroller(),
+                init: NearestSuppliersController(),
                 builder: (controller) {
                   return Obx(
-                    () => controller.isLoading.isTrue
+                    () => controller.supplierBrandLoading.isTrue
                         ? SizedBox(
                             height: 200,
                             child: Center(
@@ -78,7 +73,7 @@ class _NearestSuppliersDetailsPageState
                             ),
                           )
                         : BrandSection(
-                            productList: controller.brandsListList,
+                            productList: controller.supplierBrandList,
                           ),
                   );
                 },

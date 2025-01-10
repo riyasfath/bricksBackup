@@ -143,4 +143,8 @@ class ApiConstants {
       '$SERVER_URL/accounts/password-reset/verify-otp/';
   static String resetPasswordEndpoint =
       '$SERVER_URL/accounts/password-reset/reset/';
+
+  // Nearest Suppliers
+  static String supplierBrandEndpoint(int supplierId) =>
+      '$SERVER_URL/products/nearest-supplier/$supplierId/brands/';
 }

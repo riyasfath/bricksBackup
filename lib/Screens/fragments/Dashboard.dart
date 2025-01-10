@@ -3,6 +3,7 @@ import 'package:bricksnmix/Controller/home_controller/BannerController.dart';
 import 'package:bricksnmix/Controller/home_controller/BrandController.dart';
 import 'package:bricksnmix/Controller/home_controller/ConnectOptionController.dart';
 import 'package:bricksnmix/Controller/home_controller/FastMovingItemsController.dart';
+import 'package:bricksnmix/Controller/home_controller/NearestController.dart';
 import 'package:bricksnmix/Controller/home_controller/SponsorController.dart';
 import 'package:bricksnmix/Controller/home_controller/OfferProductController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingBrandController.dart';
@@ -53,6 +54,8 @@ class _DashboardState extends State<Dashboard> {
       Get.put(OfferProductController());
   FastmovingItemsController fastmovingItemsController =
       Get.put(FastmovingItemsController());
+  NearestSuppliersController nearestSuppliersController =
+      Get.put(NearestSuppliersController());
 
   Future<List<String>> fetchPhoneNumbers() async {
     // Simulate an API call
@@ -132,7 +135,21 @@ class _DashboardState extends State<Dashboard> {
                                 onSearch: (query) {},
                               ),
                               SizedBox(height: height * 0.01),
-                              const NearestSuppliers(),
+                              Obx(() {
+                                return nearestSuppliersController
+                                        .nearestSupplierLoading.isTrue
+                                    ? const SizedBox(
+                                        height: 130,
+                                        width: double.infinity,
+                                        child: Center(
+                                          child: CircularProgressIndicator(
+                                            color: Appcolors
+                                                .circularprogressindicator,
+                                          ),
+                                        ),
+                                      )
+                                    : const NearestSuppliers();
+                              }),
                               SizedBox(height: height * 0.01),
                               GetBuilder(
                                 init: BannerController(),

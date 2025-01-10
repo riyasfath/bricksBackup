@@ -49,14 +49,12 @@ class BannerController extends GetxController {
   }
 
   void getProductWithBanner(bannerId) async {
-    print("banner id ==> $bannerId");
     try {
       isBannerProductLoading(true);
       List<BannerProductModel> products =
           await HomeServices.getBannerProduct(bannerId);
 
       if (products.isNotEmpty) {
-       
         bannerProductList.value = products;
       }
     } catch (e) {

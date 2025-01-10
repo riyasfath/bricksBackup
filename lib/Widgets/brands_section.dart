@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Controller/home_controller/BrandController.dart';
+import 'package:bricksnmix/Controller/home_controller/NearestController.dart';
 import 'package:bricksnmix/Screens/brands/brand_product_section.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -15,7 +16,9 @@ class BrandSection extends StatelessWidget {
   Widget build(BuildContext context) {
     double containerHeight = 100;
     double avatarSize = ResponsiveInfo.isMobile(context) ? 50 : 60;
-    final Brandcontroller brandController = Get.put(Brandcontroller());
+    final NearestSuppliersController nearestSuppliersController =
+        Get.put(NearestSuppliersController());
+    final Brandcontroller brandcontroller = Get.put(Brandcontroller());
     String SERVER_URL = ApiConfig.baseUrl;
 
     return SafeArea(
@@ -36,13 +39,13 @@ class BrandSection extends StatelessWidget {
               textAlign: TextAlign.start,
             ),
             Obx(
-              () => brandController.isLoading.isTrue
+              () => nearestSuppliersController.supplierBrandLoading.isTrue
                   ? const SizedBox(
                       height: 200,
                       child: Center(child: CircularProgressIndicator()),
                     )
                   : SizedBox(
-                      height: containerHeight, // Explicit height for ListView
+                      height: containerHeight,
                       child: MediaQuery.removePadding(
                         context: context,
                         removeBottom: false,
@@ -51,20 +54,17 @@ class BrandSection extends StatelessWidget {
                         removeTop: false,
                         child: ListView.builder(
                           scrollDirection: Axis.horizontal,
-                          itemCount: brandController.brandsListList.length,
+                          itemCount: nearestSuppliersController
+                              .supplierBrandList.length,
                           itemBuilder: (context, index) {
-                            final brand = brandController.brandsListList[index];
+                            final brand = nearestSuppliersController
+                                .supplierBrandList[index];
                             final imageUri = brand.image;
                             final isValidUri =
                                 imageUri != null && imageUri.isNotEmpty;
                             return InkWell(
                               onTap: () {
-                                brandController.selectedIndex.value = index;
-
-                                print(
-                                    "selectedIndex => ${brandController.selectedIndex.value}");
-
-                                brandController.getProductWithBrand(
+                                brandcontroller.getProductWithBrand(
                                   productList[index].brandId,
                                 );
                                 Get.to(() => BrandProductSection(
@@ -104,7 +104,7 @@ class BrandSection extends StatelessWidget {
                                                 width: 30,
                                                 height: 30,
                                                 child: Image.network(
-                                                  '$SERVER_URL$imageUri',
+                                                  imageUri,
                                                   fit: BoxFit.fill,
                                                   errorBuilder: (context, error,
                                                       stackTrace) {

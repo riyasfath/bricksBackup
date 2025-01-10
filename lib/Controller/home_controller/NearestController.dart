@@ -1,19 +1,31 @@
 import 'package:bricksnmix/domain/nearestsupplierModel.dart';
+import 'package:bricksnmix/domain/supplierBrandModel.dart';
 import 'package:bricksnmix/services/home_services.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 
 class NearestSuppliersController extends GetxController {
   var nearestSuppliers = <NearestModel>[].obs;
-  var isLoading = true.obs;
+  var supplierBrandList = <SupplierBrandModel>[].obs;
+  var nearestSupplierLoading = true.obs;
+  var supplierBrandLoading = true.obs;
   var errorMessage = ''.obs;
 
-  Future<void> fetchNearestSuppliers({
-    required double latitude,
-    required double longitude,
-    required int radius,
-  }) async {
+  @override
+  void onInit() {
+    super.onInit();
+    fetchNearestSuppliers();
+  }
+
+  Future<void> fetchNearestSuppliers() async {
     try {
-      isLoading.value = true;
+      nearestSupplierLoading.value = true;
+      Position position = await getCurrentLocation();
+      // final latitude = position.latitude;
+      // final longitude = position.longitude;
+      const latitude = 11.8745;
+      const longitude = 75.3704;
+      const radius = 10;
       var suppliers = await HomeServices.getNearestSuppliers(
         latitude: latitude,
         longitude: longitude,
@@ -24,7 +36,37 @@ class NearestSuppliersController extends GetxController {
     } catch (e) {
       errorMessage.value = e.toString();
     } finally {
-      isLoading.value = false;
+      nearestSupplierLoading.value = false;
+    }
+  }
+
+  Future<Position> getCurrentLocation() async {
+    bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    if (!serviceEnabled) {
+      throw Exception("Location services are disabled");
+    }
+
+    LocationPermission permission = await Geolocator.requestPermission();
+    if (permission == LocationPermission.denied) {
+      throw Exception("Location permission denied");
+    }
+
+    return await Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.high);
+  }
+
+  Future<void> getAllSupplierBrands(supplierId) async {
+    try {
+      supplierBrandLoading(true);
+      List<SupplierBrandModel> brands = await HomeServices.getSupplierbrands(supplierId);
+
+      if (brands.isNotEmpty) {
+        supplierBrandList.value = brands;
+      }
+    } catch (e) {
+      print(e);
+    } finally {
+      supplierBrandLoading(false);
     }
   }
 
@@ -32,7 +74,7 @@ class NearestSuppliersController extends GetxController {
   String get getErrorMessage => errorMessage.value;
 
   // Method to get loading state
-  bool get isLoadingState => isLoading.value;
+  bool get isLoadingState => nearestSupplierLoading.value;
 }
 
 // Dyanmic 
