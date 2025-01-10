@@ -57,9 +57,22 @@ class _NearestSuppliersDetailsPageState
         child: SingleChildScrollView(
           child: Column(
             children: [
-              // NearestBanner(
-              //   productList: nearestSuppliersController.supplierSponsorList,
-              // ),
+              Obx(() {
+                return nearestSuppliersController.supplierSponsorLoading.isTrue
+                    ? SizedBox(
+                        height: 200,
+                        child: Center(
+                          child: LoadingAnimationWidget.staggeredDotsWave(
+                            color: Appcolors.circularprogressindicator,
+                            size: 35,
+                          ),
+                        ),
+                      )
+                    : NearestBanner(
+                        productList:
+                            nearestSuppliersController.supplierSponsorList,
+                      );
+              }),
               SizedBox(height: height * 0.01),
               GetBuilder(
                 init: NearestSuppliersController(),
@@ -81,7 +94,7 @@ class _NearestSuppliersDetailsPageState
                   );
                 },
               ),
-              const NearestSupplierLocation(),
+              // const NearestSupplierLocation(),
               const NearestOurProduct(),
               const NearestOurOffers()
             ],

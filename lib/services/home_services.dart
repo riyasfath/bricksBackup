@@ -757,10 +757,8 @@ class HomeServices {
   static Future<List<SponsorModel>> getSponsorsById(int supplierId) async {
     try {
       final dio = Dio();
-      print("--------- get all sponsor by id api called ===> $supplierId");
       final response =
           await dio.get(ApiConstants.sponsorsBySupplierIdEndpoint(supplierId));
-      print(response);
 
       if (response.statusCode == 200) {
         final jsonResponse = response.data;

@@ -74,7 +74,6 @@ class NearestSuppliersController extends GetxController {
   }
 
     void getAllSponsorsById(int sponsorId) async {
-      
     try {
       supplierSponsorLoading(true);
       List<SponsorModel> sponsors = await HomeServices.getSponsorsById(sponsorId);
