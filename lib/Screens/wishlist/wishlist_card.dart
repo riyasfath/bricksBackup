@@ -18,18 +18,18 @@ class WishlistCard extends StatefulWidget {
   double pricePerItem;
   int productId;
   int quantity;
-  //double offerPercent;
+  double offerPercent;
 
   WishlistCard({
     super.key,
     required this.index,
     required this.productImages,
     required this.productName,
-    required this.productDescription, // Added to constructor
+    required this.productDescription,
     required this.pricePerItem,
     required this.productId,
     required this.quantity,
-    //required this.offerPercent, // Added to constructor
+    required this.offerPercent,
   });
 
   @override
@@ -136,7 +136,9 @@ class _WishlistCardState extends State<WishlistCard> {
                       ),
                     ),
                     Text(
-                      widget.productDescription,
+                      widget.productDescription.length > 9
+                          ? "${widget.productDescription.substring(0, 9)}.."
+                          : widget.productDescription,
                       style: const TextStyle(
                         fontSize: 10,
                       ),
@@ -224,9 +226,9 @@ class _WishlistCardState extends State<WishlistCard> {
                         const SizedBox(
                           width: 10,
                         ),
-                        const Text(
-                          "25.0%",
-                          style: TextStyle(
+                        Text(
+                          "${widget.offerPercent}%",
+                          style: const TextStyle(
                             fontSize: 10,
                             color: Appcolors.red,
                             fontWeight: FontWeight.bold,

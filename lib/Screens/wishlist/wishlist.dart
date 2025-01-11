@@ -116,11 +116,11 @@ class Wishlist extends StatelessWidget {
                               index: index,
                               productImages: wishlistItem.productImages ?? '',
                               productName: wishlistItem.productName,
-                              productDescription: "Bricks are..",
+                              productDescription: wishlistItem.description,
                               pricePerItem: wishlistItem.pricePerItem,
                               productId: wishlistItem.productId,
                               quantity: wishlistItem.minOrderQuantity,
-                              //offerPercent: wishlistItem.offerPercent,
+                              offerPercent: wishlistItem.offerPercent,
                             );
                           },
                           separatorBuilder: (context, index) =>
