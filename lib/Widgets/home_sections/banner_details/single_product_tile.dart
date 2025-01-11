@@ -212,22 +212,24 @@ class SingleProductTile extends StatelessWidget {
               SizedBox(
                 width: width * 0.015,
               ),
-              Center(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(15),
-                  child: SizedBox(
-                    height: height * 1,
-                    width: 80,
-                    child: bannerController.bannerProductList[index]
-                            .offerProductImage.isNotEmpty
-                        ? Image.network(
-                            bannerController
-                                .bannerProductList[index].offerProductImage,
-                            fit: BoxFit.fill,
-                            errorBuilder: (context, error, stackTrace) =>
-                                Image.asset(Assets.noImageAvailable),
-                          )
-                        : Image.asset(Assets.noImageAvailable),
+              Expanded(
+                child: Center(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(15),
+                    child: SizedBox(
+                      height: height * 1,
+                      width: 80,
+                      child: bannerController.bannerProductList[index]
+                              .offerProductImage.isNotEmpty
+                          ? Image.network(
+                              bannerController
+                                  .bannerProductList[index].offerProductImage,
+                              fit: BoxFit.fill,
+                              errorBuilder: (context, error, stackTrace) =>
+                                  Image.asset(Assets.noImageAvailable),
+                            )
+                          : Image.asset(Assets.noImageAvailable),
+                    ),
                   ),
                 ),
               ),

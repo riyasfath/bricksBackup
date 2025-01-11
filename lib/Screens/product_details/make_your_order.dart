@@ -39,7 +39,7 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
 
     return Container(
       width: double.infinity,
-      height: MediaQuery.of(context).size.width / 1.60,
+      height: MediaQuery.of(context).size.width / 1.45,
       color: Appcolors.pureWhite,
       child: Column(
         children: [

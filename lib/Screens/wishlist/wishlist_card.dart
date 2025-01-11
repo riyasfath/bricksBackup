@@ -14,11 +14,11 @@ class WishlistCard extends StatefulWidget {
   final int index;
   String? productImages;
   String productName;
-  String productDescription; // New field
+  String productDescription;
   double pricePerItem;
   int productId;
   int quantity;
-  //double offerPercent; // New field for offer
+  //double offerPercent;
 
   WishlistCard({
     super.key,

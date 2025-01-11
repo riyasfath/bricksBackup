@@ -26,18 +26,6 @@ class Wishlist extends StatelessWidget {
             color: Appcolors.black,
           ),
         ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 8.0),
-            child: IconButton(
-              icon: const Icon(
-                Icons.shopping_cart,
-                color: Appcolors.black,
-              ),
-              onPressed: () {},
-            ),
-          ),
-        ],
       ),
       body: RefreshIndicator(
         onRefresh: () async {
