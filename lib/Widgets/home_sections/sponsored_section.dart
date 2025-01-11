@@ -38,7 +38,7 @@ class _SponsoredSectionPageState extends State<SponsoredSectionPage> {
               if (Uri.tryParse(imageUrl)?.isAbsolute == true) {
                 return imageUrl;
               } else {
-                return '$SERVER_URL$imageUrl';
+                return imageUrl;
               }
             }
           }

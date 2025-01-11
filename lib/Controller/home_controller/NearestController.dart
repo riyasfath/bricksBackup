@@ -30,10 +30,10 @@ class NearestSuppliersController extends GetxController {
     try {
       nearestSupplierLoading.value = true;
       Position position = await getCurrentLocation();
-      // final latitude = position.latitude;
-      // final longitude = position.longitude;
-      const latitude = 11.8745;
-      const longitude = 75.3704;
+      final latitude = position.latitude;
+      final longitude = position.longitude;
+      // const latitude = 11.8745;
+      // const longitude = 75.3704;
       const radius = 10;
       var suppliers = await HomeServices.getNearestSuppliers(
         latitude: latitude,
