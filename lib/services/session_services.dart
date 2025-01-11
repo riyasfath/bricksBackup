@@ -1,9 +1,11 @@
+import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/domain/Hive/cartcount_items.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/utils/config.dart';
 import 'package:bricksnmix/utils/constants.dart';
 import 'package:dio/dio.dart';
+import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 import 'package:dio/dio.dart' as dio;
 
@@ -72,7 +74,8 @@ class SessionServices {
 
       int dataValue = response.data['Data'];
 
-      print("--------------- > cart count $dataValue");
+      final CartController cartController = Get.find<CartController>();
+      cartController.hiveCartCount.value = dataValue;
 
       await cartBox.put(
         'cartCountKey',
