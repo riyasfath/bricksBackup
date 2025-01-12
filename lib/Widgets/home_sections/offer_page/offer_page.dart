@@ -35,6 +35,7 @@ class _OfferProductPageState extends State<OfferProductPage> {
     return Padding(
       padding: const EdgeInsets.all(4.0),
       child: Container(
+        height: MediaQuery.of(context).size.width / 1.50,
         width: width * 0.45,
         decoration: BoxDecoration(
           boxShadow: [
@@ -111,21 +112,23 @@ class _OfferProductPageState extends State<OfferProductPage> {
                   ),
                 ],
               ),
-              Center(
-                child: SizedBox(
-                  height: 70,
-                  width: 90,
-                  child: offerProductController.productList[widget.index]
-                              .productImages.isNotEmpty &&
-                          offerProductController.productList[widget.index]
-                              .productImages[0].imageUrl.isNotEmpty
-                      ? Image.network(
-                          '$SERVER_URL${offerProductController.productList[widget.index].productImages[0].imageUrl}',
-                          fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) =>
-                              Image.asset(Assets.noImageAvailable),
-                        )
-                      : Image.asset(Assets.noImageAvailable),
+              Expanded(
+                child: Center(
+                  child: SizedBox(
+                    height: 70,
+                    width: 90,
+                    child: offerProductController.productList[widget.index]
+                                .productImages.isNotEmpty &&
+                            offerProductController.productList[widget.index]
+                                .productImages[0].imageUrl.isNotEmpty
+                        ? Image.network(
+                            '$SERVER_URL${offerProductController.productList[widget.index].productImages[0].imageUrl}',
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) =>
+                                Image.asset(Assets.noImageAvailable),
+                          )
+                        : Image.asset(Assets.noImageAvailable),
+                  ),
                 ),
               ),
               SizedBox(height: height * 0.005),

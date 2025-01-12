@@ -140,45 +140,49 @@ class _BrandProductListSectionState extends State<BrandProductListSection> {
                                                     MainAxisAlignment
                                                         .spaceBetween,
                                                 children: [
-                                                  Padding(
-                                                    padding:
-                                                        const EdgeInsets.all(
-                                                            8.0),
-                                                    child: Container(
-                                                      width: ResponsiveInfo
-                                                              .isMobile(context)
-                                                          ? 40
-                                                          : 50,
-                                                      padding: EdgeInsets.all(
-                                                          ResponsiveInfo
-                                                                  .isMobile(
-                                                                      context)
-                                                              ? 3
-                                                              : 5),
-                                                      decoration: BoxDecoration(
-                                                        color: Appcolors.red,
-                                                        border: Border.all(
-                                                            color:
-                                                                Appcolors.red),
-                                                        borderRadius:
-                                                            const BorderRadius
-                                                                .all(
-                                                                Radius.circular(
-                                                                    5)),
-                                                      ),
-                                                      child: Text(
-                                                        product.offerPercent
-                                                                ?.toString() ??
-                                                            '0',
-                                                        textAlign:
-                                                            TextAlign.center,
-                                                        style: TextStyle(
-                                                          fontSize: ResponsiveInfo
-                                                                  .isMobile(
-                                                                      context)
-                                                              ? 7
-                                                              : 10,
-                                                          color: Colors.white,
+                                                  Expanded(
+                                                    child: Padding(
+                                                      padding:
+                                                          const EdgeInsets.all(
+                                                              8.0),
+                                                      child: Container(
+                                                        width: ResponsiveInfo
+                                                                .isMobile(
+                                                                    context)
+                                                            ? 40
+                                                            : 50,
+                                                        padding: EdgeInsets.all(
+                                                            ResponsiveInfo
+                                                                    .isMobile(
+                                                                        context)
+                                                                ? 3
+                                                                : 5),
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          color: Appcolors.red,
+                                                          border: Border.all(
+                                                              color: Appcolors
+                                                                  .red),
+                                                          borderRadius:
+                                                              const BorderRadius
+                                                                  .all(Radius
+                                                                      .circular(
+                                                                          5)),
+                                                        ),
+                                                        child: Text(
+                                                          product.offerPercent
+                                                                  ?.toString() ??
+                                                              '0',
+                                                          textAlign:
+                                                              TextAlign.center,
+                                                          style: TextStyle(
+                                                            fontSize: ResponsiveInfo
+                                                                    .isMobile(
+                                                                        context)
+                                                                ? 7
+                                                                : 10,
+                                                            color: Colors.white,
+                                                          ),
                                                         ),
                                                       ),
                                                     ),

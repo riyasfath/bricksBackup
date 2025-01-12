@@ -26,18 +26,6 @@ class Wishlist extends StatelessWidget {
             color: Appcolors.black,
           ),
         ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 8.0),
-            child: IconButton(
-              icon: const Icon(
-                Icons.shopping_cart,
-                color: Appcolors.black,
-              ),
-              onPressed: () {},
-            ),
-          ),
-        ],
       ),
       body: RefreshIndicator(
         onRefresh: () async {
@@ -128,11 +116,11 @@ class Wishlist extends StatelessWidget {
                               index: index,
                               productImages: wishlistItem.productImages ?? '',
                               productName: wishlistItem.productName,
-                              productDescription: "Bricks are..",
+                              productDescription: wishlistItem.description,
                               pricePerItem: wishlistItem.pricePerItem,
                               productId: wishlistItem.productId,
                               quantity: wishlistItem.minOrderQuantity,
-                              //offerPercent: wishlistItem.offerPercent,
+                              offerPercent: wishlistItem.offerPercent,
                             );
                           },
                           separatorBuilder: (context, index) =>
