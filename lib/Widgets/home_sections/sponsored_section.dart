@@ -27,9 +27,7 @@ class _SponsoredSectionPageState extends State<SponsoredSectionPage> {
   @override
   void initState() {
     super.initState();
-
     String SERVER_URL = ApiConfig.baseUrl;
-
     sponsorImg = widget.productList
         .map((product) {
           if (product is SponsorModel) {
@@ -38,7 +36,7 @@ class _SponsoredSectionPageState extends State<SponsoredSectionPage> {
               if (Uri.tryParse(imageUrl)?.isAbsolute == true) {
                 return imageUrl;
               } else {
-                return imageUrl;
+                return '$SERVER_URL$imageUrl';
               }
             }
           }
