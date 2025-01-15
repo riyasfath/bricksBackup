@@ -2,6 +2,7 @@ import 'package:bricksnmix/Bindings/profile_binding.dart';
 import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Controller/ProfileController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/logout_popup.dart';
+import 'package:bricksnmix/Custom_Widget/snackbar/coming_soon_snackbar.dart';
 import 'package:bricksnmix/Screens/address/select_address.dart';
 import 'package:bricksnmix/Screens/auth/edit_profile.dart';
 import 'package:bricksnmix/Screens/auth/login.dart';
@@ -150,6 +151,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     color: Appcolors.orange,
                     context: context,
                     targetPage: const PaymentsPage(),
+                    fieldName: 'payments',
                   ),
                   buildListTile(
                     iconData: Icons.wifi_off,
@@ -158,6 +160,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     color: Appcolors.lightBlueAccent,
                     context: context,
                     targetPage: const OfflinePoliciesPage(),
+                    fieldName: 'offline_policies',
                   ),
                   buildListTile(
                     iconData: Icons.person_add,
@@ -175,6 +178,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     color: Appcolors.blueAccent,
                     context: context,
                     targetPage: const CommunicationPreferencesPage(),
+                    fieldName: 'communication_preferences',
                   ),
                   buildListTile(
                     iconData: Icons.web_stories,
@@ -183,6 +187,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     color: Appcolors.purple,
                     context: context,
                     targetPage: const Sellonbricksnmix(),
+                    fieldName: 'sell_on_bricksnmix',
                   ),
                   buildListTile(
                     iconData: Icons.language,
@@ -191,15 +196,17 @@ class _ProfilePageState extends State<ProfilePage> {
                     color: Appcolors.red,
                     context: context,
                     targetPage: const VisitWebsitePage(),
+                    fieldName: 'visit_out_website',
                   ),
                   buildListTile(
-                      iconData: Icons.star_rate_outlined,
-                      title: 'Rate us',
-                      subtitle: 'How did you like Bricksnmix app',
-                      color: Appcolors.amber,
-                      context: context,
-                      targetPage: const RateUsPage(),
-                      fieldName: 'rate_us'),
+                    iconData: Icons.star_rate_outlined,
+                    title: 'Rate us',
+                    subtitle: 'How did you like Bricksnmix app',
+                    color: Appcolors.amber,
+                    context: context,
+                    targetPage: const RateUsPage(),
+                    fieldName: 'rate_us',
+                  ),
                 ],
               ),
             ),
@@ -212,6 +219,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   color: Appcolors.legal,
                   context: context,
                   targetPage: const LegalInfoPage(),
+                  fieldName: 'legal_info',
                 ),
                 buildListTile(
                   iconData: Icons.person_search_rounded,
@@ -294,6 +302,16 @@ class _ProfilePageState extends State<ProfilePage> {
           } else {
             Get.to(() => const Login());
           }
+        } else if (fieldName == 'payments') {
+          showComingSoonMessage(context);
+        } else if (fieldName == 'offline_policies') {
+          showComingSoonMessage(context);
+        } else if (fieldName == 'communication_preferences') {
+          showComingSoonMessage(context);
+        } else if (fieldName == 'visit_out_website') {
+          showComingSoonMessage(context);
+        } else if (fieldName == 'legal_info') {
+          showComingSoonMessage(context);
         } else if (fieldName == 'edit_profile') {
           Get.to(
             () => const EditProfile(),
@@ -306,7 +324,7 @@ class _ProfilePageState extends State<ProfilePage> {
             Get.to(() => const Login());
           }
         } else if (title == 'Sell on bricksnmix') {
-          final Uri url = Uri.parse('https://google.com');
+          final Uri url = Uri.parse('https://www.bricksnmix.com/seller/login');
           await _launchUrl(url);
         } else if (title == 'Visit our website') {
           final Uri url = Uri.parse('https://flutter.dev');

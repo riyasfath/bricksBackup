@@ -19,6 +19,11 @@ class NearestSuppliersController extends GetxController {
   var supplierProductLoading = true.obs;
   var supplierOfferProductLoading = true.obs;
   var errorMessage = ''.obs;
+  var isPopupShown = false.obs;
+
+  void setPopupShown(bool value) {
+    isPopupShown.value = value;
+  }
 
   @override
   void onInit() {
@@ -42,6 +47,11 @@ class NearestSuppliersController extends GetxController {
       );
 
       nearestSuppliers.value = suppliers;
+      if (nearestSuppliers.isEmpty) {
+        isPopupShown(false);
+      } else {
+        isPopupShown(true);
+      }
     } catch (e) {
       errorMessage.value = e.toString();
     } finally {
