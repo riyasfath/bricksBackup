@@ -47,7 +47,81 @@ class NearestSuppliers extends StatelessWidget {
                   return Center(
                       child: Text('Error: ${controller.getErrorMessage}'));
                 } else if (controller.nearestSuppliers.isEmpty) {
-                  return const Center(child: Text("No suppliers found."));
+                  if (!controller.isPopupShown.value) {
+                    Future.delayed(Duration.zero, () {
+                      showDialog(
+                        context: context,
+                        barrierDismissible: false,
+                        builder: (context) {
+                          return AlertDialog(
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12.0),
+                            ),
+                            title: const Row(
+                              children: [
+                                Icon(
+                                  Icons.warning,
+                                  color: Appcolors.red,
+                                  size: 24,
+                                ),
+                                SizedBox(width: 8),
+                                Text(
+                                  'No Suppliers Nearby',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 18,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            content: const Text(
+                              "We couldn't find any suppliers within a 10 km radius. Please try again later or move to another location.",
+                              textAlign: TextAlign.justify,
+                              style: TextStyle(fontSize: 16),
+                            ),
+                            actionsAlignment: MainAxisAlignment.end,
+                            actions: [
+                              ElevatedButton(
+                                onPressed: () {
+                                  Navigator.of(context).pop();
+                                  controller.setPopupShown(true);
+                                  controller.fetchNearestSuppliers();
+                                },
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: Appcolors.blueAccent,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(8.0),
+                                  ),
+                                ),
+                                child: const Text(
+                                  'Try Again',
+                                  style: TextStyle(color: Appcolors.pureWhite),
+                                ),
+                              ),
+                              TextButton(
+                                onPressed: () {
+                                  Navigator.of(context).pop();
+                                  controller.setPopupShown(true);
+                                },
+                                child: const Text(
+                                  'OK',
+                                  style: TextStyle(
+                                    color: Appcolors.blueAccent,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          );
+                        },
+                      );
+                    });
+                  }
+                  return const Center(
+                    child: Text(
+                      "We couldn't find any suppliers within a 10 km radius. Please try again later or move to another location.",
+                    ),
+                  );
                 } else {
                   return ListView.builder(
                     scrollDirection: Axis.horizontal,

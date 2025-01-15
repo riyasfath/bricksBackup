@@ -312,9 +312,7 @@ class _ProfilePageState extends State<ProfilePage> {
           showComingSoonMessage(context);
         } else if (fieldName == 'legal_info') {
           showComingSoonMessage(context);
-        }
-        
-        else if (fieldName == 'edit_profile') {
+        } else if (fieldName == 'edit_profile') {
           Get.to(
             () => const EditProfile(),
             binding: ProfileBinding(),
@@ -325,8 +323,8 @@ class _ProfilePageState extends State<ProfilePage> {
           } else {
             Get.to(() => const Login());
           }
-        } else if (fieldName == 'sell_on_bricksnmix') {
-          final Uri url = Uri.parse('https://google.com');
+        } else if (title == 'Sell on bricksnmix') {
+          final Uri url = Uri.parse('https://www.bricksnmix.com/seller/login');
           await _launchUrl(url);
         } else if (title == 'Visit our website') {
           final Uri url = Uri.parse('https://flutter.dev');
