@@ -3,7 +3,7 @@ class BannerProductModel {
   int vendor;
   int category;
   int subcategory;
-  String brand;
+  int brand;
   String name;
   double price;
   double? offerPercent;
@@ -49,7 +49,7 @@ class BannerProductModel {
       vendor: json['vendor'],
       category: json['category'],
       subcategory: json['subcategory'],
-      brand: json['brand'] ?? '',
+      brand: json['brand'] ?? 0,
       name: json['name'],
       price: json['price'].toDouble(),
       offerPercent: json['offer_percent'].toDouble(),
