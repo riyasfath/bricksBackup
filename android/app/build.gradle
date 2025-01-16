@@ -32,7 +32,6 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace = "com.example.bricksnmix"
-    compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
     compileSdkVersion 34
 

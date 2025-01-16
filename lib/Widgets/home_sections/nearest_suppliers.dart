@@ -54,6 +54,7 @@ class NearestSuppliers extends StatelessWidget {
                         barrierDismissible: false,
                         builder: (context) {
                           return AlertDialog(
+                            backgroundColor: Appcolors.pureWhite,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12.0),
                             ),
