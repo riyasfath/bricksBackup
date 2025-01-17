@@ -71,7 +71,7 @@ class _SplashState extends State<Splash> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Appcolors.backgroundsplash,
+      backgroundColor: Appcolors.logobackgroundgreen,
       body: SafeArea(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

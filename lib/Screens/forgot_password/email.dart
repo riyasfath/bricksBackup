@@ -47,10 +47,10 @@ class _EmailScreenSectionState extends State<EmailScreenSection> {
             children: [
               const SizedBox(height: 15),
               Container(
-                width: 70,
-                height: 70,
+                width: 80,
+                height: 80,
                 decoration: BoxDecoration(
-                  color: Appcolors.backgroundsplash,
+                  color: Appcolors.logobackgroundgreen,
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: ClipRRect(
@@ -66,10 +66,10 @@ class _EmailScreenSectionState extends State<EmailScreenSection> {
                 'Bricksnmix',
                 style: TextStyle(
                   fontSize: 20,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w900,
                 ),
               ),
-              const SizedBox(height: 15),
+              const SizedBox(height: 40),
               Form(
                 key: _formKey,
                 child: Column(
@@ -101,7 +101,7 @@ class _EmailScreenSectionState extends State<EmailScreenSection> {
                     //     color: Appcolors.textGrey,
                     //   ),
                     // ),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 15),
                     TextFormField(
                       cursorColor: Appcolors.black,
                       controller: _emailController,

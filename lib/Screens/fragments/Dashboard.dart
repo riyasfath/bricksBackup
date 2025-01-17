@@ -6,7 +6,6 @@ import 'package:bricksnmix/Controller/home_controller/FastMovingItemsController.
 import 'package:bricksnmix/Controller/home_controller/NearestController.dart';
 import 'package:bricksnmix/Controller/home_controller/SponsorController.dart';
 import 'package:bricksnmix/Controller/home_controller/OfferProductController.dart';
-import 'package:bricksnmix/Controller/home_controller/TrendingBrandController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Controller/searchController.dart';
 import 'package:bricksnmix/Widgets/brands_section.dart';
@@ -19,7 +18,6 @@ import 'package:bricksnmix/Widgets/home_sections/home_img_section/extra_percenta
 import 'package:bricksnmix/Widgets/home_sections/home_img_section/hire_pickup_poster.dart';
 import 'package:bricksnmix/Widgets/home_sections/home_img_section/reward_point_poster.dart';
 import 'package:bricksnmix/Widgets/home_sections/home_img_section/trust_poster.dart';
-import 'package:bricksnmix/Widgets/home_sections/home_poster_last.dart';
 import 'package:bricksnmix/Widgets/home_sections/nearest_suppliers.dart';
 import 'package:bricksnmix/Widgets/home_sections/banner_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/search_bar_widget.dart';
@@ -27,7 +25,6 @@ import 'package:bricksnmix/Widgets/home_sections/subCategory.dart';
 import 'package:bricksnmix/Widgets/home_sections/sponsored_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/offer_product_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/top_rated_product.dart';
-import 'package:bricksnmix/Widgets/home_sections/trending_brand_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/trending_products_sections.dart';
 import 'package:bricksnmix/domain/connect_option_model.dart';
 import 'package:bricksnmix/utils/call_and_message/call_service.dart';

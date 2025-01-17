@@ -51,7 +51,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
           },
           child: const CircleAvatar(
             foregroundImage: AssetImage(
-              Assets.logo,
+              Assets.assetslogo,
             ),
           ),
         ),
@@ -135,8 +135,8 @@ class _AppBarWidgetState extends State<AppBarWidget> {
                               : "SIGN IN",
                           style: TextStyle(
                             color: loginController.checkingIsLoggedIn.isTrue
-                                ? Colors.red // Red for "Sign Out" text
-                                : Appcolors.grey, // Grey for "Sign In" text
+                                ? Appcolors.red
+                                : Appcolors.grey,
                             fontWeight: FontWeight.bold,
                             fontSize: 12,
                           ),

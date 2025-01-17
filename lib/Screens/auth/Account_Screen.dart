@@ -63,9 +63,9 @@ class _CreateAccountState extends State<CreateAccount> {
                     // height: 100,
                     ),
                 const Padding(
-                  padding: EdgeInsets.only(right: 90.0, top: 70),
+                  padding: EdgeInsets.only(right: 120.0, top: 70),
                   child: Text(
-                    "Create Your account",
+                    "Create your account",
                     style: TextStyle(fontSize: 25, fontWeight: FontWeight.w900),
                   ),
                 ),
@@ -98,7 +98,7 @@ class _CreateAccountState extends State<CreateAccount> {
                     border: InputBorder.none,
                     filled: true,
                     fillColor: Appcolors.white,
-                    hintText: "Enter The Username",
+                    hintText: "Enter Username",
                     hintStyle: TextStyle(fontSize: 13),
                   ),
                 ),
@@ -132,7 +132,7 @@ class _CreateAccountState extends State<CreateAccount> {
                     border: InputBorder.none,
                     filled: true,
                     fillColor: Appcolors.white,
-                    hintText: "Enter The Email",
+                    hintText: "Enter Email",
                     hintStyle: TextStyle(fontSize: 13),
                   ),
                 ),
@@ -178,7 +178,7 @@ class _CreateAccountState extends State<CreateAccount> {
                     border: InputBorder.none,
                     filled: true,
                     fillColor: Appcolors.white,
-                    hintText: "Enter The Password",
+                    hintText: "Enter Password",
                     hintStyle: const TextStyle(fontSize: 13),
                     suffixIcon: IconButton(
                       icon: Icon(
@@ -230,7 +230,7 @@ class _CreateAccountState extends State<CreateAccount> {
                     border: InputBorder.none,
                     filled: true,
                     fillColor: Appcolors.white,
-                    hintText: "Enter The Confirm Password",
+                    hintText: "Enter Confirm Password",
                     hintStyle: const TextStyle(fontSize: 13),
                     suffixIcon: IconButton(
                       icon: Icon(
@@ -256,8 +256,14 @@ class _CreateAccountState extends State<CreateAccount> {
                           is_checked = val!;
                         });
                       },
+                      activeColor: Appcolors.forestGreen,
+                      side: const BorderSide(
+                          color: Appcolors.forestGreen, width: 1),
                     ),
-                    const Text(" I understand the "),
+                    const Text(
+                      " I understand the ",
+                      style: TextStyle(color: Appcolors.black),
+                    ),
                     const Text(
                       "terms & policy",
                       style: TextStyle(
@@ -269,14 +275,19 @@ class _CreateAccountState extends State<CreateAccount> {
 
                 Obx(() {
                   return SizedBox(
-                    width: 300,
-                    height: 50, // Set a fixed height for the button
+                    width: double.infinity,
+                    height: 50,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
                         backgroundColor: is_checked
-                            ? const Color.fromARGB(255, 80, 176, 78)
-                            : const Color.fromARGB(255, 70, 178, 70),
+                            // ? const Color.fromARGB(255, 80, 176, 78)
+                            // : const Color.fromARGB(255, 70, 178, 70),
+                            ? Appcolors.forestGreen
+                            : Appcolors.forestGreen,
                         foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
                       ),
                       onPressed: signupController.isLoading.isTrue
                           ? null
@@ -297,18 +308,21 @@ class _CreateAccountState extends State<CreateAccount> {
                           : const Text(
                               'SIGN UP',
                               style: TextStyle(
-                                fontSize: 20,
+                                fontSize: 15,
                                 color: Appcolors.white,
-                                fontWeight: FontWeight.bold,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                     ),
                   );
                 }),
+                const SizedBox(
+                  height: 10,
+                ),
 
                 const Text("or sign up with"),
                 const SizedBox(
-                  height: 10,
+                  height: 15,
                 ),
 
                 // SizedBox(height: 10,width: 10,),

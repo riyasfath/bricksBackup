@@ -3,7 +3,7 @@ class Assets {
   Assets._();
 
   static const String assetsBox = 'assets/box.png';
-  static const String assetslogo = 'assets/logo.png';
+  static const String assetslogo = 'assets/bricknmixlogo.png';
   static const String assetsBricksnmixlogo = 'assets/bricksnmixlogo.jpg';
   static const String assetsBricksnmixlogoRemovebgPreview =
       'assets/bricksnmixlogo-removebg-preview.png';
@@ -97,8 +97,8 @@ class Assets {
   static const String logo = 'assets/logo.png';
   static const String noImageAvailable = 'assets/images/no_img.png';
   static const String googlelogo = 'assets/google....-removebg-preview.png';
-  static const String facebooklogo =
-      'assets/facebook.....-removebg-preview.png';
+  static const String facebooklogo = 'assets/facebook.png';
+  // 'assets/facebook.....-removebg-preview.png';
   static const String twitterlogo = 'assets/twitter...-removebg-preview.png';
   static const String noDataFoundImg = 'assets/images/no_data_found.png';
   static const String emptyCartImg = 'assets/cartttttttt-removebg-preview.png';
@@ -123,8 +123,10 @@ class Assets {
       'assets/christmas_offer_poster.jpg';
   static const String sampleImageSteel = 'assets/sample_image_steel.png';
   static const String hirePickupImg = 'assets/hire_pickup_img.png';
-  static const String extraPercentageImg = 'assets/homecategory/extra_percentage_img.png';
-  static const String rewardPoingImg = 'assets/homecategory/reward_point_img.png';
+  static const String extraPercentageImg =
+      'assets/homecategory/extra_percentage_img.png';
+  static const String rewardPoingImg =
+      'assets/homecategory/reward_point_img.png';
   static const String trustImg = 'assets/homecategory/trust_img.png';
   static const String emiOptionImg = 'assets/homecategory/emi_option_img.png';
 }

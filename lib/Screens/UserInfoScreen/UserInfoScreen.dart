@@ -39,14 +39,17 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                   width: width * 0.30,
                   height: height * 0.15,
                   decoration: BoxDecoration(
-                    color: Appcolors.backgroundsplash,
+                    color: Appcolors.logobackgroundgreen,
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(20),
-                    child: Image.asset(
-                      Assets.assetslogo,
-                      fit: BoxFit.cover,
+                    child: SizedBox(
+                      width: width * 0.5,
+                      height: height * 0.5,
+                      child: Image.asset(
+                        Assets.assetslogo,
+                      ),
                     ),
                   ),
                 ),
@@ -55,7 +58,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                   'Bricksnmix',
                   style: TextStyle(
                     fontSize: 28,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w900,
                   ),
                 ),
                 SizedBox(height: height * 0.1),
@@ -87,11 +90,13 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                           ),
                         ),
                         validator: (value) {
+                          value = value?.trim();
+
                           if (value == null || value.isEmpty) {
                             return 'Please enter your email';
                           }
                           if (!RegExp(r'^[^@]+@gmail\.com$').hasMatch(value)) {
-                            return 'Please enter a valid email';
+                            return 'Please enter a valid email with @gmail.com';
                           }
                           return null;
                         },
