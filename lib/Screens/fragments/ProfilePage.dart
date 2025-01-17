@@ -215,11 +215,11 @@ class _ProfilePageState extends State<ProfilePage> {
               children: [
                 buildListTile(
                   iconData: Icons.info_outline,
-                  title: 'Legal info',
+                  title: 'Privacy Policy',
                   color: Appcolors.legal,
                   context: context,
                   targetPage: const LegalInfoPage(),
-                  fieldName: 'legal_info',
+                  fieldName: 'privacy_policy',
                 ),
                 buildListTile(
                   iconData: Icons.person_search_rounded,
@@ -243,6 +243,13 @@ class _ProfilePageState extends State<ProfilePage> {
                       fieldName: 'auth',
                     );
                   },
+                ),
+                buildListTile(
+                  iconData: Icons.person_search_rounded,
+                  title: 'version: ',
+                  color: Appcolors.black,
+                  context: context,
+                  targetPage: const AboutScreen(),
                 ),
               ],
             ),
@@ -310,8 +317,9 @@ class _ProfilePageState extends State<ProfilePage> {
           showComingSoonMessage(context);
         } else if (fieldName == 'visit_out_website') {
           showComingSoonMessage(context);
-        } else if (fieldName == 'legal_info') {
-          showComingSoonMessage(context);
+        } else if (fieldName == 'privacy_policy') {
+          final Uri url = Uri.parse('https://bricksnmix-100b2.web.app/');
+          await _launchUrl(url);
         } else if (fieldName == 'edit_profile') {
           Get.to(
             () => const EditProfile(),

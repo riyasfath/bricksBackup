@@ -176,20 +176,6 @@ class _ShoppingPageState extends State<ShoppingPage> {
           ],
         ),
       ),
-      // bottomNavigationBar: BottomNavigationBar(
-      //   items: const <BottomNavigationBarItem>[
-      //     BottomNavigatiofnBarItem(
-      //       icon: Icon(Icons.sort),
-      //       label: 'Sort By',
-      //     ),
-      //     BottomNavigationBarItem(
-      //       icon: Icon(Icons.filter_list),
-      //       label: 'Filter',
-      //     ),
-      //   ],
-      //   currentIndex: _selectedIndex,
-      //   onTap: _onBottomNavigationItemTapped,
-      // ),
     );
   }
 
