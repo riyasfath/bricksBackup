@@ -105,10 +105,15 @@ class _LoginState extends State<Login> {
                             vertical: 16.0,
                             horizontal: 10.0,
                           ),
-                          border: InputBorder.none,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.all(
+                              Radius.circular(10),
+                            ),
+                            borderSide: BorderSide.none,
+                          ),
                           filled: true,
                           fillColor: Appcolors.white,
-                          hintText: "Enter The Username",
+                          hintText: "Enter Username",
                           hintStyle: TextStyle(
                               fontSize: 13, color: Appcolors.textcolor),
                         ),
@@ -147,18 +152,21 @@ class _LoginState extends State<Login> {
                         decoration: InputDecoration(
                           contentPadding: const EdgeInsets.symmetric(
                               vertical: 16.0, horizontal: 10.0),
-                          border: InputBorder.none,
                           filled: true,
                           fillColor: Appcolors.white,
-                          hintText: "Enter The Password",
+                          border: const OutlineInputBorder(
+                            borderRadius: BorderRadius.all(
+                              Radius.circular(10),
+                            ),
+                            borderSide: BorderSide.none,
+                          ),
+                          hintText: "Enter Password",
                           hintStyle: const TextStyle(
                               fontSize: 13, color: Appcolors.textcolor),
                           suffixIcon: IconButton(
-                            icon: Icon(
-                              passwordVisible
-                                  ? Icons.visibility
-                                  : Icons.visibility_off,
-                            ),
+                            icon: Icon(passwordVisible
+                                ? Icons.visibility_off
+                                : Icons.visibility),
                             onPressed: () {
                               setState(() {
                                 passwordVisible = !passwordVisible;

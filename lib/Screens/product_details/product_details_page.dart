@@ -346,7 +346,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                       Row(
                                         children: [
                                           Text(
-                                            "\$${controller.productList[0].actualPrice.toString()}",
+                                            " ₹${controller.productList[0].actualPrice.toString()}",
                                             style: const TextStyle(
                                               fontSize: 18,
                                               color: Appcolors.textGrey,
@@ -357,7 +357,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                           ),
                                           const SizedBox(width: 8),
                                           Text(
-                                            '\$${controller.productList[0].price.toString()}',
+                                            ' ₹${controller.productList[0].price.toString()}',
                                             style: const TextStyle(
                                               fontSize: 24,
                                               fontWeight: FontWeight.bold,

@@ -309,8 +309,8 @@ class _CategoryFastMovingState extends State<CategoryFastMoving> {
                                                   children: [
                                                     Text(
                                                       product.price != null
-                                                          ? "\$ ${double.parse(product.price.toStringAsFixed(1))}"
-                                                          : "\$ 0",
+                                                          ? "₹${double.parse(product.price.toStringAsFixed(1))}"
+                                                          : "₹0",
                                                       maxLines: 2,
                                                       style: TextStyle(
                                                         fontSize: ResponsiveInfo

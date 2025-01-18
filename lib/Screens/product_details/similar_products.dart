@@ -242,10 +242,10 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                                           }
                                                           product.isWishlisted =
                                                               !product
-                                                                  .isWishlisted; // Toggle the state locally
+                                                                  .isWishlisted;
                                                           productDetailsController
                                                               .productList
-                                                              .refresh(); // Refresh list to reflect changes
+                                                              .refresh();
                                                         });
                                                         print(
                                                             'Icon color: ${product.isWishlisted ? "Red" : "Black"}');
@@ -315,8 +315,8 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                                   children: [
                                                     Text(
                                                       product.price != null
-                                                          ? "\$ ${product.price}"
-                                                          : "\$ 0",
+                                                          ? " ₹${product.price}"
+                                                          : " ₹0",
                                                       maxLines: 2,
                                                       style: TextStyle(
                                                         fontSize: ResponsiveInfo

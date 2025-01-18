@@ -309,8 +309,8 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
                                                   children: [
                                                     Text(
                                                       product.price != null
-                                                          ? " \$ ${product.price}"
-                                                          : "\$ 0",
+                                                          ? " ₹${product.price}"
+                                                          : " ₹0",
                                                       maxLines: 2,
                                                       style: TextStyle(
                                                         fontSize: ResponsiveInfo
@@ -319,7 +319,7 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
                                                             ? 13
                                                             : 15,
                                                         fontWeight:
-                                                            FontWeight.bold,
+                                                            FontWeight.w900,
                                                         color: Appcolors.black,
                                                       ),
                                                     ),

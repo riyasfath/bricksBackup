@@ -49,9 +49,14 @@ class _AppBarWidgetState extends State<AppBarWidget> {
           onTap: () {
             locationController.getCurrentLocation();
           },
-          child: const CircleAvatar(
-            foregroundImage: AssetImage(
-              Assets.assetslogo,
+          child: CircleAvatar(
+            backgroundColor: Appcolors.logobackgroundgreen,
+            child: Transform.scale(
+              scale: 0.8,
+              child: Image.asset(
+                Assets.assetslogo,
+                fit: BoxFit.cover,
+              ),
             ),
           ),
         ),
