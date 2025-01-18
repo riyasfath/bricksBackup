@@ -24,8 +24,6 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
   @override
   void initState() {
     super.initState();
-
-    // trendingproductscontroller.onInit();
   }
 
   @override
@@ -107,13 +105,9 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                   productDetailsController
                                       .getSimilarProduct(product.id);
                                   trendingproductscontroller.getAllProducts();
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => ProductDetailsPage(
-                                        prodId: product.id,
-                                      ),
-                                    ),
+                                  Get.to(
+                                    () =>
+                                        ProductDetailsPage(prodId: product.id),
                                   );
                                 },
                                 child: SizedBox(
@@ -161,7 +155,6 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                                                 .imageUrl
                                                                 .isNotEmpty
                                                         ? Image.network(
-                                                            // '$SERVER_URL${product.productImages[0].imageUrl}',
                                                             product
                                                                 .productImages[
                                                                     0]

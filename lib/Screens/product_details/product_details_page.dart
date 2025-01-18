@@ -1,7 +1,9 @@
 import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
+import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/Screens/cart/user_cart.dart';
+import 'package:bricksnmix/Screens/fragments/Dashboard.dart';
 import 'package:bricksnmix/Screens/product_details/add_to_cart_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/product_details/make_your_order.dart';
 import 'package:bricksnmix/Screens/product_details/reviews_page.dart';
@@ -55,7 +57,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
-            Navigator.pop(context);
+            Get.back();
           },
         ),
         actions: [
@@ -128,8 +130,6 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                       ),
                     );
                   } else {
-                    print(
-                        "iswishlisted ${controller.productList[0].isWishlisted}");
                     return Column(
                       children: [
                         Expanded(
@@ -423,7 +423,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                       ),
                                       SizedBox(height: height * 0.01),
                                       const MakeYourOrderSection(),
-                                      SizedBox(height: height * 0.02),
+                                      SizedBox(height: height * 0.01),
                                       const SimilarProductSection(),
                                       SizedBox(height: height * 0.01),
                                       const Text(
@@ -593,35 +593,6 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                                     ],
                                                   ),
                                                 ),
-
-                                                // const SizedBox(height: 16.0),
-                                                // const Row(
-                                                //   children: [
-                                                //     Icon(
-                                                //       Icons.local_offer,
-                                                //       color: Colors.black,
-                                                //     ),
-                                                //     SizedBox(width: 8),
-                                                //     Expanded(
-                                                //       child: Text(
-                                                //         'Exclusive for first order',
-                                                //         style: TextStyle(
-                                                //           fontSize: 16,
-                                                //           fontWeight:
-                                                //               FontWeight.bold,
-                                                //         ),
-                                                //       ),
-                                                //     ),
-                                                //   ],
-                                                // ),
-                                                // const SizedBox(height: 16.0),
-                                                // const Text(
-                                                //   'A special offer for first-time Alibaba.com buyers',
-                                                //   style: TextStyle(
-                                                //     fontSize: 14,
-                                                //     color: Appcolors.black,
-                                                //   ),
-                                                // ),
                                                 const SizedBox(height: 16.0),
                                                 const Row(
                                                   children: [

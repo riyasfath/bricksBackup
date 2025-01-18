@@ -7,7 +7,6 @@ import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
-import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
@@ -24,8 +23,6 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
   @override
   void initState() {
     super.initState();
-
-    // trendingproductscontroller.onInit();
   }
 
   @override
@@ -102,14 +99,9 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
                                   productDetailsController
                                       .getSimilarProduct(product.id);
                                   controller.getAllProducts();
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => ProductDetailsPage(
+                                  Get.to(() => ProductDetailsPage(
                                         prodId: product.id,
-                                      ),
-                                    ),
-                                  );
+                                      ));
                                 },
                                 child: SizedBox(
                                   width: ResponsiveInfo.isMobile(context)

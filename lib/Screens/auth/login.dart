@@ -87,7 +87,7 @@ class _LoginState extends State<Login> {
                       ),
                       const SizedBox(height: 20),
                       const Text(
-                        "Email",
+                        "Username",
                         style: TextStyle(color: Appcolors.textcolor),
                       ),
                       const SizedBox(height: 10),
