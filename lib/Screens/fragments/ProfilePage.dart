@@ -56,26 +56,7 @@ class _ProfilePageState extends State<ProfilePage> {
             Column(
               children: [
                 SizedBox(height: height * 0.02),
-                // Center(
-                //   child: Container(
-                //     width: width * 0.3,
-                //     height: width * 0.3,
-                //     decoration: BoxDecoration(
-                //       shape: BoxShape.circle,
-                //       border: Border.all(
-                //         color: Appcolors.forestGreen,
-                //         width: 4.0,
-                //       ),
-                //     ),
-                //     child: CircleAvatar(
-                //       backgroundImage: const NetworkImage(
-                //           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmSRxIG6iRu_clkGk8_1QwzHKAUzgItuvyfw&s"),
-                //       radius: (width * 0.3) / 2,
-                //     ),
-                //   ),
-                // ),
                 SizedBox(height: height * 0.02),
-
                 GetBuilder(
                     init: ProfileController(),
                     builder: (controller) {

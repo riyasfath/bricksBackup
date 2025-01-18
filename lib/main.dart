@@ -50,7 +50,7 @@ Future<void> main() async {
   final CartController cartController = Get.find();
   cartController.loadCartCount();
 
-  WebSocketService.webSocket();
+  // WebSocketService.webSocket();
 
   initializeNotifications();
   runApp(
