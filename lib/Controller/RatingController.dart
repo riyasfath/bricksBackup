@@ -55,4 +55,24 @@ class RatingController extends GetxController {
       getReviewLoading(false);
     }
   }
+
+  Future<void> addAppReview(pRating) async {
+    try {
+      addReviewLoading(true);
+
+      String? errorMessage = await RatingServices.addAppReview(pRating);
+
+      if (errorMessage == null) {
+        showCustomSnackbar('App Review added successfully');
+
+        Get.to(() => const HomeScreen());
+      } else {
+        showFailureSnackbar('Error', errorMessage);
+      }
+    } catch (error) {
+      showFailureSnackbar('Error', 'Failed To Add App Review');
+    } finally {
+      addReviewLoading(false);
+    }
+  }
 }

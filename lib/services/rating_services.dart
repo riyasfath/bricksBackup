@@ -75,4 +75,42 @@ class RatingServices {
       throw Exception('Failed to load Address');
     }
   }
+
+  static Future<String?> addAppReview(double pRating) async {
+    try {
+      final dio = Dio();
+      final token = await getToken();
+
+      if (token == null) {
+        print('No token found');
+        return null;
+      }
+
+      final options = Options(
+        headers: {
+          'Authorization': 'Token $token',
+        },
+      );
+
+      var data = {
+        'rating': pRating,
+      };
+
+      final response = await dio.post(
+        ApiConstants.addAppRatingEndPoint,
+        options: options,
+        data: data,
+      );
+
+      if (response.statusCode == 201) {
+        return null;
+      } else {
+        return formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
 }

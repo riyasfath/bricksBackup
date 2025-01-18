@@ -122,6 +122,8 @@ class ApiConstants {
   static String addReviewsEndPoint = '$SERVER_URL/accounts/api/reviews/add/';
   static String getReviewsEndPoint(int productId) =>
       '$SERVER_URL/products/reviews/$productId/';
+  static String addAppRatingEndPoint =
+      '$SERVER_URL/accounts/app-feedback/create/';
 
   // seller
   static String sellerSignupEndpoint = '$SERVER_URL/accounts/seller-signup/';
