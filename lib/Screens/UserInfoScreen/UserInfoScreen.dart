@@ -70,8 +70,6 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                       const Text(
                         "Email",
                         style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
                           color: Appcolors.textcolor,
                         ),
                       ),
@@ -80,8 +78,12 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                         cursorColor: Appcolors.black,
                         controller: _emailController,
                         decoration: const InputDecoration(
+                          contentPadding: EdgeInsets.symmetric(
+                            vertical: 16.0,
+                            horizontal: 10.0,
+                          ),
                           filled: true,
-                          fillColor: Appcolors.usertextfield,
+                          fillColor: Appcolors.white,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.all(
                               Radius.circular(10),
@@ -105,8 +107,6 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                       const Text(
                         "Phone Number",
                         style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
                           color: Appcolors.textcolor,
                         ),
                       ),
@@ -116,7 +116,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                         controller: _phoneController,
                         decoration: const InputDecoration(
                           filled: true,
-                          fillColor: Appcolors.usertextfield,
+                          fillColor: Appcolors.white,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.all(
                               Radius.circular(10),

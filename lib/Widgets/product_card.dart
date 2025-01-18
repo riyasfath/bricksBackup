@@ -134,7 +134,7 @@ class _ProductCardState extends State<ProductCard> {
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
                                 Text(
-                                  '\$${homeCategoryController.productList[widget.index].price}',
+                                  ' ₹${homeCategoryController.productList[widget.index].price}',
                                   style: TextStyle(
                                     fontSize: width * 0.04,
                                     fontWeight: FontWeight.bold,
@@ -143,7 +143,7 @@ class _ProductCardState extends State<ProductCard> {
                                 ),
                                 SizedBox(width: width * 0.02),
                                 Text(
-                                  '\$${homeCategoryController.productList[widget.index].actualPrice}',
+                                  ' ₹${homeCategoryController.productList[widget.index].actualPrice}',
                                   style: TextStyle(
                                     fontSize: width * 0.032,
                                     fontWeight: FontWeight.bold,

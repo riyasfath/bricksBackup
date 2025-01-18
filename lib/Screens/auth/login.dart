@@ -87,7 +87,8 @@ class _LoginState extends State<Login> {
                       ),
                       const SizedBox(height: 20),
                       const Text(
-                        "Email",
+                        // "Email",
+                        "Name",
                         style: TextStyle(color: Appcolors.textcolor),
                       ),
                       const SizedBox(height: 10),
@@ -105,10 +106,15 @@ class _LoginState extends State<Login> {
                             vertical: 16.0,
                             horizontal: 10.0,
                           ),
-                          border: InputBorder.none,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.all(
+                              Radius.circular(10),
+                            ),
+                            borderSide: BorderSide.none,
+                          ),
                           filled: true,
                           fillColor: Appcolors.white,
-                          hintText: "Enter The Username",
+                          hintText: "Enter Username",
                           hintStyle: TextStyle(
                               fontSize: 13, color: Appcolors.textcolor),
                         ),
@@ -147,18 +153,21 @@ class _LoginState extends State<Login> {
                         decoration: InputDecoration(
                           contentPadding: const EdgeInsets.symmetric(
                               vertical: 16.0, horizontal: 10.0),
-                          border: InputBorder.none,
                           filled: true,
                           fillColor: Appcolors.white,
-                          hintText: "Enter The Password",
+                          border: const OutlineInputBorder(
+                            borderRadius: BorderRadius.all(
+                              Radius.circular(10),
+                            ),
+                            borderSide: BorderSide.none,
+                          ),
+                          hintText: "Enter Password",
                           hintStyle: const TextStyle(
                               fontSize: 13, color: Appcolors.textcolor),
                           suffixIcon: IconButton(
-                            icon: Icon(
-                              passwordVisible
-                                  ? Icons.visibility
-                                  : Icons.visibility_off,
-                            ),
+                            icon: Icon(passwordVisible
+                                ? Icons.visibility_off
+                                : Icons.visibility),
                             onPressed: () {
                               setState(() {
                                 passwordVisible = !passwordVisible;
@@ -215,7 +224,7 @@ class _LoginState extends State<Login> {
                         ],
                       ),
                       const SizedBox(
-                        height: 35,
+                        height: 30,
                       ),
                       const Align(
                         alignment: FractionalOffset.center,
@@ -229,7 +238,9 @@ class _LoginState extends State<Login> {
                       ),
                       const SizedBox(height: 35),
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        // mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        mainAxisAlignment: MainAxisAlignment.center,
+
                         children: [
                           // const SizedBox(width: 20),
                           InkWell(
@@ -263,7 +274,7 @@ class _LoginState extends State<Login> {
                           )
                         ],
                       ),
-                      const SizedBox(height: 35),
+                      const SizedBox(height: 30),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [

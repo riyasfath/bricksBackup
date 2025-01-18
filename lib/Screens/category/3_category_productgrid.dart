@@ -216,8 +216,8 @@ class _CategoryProductGridSectionState
                                           children: [
                                             Text(
                                               product.price != null
-                                                  ? "\$ ${product.price}"
-                                                  : "0",
+                                                  ? " ₹${product.price}"
+                                                  : " ₹0",
                                               style: const TextStyle(
                                                 fontSize: 14,
                                                 fontWeight: FontWeight.bold,

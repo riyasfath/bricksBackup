@@ -35,7 +35,7 @@ class _CartLocationBarState extends State<CartLocationBar> {
             padding: EdgeInsets.only(right: 15.0),
             child: Icon(
               Icons.shopping_cart,
-              color: Appcolors.black,
+              color: Appcolors.grey,
             ),
           ),
         ),

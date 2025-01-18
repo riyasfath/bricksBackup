@@ -63,7 +63,7 @@ class _CreateAccountState extends State<CreateAccount> {
                     // height: 100,
                     ),
                 const Padding(
-                  padding: EdgeInsets.only(right: 120.0, top: 70),
+                  padding: EdgeInsets.only(right: 90.0, top: 70),
                   child: Text(
                     "Create your account",
                     style: TextStyle(fontSize: 25, fontWeight: FontWeight.w900),
@@ -95,7 +95,12 @@ class _CreateAccountState extends State<CreateAccount> {
                   decoration: const InputDecoration(
                     contentPadding:
                         EdgeInsets.symmetric(vertical: 16.0, horizontal: 10.0),
-                    border: InputBorder.none,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(10),
+                      ),
+                      borderSide: BorderSide.none,
+                    ),
                     filled: true,
                     fillColor: Appcolors.white,
                     hintText: "Enter Username",
@@ -129,7 +134,12 @@ class _CreateAccountState extends State<CreateAccount> {
                   decoration: const InputDecoration(
                     contentPadding:
                         EdgeInsets.symmetric(vertical: 16.0, horizontal: 10.0),
-                    border: InputBorder.none,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(10),
+                      ),
+                      borderSide: BorderSide.none,
+                    ),
                     filled: true,
                     fillColor: Appcolors.white,
                     hintText: "Enter Email",
@@ -175,7 +185,12 @@ class _CreateAccountState extends State<CreateAccount> {
                   decoration: InputDecoration(
                     contentPadding: const EdgeInsets.symmetric(
                         vertical: 16.0, horizontal: 10.0),
-                    border: InputBorder.none,
+                    border: const OutlineInputBorder(
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(10),
+                      ),
+                      borderSide: BorderSide.none,
+                    ),
                     filled: true,
                     fillColor: Appcolors.white,
                     hintText: "Enter Password",
@@ -183,8 +198,8 @@ class _CreateAccountState extends State<CreateAccount> {
                     suffixIcon: IconButton(
                       icon: Icon(
                         passwordVisible
-                            ? Icons.visibility
-                            : Icons.visibility_off,
+                            ? Icons.visibility_off
+                            : Icons.visibility,
                       ),
                       onPressed: () {
                         setState(() {
@@ -227,7 +242,12 @@ class _CreateAccountState extends State<CreateAccount> {
                   decoration: InputDecoration(
                     contentPadding: const EdgeInsets.symmetric(
                         vertical: 16.0, horizontal: 10.0),
-                    border: InputBorder.none,
+                    border: const OutlineInputBorder(
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(10),
+                      ),
+                      borderSide: BorderSide.none,
+                    ),
                     filled: true,
                     fillColor: Appcolors.white,
                     hintText: "Enter Confirm Password",
@@ -235,8 +255,8 @@ class _CreateAccountState extends State<CreateAccount> {
                     suffixIcon: IconButton(
                       icon: Icon(
                         confirmPasswordVisible
-                            ? Icons.visibility
-                            : Icons.visibility_off,
+                            ? Icons.visibility_off
+                            : Icons.visibility,
                       ),
                       onPressed: () {
                         setState(() {

@@ -203,7 +203,7 @@ class _MyCartState extends State<MyCart> {
                                     height: height * 0.001,
                                   ),
                                   Text(
-                                    "💲${cartItem.totalPrice.toStringAsFixed(2)}",
+                                    " ₹ ${cartItem.totalPrice.toStringAsFixed(2)}",
                                     style: const TextStyle(
                                       fontSize: 14,
                                       fontWeight: FontWeight.bold,

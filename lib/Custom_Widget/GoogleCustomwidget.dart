@@ -1,3 +1,4 @@
+import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 
 class Googlecustomwidgett extends StatelessWidget {
@@ -13,9 +14,11 @@ class Googlecustomwidgett extends StatelessWidget {
         height: 40,
         decoration: BoxDecoration(
           borderRadius: const BorderRadius.all(Radius.circular(5)),
-          color: const Color.fromARGB(255, 237, 231, 231),
+          //color: const Color.fromARGB(255, 237, 231, 231),
+          color: Appcolors.white,
           border: Border.all(
-            color: const Color.fromARGB(255, 246, 231, 231),
+            // color: const Color.fromARGB(255, 246, 231, 231),
+            color: Appcolors.white,
           ),
         ),
         child: Image,

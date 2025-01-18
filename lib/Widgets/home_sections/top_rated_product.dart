@@ -388,8 +388,8 @@ class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
                                                                             i]
                                                                         .price !=
                                                                     null
-                                                                ? "\$ ${double.parse(topratedproductscontroller.productList[i].price.toStringAsFixed(1))}"
-                                                                : "\$ 0",
+                                                                ? "₹${double.parse(topratedproductscontroller.productList[i].price.toStringAsFixed(1))}"
+                                                                : "₹0",
                                                             maxLines: 2,
                                                             style: TextStyle(
                                                               fontSize: ResponsiveInfo

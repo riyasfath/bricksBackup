@@ -2,7 +2,6 @@ import 'package:bricksnmix/Screens/category/1_category_categories.dart';
 import 'package:bricksnmix/Screens/category/3_category_productgrid.dart';
 import 'package:bricksnmix/Screens/category/4_category_fast_moving.dart';
 import 'package:bricksnmix/Screens/category/2_sub_categorySection.dart';
-import 'package:bricksnmix/Screens/category_sub/subcategroy_list.dart';
 import 'package:bricksnmix/Screens/search/category_search_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
