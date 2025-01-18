@@ -3,6 +3,8 @@ import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 
 class OrderProductDetailsPage extends StatelessWidget {
   final OrdersModel order;
@@ -206,40 +208,122 @@ class OrderProductDetailsPage extends StatelessWidget {
           const Divider(color: Appcolors.grey),
           Row(
             children: [
-              Expanded(
-                child: OutlinedButton(
-                  onPressed: () {},
-                  style: ElevatedButton.styleFrom(
-                    side: BorderSide(
-                      color: Appcolors.lightblue,
-                      width: width * 0.005,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                  child: const Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [
-                      Icon(
-                        Icons.headphones,
-                        color: Appcolors.lightblue,
-                      ),
-                      Text(
-                        'Contact Us',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: Appcolors.lightblue,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+              // Expanded(
+              //   child: OutlinedButton(
+              //     onPressed: () {},
+              //     style: ElevatedButton.styleFrom(
+              //       side: BorderSide(
+              //         color: Appcolors.lightblue,
+              //         width: width * 0.005,
+              //       ),
+              //       shape: RoundedRectangleBorder(
+              //         borderRadius: BorderRadius.circular(10),
+              //       ),
+              //     ),
+              //     child: const Row(
+              //       mainAxisAlignment: MainAxisAlignment.spaceAround,
+              //       children: [
+              //         Icon(
+              //           Icons.headphones,
+              //           color: Appcolors.lightblue,
+              //         ),
+              //         Text(
+              //           'Contact Us',
+              //           style: TextStyle(
+              //             fontWeight: FontWeight.bold,
+              //             color: Appcolors.lightblue,
+              //           ),
+              //         ),
+              //       ],
+              //     ),
+              //   ),
+              // ),
               SizedBox(width: width * 0.04),
+              // Expanded(
+              //   child: ElevatedButton(
+              //     onPressed: () {},
+              //     style: ElevatedButton.styleFrom(
+              //       backgroundColor: Appcolors.forestGreen,
+              //       shape: RoundedRectangleBorder(
+              //         borderRadius: BorderRadius.circular(10),
+              //       ),
+              //     ),
+              //     child: const Text(
+              //       'Cancel',
+              //       style: TextStyle(
+              //         color: Appcolors.pureWhite,
+              //         fontWeight: FontWeight.w600,
+              //       ),
+              //     ),
+              //   ),
+              // ),
+
               Expanded(
                 child: ElevatedButton(
-                  onPressed: () {},
+                  onPressed: () async {
+                    bool? result = await Get.dialog(
+                      Dialog(
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Container(
+                          width: 300,
+                          padding: const EdgeInsets.all(20),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Text(
+                                'Are you sure?',
+                                style: TextStyle(
+                                    fontWeight: FontWeight.w900,
+                                    fontSize: 15,
+                                    color: Appcolors.black),
+                              ),
+                              const SizedBox(height: 10),
+                              const Text('Do you want to cancel?'),
+                              const SizedBox(height: 20),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceEvenly,
+                                children: [
+                                  TextButton(
+                                    onPressed: () {
+                                      Get.back(result: true);
+                                    },
+                                    child: const Text('Cancel',
+                                        style: TextStyle(
+                                            color: Appcolors.black,
+                                            fontWeight: FontWeight.bold)),
+                                  ),
+                                  TextButton(
+                                    onPressed: () {
+                                      Get.back(result: false);
+                                    },
+                                    child: const Text('Continue',
+                                        style: TextStyle(
+                                            color: Appcolors.forestGreen,
+                                            fontWeight: FontWeight.bold)),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
+
+                    // Handle the result based on the user's choice
+                    if (result == true) {
+                      Get.back(); // Go back to the previous screen
+                    } else if (result == false) {
+                      // Navigate to another page using GetX
+                      Get.toNamed(
+                          '/anotherPage'); // Replace '/anotherPage' with your desired route
+                    }
+                  },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Appcolors.forestGreen,
                     shape: RoundedRectangleBorder(
@@ -250,11 +334,11 @@ class OrderProductDetailsPage extends StatelessWidget {
                     'Cancel',
                     style: TextStyle(
                       color: Appcolors.pureWhite,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),
-              ),
+              )
             ],
           ),
         ],
