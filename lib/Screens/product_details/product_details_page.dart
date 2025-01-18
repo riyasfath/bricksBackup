@@ -1,12 +1,11 @@
 import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
-import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/Screens/cart/user_cart.dart';
-import 'package:bricksnmix/Screens/fragments/Dashboard.dart';
 import 'package:bricksnmix/Screens/product_details/add_to_cart_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/product_details/make_your_order.dart';
 import 'package:bricksnmix/Screens/product_details/reviews_page.dart';
+import 'package:bricksnmix/Screens/product_details/showNotPurchaseProductPage.dart';
 import 'package:bricksnmix/Screens/product_details/similar_products.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -426,12 +425,48 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                       SizedBox(height: height * 0.01),
                                       const SimilarProductSection(),
                                       SizedBox(height: height * 0.01),
-                                      const Text(
-                                        'Ratings & Reviews',
-                                        style: TextStyle(
-                                          fontSize: 18,
-                                          fontWeight: FontWeight.bold,
-                                        ),
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          const Text(
+                                            'Ratings & Reviews',
+                                            style: TextStyle(
+                                              fontSize: 18,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                          InkWell(
+                                            onTap: () {
+                                              // controller.productList[0].isPurchased ? addReviewPage: 
+                                              Get.to(
+                                                () =>
+                                                    const ShowNotPurchaseProductBottomSheet(),
+                                              );
+                                            },
+                                            child: Container(
+                                              height: height * 0.042,
+                                              width: width * 0.3,
+                                              decoration: BoxDecoration(
+                                                color: Appcolors.forestGreen,
+                                                border: Border.all(
+                                                    color:
+                                                        Appcolors.forestGreen),
+                                                borderRadius:
+                                                    BorderRadius.circular(6),
+                                              ),
+                                              child: const Center(
+                                                child: Text(
+                                                  "Rate Product",
+                                                  style: TextStyle(
+                                                    fontWeight: FontWeight.bold,
+                                                    color: Appcolors.pureWhite,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          )
+                                        ],
                                       ),
                                       SizedBox(height: height * 0.02),
                                       SingleChildScrollView(
