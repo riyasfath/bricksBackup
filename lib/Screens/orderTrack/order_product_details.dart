@@ -276,14 +276,16 @@ class OrderProductDetailsPage extends StatelessWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               const Text(
-                                'Are you sure?',
+                                'Cancel Order Confirmation',
                                 style: TextStyle(
-                                    fontWeight: FontWeight.w900,
-                                    fontSize: 15,
-                                    color: Appcolors.black),
+                                  fontWeight: FontWeight.w900,
+                                  fontSize: 15,
+                                  color: Appcolors.black,
+                                ),
                               ),
                               const SizedBox(height: 10),
-                              const Text('Do you want to cancel?'),
+                              const Text(
+                                  'Are you certain you want to cancel this item?'),
                               const SizedBox(height: 20),
                               Row(
                                 mainAxisAlignment:
@@ -293,19 +295,24 @@ class OrderProductDetailsPage extends StatelessWidget {
                                     onPressed: () {
                                       Get.back(result: true);
                                     },
-                                    child: const Text('Cancel',
-                                        style: TextStyle(
-                                            color: Appcolors.black,
-                                            fontWeight: FontWeight.bold)),
+                                    child: const Text(
+                                      'Cancel',
+                                      style: TextStyle(
+                                          color: Appcolors.black,
+                                          fontWeight: FontWeight.bold),
+                                    ),
                                   ),
                                   TextButton(
                                     onPressed: () {
                                       Get.back(result: false);
                                     },
-                                    child: const Text('Continue',
-                                        style: TextStyle(
-                                            color: Appcolors.forestGreen,
-                                            fontWeight: FontWeight.bold)),
+                                    child: const Text(
+                                      'Continue',
+                                      style: TextStyle(
+                                        color: Appcolors.forestGreen,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
                                   ),
                                 ],
                               ),
@@ -317,11 +324,9 @@ class OrderProductDetailsPage extends StatelessWidget {
 
                     // Handle the result based on the user's choice
                     if (result == true) {
-                      Get.back(); // Go back to the previous screen
+                      Get.back();
                     } else if (result == false) {
-                      // Navigate to another page using GetX
-                      Get.toNamed(
-                          '/anotherPage'); // Replace '/anotherPage' with your desired route
+                      print("haiiii");
                     }
                   },
                   style: ElevatedButton.styleFrom(
