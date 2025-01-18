@@ -95,22 +95,12 @@ class _AddAddressState extends State<AddAddress> {
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Phone Number is required';
+                      return 'Phone number is required';
                     }
-
-                    String trimmedValue = value.trim();
-
-                    if (trimmedValue.length < 7 || trimmedValue.length > 15) {
-                      return 'Phone Number must be between 7 and 15 digits';
+                    if (value.length != 10 ||
+                        !RegExp(r'^[0-9]+$').hasMatch(value)) {
+                      return 'Please enter a valid 10-digit phone number';
                     }
-
-                    String pattern = r'^\+?[1-9]\d{1,14}$';
-                    RegExp regExp = RegExp(pattern);
-
-                    if (!regExp.hasMatch(trimmedValue)) {
-                      return 'Enter a valid phone number';
-                    }
-
                     return null;
                   },
                 ),
@@ -143,6 +133,9 @@ class _AddAddressState extends State<AddAddress> {
                         validator: (value) {
                           if (value == null || value.isEmpty) {
                             return 'Pincode is required';
+                          }
+                          if (!RegExp(r'^\d{6}$').hasMatch(value)) {
+                            return 'Pincode must be 6 digits';
                           }
                           return null;
                         },
@@ -222,7 +215,7 @@ class _AddAddressState extends State<AddAddress> {
                           vertical: 15,
                         ),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: BorderRadius.circular(10),
                         ),
                       ),
                       child: addresscontroller.isLoading.isTrue
@@ -230,9 +223,9 @@ class _AddAddressState extends State<AddAddress> {
                           : const Text(
                               'Save Address',
                               style: TextStyle(
-                                fontSize: 20,
+                                fontSize: 15,
                                 color: Appcolors.pureWhite,
-                                fontWeight: FontWeight.bold,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                     ),
