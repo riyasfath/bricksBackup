@@ -54,11 +54,9 @@ class BrandSection extends StatelessWidget {
                         removeTop: false,
                         child: ListView.builder(
                           scrollDirection: Axis.horizontal,
-                          itemCount: brandcontroller
-                              .brandsListList.length,
+                          itemCount: brandcontroller.brandsListList.length,
                           itemBuilder: (context, index) {
-                            final brand = brandcontroller
-                                .brandsListList[index];
+                            final brand = brandcontroller.brandsListList[index];
                             final imageUri = brand.image;
                             final isValidUri =
                                 imageUri != null && imageUri.isNotEmpty;
@@ -67,6 +65,7 @@ class BrandSection extends StatelessWidget {
                                 brandcontroller.getProductWithBrand(
                                   productList[index].brandId,
                                 );
+                                brandcontroller.selectedIndex(index);
                                 Get.to(() => BrandProductSection(
                                       index: index,
                                     ));
