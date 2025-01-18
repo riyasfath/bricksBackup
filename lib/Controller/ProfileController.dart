@@ -5,10 +5,11 @@ import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/services/user_services.dart';
 import 'package:get/get.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 class ProfileController extends GetxController {
   final LoginController loginController = Get.find();
-
+  RxString appVersion = ''.obs;
   RxBool isLoading = false.obs;
   RxBool editLoading = false.obs;
   var userList = <UserModel>[].obs;
@@ -20,13 +21,18 @@ class ProfileController extends GetxController {
   void onInit() {
     getUserProfile();
     getSimpleUserProfile();
+    getAppVersion();
     super.onInit();
+  }
+
+  Future<void> getAppVersion() async {
+    PackageInfo packageInfo = await PackageInfo.fromPlatform();
+    appVersion.value = packageInfo.version;
   }
 
   void getUserProfile() async {
     try {
       isLoading(true);
-
       List<UserModel> user = await UserService.getUserProfile();
 
       if (user.isNotEmpty) {

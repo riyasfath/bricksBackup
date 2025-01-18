@@ -214,55 +214,55 @@ class _LoginState extends State<Login> {
                           ),
                         ],
                       ),
-                      const SizedBox(
-                        height: 35,
-                      ),
-                      const Align(
-                        alignment: FractionalOffset.center,
-                        child: Text(
-                          "or sign in with",
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: Appcolors.textcolor,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 35),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceAround,
-                        children: [
-                          // const SizedBox(width: 20),
-                          InkWell(
-                            onTap: () {
-                              print("button tapped");
-                            },
-                            child: Googlecustomwidgett(
-                              Image: Image.asset(
-                                Assets.googlelogo,
-                                width: 37,
-                              ),
-                            ),
-                          ),
-                          InkWell(
-                            onTap: () {},
-                            child: Googlecustomwidgett(
-                              Image: Image.asset(
-                                Assets.facebooklogo,
-                                width: 37,
-                              ),
-                            ),
-                          ),
-                          InkWell(
-                            onTap: () {},
-                            child: Googlecustomwidgett(
-                              Image: Image.asset(
-                                Assets.twitterlogo,
-                                width: 37,
-                              ),
-                            ),
-                          )
-                        ],
-                      ),
+                      // const SizedBox(
+                      //   height: 35,
+                      // ),
+                      // const Align(
+                      //   alignment: FractionalOffset.center,
+                      //   child: Text(
+                      //     "or sign in with",
+                      //     style: TextStyle(
+                      //       fontSize: 12,
+                      //       color: Appcolors.textcolor,
+                      //     ),
+                      //   ),
+                      // ),
+                      // const SizedBox(height: 35),
+                      // Row(
+                      //   mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      //   children: [
+                      //     // const SizedBox(width: 20),
+                      //     InkWell(
+                      //       onTap: () {
+                      //         print("button tapped");
+                      //       },
+                      //       child: Googlecustomwidgett(
+                      //         Image: Image.asset(
+                      //           Assets.googlelogo,
+                      //           width: 37,
+                      //         ),
+                      //       ),
+                      //     ),
+                      //     InkWell(
+                      //       onTap: () {},
+                      //       child: Googlecustomwidgett(
+                      //         Image: Image.asset(
+                      //           Assets.facebooklogo,
+                      //           width: 37,
+                      //         ),
+                      //       ),
+                      //     ),
+                      //     InkWell(
+                      //       onTap: () {},
+                      //       child: Googlecustomwidgett(
+                      //         Image: Image.asset(
+                      //           Assets.twitterlogo,
+                      //           width: 37,
+                      //         ),
+                      //       ),
+                      //     )
+                      //   ],
+                      // ),
                       const SizedBox(height: 35),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,

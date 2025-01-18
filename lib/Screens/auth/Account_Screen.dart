@@ -1,8 +1,6 @@
 import 'package:bricksnmix/Controller/CreateAccountController.dart';
-import 'package:bricksnmix/Custom_Widget/GoogleCustomwidget.dart';
 import 'package:bricksnmix/Screens/auth/login.dart';
 import 'package:bricksnmix/generated/appColors.dart';
-import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -60,14 +58,18 @@ class _CreateAccountState extends State<CreateAccount> {
             child: Column(
               children: [
                 const SizedBox(
-                    // height: 100,
+                  height: 70,
+                ),
+                const Row(
+                  children: [
+                    Text(
+                      "Create your account",
+                      style: TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
-                const Padding(
-                  padding: EdgeInsets.only(right: 120.0, top: 70),
-                  child: Text(
-                    "Create your account",
-                    style: TextStyle(fontSize: 25, fontWeight: FontWeight.w900),
-                  ),
+                  ],
                 ),
                 const SizedBox(
                   height: 15,
@@ -280,8 +282,6 @@ class _CreateAccountState extends State<CreateAccount> {
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
                         backgroundColor: is_checked
-                            // ? const Color.fromARGB(255, 80, 176, 78)
-                            // : const Color.fromARGB(255, 70, 178, 70),
                             ? Appcolors.forestGreen
                             : Appcolors.forestGreen,
                         foregroundColor: Colors.white,
@@ -320,38 +320,35 @@ class _CreateAccountState extends State<CreateAccount> {
                   height: 10,
                 ),
 
-                const Text("or sign up with"),
-                const SizedBox(
-                  height: 15,
-                ),
-
-                // SizedBox(height: 10,width: 10,),
-
-                Row(
-                  children: [
-                    const SizedBox(
-                      width: 20,
-                    ),
-                    Googlecustomwidgett(
-                      Image: Image.asset(
-                        Assets.googlelogo,
-                        width: 37,
-                      ),
-                    ),
-                    Googlecustomwidgett(
-                      Image: Image.asset(
-                        Assets.facebooklogo,
-                        width: 37,
-                      ),
-                    ),
-                    Googlecustomwidgett(
-                      Image: Image.asset(
-                        Assets.twitterlogo,
-                        width: 37,
-                      ),
-                    )
-                  ],
-                ),
+                // const Text("or sign up with"),
+                // const SizedBox(
+                //   height: 15,
+                // ),
+                // Row(
+                //   children: [
+                //     const SizedBox(
+                //       width: 20,
+                //     ),
+                //     Googlecustomwidgett(
+                //       Image: Image.asset(
+                //         Assets.googlelogo,
+                //         width: 37,
+                //       ),
+                //     ),
+                //     Googlecustomwidgett(
+                //       Image: Image.asset(
+                //         Assets.facebooklogo,
+                //         width: 37,
+                //       ),
+                //     ),
+                //     Googlecustomwidgett(
+                //       Image: Image.asset(
+                //         Assets.twitterlogo,
+                //         width: 37,
+                //       ),
+                //     )
+                //   ],
+                // ),
                 Row(
                   children: [
                     const SizedBox(

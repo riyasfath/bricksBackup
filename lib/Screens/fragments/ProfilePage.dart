@@ -23,6 +23,7 @@ class ProfilePage extends StatefulWidget {
 
 class _ProfilePageState extends State<ProfilePage> {
   final FlutterSecureStorage storage = const FlutterSecureStorage();
+  final ProfileController profileController = Get.put(ProfileController());
   bool isLoggedIn = false;
 
   @override
@@ -244,13 +245,25 @@ class _ProfilePageState extends State<ProfilePage> {
                     );
                   },
                 ),
-                buildListTile(
-                  iconData: Icons.person_search_rounded,
-                  title: 'version: ',
-                  color: Appcolors.black,
-                  context: context,
-                  targetPage: const AboutScreen(),
-                ),
+                Obx(() {
+                  return Padding(
+                    padding: const EdgeInsets.only(
+                      left: 15,
+                      top: 5,
+                    ),
+                    child: Row(
+                      children: [
+                        Text(
+                          "version:  ${profileController.appVersion}",
+                          style: const TextStyle(
+                            fontSize: 14.0,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                })
               ],
             ),
           ],
