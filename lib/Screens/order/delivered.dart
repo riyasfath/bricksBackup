@@ -69,8 +69,11 @@ class _DeliveredState extends State<Delivered> {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) =>
-                                OrderDetailScreen(order: order),
+                            builder: (context) => OrderDetailScreen(
+                              order: order,
+                              isCancelRequired: false,
+                              orderStatus: "delivered",
+                            ),
                           ),
                         );
                       },

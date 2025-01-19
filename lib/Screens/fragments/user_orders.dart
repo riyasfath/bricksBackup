@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Screens/order/all_orders_page.dart';
+import 'package:bricksnmix/Screens/order/cancelled.dart';
 import 'package:bricksnmix/Screens/order/delivered.dart';
 import 'package:bricksnmix/Screens/order/pending.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -28,10 +29,6 @@ class _UserOrdersState extends State<UserOrders> {
             indicatorColor: Appcolors.forestGreen,
             tabs: [
               Tab(
-                icon: Icon(Icons.other_houses_outlined),
-                text: "All",
-              ),
-              Tab(
                 icon: Icon(Icons.pending),
                 text: "Pending",
               ),
@@ -39,14 +36,19 @@ class _UserOrdersState extends State<UserOrders> {
                 icon: Icon(Icons.delivery_dining_sharp),
                 text: "Delivered",
               ),
+              Tab(
+                icon: Icon(Icons.cancel_presentation_sharp),
+                text: "Cancelled",
+              ),
             ],
           ),
         ),
         body: const TabBarView(
           children: [
-            AllOrdersPage(),
+            // AllOrdersPage(),
             Pending(),
             Delivered(),
+            CancelledOrder(),
           ],
         ),
       ),

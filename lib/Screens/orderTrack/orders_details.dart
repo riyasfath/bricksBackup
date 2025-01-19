@@ -7,7 +7,14 @@ import 'package:get/get.dart';
 
 class OrderDetailScreen extends StatefulWidget {
   final OrdersModel order;
-  const OrderDetailScreen({super.key, required this.order});
+  final bool isCancelRequired;
+  final String orderStatus;
+  const OrderDetailScreen({
+    super.key,
+    required this.order,
+    required this.isCancelRequired,
+    required this.orderStatus,
+  });
 
   @override
   State<OrderDetailScreen> createState() => _OrderDetailScreenState();
@@ -43,9 +50,11 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                   children: [
                     OrderTrack(
                       order: widget.order,
+                      orderStatus: widget.orderStatus,
                     ),
                     OrderProductDetailsPage(
                       order: widget.order,
+                      isCancelRequired: widget.isCancelRequired,
                     ),
                   ],
                 ),

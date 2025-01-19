@@ -4,7 +4,12 @@ import 'package:flutter/material.dart';
 
 class OrderTrack extends StatefulWidget {
   final OrdersModel order;
-  const OrderTrack({super.key, required this.order});
+  final String orderStatus;
+  const OrderTrack({
+    super.key,
+    required this.order,
+    required this.orderStatus,
+  });
 
   @override
   State<OrderTrack> createState() => _OrderTrackState();
@@ -46,7 +51,23 @@ class _OrderTrackState extends State<OrderTrack> {
 
   // Method to build the step indicators (circles and connecting lines)
   List<Widget> _buildStepIndicators() {
-    List<String> steps = ['Order Confirmed', 'Shipping', 'Delivered'];
+    List<String> steps;
+    switch (widget.orderStatus) {
+      case 'pending':
+        steps = ['Order Confirmed', 'Shipping', 'Delivered'];
+        break;
+
+      case 'delivered':
+        steps = ['Order Confirmed', 'Delivered'];
+        break;
+
+      case 'cancelled':
+        steps = ['Order Confirmed', 'Cancelled'];
+        break;
+
+      default:
+        steps = ['Order Confirmed', 'Shipping', 'Delivered'];
+    }
 
     return List.generate(
       steps.length,
@@ -87,7 +108,23 @@ class _OrderTrackState extends State<OrderTrack> {
 
   // Method to build the step labels (texts)
   List<Widget> _buildStepLabels() {
-    List<String> steps = ['Order Confirmed', 'Shipping', 'Delivered'];
+    List<String> steps;
+    switch (widget.orderStatus) {
+      case 'pending':
+        steps = ['Order Confirmed', 'Shipping', 'Delivered'];
+        break;
+
+      case 'delivered':
+        steps = ['Order Confirmed', 'Delivered'];
+        break;
+
+      case 'cancelled':
+        steps = ['Order Confirmed', 'Cancelled'];
+        break;
+
+      default:
+        steps = ['Order Confirmed', 'Shipping', 'Delivered'];
+    }
 
     return List.generate(
       steps.length,

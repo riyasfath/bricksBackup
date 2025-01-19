@@ -57,7 +57,11 @@ class _PendingState extends State<Pending> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => OrderDetailScreen(order: order),
+                      builder: (context) => OrderDetailScreen(
+                        order: order,
+                        isCancelRequired: true,
+                        orderStatus: "pending",
+                      ),
                     ),
                   );
                 },

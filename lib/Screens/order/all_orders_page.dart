@@ -61,7 +61,11 @@ class _AllOrdersPageState extends State<AllOrdersPage> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => OrderDetailScreen(order: order),
+                          builder: (context) => OrderDetailScreen(
+                            order: order,
+                            isCancelRequired: true,
+                            orderStatus: "all_order",
+                          ),
                         ),
                       );
                     },
