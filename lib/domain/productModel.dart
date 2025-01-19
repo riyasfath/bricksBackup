@@ -66,7 +66,7 @@ class ProductModel {
       productReviewCount: json["product_review_count"] ?? 0,
       deliveryTime: json["delivery_time"] ?? 0,
       isWishlisted: json["wishlisted"],
-      isPurchased: json["purchased"],
+      isPurchased: json['purchased'],
     );
   }
 
@@ -92,7 +92,7 @@ class ProductModel {
       "product_review_count": productReviewCount,
       "delivery_time": deliveryTime,
       "wishlisted": isWishlisted,
-      "purchased": isPurchased,
+      'purchased': isPurchased,
     };
   }
 }

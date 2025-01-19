@@ -27,7 +27,7 @@ class ProductService {
       );
 
       response = await dioInstance.get(
-        ApiConstants.getSingleProductEndpoint,
+        ApiConstants.getAllProductEndPoint,
         options: options,
       );
     } else {
@@ -45,7 +45,7 @@ class ProductService {
       );
 
       response = await dioInstance.get(
-        ApiConstants.getSingleProductEndpoint, // Use endpoint without productId
+        ApiConstants.getAllProductEndPoint, // Use endpoint without productId
         options: options,
       );
     }

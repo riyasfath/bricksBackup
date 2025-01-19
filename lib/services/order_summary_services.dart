@@ -45,49 +45,10 @@ class OrderSummaryServices {
     }
   }
 
-  // static Future<List<OrderSummaryProductModel>> getOrderSummary() async {
-  //   final dio = Dio();
-  //   final token = await getToken();
-
-  //   if (token == null) {
-  //     print('No token found');
-  //     return [];
-  //   }
-
-  //   final options = Options(
-  //     headers: {
-  //       'Authorization': 'Token $token',
-  //     },
-  //   );
-
-  //   final response = await dio.get(
-  //     ApiConstants.orderSummaryEndpoint,
-  //     options: options,
-  //   );
-
-  //   if (response.statusCode == 200) {
-  //     Map<String, dynamic> jsonData = response.data;
-  //     List<dynamic> productJson = jsonData["Data"];
-
-  //     if (jsonData["Status"] == "1") {
-  //       List<OrderSummaryProductModel> productList = productJson
-  //           .map((json) => OrderSummaryProductModel.fromJson(json))
-  //           .toList();
-
-  //       return productList;
-  //     } else {
-  //       throw Exception('Error: ${jsonData["message"]}');
-  //     }
-  //   } else {
-  //     throw Exception('Failed to load Address');
-  //   }
-  // }
-
   static Future<OrderSummaryResponse> getOrderSummary() async {
     final dio = Dio();
     final token = await getToken();
 
-    // If token is not available, return a default response
     if (token == null) {
       print('No token found');
       return OrderSummaryResponse(

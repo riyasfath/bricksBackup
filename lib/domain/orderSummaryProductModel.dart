@@ -1,4 +1,3 @@
-
 class OrderSummaryProductModel {
   int productId;
   String productName;

@@ -1,6 +1,8 @@
 import 'package:bricksnmix/Controller/CartController.dart';
+import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
+import 'package:bricksnmix/Screens/auth/login.dart';
 import 'package:bricksnmix/Screens/cart/user_cart.dart';
 import 'package:bricksnmix/Screens/product_details/add_to_cart_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/product_details/make_your_order.dart';
@@ -42,6 +44,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
     ProductDetailsController productDetailsController =
         Get.put(ProductDetailsController());
     CartController cartController = Get.put(CartController());
+    LoginController loginController = Get.put(LoginController());
     Trendingproductscontroller trendingProductsController =
         Get.put(Trendingproductscontroller());
     Get.put(Trendingproductscontroller());
@@ -439,16 +442,25 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                           ),
                                           InkWell(
                                             onTap: () {
-                                              // Get.to(() => AddReviewPage(
-                                              //       productId: controller
-                                              //           .productList[0].id,
-                                              //     ));
+                                              print(
+                                                  "controller.productList[0].isPurchased ==> ${controller.productList[0].isPurchased}");
                                               controller.productList[0]
                                                       .isPurchased
                                                   ? Get.to(() => AddReviewPage(
                                                         productId: controller
                                                             .productList[0].id,
                                                       ))
+                                                  // ? loginController
+                                                  //         .checkingIsLoggedIn
+                                                  //         .isTrue
+                                                  //     ? Get.to(() =>
+                                                  //         AddReviewPage(
+                                                  //           productId: controller
+                                                  //               .productList[0]
+                                                  //               .id,
+                                                  //         ))
+                                                  //     : Get.to(
+                                                  //         () => const Login())
                                                   : Get.to(
                                                       () =>
                                                           const ShowNotPurchaseProductBottomSheet(),

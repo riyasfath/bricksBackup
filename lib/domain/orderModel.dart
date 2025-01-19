@@ -41,7 +41,7 @@ class OrdersModel {
     return OrdersModel(
       id: json['id'] ?? 0,
       orderNumber: json['order_number'] ?? '',
-      status: json['status'] ?? '',
+      status: json['order_state'] ?? '',
       isApproved: json['is_approved'] ?? false,
       deliveryFrom: json['delivery_from'] ?? '',
       deliveryTo: json['delivery_to'] ?? '',

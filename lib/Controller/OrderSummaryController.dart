@@ -12,6 +12,7 @@ class OrderSummaryController extends GetxController {
   RxDouble offerPrice = 0.0.obs;
   RxDouble deliveryCharge = 0.0.obs;
   RxDouble totalPrice = 0.0.obs;
+  RxInt quantity = 0.obs;
 
   @override
   void onInit() {
@@ -52,8 +53,7 @@ class OrderSummaryController extends GetxController {
         actualPrices.value = orderSummaryResponse.actualPrices;
         offerPrice.value = orderSummaryResponse.offerPrice;
         totalPrice.value = orderSummaryResponse.totalPrice;
-
-        print(orderSummaryResponse.products);
+        quantity.value = orderSummaryList[0].quantity;
       } else {
         orderSummaryList.clear();
       }

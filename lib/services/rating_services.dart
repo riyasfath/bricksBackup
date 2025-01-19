@@ -35,7 +35,7 @@ class RatingServices {
       };
 
       final response = await dio.post(
-        ApiConstants.addReviewsEndPoint,
+        ApiConstants.addProductReviewsEndPoint,
         options: options,
         data: data,
       );
@@ -56,7 +56,7 @@ class RatingServices {
     final dio = Dio();
 
     final response = await dio.get(
-      ApiConstants.getReviewsEndPoint(productId),
+      ApiConstants.getProductReviewsEndPoint(productId),
     );
 
     if (response.statusCode == 200) {
@@ -72,7 +72,7 @@ class RatingServices {
         throw Exception('Error: ${jsonData["message"]}');
       }
     } else {
-      throw Exception('Failed to load Address');
+      throw Exception('Failed to load Reviews');
     }
   }
 

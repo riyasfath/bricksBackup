@@ -194,10 +194,12 @@ class HomeServices {
     int productId,
     LoginController loginController,
   ) async {
+    print("get single product PRODUCTID ==> $productId");
     final dioInstance = dio.Dio();
     final dio.Response response;
 
     if (loginController.checkingIsLoggedIn.value) {
+      print("----- login success -->");
       final token = await getToken();
 
       if (token == null) {
@@ -211,10 +213,11 @@ class HomeServices {
         },
       );
       response = await dioInstance.get(
-        '${ApiConstants.getSingleProductEndpoint}$productId',
+        ApiConstants.getSingleProductEndpoint(productId),
         options: options,
       );
     } else {
+      print("-- login failed---");
       final sessionId = await getStoredSessionId();
 
       if (sessionId == null) {
@@ -229,7 +232,7 @@ class HomeServices {
       );
 
       response = await dioInstance.get(
-        '${ApiConstants.getSingleProductEndpoint}$productId',
+        ApiConstants.getSingleProductEndpoint(productId),
         options: options,
       );
     }
@@ -238,6 +241,7 @@ class HomeServices {
       final jsonResponse = response.data;
 
       if (jsonResponse["Status"] == "1") {
+        print("response data of single product isPurchased ==> ${jsonResponse["Data"][0]["purchased"]}");
         List<ProductModel> productsList = (jsonResponse["Data"] as List)
             .map((json) => ProductModel.fromJson(json))
             .toList();

@@ -35,9 +35,6 @@ class _MyCartState extends State<MyCart> {
       Get.put(Trendingproductscontroller());
 
   void initializeControllers() {
-    // final currentCartList = loginController.checkingIsLoggedIn.isTrue
-    //     ? cartController.cartList
-    //     : cartController.hiveCartList;
     final currentCartList = cartController.cartList;
 
     if (quantityControllers.length != currentCartList.length) {
@@ -45,9 +42,6 @@ class _MyCartState extends State<MyCart> {
       buttonVisibility.clear();
 
       for (var i = 0; i < currentCartList.length; i++) {
-        // var quantity = currentCartList[i] is CartModel
-        //     ? (currentCartList[i] as CartModel).quantity
-        //     : (currentCartList[i] as CartItem).quantity;
         var quantity = currentCartList[i].quantity;
 
         var controller = TextEditingController(

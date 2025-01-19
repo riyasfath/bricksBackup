@@ -50,6 +50,7 @@ class ProductDetailsController extends GetxController {
 
       if (products.isNotEmpty) {
         productList.value = products;
+        print("isPurchased ==> ${productList[0].isPurchased}");
       }
     } catch (e) {
       print(e);

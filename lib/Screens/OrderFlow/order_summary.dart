@@ -39,7 +39,6 @@ class _OrderSummaryState extends State<OrderSummary> {
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
             Get.back();
-            // Get.to(() => const MyCart());
           },
         ),
       ),
@@ -501,7 +500,7 @@ class _OrderSummaryState extends State<OrderSummary> {
                                             alignment:
                                                 FractionalOffset.topRight,
                                             child: Text(
-                                              "1",
+                                              "${orderSummaryController.quantity}",
                                               style: TextStyle(
                                                 color: Appcolors.textcolor3,
                                                 fontSize:

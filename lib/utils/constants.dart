@@ -70,9 +70,11 @@ class ApiConstants {
   // Get all products
   static String getSimilarProductEndpoint =
       '$SERVER_URL/products/similar-products/';
-  static String getSingleProductEndpoint = '$SERVER_URL/products/';
+  static String getSingleProductEndpoint(int productId) =>
+      '$SERVER_URL/products/$productId/';
   static String getMinimumQuantityEndpoint(int productId) =>
       '$SERVER_URL/products/$productId/minimum-quantity/';
+  static String getAllProductEndPoint = '$SERVER_URL/products/';
 
   // Cart
   static String getCartEndpoint = '$SERVER_URL/orders/cart/';
@@ -123,8 +125,8 @@ class ApiConstants {
       '$SERVER_URL/products/cart-wishlist/';
 
   // Rating (dout)
-  static String addReviewsEndPoint = '$SERVER_URL/accounts/api/reviews/add/';
-  static String getReviewsEndPoint(int productId) =>
+  static String addProductReviewsEndPoint = '$SERVER_URL/products/reviews/';
+  static String getProductReviewsEndPoint(int productId) =>
       '$SERVER_URL/products/reviews/$productId/';
   static String addAppRatingEndPoint =
       '$SERVER_URL/accounts/app-feedback/create/';
