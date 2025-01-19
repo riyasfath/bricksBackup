@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Controller/CreateAccountController.dart';
 import 'package:bricksnmix/Screens/auth/login.dart';
+import 'package:bricksnmix/Screens/privacy_policy_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -286,11 +287,16 @@ class _CreateAccountState extends State<CreateAccount> {
                       " I understand the ",
                       style: TextStyle(color: Appcolors.black),
                     ),
-                    const Text(
-                      "terms & policy",
-                      style: TextStyle(
-                          color: Color.fromARGB(255, 39, 154, 37),
-                          fontWeight: FontWeight.bold),
+                    InkWell(
+                      onTap: () {
+                        Get.to(PrivacyPolicyPage());
+                      },
+                      child: const Text(
+                        "terms & policy",
+                        style: TextStyle(
+                            color: Color.fromARGB(255, 39, 154, 37),
+                            fontWeight: FontWeight.bold),
+                      ),
                     )
                   ],
                 ),
