@@ -7,6 +7,7 @@ import 'package:bricksnmix/Screens/product_details/make_your_order.dart';
 import 'package:bricksnmix/Screens/product_details/reviews_page.dart';
 import 'package:bricksnmix/Screens/product_details/showNotPurchaseProductPage.dart';
 import 'package:bricksnmix/Screens/product_details/similar_products.dart';
+import 'package:bricksnmix/Screens/reviews/Add_reviewsPage.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:carousel_slider/carousel_slider.dart';
@@ -438,11 +439,20 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                           ),
                                           InkWell(
                                             onTap: () {
-                                              // controller.productList[0].isPurchased ? addReviewPage: 
-                                              Get.to(
-                                                () =>
-                                                    const ShowNotPurchaseProductBottomSheet(),
-                                              );
+                                              // Get.to(() => AddReviewPage(
+                                              //       productId: controller
+                                              //           .productList[0].id,
+                                              //     ));
+                                              controller.productList[0]
+                                                      .isPurchased
+                                                  ? Get.to(() => AddReviewPage(
+                                                        productId: controller
+                                                            .productList[0].id,
+                                                      ))
+                                                  : Get.to(
+                                                      () =>
+                                                          const ShowNotPurchaseProductBottomSheet(),
+                                                    );
                                             },
                                             child: Container(
                                               height: height * 0.042,

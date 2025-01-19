@@ -33,7 +33,7 @@ class RatingController extends GetxController {
         showFailureSnackbar('Error', errorMessage);
       }
     } catch (error) {
-      showFailureSnackbar('Error', 'Failed To Add Address');
+      showFailureSnackbar('Error', 'Failed To Add Review');
     } finally {
       addReviewLoading(false);
     }

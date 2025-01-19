@@ -18,6 +18,7 @@ class ProductModel {
   int productReviewCount;
   int deliveryTime;
   bool isWishlisted;
+  bool isPurchased;
 
   ProductModel({
     required this.id,
@@ -39,6 +40,7 @@ class ProductModel {
     required this.productReviewCount,
     required this.deliveryTime,
     required this.isWishlisted,
+    required this.isPurchased,
   });
 
   factory ProductModel.fromJson(Map<String, dynamic> json) {
@@ -64,6 +66,7 @@ class ProductModel {
       productReviewCount: json["product_review_count"] ?? 0,
       deliveryTime: json["delivery_time"] ?? 0,
       isWishlisted: json["wishlisted"],
+      isPurchased: json["purchased"],
     );
   }
 
@@ -89,6 +92,7 @@ class ProductModel {
       "product_review_count": productReviewCount,
       "delivery_time": deliveryTime,
       "wishlisted": isWishlisted,
+      "purchased": isPurchased,
     };
   }
 }

@@ -20,6 +20,7 @@ class BrandProductModel {
   int productReviewCount;
   int deliveryTime;
   bool isWishlisted;
+  bool isPurchased;
 
   BrandProductModel({
     required this.id,
@@ -41,32 +42,33 @@ class BrandProductModel {
     required this.productReviewCount,
     required this.deliveryTime,
     required this.isWishlisted,
+    required this.isPurchased,
   });
 
   factory BrandProductModel.fromJson(Map<String, dynamic> json) {
     return BrandProductModel(
-      id: json['id'] ?? 0,
-      vendor: json['vendor'] ?? 0,
-      category: json['category'] ?? 0,
-      subcategory: json['subcategory'] ?? 0,
-      brand: json['brand'] ?? 0,
-      name: json['name'],
-      price: json['price'].toDouble(),
-      offerPercent: json['offer_percent'].toDouble(),
-      actualPrice: json['actual_price'].toDouble(),
-      description: json['description'],
-      stock: json['stock'] ?? 0,
-      stockStatus: json['stock_status'],
-      minOrderQuantity: json['min_order_quantity'] ?? 0,
-      deliveryCharge: json['delivery_charge'].toDouble(),
-      productImages: (json['product_images'] as List)
-          .map((imageJson) => ProductImage.fromJson(imageJson))
-          .toList(),
-      productRating: json["product_rating"].toDouble(),
-      productReviewCount: json["product_review_count"] ?? 0,
-      deliveryTime: json["delivery_time"] ?? 0,
-      isWishlisted: json["wishlisted"],
-    );
+        id: json['id'] ?? 0,
+        vendor: json['vendor'] ?? 0,
+        category: json['category'] ?? 0,
+        subcategory: json['subcategory'] ?? 0,
+        brand: json['brand'] ?? 0,
+        name: json['name'],
+        price: json['price'].toDouble(),
+        offerPercent: json['offer_percent'].toDouble(),
+        actualPrice: json['actual_price'].toDouble(),
+        description: json['description'],
+        stock: json['stock'] ?? 0,
+        stockStatus: json['stock_status'],
+        minOrderQuantity: json['min_order_quantity'] ?? 0,
+        deliveryCharge: json['delivery_charge'].toDouble(),
+        productImages: (json['product_images'] as List)
+            .map((imageJson) => ProductImage.fromJson(imageJson))
+            .toList(),
+        productRating: json["product_rating"].toDouble(),
+        productReviewCount: json["product_review_count"] ?? 0,
+        deliveryTime: json["delivery_time"] ?? 0,
+        isWishlisted: json["wishlisted"],
+        isPurchased: json["purchased"]);
   }
 
   Map<String, dynamic> toJson() {
@@ -91,6 +93,7 @@ class BrandProductModel {
       "product_review_count": productReviewCount,
       "delivery_time": deliveryTime,
       "wishlisted": isWishlisted,
+      "purchased": isPurchased,
     };
   }
 }

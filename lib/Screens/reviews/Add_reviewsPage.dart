@@ -51,19 +51,7 @@ class _AddReviewPageState extends State<AddReviewPage> {
     print("review text ==> $reviewText");
 
     if (_selectedRating > 0 && reviewText.isNotEmpty) {
-
       ratingController.addReview(widget.productId, rating, reviewText);
-
-      // WidgetsBinding.instance.addPostFrameCallback((_) {
-      //   setState(() {
-      //     _message = "Review submitted successfully!";
-      //     _messageColor = Appcolors.forestGreen;
-      //   });
-      // });
-
-      // Timer(const Duration(seconds: 1), () {
-      //   Get.to(() => const HomeScreen());
-      // });
     } else {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         setState(() {
