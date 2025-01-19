@@ -44,8 +44,11 @@ class NearestSuppliers extends StatelessWidget {
                 if (controller.isLoadingState) {
                   return const Center(child: CircularProgressIndicator());
                 } else if (controller.getErrorMessage.isNotEmpty) {
-                  return Center(
-                      child: Text('Error: ${controller.getErrorMessage}'));
+                  return const Center(
+                      // child: Text('Error: ${controller.getErrorMessage}'
+                      // )
+                      child: Text(
+                          'Location services are disabled. Please enable location.'));
                 } else if (controller.nearestSuppliers.isEmpty) {
                   if (!controller.isPopupShown.value) {
                     Future.delayed(Duration.zero, () {

@@ -280,7 +280,7 @@ class _CancelledOrderState extends State<CancelledOrder> {
                                           ),
                                           SizedBox(height: height * 0.01),
                                           Text(
-                                            "\$ ${order.price}",
+                                            "₹ ${order.price}",
                                             style: TextStyle(
                                               fontSize: width * 0.04,
                                               color: Appcolors.black,
