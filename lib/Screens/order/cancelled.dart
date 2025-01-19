@@ -20,7 +20,7 @@ class _CancelledOrderState extends State<CancelledOrder> {
   @override
   void initState() {
     super.initState();
-    orderController.getDeliveredOrders();
+    orderController.getCancelledOrders();
   }
 
   @override
@@ -33,7 +33,7 @@ class _CancelledOrderState extends State<CancelledOrder> {
 
     return RefreshIndicator(
       onRefresh: () async {
-        await orderController.getDeliveredOrders();
+        await orderController.getCancelledOrders();
       },
       child: Padding(
         padding: EdgeInsets.symmetric(
@@ -41,7 +41,7 @@ class _CancelledOrderState extends State<CancelledOrder> {
           vertical: height * 0.02,
         ),
         child: Obx(() {
-          if (orderController.isDeliveredLoading.isTrue) {
+          if (orderController.isCancelledLoading.isTrue) {
             return const SizedBox(
               height: 200,
               child: Center(

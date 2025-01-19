@@ -152,4 +152,42 @@ class OrderServices {
       throw Exception('Failed to load Delivered Order');
     }
   }
+
+  static Future<List<OrdersModel>> getCancelledOrder() async {
+    final dio = Dio();
+    final token = await getToken();
+
+    if (token == null) {
+      print('No token found');
+      return [];
+    }
+
+    final options = Options(
+      headers: {
+        'Authorization': 'Token $token',
+      },
+    );
+
+    final response = await dio.get(
+      ApiConstants.getCancelledOrdersEndpoint,
+      options: options,
+    );
+
+    if (response.statusCode == 200) {
+      Map<String, dynamic> jsonData = response.data;
+      List<dynamic> cancelledOrderJson = jsonData["Data"];
+
+      if (jsonData["Status"] == "1") {
+        List<OrdersModel> cancelledOrderList = cancelledOrderJson
+            .map((json) => OrdersModel.fromJson(json))
+            .toList();
+
+        return cancelledOrderList;
+      } else {
+        throw Exception('Error: ${jsonData["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load Cancelled Order');
+    }
+  }
 }

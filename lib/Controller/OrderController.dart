@@ -8,10 +8,12 @@ class OrderController extends GetxController {
   var pendingOrderList = <OrdersModel>[].obs;
   var deliveredOrderList = <OrdersModel>[].obs;
   var selectedOrder = Rxn<OrdersModel>();
+  var cancelledOrderList = <OrdersModel>[].obs;
   RxBool isLoading = false.obs;
   RxBool isPendingLoading = false.obs;
   RxBool isDeliveredLoading = false.obs;
   RxBool isOrderLoading = false.obs;
+  RxBool isCancelledLoading = false.obs;
 
   @override
   void onInit() {
@@ -93,6 +95,32 @@ class OrderController extends GetxController {
       selectedOrder.value = null;
     } finally {
       isOrderLoading(false);
+    }
+  }
+
+  Future<void> getCancelledOrders() async {
+    try {
+      // Wrap reactive state updates in addPostFrameCallback
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        isCancelledLoading(true);
+      });
+
+      List<OrdersModel> cancelledOrderItems =
+          await OrderServices.getCancelledOrder();
+
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (cancelledOrderItems.isNotEmpty) {
+          cancelledOrderList.value = cancelledOrderItems;
+        } else {
+          cancelledOrderList.clear();
+        }
+      });
+    } catch (e) {
+      print(e);
+    } finally {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        isCancelledLoading(false);
+      });
     }
   }
 }
