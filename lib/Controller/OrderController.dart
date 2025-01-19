@@ -1,3 +1,5 @@
+import 'package:bricksnmix/Custom_Widget/snackbar/failure_snackbar.dart';
+import 'package:bricksnmix/Custom_Widget/snackbar/success_snackbar.dart';
 import 'package:bricksnmix/domain/orderModel.dart';
 import 'package:bricksnmix/services/order_services.dart';
 import 'package:flutter/material.dart';
@@ -14,6 +16,7 @@ class OrderController extends GetxController {
   RxBool isDeliveredLoading = false.obs;
   RxBool isOrderLoading = false.obs;
   RxBool isCancelledLoading = false.obs;
+  RxBool isCancelOrderLoading = false.obs;
 
   @override
   void onInit() {
@@ -121,6 +124,25 @@ class OrderController extends GetxController {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         isCancelledLoading(false);
       });
+    }
+  }
+
+  Future<void> cancelOrder(String orderId, int productId) async {
+    try {
+      isCancelOrderLoading(true);
+
+      String? errorMessage =
+          await OrderServices.cancelOrder(orderId, productId);
+
+      if (errorMessage == null) {
+        showCustomSnackbar('Your Order has been Cancelled');
+      } else {
+        showFailureSnackbar('Error', errorMessage);
+      }
+    } catch (e) {
+      showFailureSnackbar('Error', 'Failed To Cancel Ordere');
+    } finally {
+      isCancelOrderLoading(false);
     }
   }
 }

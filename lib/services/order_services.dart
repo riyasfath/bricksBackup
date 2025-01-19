@@ -2,6 +2,7 @@ import 'package:bricksnmix/domain/orderModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/utils/config.dart';
 import 'package:bricksnmix/utils/constants.dart';
+import 'package:bricksnmix/utils/helpers.dart';
 import 'package:dio/dio.dart';
 
 class OrderServices {
@@ -188,6 +189,41 @@ class OrderServices {
       }
     } else {
       throw Exception('Failed to load Cancelled Order');
+    }
+  }
+
+  static Future<String?> cancelOrder(
+    String orderId,
+    int productId,
+  ) async {
+    try {
+      final dio = Dio();
+      final token = await getToken();
+
+      if (token == null) {
+        return 'No Token Found';
+      }
+
+      final options = Options(
+        headers: {
+          'Authorization': 'Token $token',
+        },
+      );
+
+      final response = await dio.get(
+        ApiConstants.cancelOrderEndpoint(orderId, productId),
+        options: options,
+      );
+
+      if (response.statusCode == 200) {
+        return null;
+      } else {
+        return formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
     }
   }
 }

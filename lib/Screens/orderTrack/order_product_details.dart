@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Controller/OrderController.dart';
 import 'package:bricksnmix/domain/orderModel.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -44,6 +45,7 @@ class OrderProductDetailsPage extends StatelessWidget {
     isCancelRequired,
   ) {
     String SERVER_URL = ApiConfig.baseUrl;
+    final OrderController orderController = Get.put(OrderController());
     return Container(
       padding: EdgeInsets.all(width * 0.03),
       decoration: BoxDecoration(
@@ -268,6 +270,10 @@ class OrderProductDetailsPage extends StatelessWidget {
                                         ),
                                         TextButton(
                                           onPressed: () {
+                                            orderController.cancelOrder(
+                                              order.orderNumber,
+                                              order.id,
+                                            );
                                             Get.back();
                                           },
                                           child: const Text(

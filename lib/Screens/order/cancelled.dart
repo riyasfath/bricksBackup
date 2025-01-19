@@ -50,12 +50,12 @@ class _CancelledOrderState extends State<CancelledOrder> {
             );
           }
 
-          if (orderController.deliveredOrderList.isEmpty) {
+          if (orderController.cancelledOrderList.isEmpty) {
             return const Center(child: Text('No orders found'));
           }
           return ListView.separated(
             itemBuilder: (context, index) {
-              var order = orderController.deliveredOrderList[index];
+              var order = orderController.cancelledOrderList[index];
               return Container(
                 padding: EdgeInsets.all(width * 0.03),
                 decoration: BoxDecoration(
@@ -320,34 +320,14 @@ class _CancelledOrderState extends State<CancelledOrder> {
                         ),
                       ),
                     ),
-                    SizedBox(height: height * 0.01),
-                    InkWell(
-                      onTap: () {
-                        Get.to(() => AddReviewPage(
-                              productId: order.id,
-                            ));
-                        // Navigator.push(
-                        //   context,
-                        //   MaterialPageRoute(
-                        //     builder: (context) => const AddReviewPage(),
-                        //   ),
-                        // );
-                      },
-                      child: const Text(
-                        "Write a Review",
-                        style: TextStyle(
-                          color: Appcolors.forestGreen,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
+                    
                   ],
                 ),
               );
             },
             separatorBuilder: (context, index) =>
                 SizedBox(height: height * 0.02),
-            itemCount: orderController.deliveredOrderList.length,
+            itemCount: orderController.cancelledOrderList.length,
           );
         }),
       ),
