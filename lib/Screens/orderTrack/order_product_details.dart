@@ -274,7 +274,7 @@ class OrderProductDetailsPage extends StatelessWidget {
                                               order.orderNumber,
                                               order.id,
                                             );
-                                            Get.back();
+                                            Get.back(result: false);
                                           },
                                           child: const Text(
                                             'Continue',
@@ -296,7 +296,8 @@ class OrderProductDetailsPage extends StatelessWidget {
                           if (result == true) {
                             Get.back();
                           } else if (result == false) {
-                            print("haiiii");
+                            orderController.getPendingOrders();
+                            Get.back(result: false);
                           }
                         },
                         style: ElevatedButton.styleFrom(
