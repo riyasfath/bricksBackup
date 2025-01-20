@@ -327,6 +327,15 @@ class _CreateAccountState extends State<CreateAccount> {
                                     confirmPasswordController.text,
                                   );
                                 }
+                              } else {
+                                ScaffoldMessenger.of(context)
+                                    .showSnackBar(const SnackBar(
+                                  content: Text(
+                                    "You must agree to the terms & policy",
+                                    style: TextStyle(color: Appcolors.white),
+                                  ),
+                                  backgroundColor: Appcolors.red,
+                                ));
                               }
                             },
                       child: signupController.isLoading.isTrue
