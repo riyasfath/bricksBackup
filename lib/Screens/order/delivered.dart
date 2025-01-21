@@ -281,8 +281,8 @@ class _DeliveredState extends State<Delivered> {
                                           SizedBox(height: height * 0.01),
                                           Text(
                                             order.price != null
-                                                ? "\$ ${order.price}"
-                                                : "0",
+                                                ? "₹ ${order.price}"
+                                                : "₹ 0",
                                             style: TextStyle(
                                               fontSize: width * 0.04,
                                               color: Appcolors.black,

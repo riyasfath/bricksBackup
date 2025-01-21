@@ -87,8 +87,9 @@ class SingleSponsorProductTile extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    sponsorController.sponsorProductList[index].price
-                        .toString(),
+                    // sponsorController.sponsorProductList[index].price
+                    //     .toString(),
+                    "₹ ${double.parse(sponsorController.sponsorProductList[index].price.toString())}",
                     style: const TextStyle(
                       color: Appcolors.pureWhite,
                       fontWeight: FontWeight.bold,

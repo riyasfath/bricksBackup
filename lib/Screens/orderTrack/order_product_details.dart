@@ -79,7 +79,7 @@ class OrderProductDetailsPage extends StatelessWidget {
                 ),
               ),
               Text(
-                "Sub Total: \$ ${order.price}",
+                "Sub Total: ₹ ${order.price}",
                 style: const TextStyle(
                   color: Appcolors.black,
                   fontWeight: FontWeight.bold,
@@ -129,7 +129,7 @@ class OrderProductDetailsPage extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    "\$ ${order.price}",
+                    "₹ ${order.price}",
                     style: const TextStyle(
                       color: Appcolors.black,
                       fontWeight: FontWeight.bold,
@@ -339,21 +339,21 @@ class OrderProductDetailsPage extends StatelessWidget {
           ),
           const Divider(color: Appcolors.grey),
           _buildPriceDetailRow(
-              "Original Price", "\$ ${order.actualPrice.toString()}", width),
+              "Original Price", "₹ ${order.actualPrice.toString()}", width),
           _buildPriceDetailRow(
-              "Offer Price", "\$ ${order.price.toString()}", width),
+              "Offer Price", "₹ ${order.price.toString()}", width),
           _buildPriceDetailRow("Quantity", order.quantity.toString(), width),
           _buildPriceDetailRow(
             "Delivery Charge",
             order.deliveryCharge == 0.0
                 ? 'Free'
-                : "\$ ${order.deliveryCharge.toString()}",
+                : "₹ ${order.deliveryCharge.toString()}",
             width,
           ),
           const Divider(color: Appcolors.grey),
           _buildPriceDetailRow(
             "SUB TOTAL",
-            "\$ ${order.subTotal}",
+            "₹ ${order.subTotal}",
             width,
             isBold: true,
           ),
