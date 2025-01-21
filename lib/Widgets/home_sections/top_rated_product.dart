@@ -35,7 +35,8 @@ class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
       }
 
       if (topratedproductscontroller.productList.isEmpty) {
-        return const Center(child: Text('Not found'));
+        // return const Center(child: Text('Not found'));
+        return const SizedBox();
       }
 
       const int columns = 3;
