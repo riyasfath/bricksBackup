@@ -31,7 +31,8 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
 
     return Container(
       width: double.infinity,
-      height: MediaQuery.of(context).size.width / 1.50,
+      // height: MediaQuery.of(context).size.width / 1.50,
+      height: MediaQuery.of(context).size.width / 1.60,
       color: Appcolors.forestGreenDisableColor,
       child: Column(
         children: [
@@ -91,7 +92,8 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
               return Obx(
                 () => controller.isLoading.isTrue
                     ? const SizedBox(
-                        height: 200,
+                        // height: 200,
+                        height: 150,
                         child: Center(child: CircularProgressIndicator()),
                       )
                     : MediaQuery.removePadding(
@@ -102,7 +104,8 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
                         removeTop: false,
                         child: SizedBox(
                           width: double.infinity,
-                          height: ResponsiveInfo.isMobile(context) ? 200 : 200,
+                          // height: ResponsiveInfo.isMobile(context) ? 200 : 200,
+                          height: ResponsiveInfo.isMobile(context) ? 170 : 170,
                           child: ListView.builder(
                             controller:
                                 trendingproductscontroller.scrollController,

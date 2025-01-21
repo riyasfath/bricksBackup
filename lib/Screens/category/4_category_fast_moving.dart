@@ -61,7 +61,8 @@ class _CategoryFastMovingState extends State<CategoryFastMoving> {
               return Obx(
                 () => controller.isLoading.isTrue
                     ? const SizedBox(
-                        height: 200,
+                        // height: 200,
+                        height: 150,
                         child: Center(child: CircularProgressIndicator()),
                       )
                     : MediaQuery.removePadding(
@@ -72,7 +73,8 @@ class _CategoryFastMovingState extends State<CategoryFastMoving> {
                         removeTop: false,
                         child: SizedBox(
                           width: double.infinity,
-                          height: ResponsiveInfo.isMobile(context) ? 200 : 200,
+                          // height: ResponsiveInfo.isMobile(context) ? 200 : 200,
+                          height: ResponsiveInfo.isMobile(context) ? 170 : 170,
                           child: ListView.builder(
                             controller:
                                 fastmovingItemsController.scrollController,

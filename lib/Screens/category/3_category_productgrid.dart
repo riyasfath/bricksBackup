@@ -38,11 +38,13 @@ class _CategoryProductGridSectionState
             return Obx(
               () => controller.isLoading.isTrue
                   ? const SizedBox(
-                      height: 200,
+                      // height: 200,
+                      height: 150,
                       child: Center(child: CircularProgressIndicator()),
                     )
                   : SizedBox(
-                      height: ResponsiveInfo.isMobile(context) ? 370 : 370,
+                      // height: ResponsiveInfo.isMobile(context) ? 370 : 370,
+                      height: ResponsiveInfo.isMobile(context) ? 350 : 350,
                       child: LayoutBuilder(
                         builder: (context, constraints) {
                           int crossAxisCount = constraints.maxWidth ~/ 200;

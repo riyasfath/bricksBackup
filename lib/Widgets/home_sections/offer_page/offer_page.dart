@@ -79,43 +79,44 @@ class _OfferProductPageState extends State<OfferProductPage> {
                       ),
                     ),
                   ),
-                  IconButton(
-                    icon: Icon(
-                      offerProductController
-                              .productList[widget.index].isWishlisted
-                          ? Icons.favorite
-                          : Icons.favorite_border,
-                      color: offerProductController
-                              .productList[widget.index].isWishlisted
-                          ? Appcolors.red
-                          : Appcolors.black,
-                    ),
-                    onPressed: () {
-                      setState(() {
-                        if (offerProductController
-                            .productList[widget.index].isWishlisted) {
-                          productDetailsController.deleteFromWishlist(
-                              offerProductController
-                                  .productList[widget.index].id);
-                        } else {
-                          productDetailsController.addToWishlist(
-                              offerProductController
-                                  .productList[widget.index].id);
-                        }
-                        offerProductController
-                                .productList[widget.index].isWishlisted =
-                            !offerProductController
-                                .productList[widget.index].isWishlisted;
-                        productDetailsController.productList.refresh();
-                      });
-                    },
-                  ),
+                  // IconButton(
+                  //   icon: Icon(
+                  //     offerProductController
+                  //             .productList[widget.index].isWishlisted
+                  //         ? Icons.favorite
+                  //         : Icons.favorite_border,
+                  //     color: offerProductController
+                  //             .productList[widget.index].isWishlisted
+                  //         ? Appcolors.red
+                  //         : Appcolors.black,
+                  //   ),
+                  //   onPressed: () {
+                  //     setState(() {
+                  //       if (offerProductController
+                  //           .productList[widget.index].isWishlisted) {
+                  //         productDetailsController.deleteFromWishlist(
+                  //             offerProductController
+                  //                 .productList[widget.index].id);
+                  //       } else {
+                  //         productDetailsController.addToWishlist(
+                  //             offerProductController
+                  //                 .productList[widget.index].id);
+                  //       }
+                  //       offerProductController
+                  //               .productList[widget.index].isWishlisted =
+                  //           !offerProductController
+                  //               .productList[widget.index].isWishlisted;
+                  //       productDetailsController.productList.refresh();
+                  //     });
+                  //   },
+                  // ),
                 ],
               ),
               Expanded(
                 child: Center(
                   child: SizedBox(
-                    height: 70,
+                    // height: 70,
+                    height: 130,
                     width: 90,
                     child: offerProductController.productList[widget.index]
                                 .productImages.isNotEmpty &&
@@ -162,79 +163,79 @@ class _OfferProductPageState extends State<OfferProductPage> {
                     ),
                   ),
                   SizedBox(width: width * 0.05),
-                  Expanded(
+                  const Expanded(
                     child: Row(
                       children: [
-                        RatingBar.builder(
-                          initialRating: offerProductController
-                              .productList[widget.index].productRating,
-                          minRating: 1,
-                          direction: Axis.horizontal,
-                          allowHalfRating: true,
-                          itemCount: 5,
-                          ignoreGestures: true,
-                          itemSize: 9,
-                          itemBuilder: (context, _) => const Icon(
-                            Icons.star,
-                            color: Appcolors.forestGreen,
-                          ),
-                          onRatingUpdate: (rating) {},
-                        ),
-                        SizedBox(width: width * 0.04),
-                        Text(
-                          offerProductController
-                              .productList[widget.index].productRating
-                              .toString(),
-                          style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 10,
-                          ),
-                        ),
+                        // RatingBar.builder(
+                        //   initialRating: offerProductController
+                        //       .productList[widget.index].productRating,
+                        //   minRating: 1,
+                        //   direction: Axis.horizontal,
+                        //   allowHalfRating: true,
+                        //   itemCount: 5,
+                        //   ignoreGestures: true,
+                        //   itemSize: 9,
+                        //   itemBuilder: (context, _) => const Icon(
+                        //     Icons.star,
+                        //     color: Appcolors.forestGreen,
+                        //   ),
+                        //   onRatingUpdate: (rating) {},
+                        // ),
+                        // SizedBox(width: width * 0.04),
+                        // Text(
+                        //   offerProductController
+                        //       .productList[widget.index].productRating
+                        //       .toString(),
+                        //   style: const TextStyle(
+                        //     fontWeight: FontWeight.bold,
+                        //     fontSize: 10,
+                        //   ),
+                        // ),
                       ],
                     ),
                   ),
                 ],
               ),
               SizedBox(height: height * 0.005),
-              InkWell(
-                onTap: () {
-                  productDetailsController.getMinimumQuantity(
-                    offerProductController.productList[widget.index].id,
-                  );
+              // InkWell(
+              //   onTap: () {
+              //     productDetailsController.getMinimumQuantity(
+              //       offerProductController.productList[widget.index].id,
+              //     );
 
-                  showAddToCartFromHomeBottomSheet(
-                    context,
-                    offerProductController
-                        .productList[widget.index].productImages[0].imageUrl,
-                    offerProductController.productList[widget.index].name,
-                    offerProductController.productList[widget.index].price,
-                    offerProductController.productList[widget.index].id,
-                    offerProductController
-                        .productList[widget.index].minOrderQuantity,
-                    offerProductController
-                        .productList[widget.index].productRating
-                        .toString(),
-                  );
-                },
-                child: Container(
-                  height: height * 0.04,
-                  width: width * width,
-                  decoration: BoxDecoration(
-                    color: Appcolors.forestGreen,
-                    borderRadius: BorderRadius.circular(5),
-                  ),
-                  child: const Center(
-                    child: Text(
-                      "Add to Cart",
-                      style: TextStyle(
-                        color: Appcolors.pureWhite,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
+              //     showAddToCartFromHomeBottomSheet(
+              //       context,
+              //       offerProductController
+              //           .productList[widget.index].productImages[0].imageUrl,
+              //       offerProductController.productList[widget.index].name,
+              //       offerProductController.productList[widget.index].price,
+              //       offerProductController.productList[widget.index].id,
+              //       offerProductController
+              //           .productList[widget.index].minOrderQuantity,
+              //       offerProductController
+              //           .productList[widget.index].productRating
+              //           .toString(),
+              //     );
+              //   },
+              //   child: Container(
+              //     height: height * 0.04,
+              //     width: width * width,
+              //     decoration: BoxDecoration(
+              //       color: Appcolors.forestGreen,
+              //       borderRadius: BorderRadius.circular(5),
+              //     ),
+              //     child: const Center(
+              //       child: Text(
+              //         "Add to Cart",
+              //         style: TextStyle(
+              //           color: Appcolors.pureWhite,
+              //           fontWeight: FontWeight.bold,
+              //           fontSize: 12,
+              //         ),
+              //       ),
+              //     ),
+              //   ),
+              // ),
             ],
           ),
         ),

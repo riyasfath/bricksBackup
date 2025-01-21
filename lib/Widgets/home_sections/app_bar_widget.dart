@@ -36,7 +36,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
 
   @override
   Widget build(BuildContext context) {
-    LocationController locationController = Get.put(LocationController());
+    // LocationController locationController = Get.put(LocationController());
     final LoginController loginController = Get.put(LoginController());
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
@@ -47,7 +47,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
       children: [
         InkWell(
           onTap: () {
-            locationController.getCurrentLocation();
+            // locationController.getCurrentLocation();
           },
           child: CircleAvatar(
             backgroundColor: Appcolors.logobackgroundgreen,

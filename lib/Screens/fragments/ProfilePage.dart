@@ -203,13 +203,13 @@ class _ProfilePageState extends State<ProfilePage> {
                   targetPage: const LegalInfoPage(),
                   fieldName: 'privacy_policy',
                 ),
-                buildListTile(
-                  iconData: Icons.person_search_rounded,
-                  title: 'About',
-                  color: Appcolors.black,
-                  context: context,
-                  targetPage: const AboutScreen(),
-                ),
+                // buildListTile(
+                //   iconData: Icons.person_search_rounded,
+                //   title: 'About',
+                //   color: Appcolors.black,
+                //   context: context,
+                //   targetPage: const AboutScreen(),
+                // ),
                 Obx(
                   () {
                     final LoginController controller =

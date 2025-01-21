@@ -230,7 +230,7 @@ class _DashboardState extends State<Dashboard> {
                               SizedBox(height: height * 0.015),
                               const HirePickupPoster(),
                               const TopRatedProductSections(),
-                              const ExtraPercentagePoster(),
+                              // const ExtraPercentagePoster(),
                               const FastMovingItemSection(),
                               SizedBox(height: height * 0.015),
                               const RewardPointPoster(),

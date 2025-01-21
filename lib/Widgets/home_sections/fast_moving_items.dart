@@ -31,7 +31,8 @@ class _FastMovingItemSectionState extends State<FastMovingItemSection> {
 
     return Container(
       width: double.infinity,
-      height: MediaQuery.of(context).size.width / 1.50,
+      // height: MediaQuery.of(context).size.width / 1.50,
+      height: MediaQuery.of(context).size.width / 1.65,
       color: Appcolors.forestGreenDisableColor,
       child: Column(
         children: [
@@ -61,7 +62,8 @@ class _FastMovingItemSectionState extends State<FastMovingItemSection> {
               return Obx(
                 () => controller.isLoading.isTrue
                     ? const SizedBox(
-                        height: 200,
+                        // height: 200,
+                        height: 150,
                         child: Center(child: CircularProgressIndicator()),
                       )
                     : MediaQuery.removePadding(
@@ -72,7 +74,8 @@ class _FastMovingItemSectionState extends State<FastMovingItemSection> {
                         removeTop: false,
                         child: SizedBox(
                           width: double.infinity,
-                          height: ResponsiveInfo.isMobile(context) ? 200 : 200,
+                          // height: ResponsiveInfo.isMobile(context) ? 200 : 200,
+                          height: ResponsiveInfo.isMobile(context) ? 170 : 170,
                           child: ListView.builder(
                             controller:
                                 fastmovingItemsController.scrollController,
