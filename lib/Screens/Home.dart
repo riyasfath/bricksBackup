@@ -29,9 +29,9 @@ class _HomeScreenState extends State<HomeScreen> {
   static final List<Widget> _widgetOptions = <Widget>[
     const Dashboard(),
     const CategoriesScreen(),
-    const MyCart(),
-    const UserOrders(),
-    const Wishlist(),
+    // const MyCart(),
+    // const UserOrders(), // Cart,order,wishlist commented
+    // const Wishlist(),
     const ProfilePage(),
   ];
 
@@ -99,86 +99,91 @@ class _HomeScreenState extends State<HomeScreen> {
 
                     // ----- cart ---
 
-                    BottomNavigationBarItem(
-                      icon: Stack(
-                        children: [
-                          // Cart icon with ColorFiltered
-                          ColorFiltered(
-                            colorFilter: ColorFilter.mode(
-                              (_selectedIndex == 2)
-                                  ? Appcolors.forestGreen
-                                  : Appcolors.black26,
-                              BlendMode.srcIn,
-                            ),
-                            child: Image.asset(
-                              Assets.iconsCart,
-                              width: ResponsiveInfo.isMobile(context) ? 30 : 40,
-                              height:
-                                  ResponsiveInfo.isMobile(context) ? 30 : 40,
-                            ),
-                          ),
-                          // Cart count badge
-                          Positioned(
-                            right: 0,
-                            top: 0,
-                            child: Obx(() {
-                              final CartController cartController = Get.find();
-                              return cartController.hiveCartCount > 0
-                                  ? Container(
-                                      padding: const EdgeInsets.all(4),
-                                      decoration: const BoxDecoration(
-                                        color: Colors.red,
-                                        shape: BoxShape.circle,
-                                      ),
-                                      child: Text(
-                                        '${cartController.hiveCartCount}',
-                                        style: const TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                    )
-                                  : const SizedBox();
-                            }),
-                          ),
-                        ],
-                      ),
-                      label: 'Cart',
-                    ),
+                    // BottomNavigationBarItem(
+                    //   icon: Stack(
+                    //     children: [
+                    //       // Cart icon with ColorFiltered
+                    //       ColorFiltered(
+                    //         colorFilter: ColorFilter.mode(
+                    //           (_selectedIndex == 2)
+                    //               ? Appcolors.forestGreen
+                    //               : Appcolors.black26,
+                    //           BlendMode.srcIn,
+                    //         ),
+                    //         child: Image.asset(
+                    //           Assets.iconsCart,
+                    //           width: ResponsiveInfo.isMobile(context) ? 30 : 40,
+                    //           height:
+                    //               ResponsiveInfo.isMobile(context) ? 30 : 40,
+                    //         ),
+                    //       ),
+                    //       // Cart count badge
+                    //       Positioned(
+                    //         right: 0,
+                    //         top: 0,
+                    //         child: Obx(() {
+                    //           final CartController cartController = Get.find();
+                    //           return cartController.hiveCartCount > 0
+                    //               ? Container(
+                    //                   padding: const EdgeInsets.all(4),
+                    //                   decoration: const BoxDecoration(
+                    //                     color: Colors.red,
+                    //                     shape: BoxShape.circle,
+                    //                   ),
+                    //                   child: Text(
+                    //                     '${cartController.hiveCartCount}',
+                    //                     style: const TextStyle(
+                    //                       color: Colors.white,
+                    //                       fontSize: 12,
+                    //                       fontWeight: FontWeight.bold,
+                    //                     ),
+                    //                   ),
+                    //                 )
+                    //               : const SizedBox();
+                    //         }),
+                    //       ),
+                    //     ],
+                    //   ),
+                    //   label: 'Cart',
+                    // ),
 
-                    BottomNavigationBarItem(
-                      icon: ColorFiltered(
-                        colorFilter: ColorFilter.mode(
-                          (_selectedIndex == 3)
-                              ? Appcolors.forestGreen
-                              : Appcolors.black26,
-                          BlendMode.srcIn,
-                        ),
-                        child: Image.asset(
-                          Assets.iconsBox,
-                          width: ResponsiveInfo.isMobile(context) ? 30 : 40,
-                          height: ResponsiveInfo.isMobile(context) ? 30 : 40,
-                        ),
-                      ),
-                      label: 'Orders',
-                    ),
-                    BottomNavigationBarItem(
-                      icon: ColorFiltered(
-                        colorFilter: ColorFilter.mode(
-                          (_selectedIndex == 4)
-                              ? Appcolors.forestGreen
-                              : Appcolors.black26,
-                          BlendMode.srcIn,
-                        ),
-                        child: Image.asset(
-                          Assets.iconsWishlist,
-                          width: ResponsiveInfo.isMobile(context) ? 30 : 40,
-                          height: ResponsiveInfo.isMobile(context) ? 30 : 40,
-                        ),
-                      ),
-                      label: 'Wishlist',
-                    ),
+                    // Orders
+
+                    // BottomNavigationBarItem(
+                    //   icon: ColorFiltered(
+                    //     colorFilter: ColorFilter.mode(
+                    //       (_selectedIndex == 3)
+                    //           ? Appcolors.forestGreen
+                    //           : Appcolors.black26,
+                    //       BlendMode.srcIn,
+                    //     ),
+                    //     child: Image.asset(
+                    //       Assets.iconsBox,
+                    //       width: ResponsiveInfo.isMobile(context) ? 30 : 40,
+                    //       height: ResponsiveInfo.isMobile(context) ? 30 : 40,
+                    //     ),
+                    //   ),
+                    //   label: 'Orders',
+                    // ),
+
+                    // Wishlist
+
+                    // BottomNavigationBarItem(
+                    //   icon: ColorFiltered(
+                    //     colorFilter: ColorFilter.mode(
+                    //       (_selectedIndex == 4)
+                    //           ? Appcolors.forestGreen
+                    //           : Appcolors.black26,
+                    //       BlendMode.srcIn,
+                    //     ),
+                    //     child: Image.asset(
+                    //       Assets.iconsWishlist,
+                    //       width: ResponsiveInfo.isMobile(context) ? 30 : 40,
+                    //       height: ResponsiveInfo.isMobile(context) ? 30 : 40,
+                    //     ),
+                    //   ),
+                    //   label: 'Wishlist',
+                    // ),
                     BottomNavigationBarItem(
                       icon: ColorFiltered(
                         colorFilter: ColorFilter.mode(

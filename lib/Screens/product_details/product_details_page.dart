@@ -63,45 +63,47 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
             Get.back();
           },
         ),
-        actions: [
-          Obx(() {
-            if (productDetailsController.productList.isEmpty) {
-              return const CircularProgressIndicator();
-            } else {
-              return IconButton(
-                  icon: Icon(
-                    productDetailsController.productList[0].isWishlisted
-                        ? Icons.favorite
-                        : Icons.favorite_border,
-                    color: productDetailsController.productList[0].isWishlisted
-                        ? Appcolors.red
-                        : Appcolors.black,
-                  ),
-                  onPressed: () {
-                    setState(() {
-                      if (productDetailsController
-                          .productList[0].isWishlisted) {
-                        productDetailsController
-                            .deleteFromWishlist(widget.prodId);
-                        productDetailsController.productList[0].isWishlisted =
-                            false;
-                      } else {
-                        productDetailsController.addToWishlist(widget.prodId);
-                        productDetailsController.productList[0].isWishlisted =
-                            true;
-                      }
-                      // productDetailsController.productList[0].isWishlisted =
-                      //     !productDetailsController.productList[0].isWishlisted;
-                      // print(
-                      //     'Icon color: ${productDetailsController.productList[0].isWishlisted ? "Red" : "Black"}');
-                      // print(
-                      //     'Wishlist status: ${productDetailsController.productList[0].isWishlisted}');
-                      productDetailsController.productList.refresh();
-                    });
-                  });
-            }
-          })
-        ],
+        // Wishlist
+
+        // actions: [
+        //   Obx(() {
+        //     if (productDetailsController.productList.isEmpty) {
+        //       return const CircularProgressIndicator();
+        //     } else {
+        //       return IconButton(
+        //           icon: Icon(
+        //             productDetailsController.productList[0].isWishlisted
+        //                 ? Icons.favorite
+        //                 : Icons.favorite_border,
+        //             color: productDetailsController.productList[0].isWishlisted
+        //                 ? Appcolors.red
+        //                 : Appcolors.black,
+        //           ),
+        //           onPressed: () {
+        //             setState(() {
+        //               if (productDetailsController
+        //                   .productList[0].isWishlisted) {
+        //                 productDetailsController
+        //                     .deleteFromWishlist(widget.prodId);
+        //                 productDetailsController.productList[0].isWishlisted =
+        //                     false;
+        //               } else {
+        //                 productDetailsController.addToWishlist(widget.prodId);
+        //                 productDetailsController.productList[0].isWishlisted =
+        //                     true;
+        //               }
+        //               // productDetailsController.productList[0].isWishlisted =
+        //               //     !productDetailsController.productList[0].isWishlisted;
+        //               // print(
+        //               //     'Icon color: ${productDetailsController.productList[0].isWishlisted ? "Red" : "Black"}');
+        //               // print(
+        //               //     'Wishlist status: ${productDetailsController.productList[0].isWishlisted}');
+        //               productDetailsController.productList.refresh();
+        //             });
+        //           });
+        //     }
+        //   })
+        // ],
       ),
       body: RefreshIndicator(
         onRefresh: () async {
@@ -312,39 +314,40 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                         ],
                                       ),
                                       SizedBox(height: height * 0.001),
-                                      Row(
-                                        children: [
-                                          RatingBar.builder(
-                                            initialRating: controller
-                                                    .productList[0]
-                                                    .productRating ??
-                                                0.0,
-                                            minRating: 1,
-                                            direction: Axis.horizontal,
-                                            allowHalfRating: true,
-                                            itemCount: 5,
-                                            ignoreGestures: true,
-                                            itemSize: 20,
-                                            itemBuilder: (context, _) =>
-                                                const Icon(
-                                              Icons.star,
-                                              color: Appcolors.forestGreen,
-                                            ),
-                                            onRatingUpdate: (rating) {
-                                              print(rating);
-                                            },
-                                          ),
-                                          const SizedBox(width: 4),
-                                          Text(
-                                            '(${controller.productList[0].productReviewCount} Reviews)',
-                                            style: const TextStyle(
-                                              fontSize: 16,
-                                              color: Appcolors.textGrey,
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
+                                      // RATING STAR & REVIEW COUNT
+                                      // Row(
+                                      //   children: [
+                                      //     RatingBar.builder(
+                                      //       initialRating: controller
+                                      //               .productList[0]
+                                      //               .productRating ??
+                                      //           0.0,
+                                      //       minRating: 1,
+                                      //       direction: Axis.horizontal,
+                                      //       allowHalfRating: true,
+                                      //       itemCount: 5,
+                                      //       ignoreGestures: true,
+                                      //       itemSize: 20,
+                                      //       itemBuilder: (context, _) =>
+                                      //           const Icon(
+                                      //         Icons.star,
+                                      //         color: Appcolors.forestGreen,
+                                      //       ),
+                                      //       onRatingUpdate: (rating) {
+                                      //         print(rating);
+                                      //       },
+                                      //     ),
+                                      //     const SizedBox(width: 4),
+                                      //     Text(
+                                      //       '(${controller.productList[0].productReviewCount} Reviews)',
+                                      //       style: const TextStyle(
+                                      //         fontSize: 16,
+                                      //         color: Appcolors.textGrey,
+                                      //         fontWeight: FontWeight.bold,
+                                      //       ),
+                                      //     ),
+                                      //   ],
+                                      // ),
                                       SizedBox(height: height * 0.01),
                                       Row(
                                         children: [
@@ -390,14 +393,15 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                             ),
                                           ),
                                           const SizedBox(width: 8),
-                                          Text(
-                                            'Delivery in ${controller.productList[0].deliveryTime} Days',
-                                            style: const TextStyle(
-                                              fontSize: 16,
-                                              color: Appcolors.textGrey,
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                          ),
+                                          // DELIVER IN ? DAYS
+                                          // Text(
+                                          //   'Delivery in ${controller.productList[0].deliveryTime} Days',
+                                          //   style: const TextStyle(
+                                          //     fontSize: 16,
+                                          //     color: Appcolors.textGrey,
+                                          //     fontWeight: FontWeight.bold,
+                                          //   ),
+                                          // ),
                                         ],
                                       ),
                                       SizedBox(height: height * 0.01),
@@ -426,81 +430,84 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                       ),
                                       SizedBox(height: height * 0.01),
                                       const MakeYourOrderSection(),
-                                      SizedBox(height: height * 0.01),
+                                      // SizedBox(height: height * 0.01),
                                       const SimilarProductSection(),
                                       SizedBox(height: height * 0.01),
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          const Text(
-                                            'Ratings & Reviews',
-                                            style: TextStyle(
-                                              fontSize: 18,
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                          ),
-                                          InkWell(
-                                            onTap: () {
-                                              print(
-                                                  "controller.productList[0].isPurchased ==> ${controller.productList[0].isPurchased}");
-                                              controller.productList[0]
-                                                      .isPurchased
-                                                  ? Get.to(() => AddReviewPage(
-                                                        productId: controller
-                                                            .productList[0].id,
-                                                      ))
-                                                  // ? loginController
-                                                  //         .checkingIsLoggedIn
-                                                  //         .isTrue
-                                                  //     ? Get.to(() =>
-                                                  //         AddReviewPage(
-                                                  //           productId: controller
-                                                  //               .productList[0]
-                                                  //               .id,
-                                                  //         ))
-                                                  //     : Get.to(
-                                                  //         () => const Login())
-                                                  : Get.to(
-                                                      () =>
-                                                          const ShowNotPurchaseProductBottomSheet(),
-                                                    );
-                                            },
-                                            child: Container(
-                                              height: height * 0.042,
-                                              width: width * 0.3,
-                                              decoration: BoxDecoration(
-                                                color: Appcolors.forestGreen,
-                                                border: Border.all(
-                                                    color:
-                                                        Appcolors.forestGreen),
-                                                borderRadius:
-                                                    BorderRadius.circular(6),
-                                              ),
-                                              child: const Center(
-                                                child: Text(
-                                                  "Rate Product",
-                                                  style: TextStyle(
-                                                    fontWeight: FontWeight.bold,
-                                                    color: Appcolors.pureWhite,
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          )
-                                        ],
-                                      ),
-                                      SizedBox(height: height * 0.02),
-                                      SingleChildScrollView(
-                                        child: SizedBox(
-                                          width: double.infinity,
-                                          child: Transform(
-                                            transform: Matrix4.identity(),
-                                            child: const ReviewsSection(),
-                                          ),
-                                        ),
-                                      ),
-                                      SizedBox(height: height * 0.02),
+
+                                      // RATE PRODUCT
+
+                                      // Row(
+                                      //   mainAxisAlignment:
+                                      //       MainAxisAlignment.spaceBetween,
+                                      //   children: [
+                                      //     const Text(
+                                      //       'Ratings & Reviews',
+                                      //       style: TextStyle(
+                                      //         fontSize: 18,
+                                      //         fontWeight: FontWeight.bold,
+                                      //       ),
+                                      //     ),
+                                      //     InkWell(
+                                      //       onTap: () {
+                                      //         print(
+                                      //             "controller.productList[0].isPurchased ==> ${controller.productList[0].isPurchased}");
+                                      //         controller.productList[0]
+                                      //                 .isPurchased
+                                      //             ? Get.to(() => AddReviewPage(
+                                      //                   productId: controller
+                                      //                       .productList[0].id,
+                                      //                 ))
+                                      //             // ? loginController
+                                      //             //         .checkingIsLoggedIn
+                                      //             //         .isTrue
+                                      //             //     ? Get.to(() =>
+                                      //             //         AddReviewPage(
+                                      //             //           productId: controller
+                                      //             //               .productList[0]
+                                      //             //               .id,
+                                      //             //         ))
+                                      //             //     : Get.to(
+                                      //             //         () => const Login())
+                                      //             : Get.to(
+                                      //                 () =>
+                                      //                     const ShowNotPurchaseProductBottomSheet(),
+                                      //               );
+                                      //       },
+                                      //       child: Container(
+                                      //         height: height * 0.042,
+                                      //         width: width * 0.3,
+                                      //         decoration: BoxDecoration(
+                                      //           color: Appcolors.forestGreen,
+                                      //           border: Border.all(
+                                      //               color:
+                                      //                   Appcolors.forestGreen),
+                                      //           borderRadius:
+                                      //               BorderRadius.circular(6),
+                                      //         ),
+                                      //         child: const Center(
+                                      //           child: Text(
+                                      //             "Rate Product",
+                                      //             style: TextStyle(
+                                      //               fontWeight: FontWeight.bold,
+                                      //               color: Appcolors.pureWhite,
+                                      //             ),
+                                      //           ),
+                                      //         ),
+                                      //       ),
+                                      //     )
+                                      //   ],
+                                      // ),
+                                      //SizedBox(height: height * 0.02),
+                                      // SingleChildScrollView(
+                                      //   child: SizedBox(
+                                      //     width: double.infinity,
+                                      //     child: Transform(
+                                      //       transform: Matrix4.identity(),
+                                      //       child: const ReviewsSection(),
+                                      //     ),
+                                      //   ),
+                                      // ),
+                                      //SizedBox(height: height * 0.02),
                                     ],
                                   ),
                                 ),
@@ -689,69 +696,69 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                               ),
                             ),
                             SizedBox(height: height * 0.001),
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: OutlinedButton(
-                                    onPressed: () {
-                                      controller.getMinimumQuantity(
-                                          controller.productList[0].id);
-                                      cartController.isAddedToCart.isTrue
-                                          ? Get.to(() => const MyCart())
-                                          : showAddtoCartBottomSheet(
-                                              context,
-                                              controller.productList[0].id,
-                                              controller.productList[0].name,
-                                              controller.productList[0].price,
-                                              controller.productList[0]
-                                                  .minOrderQuantity,
-                                              controller.productList[0]
-                                                  .productImages[0].imageUrl,
-                                            );
-                                    },
-                                    style: ElevatedButton.styleFrom(
-                                      side: BorderSide(
-                                        color: Appcolors.forestGreen,
-                                        width: width * 0.005,
-                                      ),
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
-                                    ),
-                                    child: Text(
-                                      cartController.isAddedToCart.isTrue
-                                          ? 'Go to Cart'
-                                          : 'Add to Cart',
-                                      style: const TextStyle(
-                                        color: Appcolors.forestGreen,
-                                        fontSize: 18,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                SizedBox(width: width * 0.04),
-                                Expanded(
-                                  child: ElevatedButton(
-                                    onPressed: () {
-                                      Get.to(() => const MyCart());
-                                    },
-                                    style: ElevatedButton.styleFrom(
-                                      backgroundColor: Appcolors.forestGreen,
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
-                                    ),
-                                    child: const Text(
-                                      'Go to Cart',
-                                      style: TextStyle(
-                                        color: Appcolors.pureWhite,
-                                        fontSize: 18,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
+                            // Row(
+                            //   children: [
+                            //     Expanded(
+                            //       child: OutlinedButton(
+                            //         onPressed: () {
+                            //           controller.getMinimumQuantity(
+                            //               controller.productList[0].id);
+                            //           cartController.isAddedToCart.isTrue
+                            //               ? Get.to(() => const MyCart())
+                            //               : showAddtoCartBottomSheet(
+                            //                   context,
+                            //                   controller.productList[0].id,
+                            //                   controller.productList[0].name,
+                            //                   controller.productList[0].price,
+                            //                   controller.productList[0]
+                            //                       .minOrderQuantity,
+                            //                   controller.productList[0]
+                            //                       .productImages[0].imageUrl,
+                            //                 );
+                            //         },
+                            //         style: ElevatedButton.styleFrom(
+                            //           side: BorderSide(
+                            //             color: Appcolors.forestGreen,
+                            //             width: width * 0.005,
+                            //           ),
+                            //           shape: RoundedRectangleBorder(
+                            //             borderRadius: BorderRadius.circular(10),
+                            //           ),
+                            //         ),
+                            //         child: Text(
+                            //           cartController.isAddedToCart.isTrue
+                            //               ? 'Go to Cart'
+                            //               : 'Add to Cart',
+                            //           style: const TextStyle(
+                            //             color: Appcolors.forestGreen,
+                            //             fontSize: 18,
+                            //           ),
+                            //         ),
+                            //       ),
+                            //     ),
+                            //     SizedBox(width: width * 0.04),
+                            //     Expanded(
+                            //       child: ElevatedButton(
+                            //         onPressed: () {
+                            //           Get.to(() => const MyCart());
+                            //         },
+                            //         style: ElevatedButton.styleFrom(
+                            //           backgroundColor: Appcolors.forestGreen,
+                            //           shape: RoundedRectangleBorder(
+                            //             borderRadius: BorderRadius.circular(10),
+                            //           ),
+                            //         ),
+                            //         child: const Text(
+                            //           'Go to Cart',
+                            //           style: TextStyle(
+                            //             color: Appcolors.pureWhite,
+                            //             fontSize: 18,
+                            //           ),
+                            //         ),
+                            //       ),
+                            //     ),
+                            //   ],
+                            // ),
                           ],
                         ),
                       ],

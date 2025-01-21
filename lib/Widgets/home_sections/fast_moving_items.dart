@@ -175,48 +175,50 @@ class _FastMovingItemSectionState extends State<FastMovingItemSection> {
                                                   ),
                                                 ),
                                               ),
-                                              IconButton(
-                                                icon: Icon(
-                                                  controller.productList[i]
-                                                          .isWishlisted
-                                                      ? Icons.favorite
-                                                      : Icons.favorite_border,
-                                                  color: controller
-                                                          .productList[i]
-                                                          .isWishlisted
-                                                      ? Appcolors.red
-                                                      : Appcolors.black,
-                                                ),
-                                                onPressed: () {
-                                                  setState(() {
-                                                    if (controller
-                                                        .productList[i]
-                                                        .isWishlisted) {
-                                                      productDetailsController
-                                                          .deleteFromWishlist(
-                                                              controller
-                                                                  .productList[
-                                                                      i]
-                                                                  .id);
-                                                    } else {
-                                                      productDetailsController
-                                                          .addToWishlist(
-                                                              controller
-                                                                  .productList[
-                                                                      i]
-                                                                  .id);
-                                                    }
-                                                    controller.productList[i]
-                                                            .isWishlisted =
-                                                        !controller
-                                                            .productList[i]
-                                                            .isWishlisted;
-                                                    productDetailsController
-                                                        .productList
-                                                        .refresh();
-                                                  });
-                                                },
-                                              ),
+                                              // Fast Moving wishlist
+
+                                              // IconButton(
+                                              //   icon: Icon(
+                                              //     controller.productList[i]
+                                              //             .isWishlisted
+                                              //         ? Icons.favorite
+                                              //         : Icons.favorite_border,
+                                              //     color: controller
+                                              //             .productList[i]
+                                              //             .isWishlisted
+                                              //         ? Appcolors.red
+                                              //         : Appcolors.black,
+                                              //   ),
+                                              //   onPressed: () {
+                                              //     setState(() {
+                                              //       if (controller
+                                              //           .productList[i]
+                                              //           .isWishlisted) {
+                                              //         productDetailsController
+                                              //             .deleteFromWishlist(
+                                              //                 controller
+                                              //                     .productList[
+                                              //                         i]
+                                              //                     .id);
+                                              //       } else {
+                                              //         productDetailsController
+                                              //             .addToWishlist(
+                                              //                 controller
+                                              //                     .productList[
+                                              //                         i]
+                                              //                     .id);
+                                              //       }
+                                              //       controller.productList[i]
+                                              //               .isWishlisted =
+                                              //           !controller
+                                              //               .productList[i]
+                                              //               .isWishlisted;
+                                              //       productDetailsController
+                                              //           .productList
+                                              //           .refresh();
+                                              //     });
+                                              //   },
+                                              // ),
                                             ],
                                           ),
                                         ),
@@ -275,33 +277,33 @@ class _FastMovingItemSectionState extends State<FastMovingItemSection> {
                                                   ),
                                                   textAlign: TextAlign.center,
                                                 ),
-                                                RatingBar.builder(
-                                                  initialRating: controller
-                                                          .productList[i]
-                                                          .productRating ??
-                                                      0.0,
-                                                  minRating: 1,
-                                                  direction: Axis.horizontal,
-                                                  allowHalfRating: true,
-                                                  itemCount: 5,
-                                                  ignoreGestures: true,
-                                                  itemSize: 14,
-                                                  itemBuilder: (context, _) =>
-                                                      const Icon(
-                                                    Icons.star,
-                                                    color:
-                                                        Appcolors.forestGreen,
-                                                  ),
-                                                  onRatingUpdate: (rating) {},
-                                                ),
-                                                Text(
-                                                  '(${controller.productList[i].productReviewCount} Reviews)',
-                                                  style: const TextStyle(
-                                                    fontSize: 10,
-                                                    color: Appcolors.textGrey,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
-                                                ),
+                                                // RatingBar.builder(
+                                                //   initialRating: controller
+                                                //           .productList[i]
+                                                //           .productRating ??
+                                                //       0.0,
+                                                //   minRating: 1,
+                                                //   direction: Axis.horizontal,
+                                                //   allowHalfRating: true,
+                                                //   itemCount: 5,
+                                                //   ignoreGestures: true,
+                                                //   itemSize: 14,
+                                                //   itemBuilder: (context, _) =>
+                                                //       const Icon(
+                                                //     Icons.star,
+                                                //     color:
+                                                //         Appcolors.forestGreen,
+                                                //   ),
+                                                //   onRatingUpdate: (rating) {},
+                                                // ),
+                                                // Text(
+                                                //   '(${controller.productList[i].productReviewCount} Reviews)',
+                                                //   style: const TextStyle(
+                                                //     fontSize: 10,
+                                                //     color: Appcolors.textGrey,
+                                                //     fontWeight: FontWeight.bold,
+                                                //   ),
+                                                // ),
                                                 Row(
                                                   mainAxisAlignment:
                                                       MainAxisAlignment
@@ -324,66 +326,68 @@ class _FastMovingItemSectionState extends State<FastMovingItemSection> {
                                                       textAlign:
                                                           TextAlign.center,
                                                     ),
-                                                    InkWell(
-                                                      onTap: () {
-                                                        productDetailsController
-                                                            .getMinimumQuantity(
-                                                                controller
-                                                                    .productList[
-                                                                        i]
-                                                                    .id);
-                                                        showAddToCartFromHomeBottomSheet(
-                                                          context,
-                                                          controller
-                                                              .productList[i]
-                                                              .productImages[0]
-                                                              .imageUrl,
-                                                          controller
-                                                              .productList[i]
-                                                              .name,
-                                                          controller
-                                                              .productList[i]
-                                                              .price,
-                                                          controller
-                                                              .productList[i]
-                                                              .id,
-                                                          controller
-                                                              .productList[i]
-                                                              .minOrderQuantity,
-                                                          controller
-                                                              .productList[i]
-                                                              .productRating
-                                                              .toString(),
-                                                        );
-                                                      },
-                                                      child: Container(
-                                                        height: 15,
-                                                        width: 35,
-                                                        decoration:
-                                                            BoxDecoration(
-                                                          color: Appcolors
-                                                              .forestGreen,
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(
-                                                            2,
-                                                          ),
-                                                        ),
-                                                        child: const Center(
-                                                          child: Text(
-                                                            "Add",
-                                                            style: TextStyle(
-                                                              color: Appcolors
-                                                                  .pureWhite,
-                                                              fontSize: 10,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .bold,
-                                                            ),
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ),
+                                                    // Add to cart
+
+                                                    // InkWell(
+                                                    //   onTap: () {
+                                                    //     productDetailsController
+                                                    //         .getMinimumQuantity(
+                                                    //             controller
+                                                    //                 .productList[
+                                                    //                     i]
+                                                    //                 .id);
+                                                    //     showAddToCartFromHomeBottomSheet(
+                                                    //       context,
+                                                    //       controller
+                                                    //           .productList[i]
+                                                    //           .productImages[0]
+                                                    //           .imageUrl,
+                                                    //       controller
+                                                    //           .productList[i]
+                                                    //           .name,
+                                                    //       controller
+                                                    //           .productList[i]
+                                                    //           .price,
+                                                    //       controller
+                                                    //           .productList[i]
+                                                    //           .id,
+                                                    //       controller
+                                                    //           .productList[i]
+                                                    //           .minOrderQuantity,
+                                                    //       controller
+                                                    //           .productList[i]
+                                                    //           .productRating
+                                                    //           .toString(),
+                                                    //     );
+                                                    //   },
+                                                    //   child: Container(
+                                                    //     height: 15,
+                                                    //     width: 35,
+                                                    //     decoration:
+                                                    //         BoxDecoration(
+                                                    //       color: Appcolors
+                                                    //           .forestGreen,
+                                                    //       borderRadius:
+                                                    //           BorderRadius
+                                                    //               .circular(
+                                                    //         2,
+                                                    //       ),
+                                                    //     ),
+                                                    //     child: const Center(
+                                                    //       child: Text(
+                                                    //         "Add",
+                                                    //         style: TextStyle(
+                                                    //           color: Appcolors
+                                                    //               .pureWhite,
+                                                    //           fontSize: 10,
+                                                    //           fontWeight:
+                                                    //               FontWeight
+                                                    //                   .bold,
+                                                    //         ),
+                                                    //       ),
+                                                    //     ),
+                                                    //   ),
+                                                    // ),
                                                   ],
                                                 ),
                                                 const Spacer(),

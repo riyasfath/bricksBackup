@@ -156,38 +156,38 @@ class _ProductCardState extends State<ProductCard> {
                             SizedBox(
                               height: height * 0.001,
                             ),
-                            Row(
-                              children: [
-                                RatingBar.builder(
-                                  initialRating: homeCategoryController
-                                          .productList[widget.index]
-                                          .productRating ??
-                                      0.0,
-                                  minRating: 1,
-                                  direction: Axis.horizontal,
-                                  allowHalfRating: true,
-                                  itemCount: 5,
-                                  ignoreGestures: true,
-                                  itemSize: 14,
-                                  itemBuilder: (context, _) => const Icon(
-                                    Icons.star,
-                                    color: Appcolors.forestGreen,
-                                  ),
-                                  onRatingUpdate: (rating) {},
-                                ),
-                                SizedBox(
-                                  width: width * 0.01,
-                                ),
-                                Text(
-                                  '(${homeCategoryController.productList[widget.index].productReviewCount} Reviews)',
-                                  style: const TextStyle(
-                                    fontSize: 10,
-                                    color: Appcolors.textGrey,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ],
-                            ),
+                            // Row(
+                            //   children: [
+                            //     RatingBar.builder(
+                            //       initialRating: homeCategoryController
+                            //               .productList[widget.index]
+                            //               .productRating ??
+                            //           0.0,
+                            //       minRating: 1,
+                            //       direction: Axis.horizontal,
+                            //       allowHalfRating: true,
+                            //       itemCount: 5,
+                            //       ignoreGestures: true,
+                            //       itemSize: 14,
+                            //       itemBuilder: (context, _) => const Icon(
+                            //         Icons.star,
+                            //         color: Appcolors.forestGreen,
+                            //       ),
+                            //       onRatingUpdate: (rating) {},
+                            //     ),
+                            //     SizedBox(
+                            //       width: width * 0.01,
+                            //     ),
+                            //     Text(
+                            //       '(${homeCategoryController.productList[widget.index].productReviewCount} Reviews)',
+                            //       style: const TextStyle(
+                            //         fontSize: 10,
+                            //         color: Appcolors.textGrey,
+                            //         fontWeight: FontWeight.bold,
+                            //       ),
+                            //     ),
+                            //   ],
+                            // ),
                             Text(
                               '${homeCategoryController.productList[widget.index].offerPercent} off',
                               style: TextStyle(
@@ -203,34 +203,36 @@ class _ProductCardState extends State<ProductCard> {
                   ),
                 ),
               ),
-              Positioned(
-                top: -7,
-                right: -7,
-                child: IconButton(
-                  icon: Icon(
-                    isWishlisted ? Icons.favorite : Icons.favorite_border,
-                    color: isWishlisted ? Appcolors.red : Appcolors.black,
-                  ),
-                  onPressed: () {
-                    setState(() {
-                      if (isWishlisted) {
-                        productDetailsController.deleteFromWishlist(
-                          homeCategoryController.productList[widget.index].id,
-                        );
-                        homeCategoryController
-                            .productList[widget.index].isWishlisted = false;
-                      } else {
-                        productDetailsController.addToWishlist(
-                          homeCategoryController.productList[widget.index].id,
-                        );
-                        homeCategoryController
-                            .productList[widget.index].isWishlisted = true;
-                      }
-                      homeCategoryController.productList.refresh();
-                    });
-                  },
-                ),
-              ),
+              // Wishlist in the category
+
+              // Positioned(
+              //   top: -7,
+              //   right: -7,
+              //   child: IconButton(
+              //     icon: Icon(
+              //       isWishlisted ? Icons.favorite : Icons.favorite_border,
+              //       color: isWishlisted ? Appcolors.red : Appcolors.black,
+              //     ),
+              //     onPressed: () {
+              //       setState(() {
+              //         if (isWishlisted) {
+              //           productDetailsController.deleteFromWishlist(
+              //             homeCategoryController.productList[widget.index].id,
+              //           );
+              //           homeCategoryController
+              //               .productList[widget.index].isWishlisted = false;
+              //         } else {
+              //           productDetailsController.addToWishlist(
+              //             homeCategoryController.productList[widget.index].id,
+              //           );
+              //           homeCategoryController
+              //               .productList[widget.index].isWishlisted = true;
+              //         }
+              //         homeCategoryController.productList.refresh();
+              //       });
+              //     },
+              //   ),
+              // ),
             ],
           ),
         );

@@ -126,27 +126,31 @@ class _DashboardState extends State<Dashboard> {
                             mainAxisAlignment: MainAxisAlignment.start,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const CartLocationBar(),
+                              SizedBox(height: height * 0.01),
+                              //const CartLocationBar(),
                               SizedBox(height: height * 0.01),
                               SearchBarWidget(
                                 onSearch: (query) {},
                               ),
                               SizedBox(height: height * 0.01),
-                              Obx(() {
-                                return nearestSuppliersController
-                                        .nearestSupplierLoading.isTrue
-                                    ? const SizedBox(
-                                        height: 130,
-                                        width: double.infinity,
-                                        child: Center(
-                                          child: CircularProgressIndicator(
-                                            color: Appcolors
-                                                .circularprogressindicator,
-                                          ),
-                                        ),
-                                      )
-                                    : const NearestSuppliers();
-                              }),
+
+                              // Nearest Supllier
+
+                              // Obx(() {
+                              //   return nearestSuppliersController
+                              //           .nearestSupplierLoading.isTrue
+                              //       ? const SizedBox(
+                              //           height: 130,
+                              //           width: double.infinity,
+                              //           child: Center(
+                              //             child: CircularProgressIndicator(
+                              //               color: Appcolors
+                              //                   .circularprogressindicator,
+                              //             ),
+                              //           ),
+                              //         )
+                              //       : const NearestSuppliers();
+                              // }),
                               SizedBox(height: height * 0.01),
                               GetBuilder(
                                 init: BannerController(),
@@ -232,7 +236,7 @@ class _DashboardState extends State<Dashboard> {
                               const RewardPointPoster(),
                               SizedBox(height: height * 0.015),
                               const TrustPoster(),
-                              const EmiOptionPoster(),
+                              // const EmiOptionPoster(),
                             ],
                           ),
                         ),

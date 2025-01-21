@@ -166,8 +166,11 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
                                                 ),
                                               ),
                                               Padding(
-                                                padding: EdgeInsets.fromLTRB(
-                                                    commonPadding, 0, 0, 0),
+                                                padding:
+                                                    const EdgeInsets.all(10),
+                                                // the wishlist icon commented time added this padding . if you uncomment the the wishlist remove this
+                                                // padding: EdgeInsets.fromLTRB(        // this is already wishlist existing time given padding
+                                                //     commonPadding, 0, 0, 0),
                                                 child: Row(
                                                   mainAxisAlignment:
                                                       MainAxisAlignment
@@ -211,42 +214,42 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
                                                         ),
                                                       ),
                                                     ),
-                                                    IconButton(
-                                                      icon: Icon(
-                                                        product.isWishlisted
-                                                            ? Icons.favorite
-                                                            : Icons
-                                                                .favorite_border,
-                                                        color: product
-                                                                .isWishlisted
-                                                            ? Appcolors.red
-                                                            : Appcolors.black,
-                                                      ),
-                                                      onPressed: () {
-                                                        setState(() {
-                                                          if (product
-                                                              .isWishlisted) {
-                                                            productDetailsController
-                                                                .deleteFromWishlist(
-                                                                    product.id);
-                                                          } else {
-                                                            productDetailsController
-                                                                .addToWishlist(
-                                                                    product.id);
-                                                          }
-                                                          product.isWishlisted =
-                                                              !product
-                                                                  .isWishlisted; // Toggle the state locally
-                                                          productDetailsController
-                                                              .productList
-                                                              .refresh(); // Refresh list to reflect changes
-                                                        });
-                                                        print(
-                                                            'Icon color: ${product.isWishlisted ? "Red" : "Black"}');
-                                                        print(
-                                                            'Wishlist status: ${product.isWishlisted}');
-                                                      },
-                                                    ),
+                                                    // IconButton(
+                                                    //   icon: Icon(
+                                                    //     product.isWishlisted
+                                                    //         ? Icons.favorite
+                                                    //         : Icons
+                                                    //             .favorite_border,
+                                                    //     color: product
+                                                    //             .isWishlisted
+                                                    //         ? Appcolors.red
+                                                    //         : Appcolors.black,
+                                                    //   ),
+                                                    //   onPressed: () {
+                                                    //     setState(() {
+                                                    //       if (product
+                                                    //           .isWishlisted) {
+                                                    //         productDetailsController
+                                                    //             .deleteFromWishlist(
+                                                    //                 product.id);
+                                                    //       } else {
+                                                    //         productDetailsController
+                                                    //             .addToWishlist(
+                                                    //                 product.id);
+                                                    //       }
+                                                    //       product.isWishlisted =
+                                                    //           !product
+                                                    //               .isWishlisted; // Toggle the state locally
+                                                    //       productDetailsController
+                                                    //           .productList
+                                                    //           .refresh(); // Refresh list to reflect changes
+                                                    //     });
+                                                    //     print(
+                                                    //         'Icon color: ${product.isWishlisted ? "Red" : "Black"}');
+                                                    //     print(
+                                                    //         'Wishlist status: ${product.isWishlisted}');
+                                                    //   },
+                                                    // ),
                                                   ],
                                                 ),
                                               ),
@@ -285,24 +288,26 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
                                                   ),
                                                   textAlign: TextAlign.center,
                                                 ),
-                                                RatingBar.builder(
-                                                  initialRating:
-                                                      product.productRating ??
-                                                          0.0,
-                                                  minRating: 1,
-                                                  direction: Axis.horizontal,
-                                                  allowHalfRating: true,
-                                                  itemCount: 5,
-                                                  ignoreGestures: true,
-                                                  itemSize: 15,
-                                                  itemBuilder: (context, _) =>
-                                                      const Icon(
-                                                    Icons.star,
-                                                    color:
-                                                        Appcolors.forestGreen,
-                                                  ),
-                                                  onRatingUpdate: (rating) {},
-                                                ),
+                                                // RATING
+
+                                                // RatingBar.builder(
+                                                //   initialRating:
+                                                //       product.productRating ??
+                                                //           0.0,
+                                                //   minRating: 1,
+                                                //   direction: Axis.horizontal,
+                                                //   allowHalfRating: true,
+                                                //   itemCount: 5,
+                                                //   ignoreGestures: true,
+                                                //   itemSize: 15,
+                                                //   itemBuilder: (context, _) =>
+                                                //       const Icon(
+                                                //     Icons.star,
+                                                //     color:
+                                                //         Appcolors.forestGreen,
+                                                //   ),
+                                                //   onRatingUpdate: (rating) {},
+                                                // ),
                                                 Row(
                                                   mainAxisAlignment:
                                                       MainAxisAlignment.start,
@@ -326,66 +331,66 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
                                                     const SizedBox(
                                                       width: 14,
                                                     ),
-                                                    InkWell(
-                                                      onTap: () {
-                                                        productDetailsController
-                                                            .getMinimumQuantity(
-                                                                controller
-                                                                    .productList[
-                                                                        i]
-                                                                    .id);
-                                                        showAddToCartFromHomeBottomSheet(
-                                                          context,
-                                                          controller
-                                                              .productList[i]
-                                                              .productImages[0]
-                                                              .imageUrl,
-                                                          controller
-                                                              .productList[i]
-                                                              .name,
-                                                          controller
-                                                              .productList[i]
-                                                              .price,
-                                                          controller
-                                                              .productList[i]
-                                                              .id,
-                                                          controller
-                                                              .productList[i]
-                                                              .minOrderQuantity,
-                                                          controller
-                                                              .productList[i]
-                                                              .productRating
-                                                              .toString(),
-                                                        );
-                                                      },
-                                                      child: Container(
-                                                        height: 15,
-                                                        width: 35,
-                                                        decoration:
-                                                            BoxDecoration(
-                                                          color: Appcolors
-                                                              .forestGreen,
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(
-                                                            2,
-                                                          ),
-                                                        ),
-                                                        child: const Center(
-                                                          child: Text(
-                                                            "Add",
-                                                            style: TextStyle(
-                                                              color: Appcolors
-                                                                  .pureWhite,
-                                                              fontSize: 10,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .bold,
-                                                            ),
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    )
+                                                    // InkWell(
+                                                    //   onTap: () {
+                                                    //     productDetailsController
+                                                    //         .getMinimumQuantity(
+                                                    //             controller
+                                                    //                 .productList[
+                                                    //                     i]
+                                                    //                 .id);
+                                                    //     showAddToCartFromHomeBottomSheet(
+                                                    //       context,
+                                                    //       controller
+                                                    //           .productList[i]
+                                                    //           .productImages[0]
+                                                    //           .imageUrl,
+                                                    //       controller
+                                                    //           .productList[i]
+                                                    //           .name,
+                                                    //       controller
+                                                    //           .productList[i]
+                                                    //           .price,
+                                                    //       controller
+                                                    //           .productList[i]
+                                                    //           .id,
+                                                    //       controller
+                                                    //           .productList[i]
+                                                    //           .minOrderQuantity,
+                                                    //       controller
+                                                    //           .productList[i]
+                                                    //           .productRating
+                                                    //           .toString(),
+                                                    //     );
+                                                    //   },
+                                                    //   child: Container(
+                                                    //     height: 15,
+                                                    //     width: 35,
+                                                    //     decoration:
+                                                    //         BoxDecoration(
+                                                    //       color: Appcolors
+                                                    //           .forestGreen,
+                                                    //       borderRadius:
+                                                    //           BorderRadius
+                                                    //               .circular(
+                                                    //         2,
+                                                    //       ),
+                                                    //     ),
+                                                    //     child: const Center(
+                                                    //       child: Text(
+                                                    //         "Add",
+                                                    //         style: TextStyle(
+                                                    //           color: Appcolors
+                                                    //               .pureWhite,
+                                                    //           fontSize: 10,
+                                                    //           fontWeight:
+                                                    //               FontWeight
+                                                    //                   .bold,
+                                                    //         ),
+                                                    //       ),
+                                                    //     ),
+                                                    //   ),
+                                                    // )
                                                   ],
                                                 ),
                                               ],
