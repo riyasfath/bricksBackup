@@ -43,8 +43,8 @@ class _CategoryProductGridSectionState
                       child: Center(child: CircularProgressIndicator()),
                     )
                   : SizedBox(
-                      // height: ResponsiveInfo.isMobile(context) ? 370 : 370,
-                      height: ResponsiveInfo.isMobile(context) ? 350 : 350,
+                      height: ResponsiveInfo.isMobile(context) ? 370 : 370,
+                      // height: ResponsiveInfo.isMobile(context) ? 350 : 350,
                       child: LayoutBuilder(
                         builder: (context, constraints) {
                           int crossAxisCount = constraints.maxWidth ~/ 200;
@@ -137,35 +137,35 @@ class _CategoryProductGridSectionState
                                                 ),
                                               ),
                                             ),
-                                            // IconButton(
-                                            //   icon: Icon(
-                                            //     product.isWishlisted
-                                            //         ? Icons.favorite
-                                            //         : Icons.favorite_border,
-                                            //     color: product.isWishlisted
-                                            //         ? Appcolors.red
-                                            //         : Appcolors.black,
-                                            //     size: 25,
-                                            //   ),
-                                            //   onPressed: () {
-                                            //     setState(() {
-                                            //       if (product.isWishlisted) {
-                                            //         productDetailsController
-                                            //             .deleteFromWishlist(
-                                            //                 product.id);
-                                            //       } else {
-                                            //         productDetailsController
-                                            //             .addToWishlist(
-                                            //                 product.id);
-                                            //       }
-                                            //       product.isWishlisted =
-                                            //           !product.isWishlisted;
-                                            //       productDetailsController
-                                            //           .productList
-                                            //           .refresh();
-                                            //     });
-                                            //   },
-                                            // ),
+                                            IconButton(
+                                              icon: Icon(
+                                                product.isWishlisted
+                                                    ? Icons.favorite
+                                                    : Icons.favorite_border,
+                                                color: product.isWishlisted
+                                                    ? Appcolors.red
+                                                    : Appcolors.black,
+                                                size: 25,
+                                              ),
+                                              onPressed: () {
+                                                setState(() {
+                                                  if (product.isWishlisted) {
+                                                    productDetailsController
+                                                        .deleteFromWishlist(
+                                                            product.id);
+                                                  } else {
+                                                    productDetailsController
+                                                        .addToWishlist(
+                                                            product.id);
+                                                  }
+                                                  product.isWishlisted =
+                                                      !product.isWishlisted;
+                                                  productDetailsController
+                                                      .productList
+                                                      .refresh();
+                                                });
+                                              },
+                                            ),
                                           ],
                                         ),
                                         Center(

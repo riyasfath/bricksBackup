@@ -172,11 +172,15 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                                 ),
                                               ),
                                               Padding(
-                                                padding:
-                                                    const EdgeInsets.all(10),
+                                                // padding:
+                                                //     const EdgeInsets.all(10),
                                                 // the wishlist icon commented time added this padding . if you uncomment the the wishlist remove this
-                                                // padding: EdgeInsets.fromLTRB(        // this is already wishlist existing time given padding
-                                                //     commonPadding, 0, 0, 0),
+                                                padding: EdgeInsets.fromLTRB(
+                                                    // this is already wishlist existing time given padding
+                                                    commonPadding,
+                                                    0,
+                                                    0,
+                                                    0),
                                                 child: Row(
                                                   mainAxisAlignment:
                                                       MainAxisAlignment
@@ -220,42 +224,42 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                                         ),
                                                       ),
                                                     ),
-                                                    // IconButton(
-                                                    //   icon: Icon(
-                                                    //     product.isWishlisted
-                                                    //         ? Icons.favorite
-                                                    //         : Icons
-                                                    //             .favorite_border,
-                                                    //     color: product
-                                                    //             .isWishlisted
-                                                    //         ? Appcolors.red
-                                                    //         : Appcolors.black,
-                                                    //   ),
-                                                    //   onPressed: () {
-                                                    //     setState(() {
-                                                    //       if (product
-                                                    //           .isWishlisted) {
-                                                    //         productDetailsController
-                                                    //             .deleteFromWishlist(
-                                                    //                 product.id);
-                                                    //       } else {
-                                                    //         productDetailsController
-                                                    //             .addToWishlist(
-                                                    //                 product.id);
-                                                    //       }
-                                                    //       product.isWishlisted =
-                                                    //           !product
-                                                    //               .isWishlisted;
-                                                    //       productDetailsController
-                                                    //           .productList
-                                                    //           .refresh();
-                                                    //     });
-                                                    //     print(
-                                                    //         'Icon color: ${product.isWishlisted ? "Red" : "Black"}');
-                                                    //     print(
-                                                    //         'Wishlist status: ${product.isWishlisted}');
-                                                    //   },
-                                                    // ),
+                                                    IconButton(
+                                                      icon: Icon(
+                                                        product.isWishlisted
+                                                            ? Icons.favorite
+                                                            : Icons
+                                                                .favorite_border,
+                                                        color: product
+                                                                .isWishlisted
+                                                            ? Appcolors.red
+                                                            : Appcolors.black,
+                                                      ),
+                                                      onPressed: () {
+                                                        setState(() {
+                                                          if (product
+                                                              .isWishlisted) {
+                                                            productDetailsController
+                                                                .deleteFromWishlist(
+                                                                    product.id);
+                                                          } else {
+                                                            productDetailsController
+                                                                .addToWishlist(
+                                                                    product.id);
+                                                          }
+                                                          product.isWishlisted =
+                                                              !product
+                                                                  .isWishlisted;
+                                                          productDetailsController
+                                                              .productList
+                                                              .refresh();
+                                                        });
+                                                        print(
+                                                            'Icon color: ${product.isWishlisted ? "Red" : "Black"}');
+                                                        print(
+                                                            'Wishlist status: ${product.isWishlisted}');
+                                                      },
+                                                    ),
                                                   ],
                                                 ),
                                               ),

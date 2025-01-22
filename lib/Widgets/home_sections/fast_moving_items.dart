@@ -180,48 +180,48 @@ class _FastMovingItemSectionState extends State<FastMovingItemSection> {
                                               ),
                                               // Fast Moving wishlist
 
-                                              // IconButton(
-                                              //   icon: Icon(
-                                              //     controller.productList[i]
-                                              //             .isWishlisted
-                                              //         ? Icons.favorite
-                                              //         : Icons.favorite_border,
-                                              //     color: controller
-                                              //             .productList[i]
-                                              //             .isWishlisted
-                                              //         ? Appcolors.red
-                                              //         : Appcolors.black,
-                                              //   ),
-                                              //   onPressed: () {
-                                              //     setState(() {
-                                              //       if (controller
-                                              //           .productList[i]
-                                              //           .isWishlisted) {
-                                              //         productDetailsController
-                                              //             .deleteFromWishlist(
-                                              //                 controller
-                                              //                     .productList[
-                                              //                         i]
-                                              //                     .id);
-                                              //       } else {
-                                              //         productDetailsController
-                                              //             .addToWishlist(
-                                              //                 controller
-                                              //                     .productList[
-                                              //                         i]
-                                              //                     .id);
-                                              //       }
-                                              //       controller.productList[i]
-                                              //               .isWishlisted =
-                                              //           !controller
-                                              //               .productList[i]
-                                              //               .isWishlisted;
-                                              //       productDetailsController
-                                              //           .productList
-                                              //           .refresh();
-                                              //     });
-                                              //   },
-                                              // ),
+                                              IconButton(
+                                                icon: Icon(
+                                                  controller.productList[i]
+                                                          .isWishlisted
+                                                      ? Icons.favorite
+                                                      : Icons.favorite_border,
+                                                  color: controller
+                                                          .productList[i]
+                                                          .isWishlisted
+                                                      ? Appcolors.red
+                                                      : Appcolors.black,
+                                                ),
+                                                onPressed: () {
+                                                  setState(() {
+                                                    if (controller
+                                                        .productList[i]
+                                                        .isWishlisted) {
+                                                      productDetailsController
+                                                          .deleteFromWishlist(
+                                                              controller
+                                                                  .productList[
+                                                                      i]
+                                                                  .id);
+                                                    } else {
+                                                      productDetailsController
+                                                          .addToWishlist(
+                                                              controller
+                                                                  .productList[
+                                                                      i]
+                                                                  .id);
+                                                    }
+                                                    controller.productList[i]
+                                                            .isWishlisted =
+                                                        !controller
+                                                            .productList[i]
+                                                            .isWishlisted;
+                                                    productDetailsController
+                                                        .productList
+                                                        .refresh();
+                                                  });
+                                                },
+                                              ),
                                             ],
                                           ),
                                         ),

@@ -54,14 +54,14 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                   ),
                 ),
                 SizedBox(height: height * 0.03),
-                const Text(
-                  'Bricksnmix',
-                  style: TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-                SizedBox(height: height * 0.1),
+                // const Text(
+                //   'Bricksnmix',
+                //   style: TextStyle(
+                //     fontSize: 28,
+                //     fontWeight: FontWeight.w900,
+                //   ),
+                // ),
+                SizedBox(height: height * 0.01),
                 Form(
                   key: _formKey,
                   child: Column(
@@ -80,7 +80,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                         decoration: const InputDecoration(
                           contentPadding: EdgeInsets.symmetric(
                             vertical: 16.0,
-                            horizontal: 10.0,
+                            horizontal: 5.0,
                           ),
                           filled: true,
                           fillColor: Appcolors.white,
@@ -115,6 +115,10 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                         cursorColor: Appcolors.black,
                         controller: _phoneController,
                         decoration: const InputDecoration(
+                          contentPadding: EdgeInsets.symmetric(
+                            vertical: 16.0,
+                            horizontal: 5.0,
+                          ),
                           filled: true,
                           fillColor: Appcolors.white,
                           border: OutlineInputBorder(
@@ -139,7 +143,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                           return null;
                         },
                       ),
-                      SizedBox(height: height * 0.05),
+                      SizedBox(height: height * 0.02),
                       SizedBox(
                         width: double.infinity,
                         height: height * 0.07,

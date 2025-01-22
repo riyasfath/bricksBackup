@@ -216,7 +216,7 @@ class _WishlistCardState extends State<WishlistCard> {
                         //   ),
                         // ),
                         Text(
-                          "\$${widget.pricePerItem.toStringAsFixed(1)}",
+                          "₹ ${widget.pricePerItem.toStringAsFixed(1)}",
                           style: const TextStyle(
                             fontSize: 10,
                             color: Appcolors.black,
@@ -256,34 +256,34 @@ class _WishlistCardState extends State<WishlistCard> {
                         size: 20,
                       ),
                     ),
-                    InkWell(
-                      onTap: () {
-                        cartController.addToCart(
-                          widget.productId,
-                          widget.quantity,
-                        );
-                      },
-                      child: Container(
-                        height: height * 0.022,
-                        width: width * 0.15,
-                        decoration: BoxDecoration(
-                          border:
-                              Border.all(color: Appcolors.buttonDisableColor),
-                          color: Appcolors.forestGreen,
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: const Center(
-                          child: Text(
-                            "Add to Cart",
-                            style: TextStyle(
-                              fontSize: 8,
-                              color: Appcolors.pureWhite,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ),
-                    )
+                    // InkWell(
+                    //   onTap: () {
+                    //     cartController.addToCart(
+                    //       widget.productId,
+                    //       widget.quantity,
+                    //     );
+                    //   },
+                    //   child: Container(
+                    //     height: height * 0.022,
+                    //     width: width * 0.15,
+                    //     decoration: BoxDecoration(
+                    //       border:
+                    //           Border.all(color: Appcolors.buttonDisableColor),
+                    //       color: Appcolors.forestGreen,
+                    //       borderRadius: BorderRadius.circular(4),
+                    //     ),
+                    //     child: const Center(
+                    //       child: Text(
+                    //         "Add to Cart",
+                    //         style: TextStyle(
+                    //           fontSize: 8,
+                    //           color: Appcolors.pureWhite,
+                    //           fontWeight: FontWeight.bold,
+                    //         ),
+                    //       ),
+                    //     ),
+                    //   ),
+                    // )
                   ],
                 ),
               ),

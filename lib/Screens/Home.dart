@@ -29,10 +29,12 @@ class _HomeScreenState extends State<HomeScreen> {
   static final List<Widget> _widgetOptions = <Widget>[
     const Dashboard(),
     const CategoriesScreen(),
+    const Wishlist(), // Wishlist
+    const ProfilePage(),
     // const MyCart(),
     // const UserOrders(), // Cart,order,wishlist commented
-    // const Wishlist(),
-    const ProfilePage(),
+    //const Wishlist(),
+    // const ProfilePage(),
   ];
 
   @override
@@ -95,6 +97,39 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                       label: 'Categories',
+                    ),
+                    // Newly added for wishlist and profile
+                    BottomNavigationBarItem(
+                      icon: ColorFiltered(
+                        colorFilter: ColorFilter.mode(
+                          (_selectedIndex == 2)
+                              ? Appcolors.forestGreen
+                              : Appcolors.black26,
+                          BlendMode.srcIn,
+                        ),
+                        child: Image.asset(
+                          Assets.iconsWishlist,
+                          width: ResponsiveInfo.isMobile(context) ? 30 : 40,
+                          height: ResponsiveInfo.isMobile(context) ? 30 : 40,
+                        ),
+                      ),
+                      label: 'Wishlist',
+                    ),
+                    BottomNavigationBarItem(
+                      icon: ColorFiltered(
+                        colorFilter: ColorFilter.mode(
+                          (_selectedIndex == 3)
+                              ? Appcolors.forestGreen
+                              : Appcolors.black26,
+                          BlendMode.srcIn,
+                        ),
+                        child: Image.asset(
+                          Assets.iconsProfile,
+                          width: ResponsiveInfo.isMobile(context) ? 30 : 40,
+                          height: ResponsiveInfo.isMobile(context) ? 30 : 40,
+                        ),
+                      ),
+                      label: 'Profile',
                     ),
 
                     // ----- cart ---
@@ -184,22 +219,22 @@ class _HomeScreenState extends State<HomeScreen> {
                     //   ),
                     //   label: 'Wishlist',
                     // ),
-                    BottomNavigationBarItem(
-                      icon: ColorFiltered(
-                        colorFilter: ColorFilter.mode(
-                          (_selectedIndex == 5)
-                              ? Appcolors.forestGreen
-                              : Appcolors.black26,
-                          BlendMode.srcIn,
-                        ),
-                        child: Image.asset(
-                          Assets.iconsProfile,
-                          width: ResponsiveInfo.isMobile(context) ? 30 : 40,
-                          height: ResponsiveInfo.isMobile(context) ? 30 : 40,
-                        ),
-                      ),
-                      label: 'Profile',
-                    )
+                    // BottomNavigationBarItem(
+                    //   icon: ColorFiltered(
+                    //     colorFilter: ColorFilter.mode(
+                    //       (_selectedIndex == 5)
+                    //           ? Appcolors.forestGreen
+                    //           : Appcolors.black26,
+                    //       BlendMode.srcIn,
+                    //     ),
+                    //     child: Image.asset(
+                    //       Assets.iconsProfile,
+                    //       width: ResponsiveInfo.isMobile(context) ? 30 : 40,
+                    //       height: ResponsiveInfo.isMobile(context) ? 30 : 40,
+                    //     ),
+                    //   ),
+                    //   label: 'Profile',
+                    // )
                   ],
                   selectedLabelStyle:
                       const TextStyle(decoration: TextDecoration.none),

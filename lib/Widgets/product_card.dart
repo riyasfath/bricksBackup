@@ -205,34 +205,34 @@ class _ProductCardState extends State<ProductCard> {
               ),
               // Wishlist in the category
 
-              // Positioned(
-              //   top: -7,
-              //   right: -7,
-              //   child: IconButton(
-              //     icon: Icon(
-              //       isWishlisted ? Icons.favorite : Icons.favorite_border,
-              //       color: isWishlisted ? Appcolors.red : Appcolors.black,
-              //     ),
-              //     onPressed: () {
-              //       setState(() {
-              //         if (isWishlisted) {
-              //           productDetailsController.deleteFromWishlist(
-              //             homeCategoryController.productList[widget.index].id,
-              //           );
-              //           homeCategoryController
-              //               .productList[widget.index].isWishlisted = false;
-              //         } else {
-              //           productDetailsController.addToWishlist(
-              //             homeCategoryController.productList[widget.index].id,
-              //           );
-              //           homeCategoryController
-              //               .productList[widget.index].isWishlisted = true;
-              //         }
-              //         homeCategoryController.productList.refresh();
-              //       });
-              //     },
-              //   ),
-              // ),
+              Positioned(
+                top: -7,
+                right: -7,
+                child: IconButton(
+                  icon: Icon(
+                    isWishlisted ? Icons.favorite : Icons.favorite_border,
+                    color: isWishlisted ? Appcolors.red : Appcolors.black,
+                  ),
+                  onPressed: () {
+                    setState(() {
+                      if (isWishlisted) {
+                        productDetailsController.deleteFromWishlist(
+                          homeCategoryController.productList[widget.index].id,
+                        );
+                        homeCategoryController
+                            .productList[widget.index].isWishlisted = false;
+                      } else {
+                        productDetailsController.addToWishlist(
+                          homeCategoryController.productList[widget.index].id,
+                        );
+                        homeCategoryController
+                            .productList[widget.index].isWishlisted = true;
+                      }
+                      homeCategoryController.productList.refresh();
+                    });
+                  },
+                ),
+              ),
             ],
           ),
         );

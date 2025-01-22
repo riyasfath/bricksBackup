@@ -65,45 +65,45 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
         ),
         // Wishlist
 
-        // actions: [
-        //   Obx(() {
-        //     if (productDetailsController.productList.isEmpty) {
-        //       return const CircularProgressIndicator();
-        //     } else {
-        //       return IconButton(
-        //           icon: Icon(
-        //             productDetailsController.productList[0].isWishlisted
-        //                 ? Icons.favorite
-        //                 : Icons.favorite_border,
-        //             color: productDetailsController.productList[0].isWishlisted
-        //                 ? Appcolors.red
-        //                 : Appcolors.black,
-        //           ),
-        //           onPressed: () {
-        //             setState(() {
-        //               if (productDetailsController
-        //                   .productList[0].isWishlisted) {
-        //                 productDetailsController
-        //                     .deleteFromWishlist(widget.prodId);
-        //                 productDetailsController.productList[0].isWishlisted =
-        //                     false;
-        //               } else {
-        //                 productDetailsController.addToWishlist(widget.prodId);
-        //                 productDetailsController.productList[0].isWishlisted =
-        //                     true;
-        //               }
-        //               // productDetailsController.productList[0].isWishlisted =
-        //               //     !productDetailsController.productList[0].isWishlisted;
-        //               // print(
-        //               //     'Icon color: ${productDetailsController.productList[0].isWishlisted ? "Red" : "Black"}');
-        //               // print(
-        //               //     'Wishlist status: ${productDetailsController.productList[0].isWishlisted}');
-        //               productDetailsController.productList.refresh();
-        //             });
-        //           });
-        //     }
-        //   })
-        // ],
+        actions: [
+          Obx(() {
+            if (productDetailsController.productList.isEmpty) {
+              return const CircularProgressIndicator();
+            } else {
+              return IconButton(
+                  icon: Icon(
+                    productDetailsController.productList[0].isWishlisted
+                        ? Icons.favorite
+                        : Icons.favorite_border,
+                    color: productDetailsController.productList[0].isWishlisted
+                        ? Appcolors.red
+                        : Appcolors.black,
+                  ),
+                  onPressed: () {
+                    setState(() {
+                      if (productDetailsController
+                          .productList[0].isWishlisted) {
+                        productDetailsController
+                            .deleteFromWishlist(widget.prodId);
+                        productDetailsController.productList[0].isWishlisted =
+                            false;
+                      } else {
+                        productDetailsController.addToWishlist(widget.prodId);
+                        productDetailsController.productList[0].isWishlisted =
+                            true;
+                      }
+                      // productDetailsController.productList[0].isWishlisted =
+                      //     !productDetailsController.productList[0].isWishlisted;
+                      // print(
+                      //     'Icon color: ${productDetailsController.productList[0].isWishlisted ? "Red" : "Black"}');
+                      // print(
+                      //     'Wishlist status: ${productDetailsController.productList[0].isWishlisted}');
+                      productDetailsController.productList.refresh();
+                    });
+                  });
+            }
+          })
+        ],
       ),
       body: RefreshIndicator(
         onRefresh: () async {

@@ -405,76 +405,76 @@ class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
                                                             textAlign: TextAlign
                                                                 .center,
                                                           ),
-                                                          Flexible(
-                                                            child: InkWell(
-                                                              onTap: () {
-                                                                productDetailsController
-                                                                    .getMinimumQuantity(
-                                                                        topratedproductscontroller
-                                                                            .productList[i]
-                                                                            .id);
-                                                                showAddToCartFromHomeBottomSheet(
-                                                                  context,
-                                                                  topratedproductscontroller
-                                                                      .productList[
-                                                                          i]
-                                                                      .productImages[
-                                                                          0]
-                                                                      .imageUrl,
-                                                                  topratedproductscontroller
-                                                                      .productList[
-                                                                          i]
-                                                                      .name,
-                                                                  topratedproductscontroller
-                                                                      .productList[
-                                                                          i]
-                                                                      .price,
-                                                                  topratedproductscontroller
-                                                                      .productList[
-                                                                          i]
-                                                                      .id,
-                                                                  topratedproductscontroller
-                                                                      .productList[
-                                                                          i]
-                                                                      .minOrderQuantity,
-                                                                  topratedproductscontroller
-                                                                      .productList[
-                                                                          i]
-                                                                      .productRating
-                                                                      .toString(),
-                                                                );
-                                                              },
-                                                              child: Container(
-                                                                height: 15,
-                                                                width: 30,
-                                                                decoration:
-                                                                    BoxDecoration(
-                                                                  color: Appcolors
-                                                                      .forestGreen,
-                                                                  borderRadius:
-                                                                      BorderRadius
-                                                                          .circular(
-                                                                              2),
-                                                                ),
-                                                                child:
-                                                                    const Center(
-                                                                  child: Text(
-                                                                    "Add",
-                                                                    style:
-                                                                        TextStyle(
-                                                                      color: Appcolors
-                                                                          .pureWhite,
-                                                                      fontSize:
-                                                                          10,
-                                                                      fontWeight:
-                                                                          FontWeight
-                                                                              .bold,
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                              ),
-                                                            ),
-                                                          ),
+                                                          // Flexible(
+                                                          //   child: InkWell(
+                                                          //     onTap: () {
+                                                          //       productDetailsController
+                                                          //           .getMinimumQuantity(
+                                                          //               topratedproductscontroller
+                                                          //                   .productList[i]
+                                                          //                   .id);
+                                                          //       showAddToCartFromHomeBottomSheet(
+                                                          //         context,
+                                                          //         topratedproductscontroller
+                                                          //             .productList[
+                                                          //                 i]
+                                                          //             .productImages[
+                                                          //                 0]
+                                                          //             .imageUrl,
+                                                          //         topratedproductscontroller
+                                                          //             .productList[
+                                                          //                 i]
+                                                          //             .name,
+                                                          //         topratedproductscontroller
+                                                          //             .productList[
+                                                          //                 i]
+                                                          //             .price,
+                                                          //         topratedproductscontroller
+                                                          //             .productList[
+                                                          //                 i]
+                                                          //             .id,
+                                                          //         topratedproductscontroller
+                                                          //             .productList[
+                                                          //                 i]
+                                                          //             .minOrderQuantity,
+                                                          //         topratedproductscontroller
+                                                          //             .productList[
+                                                          //                 i]
+                                                          //             .productRating
+                                                          //             .toString(),
+                                                          //       );
+                                                          //     },
+                                                          //     child: Container(
+                                                          //       height: 15,
+                                                          //       width: 30,
+                                                          //       decoration:
+                                                          //           BoxDecoration(
+                                                          //         color: Appcolors
+                                                          //             .forestGreen,
+                                                          //         borderRadius:
+                                                          //             BorderRadius
+                                                          //                 .circular(
+                                                          //                     2),
+                                                          //       ),
+                                                          //       child:
+                                                          //           const Center(
+                                                          //         child: Text(
+                                                          //           "Add",
+                                                          //           style:
+                                                          //               TextStyle(
+                                                          //             color: Appcolors
+                                                          //                 .pureWhite,
+                                                          //             fontSize:
+                                                          //                 10,
+                                                          //             fontWeight:
+                                                          //                 FontWeight
+                                                          //                     .bold,
+                                                          //           ),
+                                                          //         ),
+                                                          //       ),
+                                                          //     ),
+                                                          //   ),
+                                                          // ),
                                                         ],
                                                       ),
                                                     ]),
