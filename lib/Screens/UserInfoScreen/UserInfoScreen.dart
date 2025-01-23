@@ -31,7 +31,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
       body: Center(
         child: SingleChildScrollView(
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: width * 0.06),
+            padding: EdgeInsets.symmetric(horizontal: width * 0.08),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [

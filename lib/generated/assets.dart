@@ -129,4 +129,11 @@ class Assets {
       'assets/homecategory/reward_point_img.png';
   static const String trustImg = 'assets/homecategory/trust_img.png';
   static const String emiOptionImg = 'assets/homecategory/emi_option_img.png';
+
+// banner
+  static const String firstbanner = 'assets/banner/Banner1.jpg';
+  static const String secondbanner = 'assets/banner/Banner2.jpg';
+  static const String thirdbanner = 'assets/banner/Banner3.jpg';
+  static const String fourthbanner = 'assets/banner/Banner4.jpg';
+  static const String fifthbanner = 'assets/banner/Banner5.jpg';
 }

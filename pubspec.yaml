@@ -108,6 +108,7 @@ flutter:
    -  assets/homecategory/
   #  -  assets/.env
    -  assets/images/
+   -  assets/banner/
   #  -  assets/fonts/
   #   - images/a_dot_ham.jpeg
 

@@ -8,6 +8,7 @@ import 'package:bricksnmix/Controller/home_controller/SponsorController.dart';
 import 'package:bricksnmix/Controller/home_controller/OfferProductController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Controller/searchController.dart';
+import 'package:bricksnmix/Screens/banner/banner_screen.dart';
 import 'package:bricksnmix/Widgets/brands_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/app_bar_widget.dart';
 import 'package:bricksnmix/Widgets/home_sections/cart_location_bar.dart';
@@ -152,27 +153,28 @@ class _DashboardState extends State<Dashboard> {
                               //       : const NearestSuppliers();
                               // }),
                               SizedBox(height: height * 0.01),
-                              GetBuilder(
-                                init: BannerController(),
-                                builder: (controller) {
-                                  return Obx(
-                                    () => controller.isLoading.isTrue
-                                        ? const SizedBox(
-                                            height: 130,
-                                            width: double.infinity,
-                                            child: Center(
-                                              child: CircularProgressIndicator(
-                                                color: Appcolors
-                                                    .circularprogressindicator,
-                                              ),
-                                            ),
-                                          )
-                                        : BannerSection(
-                                            productList: controller.productList,
-                                          ),
-                                  );
-                                },
-                              ),
+                              // GetBuilder(
+                              //   init: BannerController(),
+                              //   builder: (controller) {
+                              //     return Obx(
+                              //       () => controller.isLoading.isTrue
+                              //           ? const SizedBox(
+                              //               height: 130,
+                              //               width: double.infinity,
+                              //               child: Center(
+                              //                 child: CircularProgressIndicator(
+                              //                   color: Appcolors
+                              //                       .circularprogressindicator,
+                              //                 ),
+                              //               ),
+                              //             )
+                              //           : BannerSection(
+                              //               productList: controller.productList,
+                              //             ),
+                              //     );
+                              //   },
+                              //),
+                              BannerScreen(),
                               SizedBox(height: height * 0.001),
                               CategorySection(),
                               SizedBox(height: height * 0.001),
