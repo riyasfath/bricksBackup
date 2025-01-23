@@ -29,9 +29,13 @@ class _EmailScreenSectionState extends State<EmailScreenSection> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Appcolors.darkSpringGreen,
       appBar: AppBar(
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Appcolors.black),
+          icon: const Icon(
+            Icons.arrow_back,
+            color: Appcolors.pureWhite,
+          ),
           onPressed: () {
             Get.back();
           },
@@ -42,34 +46,34 @@ class _EmailScreenSectionState extends State<EmailScreenSection> {
       resizeToAvoidBottomInset: true,
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 15.0),
+          padding: const EdgeInsets.symmetric(horizontal: 25.0),
           child: Column(
             children: [
               const SizedBox(height: 15),
-              Container(
-                width: 80,
-                height: 80,
-                decoration: BoxDecoration(
-                  color: Appcolors.logobackgroundgreen,
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(20),
-                  child: Image.asset(
-                    Assets.assetslogo,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
-              const Text(
-                'Bricksnmix',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w900,
-                ),
-              ),
-              const SizedBox(height: 40),
+              // Container(
+              //   width: 80,
+              //   height: 80,
+              //   decoration: BoxDecoration(
+              //     color: Appcolors.logobackgroundgreen,
+              //     borderRadius: BorderRadius.circular(20),
+              //   ),
+              //   child: ClipRRect(
+              //     borderRadius: BorderRadius.circular(20),
+              //     child: Image.asset(
+              //       Assets.assetslogo,
+              //       fit: BoxFit.cover,
+              //     ),
+              //   ),
+              // ),
+              // const SizedBox(height: 20),
+              // const Text(
+              //   'Bricksnmix',
+              //   style: TextStyle(
+              //     fontSize: 20,
+              //     fontWeight: FontWeight.w900,
+              //   ),
+              // ),
+              const SizedBox(height: 100),
               Form(
                 key: _formKey,
                 child: Column(
@@ -78,57 +82,69 @@ class _EmailScreenSectionState extends State<EmailScreenSection> {
                     const Text(
                       "Forgot Password ?",
                       style: TextStyle(
-                        fontSize: 32,
+                        fontSize: 25,
                         fontWeight: FontWeight.bold,
-                        color: Appcolors.black,
+                        color: Appcolors.pureWhite,
                       ),
                     ),
-                    const SizedBox(height: 15),
                     const Text(
                       "Enter your Email ID",
                       style: TextStyle(
-                        fontSize: 16,
+                        fontSize: 13,
                         fontWeight: FontWeight.bold,
-                        color: Appcolors.grey,
+                        color: Appcolors.pureWhite,
                       ),
                     ),
-                    // const SizedBox(height: 10),
-                    // const Text(
-                    //   "Email",
-                    //   style: TextStyle(
-                    //     fontSize: 16,
-                    //     fontWeight: FontWeight.bold,
-                    //     color: Appcolors.textGrey,
-                    //   ),
-                    // ),
-                    const SizedBox(height: 15),
-                    TextFormField(
-                      cursorColor: Appcolors.black,
-                      controller: _emailController,
-                      decoration: const InputDecoration(
-                        filled: true,
-                        fillColor: Appcolors.usertextfield,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.all(
-                            Radius.circular(10),
-                          ),
-                          borderSide: BorderSide.none,
-                        ),
+                    const SizedBox(height: 50),
+                    const Text(
+                      "Email ID",
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                        color: Appcolors.pureWhite,
                       ),
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return 'Please enter your email';
-                        }
-                        if (!RegExp(r'^[^@]+@gmail\.com$').hasMatch(value)) {
-                          return 'Please enter a valid email';
-                        }
-                        return null;
-                      },
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 5),
                     SizedBox(
                       width: double.infinity,
-                      height: 50,
+                      height: 38,
+                      child: TextFormField(
+                        cursorColor: Appcolors.black,
+                        controller: _emailController,
+                        decoration: const InputDecoration(
+                          hintText: "Enter Your Email Id",
+                          hintStyle: TextStyle(
+                            fontSize: 12,
+                            color: Appcolors.textcolor,
+                          ),
+                          filled: true,
+                          fillColor: Appcolors.pureWhite,
+                          contentPadding: EdgeInsets.symmetric(
+                            vertical: 16.0,
+                            horizontal: 10.0,
+                          ),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.all(
+                              Radius.circular(6),
+                            ),
+                            borderSide: BorderSide.none,
+                          ),
+                        ),
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Please enter your email';
+                          }
+                          if (!RegExp(r'^[^@]+@gmail\.com$').hasMatch(value)) {
+                            return 'Please enter a valid email';
+                          }
+                          return null;
+                        },
+                      ),
+                    ),
+                    const SizedBox(height: 35),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 45,
                       child: Obx(
                         () => ElevatedButton(
                           onPressed: () async {
@@ -142,8 +158,8 @@ class _EmailScreenSectionState extends State<EmailScreenSection> {
                             }
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Appcolors.forestGreen,
-                            foregroundColor: Appcolors.white,
+                            backgroundColor: Appcolors.yellowOrange,
+                            foregroundColor: Appcolors.pureWhite,
                             minimumSize: const Size(100, 30),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10),
@@ -155,14 +171,20 @@ class _EmailScreenSectionState extends State<EmailScreenSection> {
                                   'Confirm',
                                   style: TextStyle(
                                     fontSize: 16,
-                                    color: Appcolors.white,
+                                    color: Appcolors.pureWhite,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
                         ),
                       ),
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 40),
+                    SizedBox(
+                      height: 50,
+                      child: Center(
+                        child: Image.asset(Assets.bricksNewLogo),
+                      ),
+                    ),
                   ],
                 ),
               ),

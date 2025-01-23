@@ -2,6 +2,7 @@ import 'package:bricksnmix/Controller/CreateAccountController.dart';
 import 'package:bricksnmix/Screens/auth/login.dart';
 import 'package:bricksnmix/Screens/privacy_policy_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
+import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -50,16 +51,16 @@ class _CreateAccountState extends State<CreateAccount> {
 
     final anFormKey = GlobalKey<FormState>();
     return Scaffold(
-      backgroundColor: Appcolors.pureWhite,
+      backgroundColor: Appcolors.darkSpringGreen,
       body: Padding(
-        padding: const EdgeInsets.only(left: 14, right: 14, top: 8, bottom: 8),
+        padding: const EdgeInsets.only(left: 20, right: 20, top: 8, bottom: 8),
         child: SingleChildScrollView(
           child: Form(
             key: anFormKey,
             child: Column(
               children: [
                 const SizedBox(
-                  height: 70,
+                  height: 90,
                 ),
                 const Row(
                   children: [
@@ -68,46 +69,53 @@ class _CreateAccountState extends State<CreateAccount> {
                       style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w700,
+                        color: Appcolors.pureWhite,
                       ),
                     ),
                   ],
                 ),
                 const SizedBox(
-                  height: 15,
+                  height: 30,
                 ),
                 const Row(
                   children: [
                     Text(
                       "Username",
-                      style: TextStyle(color: Appcolors.textcolor),
+                      style: TextStyle(
+                        color: Appcolors.pureWhite,
+                      ),
                     ),
                   ],
                 ),
                 const SizedBox(
-                  height: 10,
+                  height: 5,
                 ),
-                TextFormField(
-                  obscureText: false,
-                  controller: usernameController,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'required';
-                    }
-                    return null;
-                  },
-                  decoration: const InputDecoration(
-                    contentPadding:
-                        EdgeInsets.symmetric(vertical: 16.0, horizontal: 10.0),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.all(
-                        Radius.circular(10),
+                SizedBox(
+                  width: double.infinity,
+                  height: 40,
+                  child: TextFormField(
+                    obscureText: false,
+                    controller: usernameController,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'required';
+                      }
+                      return null;
+                    },
+                    decoration: const InputDecoration(
+                      contentPadding: EdgeInsets.symmetric(
+                          vertical: 16.0, horizontal: 10.0),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.all(
+                          Radius.circular(10),
+                        ),
+                        borderSide: BorderSide.none,
                       ),
-                      borderSide: BorderSide.none,
+                      filled: true,
+                      fillColor: Appcolors.white,
+                      hintText: "Enter Username",
+                      hintStyle: TextStyle(fontSize: 13),
                     ),
-                    filled: true,
-                    fillColor: Appcolors.white,
-                    hintText: "Enter Username",
-                    hintStyle: TextStyle(fontSize: 13),
                   ),
                 ),
                 const SizedBox(
@@ -118,35 +126,41 @@ class _CreateAccountState extends State<CreateAccount> {
                   children: [
                     Text(
                       "Email",
-                      style: TextStyle(color: Appcolors.textcolor),
+                      style: TextStyle(
+                        color: Appcolors.pureWhite,
+                      ),
                     ),
                   ],
                 ),
                 const SizedBox(
-                  height: 10,
+                  height: 5,
                 ),
-                TextFormField(
-                  obscureText: false,
-                  controller: emailController,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'required';
-                    }
-                    return null;
-                  },
-                  decoration: const InputDecoration(
-                    contentPadding:
-                        EdgeInsets.symmetric(vertical: 16.0, horizontal: 10.0),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.all(
-                        Radius.circular(10),
+                SizedBox(
+                  width: double.infinity,
+                  height: 40,
+                  child: TextFormField(
+                    obscureText: false,
+                    controller: emailController,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'required';
+                      }
+                      return null;
+                    },
+                    decoration: const InputDecoration(
+                      contentPadding: EdgeInsets.symmetric(
+                          vertical: 16.0, horizontal: 10.0),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.all(
+                          Radius.circular(10),
+                        ),
+                        borderSide: BorderSide.none,
                       ),
-                      borderSide: BorderSide.none,
+                      filled: true,
+                      fillColor: Appcolors.white,
+                      hintText: "Enter Email",
+                      hintStyle: TextStyle(fontSize: 13),
                     ),
-                    filled: true,
-                    fillColor: Appcolors.white,
-                    hintText: "Enter Email",
-                    hintStyle: TextStyle(fontSize: 13),
                   ),
                 ),
                 const SizedBox(
@@ -157,58 +171,64 @@ class _CreateAccountState extends State<CreateAccount> {
                   children: [
                     Text(
                       "Password",
-                      style: TextStyle(color: Appcolors.textcolor),
+                      style: TextStyle(
+                        color: Appcolors.pureWhite,
+                      ),
                     ),
                   ],
                 ),
                 const SizedBox(
-                  height: 10,
+                  height: 5,
                 ),
-                TextFormField(
-                  obscureText: passwordVisible,
-                  controller: passwordController,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'required';
-                    }
+                SizedBox(
+                  width: double.infinity,
+                  height: 40,
+                  child: TextFormField(
+                    obscureText: passwordVisible,
+                    controller: passwordController,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'required';
+                      }
 
-                    if (value.length < 8) {
-                      return 'minimum 8 digits required';
-                    }
+                      if (value.length < 8) {
+                        return 'minimum 8 digits required';
+                      }
 
-                    if (RegExp(r'^[0-9]+$').hasMatch(value)) {
-                      return 'password cannot contain only numeric values';
-                    }
-                    if (!RegExp(r'[!@#$%^&*(),.?":{}|<>]').hasMatch(value)) {
-                      return 'Password must contain at least one special character';
-                    }
+                      if (RegExp(r'^[0-9]+$').hasMatch(value)) {
+                        return 'password cannot contain only numeric values';
+                      }
+                      if (!RegExp(r'[!@#$%^&*(),.?":{}|<>]').hasMatch(value)) {
+                        return 'Password must contain at least one special character';
+                      }
 
-                    return null;
-                  },
-                  decoration: InputDecoration(
-                    contentPadding: const EdgeInsets.symmetric(
-                        vertical: 16.0, horizontal: 10.0),
-                    border: const OutlineInputBorder(
-                      borderRadius: BorderRadius.all(
-                        Radius.circular(10),
+                      return null;
+                    },
+                    decoration: InputDecoration(
+                      contentPadding: const EdgeInsets.symmetric(
+                          vertical: 16.0, horizontal: 10.0),
+                      border: const OutlineInputBorder(
+                        borderRadius: BorderRadius.all(
+                          Radius.circular(10),
+                        ),
+                        borderSide: BorderSide.none,
                       ),
-                      borderSide: BorderSide.none,
-                    ),
-                    filled: true,
-                    fillColor: Appcolors.white,
-                    hintText: "Enter Password",
-                    hintStyle: const TextStyle(fontSize: 13),
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        passwordVisible
-                            ? Icons.visibility_off
-                            : Icons.visibility,
+                      filled: true,
+                      fillColor: Appcolors.white,
+                      hintText: "Enter Password",
+                      hintStyle: const TextStyle(fontSize: 13),
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          passwordVisible
+                              ? Icons.visibility_off
+                              : Icons.visibility,
+                        ),
+                        onPressed: () {
+                          setState(() {
+                            passwordVisible = !passwordVisible;
+                          });
+                        },
                       ),
-                      onPressed: () {
-                        setState(() {
-                          passwordVisible = !passwordVisible;
-                        });
-                      },
                     ),
                   ),
                 ),
@@ -219,55 +239,65 @@ class _CreateAccountState extends State<CreateAccount> {
                   children: [
                     Text(
                       "Confirm Password",
-                      style: TextStyle(color: Appcolors.textcolor),
+                      style: TextStyle(
+                        color: Appcolors.pureWhite,
+                      ),
                     ),
                   ],
                 ),
                 const SizedBox(
-                  height: 10,
+                  height: 5,
                 ),
-                TextFormField(
-                  obscureText: confirmPasswordVisible,
-                  controller: confirmPasswordController,
-                  onChanged: (value) {
-                    confirmPasswordController.text = value;
-                  },
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'required';
-                    }
-                    if (value != passwordController.text) {
-                      return 'Confirm password not matching';
-                    }
+                SizedBox(
+                  width: double.infinity,
+                  height: 40,
+                  child: TextFormField(
+                    obscureText: confirmPasswordVisible,
+                    controller: confirmPasswordController,
+                    onChanged: (value) {
+                      confirmPasswordController.text = value;
+                    },
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'required';
+                      }
+                      if (value != passwordController.text) {
+                        return 'Confirm password not matching';
+                      }
 
-                    return null;
-                  },
-                  decoration: InputDecoration(
-                    contentPadding: const EdgeInsets.symmetric(
-                        vertical: 16.0, horizontal: 10.0),
-                    border: const OutlineInputBorder(
-                      borderRadius: BorderRadius.all(
-                        Radius.circular(10),
+                      return null;
+                    },
+                    decoration: InputDecoration(
+                      contentPadding: const EdgeInsets.symmetric(
+                          vertical: 16.0, horizontal: 10.0),
+                      border: const OutlineInputBorder(
+                        borderRadius: BorderRadius.all(
+                          Radius.circular(10),
+                        ),
+                        borderSide: BorderSide.none,
                       ),
-                      borderSide: BorderSide.none,
-                    ),
-                    filled: true,
-                    fillColor: Appcolors.white,
-                    hintText: "Enter Confirm Password",
-                    hintStyle: const TextStyle(fontSize: 13),
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        confirmPasswordVisible
-                            ? Icons.visibility_off
-                            : Icons.visibility,
+                      filled: true,
+                      fillColor: Appcolors.white,
+                      hintText: "Enter Confirm Password",
+                      hintStyle: const TextStyle(fontSize: 13),
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          confirmPasswordVisible
+                              ? Icons.visibility_off
+                              : Icons.visibility,
+                        ),
+                        onPressed: () {
+                          setState(() {
+                            confirmPasswordVisible = !confirmPasswordVisible;
+                          });
+                        },
                       ),
-                      onPressed: () {
-                        setState(() {
-                          confirmPasswordVisible = !confirmPasswordVisible;
-                        });
-                      },
                     ),
                   ),
+                ),
+
+                const SizedBox(
+                  height: 5,
                 ),
 
                 Row(
@@ -279,26 +309,35 @@ class _CreateAccountState extends State<CreateAccount> {
                           is_checked = val!;
                         });
                       },
-                      activeColor: Appcolors.forestGreen,
+                      activeColor: Appcolors.pureWhite,
                       side: const BorderSide(
-                          color: Appcolors.forestGreen, width: 1),
+                        color: Appcolors.pureWhite,
+                        width: 1,
+                      ),
                     ),
                     const Text(
                       " I understand the ",
-                      style: TextStyle(color: Appcolors.black),
+                      style: TextStyle(
+                        color: Appcolors.pureWhite,
+                      ),
                     ),
                     InkWell(
                       onTap: () {
-                        Get.to(PrivacyPolicyPage());
+                        Get.to(const PrivacyPolicyPage());
                       },
                       child: const Text(
                         "terms & policy",
                         style: TextStyle(
-                            color: Color.fromARGB(255, 39, 154, 37),
-                            fontWeight: FontWeight.bold),
+                          color: Appcolors.yellowOrange,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     )
                   ],
+                ),
+
+                const SizedBox(
+                  height: 20,
                 ),
 
                 Obx(() {
@@ -308,9 +347,9 @@ class _CreateAccountState extends State<CreateAccount> {
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
                         backgroundColor: is_checked
-                            ? Appcolors.forestGreen
-                            : Appcolors.forestGreen,
-                        foregroundColor: Colors.white,
+                            ? Appcolors.yellowOrange
+                            : Appcolors.yellowOrange,
+                        foregroundColor: Appcolors.pureWhite,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
@@ -332,7 +371,8 @@ class _CreateAccountState extends State<CreateAccount> {
                                     .showSnackBar(const SnackBar(
                                   content: Text(
                                     "You must agree to the terms & policy",
-                                    style: TextStyle(color: Appcolors.white),
+                                    style:
+                                        TextStyle(color: Appcolors.pureWhite),
                                   ),
                                   backgroundColor: Appcolors.red,
                                 ));
@@ -344,7 +384,7 @@ class _CreateAccountState extends State<CreateAccount> {
                               'SIGN UP',
                               style: TextStyle(
                                 fontSize: 15,
-                                color: Appcolors.white,
+                                color: Appcolors.pureWhite,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -391,7 +431,7 @@ class _CreateAccountState extends State<CreateAccount> {
                     ),
                     const Text(
                       "Have an account?",
-                      style: TextStyle(color: Appcolors.textcolor),
+                      style: TextStyle(color: Appcolors.pureWhite),
                     ),
                     TextButton(
                       onPressed: () {
@@ -400,11 +440,23 @@ class _CreateAccountState extends State<CreateAccount> {
                       child: const Text(
                         "SIGN IN ",
                         style: TextStyle(
-                            color: Appcolors.forestGreen,
-                            fontWeight: FontWeight.bold),
+                          color: Appcolors.yellowOrange,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                   ],
+                ),
+
+                const SizedBox(
+                  height: 15,
+                ),
+
+                SizedBox(
+                  height: 50,
+                  child: Center(
+                    child: Image.asset(Assets.bricksNewLogo),
+                  ),
                 ),
               ],
             ),

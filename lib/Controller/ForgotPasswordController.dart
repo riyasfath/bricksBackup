@@ -1,6 +1,6 @@
 import 'package:bricksnmix/Screens/auth/login.dart';
-import 'package:bricksnmix/Screens/forgot_password/otp.dart';
-import 'package:bricksnmix/Screens/forgot_password/verification.dart';
+import 'package:bricksnmix/Screens/auth/forgot_password/otp.dart';
+import 'package:bricksnmix/Screens/auth/forgot_password/verification.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/services/user_services.dart';
 import 'package:flutter/material.dart';

@@ -1,6 +1,6 @@
 import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Screens/auth/Account_Screen.dart';
-import 'package:bricksnmix/Screens/forgot_password/email.dart';
+import 'package:bricksnmix/Screens/auth/forgot_password/email.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
