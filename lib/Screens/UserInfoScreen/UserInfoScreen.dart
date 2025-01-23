@@ -27,6 +27,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
     var height = screenSize.height;
 
     return Scaffold(
+      backgroundColor: Appcolors.darkSpringGreen,
       resizeToAvoidBottomInset: true,
       body: Center(
         child: SingleChildScrollView(
@@ -48,19 +49,12 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                       width: width * 0.5,
                       height: height * 0.5,
                       child: Image.asset(
-                        Assets.assetslogo,
+                        Assets.assetsYellowlogo,
                       ),
                     ),
                   ),
                 ),
                 SizedBox(height: height * 0.03),
-                // const Text(
-                //   'Bricksnmix',
-                //   style: TextStyle(
-                //     fontSize: 28,
-                //     fontWeight: FontWeight.w900,
-                //   ),
-                // ),
                 SizedBox(height: height * 0.01),
                 Form(
                   key: _formKey,
@@ -68,10 +62,11 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Text(
-                        "Email",
+                        "Email ID",
                         style: TextStyle(
-                          color: Appcolors.textcolor,
-                        ),
+                            color: Appcolors.white,
+                            fontWeight: FontWeight.w400,
+                            fontSize: 16),
                       ),
                       SizedBox(height: height * 0.01),
                       TextFormField(
@@ -79,8 +74,8 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                         controller: _emailController,
                         decoration: const InputDecoration(
                           contentPadding: EdgeInsets.symmetric(
-                            vertical: 16.0,
-                            horizontal: 5.0,
+                            vertical: 6.0,
+                            horizontal: 12.0,
                           ),
                           filled: true,
                           fillColor: Appcolors.white,
@@ -107,8 +102,9 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                       const Text(
                         "Phone Number",
                         style: TextStyle(
-                          color: Appcolors.textcolor,
-                        ),
+                            color: Appcolors.white,
+                            fontWeight: FontWeight.w400,
+                            fontSize: 16),
                       ),
                       SizedBox(height: height * 0.01),
                       TextFormField(
@@ -116,8 +112,8 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                         controller: _phoneController,
                         decoration: const InputDecoration(
                           contentPadding: EdgeInsets.symmetric(
-                            vertical: 16.0,
-                            horizontal: 5.0,
+                            vertical: 6.0,
+                            horizontal: 12.0,
                           ),
                           filled: true,
                           fillColor: Appcolors.white,
@@ -143,10 +139,10 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                           return null;
                         },
                       ),
-                      SizedBox(height: height * 0.02),
+                      SizedBox(height: height * 0.05),
                       SizedBox(
                         width: double.infinity,
-                        height: height * 0.07,
+                        height: height * 0.06,
                         child: Obx(
                           () => ElevatedButton(
                             onPressed: () async {
@@ -166,7 +162,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                               }
                             },
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: Appcolors.forestGreen,
+                              backgroundColor: Appcolors.yellowOrange,
                               foregroundColor: Appcolors.white,
                               minimumSize: const Size(100, 30),
                               shape: RoundedRectangleBorder(
@@ -181,7 +177,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                                     style: TextStyle(
                                       fontSize: 16,
                                       color: Appcolors.white,
-                                      fontWeight: FontWeight.bold,
+                                      fontWeight: FontWeight.w900,
                                     ),
                                   ),
                           ),

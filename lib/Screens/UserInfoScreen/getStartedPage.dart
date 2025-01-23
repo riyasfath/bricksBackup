@@ -14,7 +14,7 @@ class GetStartedPage extends StatelessWidget {
       body: Column(
         children: [
           const SizedBox(
-            height: 35,
+            height: 45,
           ),
           Expanded(
             flex: 1,
@@ -24,7 +24,7 @@ class GetStartedPage extends StatelessWidget {
                     EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 20 : 25),
                 child: Center(
                   child: Image.asset(
-                    Assets.assetsWelcom,
+                    Assets.assetsGetStartedOne,
                     width: double.infinity,
                     height: MediaQuery.of(context).size.width / 1.7,
                   ),
@@ -43,7 +43,7 @@ class GetStartedPage extends StatelessWidget {
                     height: double.infinity,
                     child: ColorFiltered(
                       colorFilter: const ColorFilter.mode(
-                        Appcolors.forestGreen,
+                        Appcolors.darkSpringGreen,
                         BlendMode.srcIn,
                       ),
                       child: Image.asset(
@@ -77,7 +77,7 @@ class GetStartedPage extends StatelessWidget {
                               fontSize:
                                   ResponsiveInfo.isMobile(context) ? 30 : 36,
                               color: Appcolors.pureWhite,
-                              fontWeight: FontWeight.bold),
+                              fontWeight: FontWeight.w900),
                         ),
                         Text(
                           "Get Started as seller or \n a customer",
@@ -105,7 +105,7 @@ class GetStartedPage extends StatelessWidget {
                                     height: 50,
                                     width: double.infinity,
                                     decoration: BoxDecoration(
-                                      color: Appcolors.white,
+                                      color: Appcolors.yellowOrange,
                                       borderRadius: BorderRadius.circular(10),
                                     ),
                                     child: Center(
@@ -118,7 +118,7 @@ class GetStartedPage extends StatelessWidget {
                                                   color: controller
                                                           .buttonLoading.isTrue
                                                       ? Appcolors.white
-                                                      : Appcolors.forestGreen,
+                                                      : Appcolors.white,
                                                   fontSize: 17,
                                                   fontWeight: FontWeight.bold,
                                                 ),
@@ -139,16 +139,11 @@ class GetStartedPage extends StatelessWidget {
                           },
                         ),
                         const SizedBox(
-                          height: 35,
+                          height: 80,
                         ),
-                        const Center(
-                          child: Text(
-                            "BRICKSNMIX",
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: Appcolors.pureWhite,
-                              fontWeight: FontWeight.bold,
-                            ),
+                        Center(
+                          child: Image.asset(
+                            Assets.assetsBottomlogo,
                           ),
                         ),
                       ],

@@ -54,7 +54,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
             child: Transform.scale(
               scale: 0.8,
               child: Image.asset(
-                Assets.assetslogo,
+                Assets.assetsYellowlogo,
                 fit: BoxFit.cover,
               ),
             ),

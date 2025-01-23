@@ -109,6 +109,7 @@ flutter:
   #  -  assets/.env
    -  assets/images/
    -  assets/banner/
+   -  assets/splash/
   #  -  assets/fonts/
   #   - images/a_dot_ham.jpeg
 
