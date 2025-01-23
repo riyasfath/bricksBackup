@@ -2,6 +2,7 @@ import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Screens/auth/Account_Screen.dart';
 import 'package:bricksnmix/Screens/forgot_password/email.dart';
 import 'package:bricksnmix/generated/appColors.dart';
+import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -39,15 +40,16 @@ class _LoginState extends State<Login> {
     final anFormKey = GlobalKey<FormState>();
 
     return Scaffold(
+      backgroundColor: Appcolors.darkSpringGreen,
       body: Stack(
         children: [
           Align(
             alignment: FractionalOffset.topLeft,
             child: Padding(
               padding: const EdgeInsets.only(
-                left: 15,
-                top: 80,
-                right: 15,
+                left: 25,
+                top: 90,
+                right: 25,
                 bottom: 0,
               ),
               child: SingleChildScrollView(
@@ -61,7 +63,7 @@ class _LoginState extends State<Login> {
                         "Hey, Hello 👋",
                         style: TextStyle(
                           fontSize: 32,
-                          color: Appcolors.black,
+                          color: Appcolors.pureWhite,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -70,59 +72,65 @@ class _LoginState extends State<Login> {
                         "Enter your credentials to access\nyour account",
                         style: TextStyle(
                           fontSize: 14,
-                          color: Appcolors.black,
+                          color: Appcolors.pureWhite,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      const SizedBox(height: 20),
+                      const SizedBox(height: 30),
                       const Text(
                         "Sign in your account",
                         style: TextStyle(
                           fontSize: 26,
-                          color: Appcolors.black,
+                          color: Appcolors.pureWhite,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      const SizedBox(height: 20),
+                      const SizedBox(height: 30),
                       const Text(
                         "Username",
-                        style: TextStyle(color: Appcolors.textcolor),
+                        style: TextStyle(color: Appcolors.pureWhite),
                       ),
-                      const SizedBox(height: 10),
-                      TextFormField(
-                        obscureText: false,
-                        controller: usernameController,
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'required';
-                          }
-                          return null;
-                        },
-                        decoration: const InputDecoration(
-                          contentPadding: EdgeInsets.symmetric(
-                            vertical: 16.0,
-                            horizontal: 10.0,
-                          ),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(10),
+                      const SizedBox(height: 5),
+                      SizedBox(
+                        width: double.infinity,
+                        height: 45,
+                        child: TextFormField(
+                          obscureText: false,
+                          controller: usernameController,
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'required';
+                            }
+                            return null;
+                          },
+                          decoration: const InputDecoration(
+                            contentPadding: EdgeInsets.symmetric(
+                              vertical: 16.0,
+                              horizontal: 10.0,
                             ),
-                            borderSide: BorderSide.none,
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(10),
+                              ),
+                              borderSide: BorderSide.none,
+                            ),
+                            filled: true,
+                            fillColor: Appcolors.white,
+                            hintText: "Enter Username",
+                            hintStyle: TextStyle(
+                              fontSize: 13,
+                              color: Appcolors.textcolor,
+                            ),
                           ),
-                          filled: true,
-                          fillColor: Appcolors.white,
-                          hintText: "Enter Username",
-                          hintStyle: TextStyle(
-                              fontSize: 13, color: Appcolors.textcolor),
                         ),
                       ),
-                      const SizedBox(height: 10),
+                      const SizedBox(height: 15),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           const Text(
                             "Password",
-                            style: TextStyle(color: Appcolors.textcolor),
+                            style: TextStyle(color: Appcolors.pureWhite),
                           ),
                           InkWell(
                             onTap: () {
@@ -131,51 +139,55 @@ class _LoginState extends State<Login> {
                             child: const Text(
                               "Forgot Password?",
                               style: TextStyle(
-                                color: Appcolors.forestGreen,
+                                color: Appcolors.yellowOrange,
                               ),
                             ),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 10),
-                      TextFormField(
-                        obscureText: passwordVisible,
-                        controller: passwordController,
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'required';
-                          }
-                          return null;
-                        },
-                        decoration: InputDecoration(
-                          contentPadding: const EdgeInsets.symmetric(
-                              vertical: 16.0, horizontal: 10.0),
-                          filled: true,
-                          fillColor: Appcolors.white,
-                          border: const OutlineInputBorder(
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(10),
+                      const SizedBox(height: 5),
+                      SizedBox(
+                        width: double.infinity,
+                        height: 45,
+                        child: TextFormField(
+                          obscureText: passwordVisible,
+                          controller: passwordController,
+                          validator: (value) {
+                            if (value == null || value.isEmpty) {
+                              return 'required';
+                            }
+                            return null;
+                          },
+                          decoration: InputDecoration(
+                            contentPadding: const EdgeInsets.symmetric(
+                                vertical: 16.0, horizontal: 10.0),
+                            filled: true,
+                            fillColor: Appcolors.white,
+                            border: const OutlineInputBorder(
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(10),
+                              ),
+                              borderSide: BorderSide.none,
                             ),
-                            borderSide: BorderSide.none,
+                            hintText: "Enter Password",
+                            hintStyle: const TextStyle(
+                                fontSize: 13, color: Appcolors.textcolor),
+                            suffixIcon: IconButton(
+                              icon: Icon(passwordVisible
+                                  ? Icons.visibility_off
+                                  : Icons.visibility),
+                              onPressed: () {
+                                setState(() {
+                                  passwordVisible = !passwordVisible;
+                                });
+                              },
+                            ),
                           ),
-                          hintText: "Enter Password",
-                          hintStyle: const TextStyle(
-                              fontSize: 13, color: Appcolors.textcolor),
-                          suffixIcon: IconButton(
-                            icon: Icon(passwordVisible
-                                ? Icons.visibility_off
-                                : Icons.visibility),
-                            onPressed: () {
-                              setState(() {
-                                passwordVisible = !passwordVisible;
-                              });
-                            },
-                          ),
+                          keyboardType: TextInputType.visiblePassword,
+                          textInputAction: TextInputAction.done,
                         ),
-                        keyboardType: TextInputType.visiblePassword,
-                        textInputAction: TextInputAction.done,
                       ),
-                      const SizedBox(height: 35),
+                      const SizedBox(height: 45),
                       Stack(
                         children: [
                           Align(
@@ -186,7 +198,7 @@ class _LoginState extends State<Login> {
                               child: Obx(
                                 () => ElevatedButton(
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: Appcolors.forestGreen,
+                                    backgroundColor: Appcolors.yellowOrange,
                                     foregroundColor: Appcolors.white,
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(10),
@@ -279,7 +291,7 @@ class _LoginState extends State<Login> {
                             style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w400,
-                              color: Appcolors.textcolor,
+                              color: Appcolors.pureWhite,
                             ),
                           ),
                           TextButton(
@@ -294,13 +306,24 @@ class _LoginState extends State<Login> {
                             child: const Text(
                               "SIGN UP ",
                               style: TextStyle(
-                                color: Appcolors.forestGreen,
+                                color: Appcolors.yellowOrange,
                                 fontSize: 15,
                                 fontWeight: FontWeight.w400,
                               ),
                             ),
                           ),
                         ],
+                      ),
+
+                      const SizedBox(
+                        height: 50,
+                      ),
+
+                      SizedBox(
+                        height: 50,
+                        child: Center(
+                          child: Image.asset(Assets.bricksNewLogo),
+                        ),
                       ),
                     ],
                   ),

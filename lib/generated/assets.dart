@@ -7,6 +7,7 @@ class Assets {
   static const String assetsBricksnmixlogo = 'assets/bricksnmixlogo.jpg';
   static const String assetsBricksnmixlogoRemovebgPreview =
       'assets/bricksnmixlogo-removebg-preview.png';
+  static const String bricksNewLogo = 'assets/images/bricksnmix_new_logo.png';
   // static const String assetsFacebook.....RemovebgPreview = 'assets/facebook.....-removebg-preview.png';
   static const String assetsGoods = 'assets/goods.png';
   // static const String assetsGoogle....RemovebgPreview = 'assets/google....-removebg-preview.png';

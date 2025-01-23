@@ -79,7 +79,8 @@ class Appcolors {
   static const greenWithOpacity = Color.fromARGB(255, 213, 239, 214);
   static Color greenWithShades = Colors.green.shade50;
 
-// #106939
+  // #106939
+  static const Color darkSpringGreen = Color(0xFF106939);
+  static const Color yellowOrange = Color(0xFFFEC633);
 
-  // #233FA3
 }
