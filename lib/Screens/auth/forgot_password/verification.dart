@@ -30,9 +30,10 @@ class _VerificationScreenState extends State<VerificationScreen> {
     var height = screenSize.height;
 
     return Scaffold(
+      backgroundColor: Appcolors.darkSpringGreen,
       appBar: AppBar(
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Appcolors.black),
+          icon: const Icon(Icons.arrow_back, color: Appcolors.pureWhite),
           onPressed: () {
             Get.back();
           },
@@ -47,30 +48,31 @@ class _VerificationScreenState extends State<VerificationScreen> {
           child: Column(
             children: [
               SizedBox(height: height * 0.03),
-              Container(
-                width: width * 0.25,
-                height: height * 0.12,
-                decoration: BoxDecoration(
-                  color: Appcolors.backgroundsplash,
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(20),
-                  child: Image.asset(
-                    Assets.assetslogo,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ),
-              SizedBox(height: height * 0.02),
-              const Text(
-                'Bricksnmix',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              SizedBox(height: height * 0.05),
+              // Container(
+              //   width: width * 0.25,
+              //   height: height * 0.12,
+              //   decoration: BoxDecoration(
+              //     color: Appcolors.backgroundsplash,
+              //     borderRadius: BorderRadius.circular(20),
+              //   ),
+              //   child: ClipRRect(
+              //     borderRadius: BorderRadius.circular(20),
+              //     child: Image.asset(
+              //       Assets.assetsYellowlogo,
+              //       fit: BoxFit.cover,
+              //     ),
+              //   ),
+              // ),
+              // SizedBox(height: height * 0.02),
+              // const Text(
+              //   'Bricksnmix',
+              //   style: TextStyle(
+              //     fontSize: 20,
+              //     fontWeight: FontWeight.bold,
+              //   ),
+              // ),
+              // SizedBox(height: height * 0.05),
+              const SizedBox(height: 100),
               Form(
                 key: _formKey,
                 child: Column(
@@ -79,47 +81,55 @@ class _VerificationScreenState extends State<VerificationScreen> {
                     const Text(
                       "Forgot Password ?",
                       style: TextStyle(
-                        fontSize: 32,
+                        fontSize: 25,
                         fontWeight: FontWeight.bold,
-                        color: Appcolors.black,
+                        color: Appcolors.pureWhite,
                       ),
                     ),
-                    SizedBox(height: height * 0.04),
+                    const SizedBox(height: 50),
                     const Text(
                       "Enter new password",
                       style: TextStyle(
-                        fontSize: 16,
+                        fontSize: 13,
                         fontWeight: FontWeight.bold,
-                        color: Appcolors.textGrey,
+                        color: Appcolors.pureWhite,
                       ),
                     ),
-                    SizedBox(height: height * 0.03),
-                    TextFormField(
-                      cursorColor: Appcolors.black,
-                      controller: _passwordController,
-                      decoration: const InputDecoration(
-                        hintText: "Password",
-                        filled: true,
-                        fillColor: Appcolors.usertextfield,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.all(
-                            Radius.circular(10),
+                    const SizedBox(height: 5),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 38,
+                      child: TextFormField(
+                        cursorColor: Appcolors.black,
+                        controller: _passwordController,
+                        decoration: const InputDecoration(
+                          hintText: "password",
+                          hintStyle: TextStyle(
+                            fontSize: 12,
+                            color: Appcolors.textcolor,
                           ),
-                          borderSide: BorderSide.none,
+                          filled: true,
+                          fillColor: Appcolors.usertextfield,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.all(
+                              Radius.circular(10),
+                            ),
+                            borderSide: BorderSide.none,
+                          ),
                         ),
-                      ),
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return 'Password is required *';
-                        }
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Password is required *';
+                          }
 
-                        return null;
-                      },
+                          return null;
+                        },
+                      ),
                     ),
                     SizedBox(height: height * 0.03),
                     SizedBox(
                       width: double.infinity,
-                      height: height * 0.07,
+                      height: 45,
                       child: Obx(
                         () => ElevatedButton(
                           onPressed: () async {
@@ -137,8 +147,8 @@ class _VerificationScreenState extends State<VerificationScreen> {
                             }
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Appcolors.forestGreen,
-                            foregroundColor: Appcolors.white,
+                            backgroundColor: Appcolors.yellowOrange,
+                            foregroundColor: Appcolors.pureWhite,
                             minimumSize: const Size(100, 30),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10),
@@ -158,7 +168,13 @@ class _VerificationScreenState extends State<VerificationScreen> {
                         ),
                       ),
                     ),
-                    SizedBox(height: height * 0.03),
+                    const SizedBox(height: 40),
+                    SizedBox(
+                      height: 50,
+                      child: Center(
+                        child: Image.asset(Assets.bricksNewLogo),
+                      ),
+                    ),
                   ],
                 ),
               ),

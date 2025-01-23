@@ -2,11 +2,23 @@
 class Assets {
   Assets._();
 
+// Splash To Local Login
+  static const String assetsSplashLogo =
+      'assets/splash/BricksnmixSplashLogo.png';
+  static const String assetsYellowlogo =
+      'assets/splash/BricksnmixYellowLogo.png';
+  static const String assetsGetStartedOne = 'assets/splash/getstartedOne.png';
+  static const String assetsGetStartedTwo = 'assets/splash/getstartedTwo.png';
+  static const String assetsBottomlogo =
+      'assets/splash/Bricksnmixbottomlogo.png';
+
   static const String assetsBox = 'assets/box.png';
-  static const String assetslogo = 'assets/bricknmixlogo.png';
   static const String assetsBricksnmixlogo = 'assets/bricksnmixlogo.jpg';
-  static const String assetsBricksnmixlogoRemovebgPreview =
-      'assets/bricksnmixlogo-removebg-preview.png';
+
+  // static const String assetsBricksnmixlogoRemovebgPreview =
+  //     'assets/bricksnmixlogo-removebg-preview.png';
+  static const String assetsBricksnmixsplashlogo =
+      'assets/splash/BricksnmixSplashLogo.png';
   static const String bricksNewLogo = 'assets/images/bricksnmix_new_logo.png';
   // static const String assetsFacebook.....RemovebgPreview = 'assets/facebook.....-removebg-preview.png';
   static const String assetsGoods = 'assets/goods.png';
@@ -19,7 +31,7 @@ class Assets {
   static const String assetsShoppage = 'assets/shoppage.jpg';
   static const String assetsStock = 'assets/stock.png';
   // static const String assetsTwitter...RemovebgPreview = 'assets/twitter...-removebg-preview.png';
-  static const String assetsWelcom = 'assets/welcom.png';
+  // static const String assetsWelcom = 'assets/welcom.png';
   static const String fontsMonteserat = 'assets/fonts/monteserat.ttf';
   static const String homecategoryAccblock = 'assets/homecategory/accblock.png';
   static const String homecategoryArrow = 'assets/homecategory/arrow.png';

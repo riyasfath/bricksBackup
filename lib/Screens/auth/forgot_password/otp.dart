@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Controller/ForgotPasswordController.dart';
 import 'package:bricksnmix/Controller/GetStartedPageController.dart';
+import 'package:bricksnmix/Screens/auth/forgot_password/verification.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
@@ -29,9 +30,10 @@ class _OtpScreenState extends State<OtpScreen> {
     var height = screenSize.height;
 
     return Scaffold(
+      backgroundColor: Appcolors.darkSpringGreen,
       appBar: AppBar(
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Appcolors.black),
+          icon: const Icon(Icons.arrow_back, color: Appcolors.pureWhite),
           onPressed: () {
             Get.back();
           },
@@ -45,31 +47,33 @@ class _OtpScreenState extends State<OtpScreen> {
           padding: EdgeInsets.symmetric(horizontal: width * 0.06),
           child: Column(
             children: [
-              SizedBox(height: height * 0.03),
-              Container(
-                width: width * 0.25,
-                height: height * 0.12,
-                decoration: BoxDecoration(
-                  color: Appcolors.backgroundsplash,
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(20),
-                  child: Image.asset(
-                    Assets.assetslogo,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ),
-              SizedBox(height: height * 0.02),
-              const Text(
-                'Bricksnmix',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              SizedBox(height: height * 0.05),
+              const SizedBox(height: 15),
+              // SizedBox(height: height * 0.03),
+              // Container(
+              //   width: width * 0.25,
+              //   height: height * 0.12,
+              //   decoration: BoxDecoration(
+              //     color: Appcolors.backgroundsplash,
+              //     borderRadius: BorderRadius.circular(20),
+              //   ),
+              //   child: ClipRRect(
+              //     borderRadius: BorderRadius.circular(20),
+              //     child: Image.asset(
+              //       Assets.assetsYellowlogo,
+              //       fit: BoxFit.cover,
+              //     ),
+              //   ),
+              // ),
+              // SizedBox(height: height * 0.02),
+              // const Text(
+              //   'Bricksnmix',
+              //   style: TextStyle(
+              //     fontSize: 20,
+              //     fontWeight: FontWeight.bold,
+              //   ),
+              // ),
+              // SizedBox(height: height * 0.05),
+              const SizedBox(height: 100),
               Form(
                 key: _formKey,
                 child: Column(
@@ -78,18 +82,18 @@ class _OtpScreenState extends State<OtpScreen> {
                     const Text(
                       "Forgot Password ?",
                       style: TextStyle(
-                        fontSize: 32,
+                        fontSize: 25,
                         fontWeight: FontWeight.bold,
-                        color: Appcolors.black,
+                        color: Appcolors.pureWhite,
                       ),
                     ),
-                    SizedBox(height: height * 0.03),
+                    const SizedBox(height: 50),
                     const Text(
                       "Enter One-Time OTP",
                       style: TextStyle(
-                        fontSize: 16,
+                        fontSize: 13,
                         fontWeight: FontWeight.bold,
-                        color: Appcolors.textGrey,
+                        color: Appcolors.pureWhite,
                       ),
                     ),
                     SizedBox(height: height * 0.02),
@@ -107,18 +111,22 @@ class _OtpScreenState extends State<OtpScreen> {
                             style: const TextStyle(
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
+                              color: Appcolors.black,
                             ),
                             inputFormatters: [
                               FilteringTextInputFormatter.digitsOnly
                             ],
                             decoration: InputDecoration(
+                              filled: true,
+                              fillColor: Appcolors.pureWhite,
                               counterText: '',
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               focusedBorder: OutlineInputBorder(
-                                borderSide:
-                                    const BorderSide(color: Appcolors.black),
+                                borderSide: const BorderSide(
+                                  color: Appcolors.pureWhite,
+                                ),
                                 borderRadius: BorderRadius.circular(8),
                               ),
                             ),
@@ -141,9 +149,9 @@ class _OtpScreenState extends State<OtpScreen> {
                       child: Text(
                         "Didn't get code yet?",
                         style: TextStyle(
-                          fontSize: 15,
+                          fontSize: 13,
                           fontWeight: FontWeight.bold,
-                          color: Appcolors.textGrey,
+                          color: Appcolors.pureWhite,
                         ),
                       ),
                     ),
@@ -156,17 +164,19 @@ class _OtpScreenState extends State<OtpScreen> {
                         child: const Text(
                           "Resend OTP",
                           style: TextStyle(
-                            fontSize: 16,
+                            fontSize: 13,
                             fontWeight: FontWeight.bold,
-                            color: Appcolors.forestGreen,
+                            color: Appcolors.pureWhite,
                           ),
                         ),
                       ),
                     ),
                     SizedBox(height: height * 0.03),
                     SizedBox(
+                      // width: double.infinity,
+                      // height: height * 0.05,
                       width: double.infinity,
-                      height: height * 0.07,
+                      height: 45,
                       child: Obx(
                         () => ElevatedButton(
                           onPressed: () async {
@@ -183,9 +193,17 @@ class _OtpScreenState extends State<OtpScreen> {
                                 const SnackBar(content: Text("Invalid")),
                               );
                             }
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => VerificationScreen(
+                                        otp: '',
+                                        enteredEmailId: '',
+                                      )),
+                            );
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Appcolors.forestGreen,
+                            backgroundColor: Appcolors.yellowOrange,
                             foregroundColor: Appcolors.white,
                             minimumSize: const Size(100, 30),
                             shape: RoundedRectangleBorder(
@@ -199,13 +217,19 @@ class _OtpScreenState extends State<OtpScreen> {
                                   style: TextStyle(
                                     fontSize: 16,
                                     color: Appcolors.white,
-                                    fontWeight: FontWeight.bold,
+                                    fontWeight: FontWeight.w900,
                                   ),
                                 ),
                         ),
                       ),
                     ),
-                    SizedBox(height: height * 0.03),
+                    const SizedBox(height: 40),
+                    SizedBox(
+                      height: 50,
+                      child: Center(
+                        child: Image.asset(Assets.bricksNewLogo),
+                      ),
+                    ),
                   ],
                 ),
               ),
