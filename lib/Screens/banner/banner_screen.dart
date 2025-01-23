@@ -26,21 +26,34 @@ class _BannerScreenState extends State<BannerScreen> {
 
   void _handleBannerTap(int index) {
     switch (index) {
-      case 1:
+      case 0:
         Navigator.push(
           context,
           MaterialPageRoute(builder: (context) => const ShoppingPage()),
         );
         break;
-      case 2:
-        _launchURL('https://www.bricksnmix.com/seller/login');
-        break;
-      case 4:
+      case 1:
         Navigator.push(
           context,
           MaterialPageRoute(builder: (context) => const Login()),
         );
         break;
+      case 2:
+        _launchURL('https://www.bricksnmix.com/seller/login');
+        break;
+      case 3:
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => const ShoppingPage()),
+        );
+        break;
+      case 4:
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => const ShoppingPage()),
+        );
+        break;
+
       default:
         // No action for other banners
         break;
@@ -49,11 +62,12 @@ class _BannerScreenState extends State<BannerScreen> {
 
   // Method to launch a URL
   Future<void> _launchURL(String url) async {
-    if (await canLaunch(url)) {
-      await launch(url);
-    } else {
-      throw 'Could not launch $url';
-    }
+    final Uri uri = Uri.parse(url);
+    bool canOpen = await canLaunchUrl(uri);
+    debugPrint('Can launch: $canOpen');
+
+    bool launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    debugPrint('Launched: $launched');
   }
 
   @override
