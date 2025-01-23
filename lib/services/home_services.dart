@@ -86,13 +86,13 @@ class HomeServices {
   //Brand
   static Future<List<BrandModel>> getbrands() async {
     final dio = Dio();
-    final response = await dio.get(ApiConstants.BrandEndpoint);
+    final response = await dio.get(ApiConstants.brandEndpoint);
 
     if (response.statusCode == 200) {
       final jsonResponse = response.data;
 
       if (jsonResponse["Status"] == "1") {
-        List<BrandModel> brandData = (jsonResponse["data"] as List)
+        List<BrandModel> brandData = (jsonResponse["Data"] as List)
             .map((json) => BrandModel.fromJson(json))
             .toList();
         return brandData;

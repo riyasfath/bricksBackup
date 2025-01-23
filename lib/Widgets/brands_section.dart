@@ -103,7 +103,7 @@ class BrandSection extends StatelessWidget {
                                                 width: 30,
                                                 height: 30,
                                                 child: Image.network(
-                                                  "$SERVER_URL$imageUri",
+                                                  imageUri,
                                                   fit: BoxFit.fill,
                                                   errorBuilder: (context, error,
                                                       stackTrace) {

@@ -17,14 +17,14 @@ class BrandModel {
   String toRawJson() => json.encode(toJson());
 
   factory BrandModel.fromJson(Map<String, dynamic> json) => BrandModel(
-        brandId: json["seller_id"] ?? 0,
-        brandName: json["name"] ?? '',
-        image: json["logo"],
+        brandId: json["id"] ?? 0,
+        brandName: json["brandname"] ?? '',
+        image: json["image"],
       );
 
   Map<String, dynamic> toJson() => {
-        "seller_id": brandId,
-        "name": brandName,
-        "logo": image,
+        "id": brandId,
+        "brandname": brandName,
+        "image": image,
       };
 }

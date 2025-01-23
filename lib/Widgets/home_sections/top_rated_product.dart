@@ -63,9 +63,7 @@ class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
                     ),
                   ),
                   GestureDetector(
-                    onTap: () {
-                      topratedproductscontroller.scrollToRight();
-                    },
+                    onTap: () {},
                     child: Transform.translate(
                       offset: const Offset(-5, 4),
                       child: const Icon(
@@ -109,8 +107,10 @@ class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
                         children: [
                           for (int row = 0; row < rows; row++)
                             SizedBox(
+                              // height:
+                              //     ResponsiveInfo.isMobile(context) ? 220 : 220,
                               height:
-                                  ResponsiveInfo.isMobile(context) ? 220 : 220,
+                                  ResponsiveInfo.isMobile(context) ? 180 : 180,
                               width: MediaQuery.of(context).size.width,
                               child: GridView.builder(
                                 padding: EdgeInsets.zero,
@@ -345,39 +345,39 @@ class _TopRatedProductSectionsState extends State<TopRatedProductSections> {
                                                         textAlign:
                                                             TextAlign.center,
                                                       ),
-                                                      RatingBar.builder(
-                                                        initialRating:
-                                                            topratedproductscontroller
-                                                                    .productList[
-                                                                        i]
-                                                                    .productRating ??
-                                                                0.0,
-                                                        minRating: 1,
-                                                        direction:
-                                                            Axis.horizontal,
-                                                        allowHalfRating: true,
-                                                        itemCount: 5,
-                                                        ignoreGestures: true,
-                                                        itemSize: 10,
-                                                        itemBuilder: (context,
-                                                                _) =>
-                                                            const Icon(
-                                                                Icons.star,
-                                                                color: Appcolors
-                                                                    .forestGreen),
-                                                        onRatingUpdate:
-                                                            (rating) {},
-                                                      ),
-                                                      Text(
-                                                        '(${topratedproductscontroller.productList[i].productReviewCount} Reviews)',
-                                                        style: const TextStyle(
-                                                          fontSize: 10,
-                                                          color: Appcolors
-                                                              .textGrey,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                        ),
-                                                      ),
+                                                      // RatingBar.builder(
+                                                      //   initialRating:
+                                                      //       topratedproductscontroller
+                                                      //               .productList[
+                                                      //                   i]
+                                                      //               .productRating ??
+                                                      //           0.0,
+                                                      //   minRating: 1,
+                                                      //   direction:
+                                                      //       Axis.horizontal,
+                                                      //   allowHalfRating: true,
+                                                      //   itemCount: 5,
+                                                      //   ignoreGestures: true,
+                                                      //   itemSize: 10,
+                                                      //   itemBuilder: (context,
+                                                      //           _) =>
+                                                      //       const Icon(
+                                                      //           Icons.star,
+                                                      //           color: Appcolors
+                                                      //               .forestGreen),
+                                                      //   onRatingUpdate:
+                                                      //       (rating) {},
+                                                      // ),
+                                                      // Text(
+                                                      //   '(${topratedproductscontroller.productList[i].productReviewCount} Reviews)',
+                                                      //   style: const TextStyle(
+                                                      //     fontSize: 10,
+                                                      //     color: Appcolors
+                                                      //         .textGrey,
+                                                      //     fontWeight:
+                                                      //         FontWeight.bold,
+                                                      //   ),
+                                                      // ),
                                                       Row(
                                                         mainAxisAlignment:
                                                             MainAxisAlignment

@@ -28,7 +28,7 @@ class ApiConstants {
   // Homepage
   static String trendingBrandsEndpoint =
       '$SERVER_URL/products/trending-brands/';
-  static String BrandEndpoint = '$SERVER_URL/products/all-sellers/';
+  static String brandEndpoint = '$SERVER_URL/products/brand/';
   static String brandProductEndpoint(int brandId) =>
       '$SERVER_URL/products/all-sellers/$brandId/';
   static String trendingProductsEndpoint = '$SERVER_URL/products/trending/';

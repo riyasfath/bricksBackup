@@ -29,16 +29,16 @@ class BrandRow extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              "Brands",
-              maxLines: 1,
-              style: TextStyle(
-                color: Appcolors.black,
-                fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
-                fontWeight: FontWeight.bold,
-              ),
-              textAlign: TextAlign.start,
-            ),
+            // Text(
+            //   "Brands",
+            //   maxLines: 1,
+            //   style: TextStyle(
+            //     color: Appcolors.black,
+            //     fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
+            //     fontWeight: FontWeight.bold,
+            //   ),
+            //   textAlign: TextAlign.start,
+            // ),
             Obx(
               () => brandController.isBrandApiLoading.isTrue
                   ? const SizedBox(
@@ -117,7 +117,7 @@ class BrandRow extends StatelessWidget {
                                                   width: 30,
                                                   height: 30,
                                                   child: Image.network(
-                                                    '$SERVER_URL$imageUri',
+                                                    imageUri,
                                                     fit: BoxFit.fill,
                                                     errorBuilder: (context,
                                                         error, stackTrace) {
