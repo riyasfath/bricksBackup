@@ -104,6 +104,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
                         controller: _passwordController,
                         decoration: const InputDecoration(
                           hintText: "password",
+                          errorStyle: TextStyle(height: 0.1),
                           hintStyle: TextStyle(
                             fontSize: 12,
                             color: Appcolors.textcolor,

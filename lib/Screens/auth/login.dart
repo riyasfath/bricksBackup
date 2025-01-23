@@ -117,6 +117,7 @@ class _LoginState extends State<Login> {
                             filled: true,
                             fillColor: Appcolors.white,
                             hintText: "Enter Username",
+                            errorStyle: TextStyle(height: 0.1),
                             hintStyle: TextStyle(
                               fontSize: 13,
                               color: Appcolors.textcolor,
@@ -170,6 +171,7 @@ class _LoginState extends State<Login> {
                               borderSide: BorderSide.none,
                             ),
                             hintText: "Enter Password",
+                            errorStyle: const TextStyle(height: 0.1),
                             hintStyle: const TextStyle(
                                 fontSize: 13, color: Appcolors.textcolor),
                             suffixIcon: IconButton(

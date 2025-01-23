@@ -120,6 +120,7 @@ class _OtpScreenState extends State<OtpScreen> {
                               filled: true,
                               fillColor: Appcolors.pureWhite,
                               counterText: '',
+                              errorStyle: const TextStyle(height: 0.1),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(8),
                               ),

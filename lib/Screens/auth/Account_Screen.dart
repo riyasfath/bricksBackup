@@ -92,7 +92,7 @@ class _CreateAccountState extends State<CreateAccount> {
                 ),
                 SizedBox(
                   width: double.infinity,
-                  height: 40,
+                  height: 40, // Increased height to accommodate error messages
                   child: TextFormField(
                     obscureText: false,
                     controller: usernameController,
@@ -115,9 +115,11 @@ class _CreateAccountState extends State<CreateAccount> {
                       fillColor: Appcolors.white,
                       hintText: "Enter Username",
                       hintStyle: TextStyle(fontSize: 13),
+                      errorStyle: TextStyle(height: 0.2),
                     ),
                   ),
                 ),
+
                 const SizedBox(
                   height: 15,
                 ),
@@ -160,6 +162,7 @@ class _CreateAccountState extends State<CreateAccount> {
                       fillColor: Appcolors.white,
                       hintText: "Enter Email",
                       hintStyle: TextStyle(fontSize: 13),
+                      errorStyle: TextStyle(height: 0.2),
                     ),
                   ),
                 ),
@@ -217,6 +220,7 @@ class _CreateAccountState extends State<CreateAccount> {
                       fillColor: Appcolors.white,
                       hintText: "Enter Password",
                       hintStyle: const TextStyle(fontSize: 13),
+                      errorStyle: const TextStyle(height: 0.2),
                       suffixIcon: IconButton(
                         icon: Icon(
                           passwordVisible
@@ -280,6 +284,7 @@ class _CreateAccountState extends State<CreateAccount> {
                       fillColor: Appcolors.white,
                       hintText: "Enter Confirm Password",
                       hintStyle: const TextStyle(fontSize: 13),
+                      errorStyle: const TextStyle(height: 0.2),
                       suffixIcon: IconButton(
                         icon: Icon(
                           confirmPasswordVisible
@@ -310,6 +315,7 @@ class _CreateAccountState extends State<CreateAccount> {
                         });
                       },
                       activeColor: Appcolors.pureWhite,
+                      checkColor: Appcolors.black,
                       side: const BorderSide(
                         color: Appcolors.pureWhite,
                         width: 1,

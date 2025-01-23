@@ -113,6 +113,7 @@ class _EmailScreenSectionState extends State<EmailScreenSection> {
                         controller: _emailController,
                         decoration: const InputDecoration(
                           hintText: "Enter Your Email Id",
+                          errorStyle: TextStyle(height: 0.1),
                           hintStyle: TextStyle(
                             fontSize: 12,
                             color: Appcolors.textcolor,
