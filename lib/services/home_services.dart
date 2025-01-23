@@ -241,7 +241,8 @@ class HomeServices {
       final jsonResponse = response.data;
 
       if (jsonResponse["Status"] == "1") {
-        print("response data of single product isPurchased ==> ${jsonResponse["Data"][0]["purchased"]}");
+        print(
+            "response data of single product isPurchased ==> ${jsonResponse["Data"][0]["purchased"]}");
         List<ProductModel> productsList = (jsonResponse["Data"] as List)
             .map((json) => ProductModel.fromJson(json))
             .toList();

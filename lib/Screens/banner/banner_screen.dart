@@ -102,7 +102,7 @@ class _BannerScreenState extends State<BannerScreen> {
             );
           },
           options: CarouselOptions(
-            height: 150,
+            height: 130,
             autoPlay: true,
             enlargeCenterPage: true,
             autoPlayCurve: Curves.easeInOut,
