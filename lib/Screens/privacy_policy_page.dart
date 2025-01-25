@@ -1,4 +1,6 @@
+import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class PrivacyPolicyPage extends StatelessWidget {
   const PrivacyPolicyPage({super.key});
@@ -21,38 +23,38 @@ class PrivacyPolicyPage extends StatelessWidget {
               'This privacy policy applies to the Bricksnmix app (hereby referred to as "Application") for mobile devices that was created by Pokak Technologies Pvt Ltd (hereby referred to as "Service Provider") as a Free service. This service is intended for use "AS IS".',
             ),
             //----------1---------------
-            _buildTitle('Information Collection and Use'),
-            _buildSubTitle('1. Location Information'),
-            _buildsubContent(
-              'Our application collects and processes user location data to provide location-based services.',
-            ),
-            //specially
-            _buildsubContent(
-              'Specifically:',
-            ),
-            _buildbulletContent(
-                "Current Location Access: We collect your current location to identify and display the nearest suppliers. This enables us to provide relevant services and improve your user experience."),
-            _buildbulletContent(
-                "Background Location Access: For enhanced functionality, we may collect location data even when the app is not in use.This ensures accurate and uninterrupted service delivery, such as identifying nearby suppliers based on your location updates."),
-            //purpose
-            _buildsubContent(
-              'Purpose and Limitations:',
-            ),
-            _buildbulletContent(
-                "Location data is collected solely for the purpose of delivering app features, such as showing suppliers nearest to your location."),
-            _buildbulletContent(
-                "We do not use location data for any purpose other than those stated above."),
-            //Data Privacy
-            _buildsubContent(
-              'Data Privacy:',
-            ),
+            // _buildTitle('Information Collection and Use'),
+            // _buildSubTitle('1. Location Information'),
+            // _buildsubContent(
+            //   'Our application collects and processes user location data to provide location-based services.',
+            // ),
+            // //specially
+            // _buildsubContent(
+            //   'Specifically:',
+            // ),
+            // _buildbulletContent(
+            //     "Current Location Access: We collect your current location to identify and display the nearest suppliers. This enables us to provide relevant services and improve your user experience."),
+            // _buildbulletContent(
+            //     "Background Location Access: For enhanced functionality, we may collect location data even when the app is not in use.This ensures accurate and uninterrupted service delivery, such as identifying nearby suppliers based on your location updates."),
+            // //purpose
+            // _buildsubContent(
+            //   'Purpose and Limitations:',
+            // ),
+            // _buildbulletContent(
+            //     "Location data is collected solely for the purpose of delivering app features, such as showing suppliers nearest to your location."),
+            // _buildbulletContent(
+            //     "We do not use location data for any purpose other than those stated above."),
+            // //Data Privacy
+            // _buildsubContent(
+            //   'Data Privacy:',
+            // ),
 
-            _buildbulletContent(
-                "Your location data is handled securely and will not be shared with third parties without your explicit consent, except as required by law."),
-            _buildbulletContent(
-                "You can manage location permissions through your device settings at any time."),
+            // _buildbulletContent(
+            //     "Your location data is handled securely and will not be shared with third parties without your explicit consent, except as required by law."),
+            // _buildbulletContent(
+            //     "You can manage location permissions through your device settings at any time."),
             //----------------------2-----------
-            _buildSubTitle('2. Personal Information'),
+            _buildSubTitle('1. Personal Information'),
             _buildsubContent(
               'We collect certain personal information from users to provide and improve our services. The following details explain the types of information we collect, their purposes, and how we handle them securely:',
             ),
@@ -121,8 +123,24 @@ class PrivacyPolicyPage extends StatelessWidget {
             _buildContent(
                 "Please note that the Application utilizes third-party services that have their own Privacy Policy about handling data. Below are the links to the Privacy Policy of the third-party service providers used by the Application:"),
             //
-            _buildbulletContent("Google Play Services"),
-            _buildbulletContent("Firebase Crashlytics"),
+            // _buildLinkContent(
+            //     "Google Play Services", "https://policies.google.com/privacy"),
+            // _buildLinkContent("Firebase Crashlytics",
+            //     "https://firebase.google.com/support/privacy/"),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildLinkContent(
+                  "Google Play Services",
+                  "https://policies.google.com/privacy",
+                ),
+                _buildLinkContent(
+                  "Firebase Crashlytics",
+                  "https://firebase.google.com/support/privacy/",
+                ),
+              ],
+            ),
+
             //
             _buildContent(
                 "The Service Provider may disclose User Provided and Automatically Collected Information:"),
@@ -243,6 +261,43 @@ class PrivacyPolicyPage extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildLinkContent(String title, String url) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Padding(
+          padding: EdgeInsets.only(right: 10, left: 25, bottom: 8),
+          child: Icon(
+            Icons.circle,
+            size: 6,
+            color: Colors.black,
+          ),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: InkWell(
+            onTap: () async {
+              final Uri uri = Uri.parse(url); // Parse the URL correctly
+              if (await canLaunchUrl(uri)) {
+                await launchUrl(uri, mode: LaunchMode.externalApplication);
+              } else {
+                debugPrint("Could not launch $url");
+              }
+            },
+            child: Text(
+              title,
+              style: const TextStyle(
+                fontSize: 14,
+                color: Colors.blue, // Use a valid color
+                decoration: TextDecoration.underline,
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

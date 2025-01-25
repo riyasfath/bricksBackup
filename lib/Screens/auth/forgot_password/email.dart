@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Controller/ForgotPasswordController.dart';
 import 'package:bricksnmix/Controller/GetStartedPageController.dart';
+import 'package:bricksnmix/Screens/auth/forgot_password/otp.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
@@ -46,7 +47,12 @@ class _EmailScreenSectionState extends State<EmailScreenSection> {
       resizeToAvoidBottomInset: true,
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 25.0),
+          padding: const EdgeInsets.only(
+            left: 30,
+            top: 80,
+            right: 30,
+            bottom: 0,
+          ),
           child: Column(
             children: [
               const SizedBox(height: 15),
@@ -104,18 +110,22 @@ class _EmailScreenSectionState extends State<EmailScreenSection> {
                         color: Appcolors.pureWhite,
                       ),
                     ),
-                    const SizedBox(height: 5),
+                    const SizedBox(
+                      height: 5,
+                    ),
                     SizedBox(
                       width: double.infinity,
-                      height: 38,
+                      height: 40,
                       child: TextFormField(
                         cursorColor: Appcolors.black,
                         controller: _emailController,
                         decoration: const InputDecoration(
                           hintText: "Enter Your Email Id",
-                          errorStyle: TextStyle(height: 0.1),
+                          errorStyle: TextStyle(
+                            height: 0.1,
+                          ),
                           hintStyle: TextStyle(
-                            fontSize: 12,
+                            fontSize: 13,
                             color: Appcolors.textcolor,
                           ),
                           filled: true,
@@ -145,7 +155,7 @@ class _EmailScreenSectionState extends State<EmailScreenSection> {
                     const SizedBox(height: 35),
                     SizedBox(
                       width: double.infinity,
-                      height: 45,
+                      height: 40,
                       child: Obx(
                         () => ElevatedButton(
                           onPressed: () async {
@@ -157,6 +167,13 @@ class _EmailScreenSectionState extends State<EmailScreenSection> {
                                 const SnackBar(content: Text("Invalid")),
                               );
                             }
+                            // Navigator.push(
+                            //   context,
+                            //   MaterialPageRoute(
+                            //       builder: (context) => OtpScreen(    // Given for Screen checking purpose
+                            //             enteredEmailId: '',
+                            //           )),
+                            // );
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Appcolors.yellowOrange,
@@ -171,15 +188,15 @@ class _EmailScreenSectionState extends State<EmailScreenSection> {
                               : const Text(
                                   'Confirm',
                                   style: TextStyle(
-                                    fontSize: 16,
+                                    fontSize: 15,
                                     color: Appcolors.pureWhite,
-                                    fontWeight: FontWeight.bold,
+                                    fontWeight: FontWeight.w600,
                                   ),
                                 ),
                         ),
                       ),
                     ),
-                    const SizedBox(height: 40),
+                    const SizedBox(height: 50),
                     SizedBox(
                       height: 50,
                       child: Center(

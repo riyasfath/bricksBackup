@@ -44,7 +44,12 @@ class _OtpScreenState extends State<OtpScreen> {
       resizeToAvoidBottomInset: true,
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: width * 0.06),
+          padding: const EdgeInsets.only(
+            left: 30,
+            top: 80,
+            right: 30,
+            bottom: 0,
+          ),
           child: Column(
             children: [
               const SizedBox(height: 15),
@@ -82,8 +87,8 @@ class _OtpScreenState extends State<OtpScreen> {
                     const Text(
                       "Forgot Password ?",
                       style: TextStyle(
-                        fontSize: 25,
-                        fontWeight: FontWeight.bold,
+                        fontSize: 32,
+                        fontWeight: FontWeight.w600,
                         color: Appcolors.pureWhite,
                       ),
                     ),
@@ -92,11 +97,11 @@ class _OtpScreenState extends State<OtpScreen> {
                       "Enter One-Time OTP",
                       style: TextStyle(
                         fontSize: 13,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w400,
                         color: Appcolors.pureWhite,
                       ),
                     ),
-                    SizedBox(height: height * 0.02),
+                    const SizedBox(height: 10),
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -104,48 +109,50 @@ class _OtpScreenState extends State<OtpScreen> {
                         return SizedBox(
                           width: 50,
                           height: 50,
-                          child: TextField(
-                            maxLength: 1,
-                            textAlign: TextAlign.center,
-                            keyboardType: TextInputType.number,
-                            style: const TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.bold,
-                              color: Appcolors.black,
-                            ),
-                            inputFormatters: [
-                              FilteringTextInputFormatter.digitsOnly
-                            ],
-                            decoration: InputDecoration(
-                              filled: true,
-                              fillColor: Appcolors.pureWhite,
-                              counterText: '',
-                              errorStyle: const TextStyle(height: 0.1),
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(8),
+                          child: Center(
+                            child: TextField(
+                              maxLength: 1,
+                              textAlign: TextAlign.center,
+                              keyboardType: TextInputType.number,
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w500,
+                                color: Appcolors.black,
                               ),
-                              focusedBorder: OutlineInputBorder(
-                                borderSide: const BorderSide(
-                                  color: Appcolors.pureWhite,
+                              inputFormatters: [
+                                FilteringTextInputFormatter.digitsOnly
+                              ],
+                              decoration: InputDecoration(
+                                filled: true,
+                                fillColor: Appcolors.pureWhite,
+                                counterText: '',
+                                errorStyle: const TextStyle(height: 0.1),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8),
                                 ),
-                                borderRadius: BorderRadius.circular(8),
+                                focusedBorder: OutlineInputBorder(
+                                  borderSide: const BorderSide(
+                                    color: Appcolors.pureWhite,
+                                  ),
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
                               ),
+                              onChanged: (value) {
+                                if (value.isNotEmpty) {
+                                  setState(() {
+                                    otpValues[index] = value;
+                                  });
+                                  FocusScope.of(context).nextFocus();
+                                } else {
+                                  FocusScope.of(context).previousFocus();
+                                }
+                              },
                             ),
-                            onChanged: (value) {
-                              if (value.isNotEmpty) {
-                                setState(() {
-                                  otpValues[index] = value;
-                                });
-                                FocusScope.of(context).nextFocus();
-                              } else {
-                                FocusScope.of(context).previousFocus();
-                              }
-                            },
                           ),
                         );
                       }),
                     ),
-                    SizedBox(height: height * 0.04),
+                    const SizedBox(height: 20),
                     const Center(
                       child: Text(
                         "Didn't get code yet?",
@@ -156,7 +163,7 @@ class _OtpScreenState extends State<OtpScreen> {
                         ),
                       ),
                     ),
-                    SizedBox(height: height * 0.01),
+                    const SizedBox(height: 5),
                     Center(
                       child: InkWell(
                         onTap: () {
@@ -166,18 +173,16 @@ class _OtpScreenState extends State<OtpScreen> {
                           "Resend OTP",
                           style: TextStyle(
                             fontSize: 13,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w400,
                             color: Appcolors.pureWhite,
                           ),
                         ),
                       ),
                     ),
-                    SizedBox(height: height * 0.03),
+                    const SizedBox(height: 45),
                     SizedBox(
-                      // width: double.infinity,
-                      // height: height * 0.05,
                       width: double.infinity,
-                      height: 45,
+                      height: 40,
                       child: Obx(
                         () => ElevatedButton(
                           onPressed: () async {
@@ -194,14 +199,14 @@ class _OtpScreenState extends State<OtpScreen> {
                                 const SnackBar(content: Text("Invalid")),
                               );
                             }
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => VerificationScreen(
-                                        otp: '',
-                                        enteredEmailId: '',
-                                      )),
-                            );
+                            // Navigator.push(
+                            //   context,
+                            //   MaterialPageRoute(
+                            //       builder: (context) => VerificationScreen(  // Given for Screen checking purpose
+                            //             otp: '',
+                            //             enteredEmailId: '',
+                            //           )),
+                            // );
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Appcolors.yellowOrange,
@@ -216,15 +221,15 @@ class _OtpScreenState extends State<OtpScreen> {
                               : const Text(
                                   'Confirm',
                                   style: TextStyle(
-                                    fontSize: 16,
+                                    fontSize: 15,
                                     color: Appcolors.white,
-                                    fontWeight: FontWeight.w900,
+                                    fontWeight: FontWeight.w600,
                                   ),
                                 ),
                         ),
                       ),
                     ),
-                    const SizedBox(height: 40),
+                    const SizedBox(height: 50),
                     SizedBox(
                       height: 50,
                       child: Center(

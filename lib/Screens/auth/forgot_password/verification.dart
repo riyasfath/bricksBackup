@@ -44,10 +44,14 @@ class _VerificationScreenState extends State<VerificationScreen> {
       resizeToAvoidBottomInset: true,
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: width * 0.06),
+          padding: const EdgeInsets.only(
+            left: 30,
+            top: 80,
+            right: 30,
+            bottom: 0,
+          ),
           child: Column(
             children: [
-              SizedBox(height: height * 0.03),
               // Container(
               //   width: width * 0.25,
               //   height: height * 0.12,
@@ -81,8 +85,8 @@ class _VerificationScreenState extends State<VerificationScreen> {
                     const Text(
                       "Forgot Password ?",
                       style: TextStyle(
-                        fontSize: 25,
-                        fontWeight: FontWeight.bold,
+                        fontSize: 32,
+                        fontWeight: FontWeight.w600,
                         color: Appcolors.pureWhite,
                       ),
                     ),
@@ -91,33 +95,16 @@ class _VerificationScreenState extends State<VerificationScreen> {
                       "Enter new password",
                       style: TextStyle(
                         fontSize: 13,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w400,
                         color: Appcolors.pureWhite,
                       ),
                     ),
                     const SizedBox(height: 5),
                     SizedBox(
                       width: double.infinity,
-                      height: 38,
+                      height: 40,
                       child: TextFormField(
-                        cursorColor: Appcolors.black,
                         controller: _passwordController,
-                        decoration: const InputDecoration(
-                          hintText: "password",
-                          errorStyle: TextStyle(height: 0.1),
-                          hintStyle: TextStyle(
-                            fontSize: 12,
-                            color: Appcolors.textcolor,
-                          ),
-                          filled: true,
-                          fillColor: Appcolors.usertextfield,
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(10),
-                            ),
-                            borderSide: BorderSide.none,
-                          ),
-                        ),
                         validator: (value) {
                           if (value == null || value.isEmpty) {
                             return 'Password is required *';
@@ -125,12 +112,30 @@ class _VerificationScreenState extends State<VerificationScreen> {
 
                           return null;
                         },
+                        decoration: const InputDecoration(
+                          contentPadding: EdgeInsets.symmetric(
+                              vertical: 16.0, horizontal: 10.0),
+                          filled: true,
+                          fillColor: Appcolors.white,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.all(
+                              Radius.circular(10),
+                            ),
+                            borderSide: BorderSide.none,
+                          ),
+                          hintText: "Enter New Password",
+                          errorStyle: TextStyle(height: 0.1),
+                          hintStyle: TextStyle(
+                            fontSize: 13,
+                            color: Appcolors.textcolor,
+                          ),
+                        ),
                       ),
                     ),
-                    SizedBox(height: height * 0.03),
+                    const SizedBox(height: 45),
                     SizedBox(
                       width: double.infinity,
-                      height: 45,
+                      height: 40,
                       child: Obx(
                         () => ElevatedButton(
                           onPressed: () async {
@@ -161,15 +166,15 @@ class _VerificationScreenState extends State<VerificationScreen> {
                               : const Text(
                                   'Confirm',
                                   style: TextStyle(
-                                    fontSize: 16,
+                                    fontSize: 15,
                                     color: Appcolors.white,
-                                    fontWeight: FontWeight.bold,
+                                    fontWeight: FontWeight.w600,
                                   ),
                                 ),
                         ),
                       ),
                     ),
-                    const SizedBox(height: 40),
+                    const SizedBox(height: 50),
                     SizedBox(
                       height: 50,
                       child: Center(

@@ -47,9 +47,9 @@ class _LoginState extends State<Login> {
             alignment: FractionalOffset.topLeft,
             child: Padding(
               padding: const EdgeInsets.only(
-                left: 25,
+                left: 30,
                 top: 90,
-                right: 25,
+                right: 30,
                 bottom: 0,
               ),
               child: SingleChildScrollView(
@@ -93,7 +93,7 @@ class _LoginState extends State<Login> {
                       const SizedBox(height: 5),
                       SizedBox(
                         width: double.infinity,
-                        height: 45,
+                        height: 40,
                         child: TextFormField(
                           obscureText: false,
                           controller: usernameController,
@@ -149,7 +149,7 @@ class _LoginState extends State<Login> {
                       const SizedBox(height: 5),
                       SizedBox(
                         width: double.infinity,
-                        height: 45,
+                        height: 40,
                         child: TextFormField(
                           obscureText: passwordVisible,
                           controller: passwordController,
@@ -196,7 +196,7 @@ class _LoginState extends State<Login> {
                             alignment: FractionalOffset.center,
                             child: SizedBox(
                               width: double.infinity,
-                              height: 50,
+                              height: 40,
                               child: Obx(
                                 () => ElevatedButton(
                                   style: ElevatedButton.styleFrom(

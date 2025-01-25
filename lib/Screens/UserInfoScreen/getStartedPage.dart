@@ -102,7 +102,7 @@ class GetStartedPage extends StatelessWidget {
                                     controller.onButtonPressed();
                                   },
                                   child: Container(
-                                    height: 50,
+                                    height: 40,
                                     width: double.infinity,
                                     decoration: BoxDecoration(
                                       color: Appcolors.yellowOrange,
@@ -119,8 +119,8 @@ class GetStartedPage extends StatelessWidget {
                                                           .buttonLoading.isTrue
                                                       ? Appcolors.white
                                                       : Appcolors.white,
-                                                  fontSize: 17,
-                                                  fontWeight: FontWeight.bold,
+                                                  fontSize: 15,
+                                                  fontWeight: FontWeight.w600,
                                                 ),
                                               );
                                       }),

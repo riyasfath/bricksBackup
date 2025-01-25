@@ -53,7 +53,7 @@ class _CreateAccountState extends State<CreateAccount> {
     return Scaffold(
       backgroundColor: Appcolors.darkSpringGreen,
       body: Padding(
-        padding: const EdgeInsets.only(left: 20, right: 20, top: 8, bottom: 8),
+        padding: const EdgeInsets.only(left: 30, right: 30, top: 8, bottom: 8),
         child: SingleChildScrollView(
           child: Form(
             key: anFormKey,
@@ -349,7 +349,7 @@ class _CreateAccountState extends State<CreateAccount> {
                 Obx(() {
                   return SizedBox(
                     width: double.infinity,
-                    height: 50,
+                    height: 40,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
                         backgroundColor: is_checked
