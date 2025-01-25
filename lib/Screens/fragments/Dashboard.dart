@@ -174,7 +174,7 @@ class _DashboardState extends State<Dashboard> {
                               //     );
                               //   },
                               //),
-                              BannerScreen(),
+                              const BannerScreen(),
                               SizedBox(height: height * 0.001),
                               CategorySection(),
                               SizedBox(height: height * 0.001),
