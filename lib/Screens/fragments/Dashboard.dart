@@ -9,6 +9,7 @@ import 'package:bricksnmix/Controller/home_controller/OfferProductController.dar
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Controller/searchController.dart';
 import 'package:bricksnmix/Screens/banner/banner_screen.dart';
+import 'package:bricksnmix/Screens/banner/sponserd_screen.dart';
 import 'package:bricksnmix/Widgets/brands_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/app_bar_widget.dart';
 import 'package:bricksnmix/Widgets/home_sections/cart_location_bar.dart';
@@ -205,28 +206,29 @@ class _DashboardState extends State<Dashboard> {
                               ),
                               const TrendingProductsSections(),
                               SizedBox(height: height * 0.015),
-                              GetBuilder(
-                                init: SponsorController(),
-                                builder: (controller) {
-                                  return Obx(
-                                    () => controller.isLoading.isTrue
-                                        ? const SizedBox(
-                                            height: 130,
-                                            width: double.infinity,
-                                            child: Center(
-                                              child: CircularProgressIndicator(
-                                                color: Appcolors
-                                                    .circularprogressindicator,
-                                              ),
-                                            ),
-                                          )
-                                        : SponsoredSectionPage(
-                                            productList:
-                                                controller.sponsorListList,
-                                          ),
-                                  );
-                                },
-                              ),
+                              // GetBuilder(
+                              //   init: SponsorController(),
+                              //   builder: (controller) {
+                              //     return Obx(
+                              //       () => controller.isLoading.isTrue
+                              //           ? const SizedBox(
+                              //               height: 130,
+                              //               width: double.infinity,
+                              //               child: Center(
+                              //                 child: CircularProgressIndicator(
+                              //                   color: Appcolors
+                              //                       .circularprogressindicator,
+                              //                 ),
+                              //               ),
+                              //             )
+                              //           : SponsoredSectionPage(
+                              //               productList:
+                              //                   controller.sponsorListList,
+                              //             ),
+                              //     );
+                              //   },
+                              // ),
+                              const SponseredScreen(),
                               SizedBox(height: height * 0.015),
                               const OfferProductSection(),
                               SizedBox(height: height * 0.015),

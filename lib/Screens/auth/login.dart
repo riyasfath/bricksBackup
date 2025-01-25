@@ -69,7 +69,7 @@ class _LoginState extends State<Login> {
                       ),
                       const SizedBox(height: 10),
                       const Text(
-                        "Enter your credentials to access\nyour account",
+                        "Enter your details to access\nyour account",
                         style: TextStyle(
                           fontSize: 14,
                           color: Appcolors.pureWhite,
