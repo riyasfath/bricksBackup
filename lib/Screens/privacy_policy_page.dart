@@ -131,11 +131,11 @@ class PrivacyPolicyPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _buildLinkContent(
-                  "Google Play Services",
-                  "https://policies.google.com/privacy",
+                  "GooglePlayServices",
+                  "https://www.google.com/policies/privacy/",
                 ),
                 _buildLinkContent(
-                  "Firebase Crashlytics",
+                  "FirebaseCrashlytics",
                   "https://firebase.google.com/support/privacy/",
                 ),
               ],
@@ -277,23 +277,21 @@ class PrivacyPolicyPage extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 8),
-        Expanded(
-          child: InkWell(
-            onTap: () async {
-              final Uri uri = Uri.parse(url); // Parse the URL correctly
-              if (await canLaunchUrl(uri)) {
-                await launchUrl(uri, mode: LaunchMode.externalApplication);
-              } else {
-                debugPrint("Could not launch $url");
-              }
-            },
-            child: Text(
-              title,
-              style: const TextStyle(
-                fontSize: 14,
-                color: Colors.blue, // Use a valid color
-                decoration: TextDecoration.underline,
-              ),
+        InkWell(
+          onTap: () async {
+            final Uri uri = Uri.parse(url);
+            if (await canLaunchUrl(uri)) {
+              await launchUrl(uri, mode: LaunchMode.externalApplication);
+            } else {
+              debugPrint("Could not launch $url");
+            }
+          },
+          child: Text(
+            title,
+            style: const TextStyle(
+              fontSize: 14,
+              color: Colors.blue,
+              decoration: TextDecoration.underline,
             ),
           ),
         ),

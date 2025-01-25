@@ -14,6 +14,7 @@ class Appcolors {
   static const legal = Color(0xFFDAD6C7);
 
   static const usertextfield = Color.fromARGB(255, 225, 225, 225);
+  static const searchColor = Color(0x801E1E1E);
 
   static const salecolor = Color(0xff9FDDFF);
   static const saletextcolor = Color(0xff3881A9);
@@ -82,5 +83,4 @@ class Appcolors {
   // #106939
   static const Color darkSpringGreen = Color(0xFF106939);
   static const Color yellowOrange = Color(0xFFFEC633);
-
 }

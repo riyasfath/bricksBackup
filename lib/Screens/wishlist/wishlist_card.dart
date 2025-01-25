@@ -129,7 +129,9 @@ class _WishlistCardState extends State<WishlistCard> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      widget.productName,
+                      widget.productName.length > 9
+                          ? '${widget.productName.substring(0, 9)}..'
+                          : widget.productName,
                       style: const TextStyle(
                         color: Appcolors.black,
                         fontWeight: FontWeight.bold,
