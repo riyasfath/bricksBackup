@@ -174,7 +174,7 @@ class _DashboardState extends State<Dashboard> {
                               //     );
                               //   },
                               //),
-                              BannerScreen(),
+                              const BannerScreen(),
                               SizedBox(height: height * 0.001),
                               CategorySection(),
                               SizedBox(height: height * 0.001),
@@ -231,7 +231,7 @@ class _DashboardState extends State<Dashboard> {
                               const OfferProductSection(),
                               SizedBox(height: height * 0.015),
                               // const HirePickupPoster(),
-                              const TopRatedProductSections(),
+                              const TopRatedProductSection(),
                               // const ExtraPercentagePoster(),
                               const FastMovingItemSection(),
                               SizedBox(height: height * 0.015),
