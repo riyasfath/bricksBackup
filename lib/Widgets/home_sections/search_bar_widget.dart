@@ -39,13 +39,17 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
             style: BorderStyle.solid,
           ),
         ),
-        child: TextField(
-          onChanged: widget.onSearch,
-          enabled: false,
-          decoration: const InputDecoration(
-            hintText: 'Search for Products',
-            prefixIcon: Icon(Icons.search),
-            border: InputBorder.none,
+        child: Center(
+          child: TextField(
+            onChanged: widget.onSearch,
+            enabled: false,
+            decoration: const InputDecoration(
+              hintText: 'Search',
+              hintStyle: TextStyle(
+                  fontWeight: FontWeight.w400, color: Appcolors.searchColor),
+              prefixIcon: Icon(Icons.search),
+              border: InputBorder.none,
+            ),
           ),
         ),
         // child: Row(
@@ -122,7 +126,9 @@ class _SearchScreenState extends State<SearchScreen> {
               searchController.searchProducts(query);
             },
             decoration: const InputDecoration(
-              hintText: 'Search for products',
+              hintText: 'Search',
+              hintStyle: TextStyle(
+                  fontWeight: FontWeight.w400, color: Appcolors.searchColor),
               prefixIcon: Icon(Icons.search),
               border: InputBorder.none,
             ),
