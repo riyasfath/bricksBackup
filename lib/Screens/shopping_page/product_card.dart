@@ -4,12 +4,10 @@ import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
 
 class ProductCard extends StatefulWidget {
   final int index;
-
   const ProductCard({
     super.key,
     required this.index,
@@ -70,23 +68,23 @@ class _ProductCardState extends State<ProductCard> {
                   ],
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.all(8.0),
+                  padding: const EdgeInsets.all(1.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       SizedBox(
-                        height: height * 0.015,
+                        height: height * 0.01,
                       ),
                       Center(
                         child: Container(
                           height: height * 0.15,
-                          width: width * 0.35,
+                          width: width * 0.50,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(16),
                           ),
                           child: Center(
                             child: SizedBox(
-                              width: width * 0.35,
+                              width: width * 0.50,
                               height: height * 0.15,
                               child: homeCategoryController
                                           .productList[widget.index]
@@ -102,7 +100,7 @@ class _ProductCardState extends State<ProductCard> {
                                           .productList[widget.index]
                                           .productImages[0]
                                           .imageUrl,
-                                      fit: BoxFit.cover,
+                                      fit: BoxFit.fill,
                                       errorBuilder: (context, error,
                                               stackTrace) =>
                                           Image.asset(Assets.noImageAvailable),
@@ -115,40 +113,57 @@ class _ProductCardState extends State<ProductCard> {
                         ),
                       ),
                       Padding(
-                        padding: const EdgeInsets.all(8.0),
+                        padding: const EdgeInsets.only(
+                          left: 8.0,
+                          right: 8.0,
+                        ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
                               homeCategoryController
                                   .productList[widget.index].name,
-                              style: TextStyle(
-                                fontSize: width * 0.04,
+                              style: const TextStyle(
+                                fontSize: 14,
                                 fontWeight: FontWeight.bold,
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
+                              textScaler: TextScaler.linear(
+                                MediaQuery.of(context).textScaler.scale(1.0),
+                              ),
                             ),
+
                             SizedBox(height: height * 0.001),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
                                 Text(
-                                  ' ₹${homeCategoryController.productList[widget.index].price}',
-                                  style: TextStyle(
-                                    fontSize: width * 0.04,
+                                  '₹ ${homeCategoryController.productList[widget.index].price}',
+                                  style: const TextStyle(
+                                    fontSize: 12,
                                     fontWeight: FontWeight.bold,
                                     color: Appcolors.black,
                                   ),
+                                  textScaler: TextScaler.linear(
+                                    MediaQuery.of(context)
+                                        .textScaler
+                                        .scale(1.0),
+                                  ),
                                 ),
-                                SizedBox(width: width * 0.02),
+                                SizedBox(width: width * 0.025),
                                 Text(
-                                  ' ₹${homeCategoryController.productList[widget.index].actualPrice}',
-                                  style: TextStyle(
-                                    fontSize: width * 0.032,
+                                  ' ₹ ${homeCategoryController.productList[widget.index].actualPrice}',
+                                  style: const TextStyle(
+                                    fontSize: 10,
                                     fontWeight: FontWeight.bold,
                                     color: Appcolors.grey,
                                     decoration: TextDecoration.lineThrough,
+                                  ),
+                                  textScaler: TextScaler.linear(
+                                    MediaQuery.of(context)
+                                        .textScaler
+                                        .scale(1.0),
                                   ),
                                 ),
                               ],
@@ -190,10 +205,13 @@ class _ProductCardState extends State<ProductCard> {
                             // ),
                             Text(
                               '${homeCategoryController.productList[widget.index].offerPercent} off',
-                              style: TextStyle(
-                                fontSize: width * 0.04,
+                              style: const TextStyle(
+                                fontSize: 12,
                                 fontWeight: FontWeight.bold,
                                 color: Appcolors.forestGreen,
+                              ),
+                              textScaler: TextScaler.linear(
+                                MediaQuery.of(context).textScaler.scale(1.0),
                               ),
                             ),
                           ],

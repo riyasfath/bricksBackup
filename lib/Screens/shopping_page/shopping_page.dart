@@ -1,9 +1,9 @@
 import 'package:bricksnmix/Controller/HomeCategoryController.dart';
 import 'package:bricksnmix/Screens/search/shopping_search_page.dart';
+import 'package:bricksnmix/Screens/shopping_page/product_card.dart';
+import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../Widgets/product_card.dart';
-import '../generated/appColors.dart';
 
 class ShoppingPage extends StatefulWidget {
   const ShoppingPage({super.key});
@@ -15,11 +15,6 @@ class ShoppingPage extends StatefulWidget {
 class _ShoppingPageState extends State<ShoppingPage> {
   final HomeCategoryController homeCategoryController =
       Get.put(HomeCategoryController());
-  // void toggleWishlist(int index) {
-  //   setState(() {
-  //     products[index].isWishlisted = !products[index].isWishlisted;
-  //   });
-  // }
 
   int _selectedFilterIndex = -1;
 
@@ -101,7 +96,7 @@ class _ShoppingPageState extends State<ShoppingPage> {
         ),
       ),
       body: Padding(
-        padding: EdgeInsets.all(width * 0.02),
+        padding: EdgeInsets.all(width * 0.05),
         child: Column(
           children: [
             const Divider(
@@ -158,9 +153,9 @@ class _ShoppingPageState extends State<ShoppingPage> {
                     child: GridView.builder(
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: width > 600 ? 3 : 2,
-                        childAspectRatio: (width / (height / 1.5)),
-                        crossAxisSpacing: width * 0.02,
-                        mainAxisSpacing: width * 0.02,
+                        childAspectRatio: (width / (height / 1.7)),
+                        crossAxisSpacing: width * 0.03,
+                        mainAxisSpacing: width * 0.03,
                       ),
                       itemCount: controller.productList.length,
                       itemBuilder: (context, index) {
