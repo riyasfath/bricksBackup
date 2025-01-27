@@ -76,6 +76,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                           width: double.infinity,
                           height: 40,
                           child: TextFormField(
+                            cursorColor: Appcolors.darkSpringGreen,
                             obscureText: false,
                             controller: _emailController,
                             validator: (value) {
@@ -122,6 +123,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                           width: double.infinity,
                           height: 40,
                           child: TextFormField(
+                            cursorColor: Appcolors.darkSpringGreen,
                             controller: _phoneController,
                             validator: (value) {
                               if (value == null || value.isEmpty) {
@@ -197,7 +199,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                                       style: TextStyle(
                                         fontSize: 15,
                                         color: Appcolors.white,
-                                        fontWeight: FontWeight.w600,
+                                        fontWeight: FontWeight.w900,
                                       ),
                                     ),
                             ),

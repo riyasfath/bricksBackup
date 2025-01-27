@@ -29,7 +29,7 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
         Get.to(() => const SearchScreen());
       },
       child: Container(
-        width: width * 0.9,
+        width: width * 0.94,
         height: 40,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
@@ -48,6 +48,9 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
               hintStyle: TextStyle(
                   fontWeight: FontWeight.w400, color: Appcolors.searchColor),
               prefixIcon: Icon(Icons.search),
+              contentPadding: EdgeInsets.symmetric(
+                  vertical: 10,
+                  horizontal: 10), // use to search icon and text center align
               border: InputBorder.none,
             ),
           ),
@@ -130,6 +133,8 @@ class _SearchScreenState extends State<SearchScreen> {
               hintStyle: TextStyle(
                   fontWeight: FontWeight.w400, color: Appcolors.searchColor),
               prefixIcon: Icon(Icons.search),
+              contentPadding:
+                  EdgeInsets.symmetric(vertical: 10, horizontal: 10),
               border: InputBorder.none,
             ),
           ),

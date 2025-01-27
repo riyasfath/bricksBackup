@@ -25,10 +25,9 @@ class SubCategorySection extends StatelessWidget {
               children: [
                 Text(
                   "Sub Categories",
-                  maxLines: 1,
                   style: TextStyle(
-                    fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
-                    fontWeight: FontWeight.bold,
+                    fontSize: ResponsiveInfo.isMobile(context) ? 14 : 20,
+                    fontWeight: FontWeight.w600,
                     color: Appcolors.black,
                   ),
                   textAlign: TextAlign.center,
@@ -77,7 +76,6 @@ class SubCategorySection extends StatelessWidget {
                                     );
                                   },
                                   child: Padding(
-                                    // Add padding here to add space between items
                                     padding: const EdgeInsets.only(right: 10.0),
                                     child: SizedBox(
                                       height: ResponsiveInfo.isMobile(context)
@@ -110,7 +108,7 @@ class SubCategorySection extends StatelessWidget {
                                                 ),
                                                 border: Border.all(
                                                   color: Colors.grey,
-                                                  width: 2.0,
+                                                  width: 1.5,
                                                 ),
                                               ),
                                               child: Center(
@@ -144,7 +142,7 @@ class SubCategorySection extends StatelessWidget {
                                                                             r'^/+'),
                                                                         ""))
                                                                 .toString(),
-                                                        height: 25,
+                                                        height: 30,
                                                         width: 30,
                                                         fit: BoxFit.fill,
                                                         loadingBuilder: (context,

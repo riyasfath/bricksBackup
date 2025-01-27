@@ -10,7 +10,7 @@ class BannerScreen extends StatefulWidget {
   const BannerScreen({super.key});
 
   @override
-  _BannerScreenState createState() => _BannerScreenState();
+  State<BannerScreen> createState() => _BannerScreenState();
 }
 
 class _BannerScreenState extends State<BannerScreen> {
@@ -55,7 +55,6 @@ class _BannerScreenState extends State<BannerScreen> {
         break;
 
       default:
-        // No action for other banners
         break;
     }
   }
@@ -95,14 +94,14 @@ class _BannerScreenState extends State<BannerScreen> {
                 clipBehavior: Clip.antiAlias,
                 child: Image.asset(
                   bannerImg[index],
-                  fit: BoxFit.cover,
+                  fit: BoxFit.fill,
                   width: double.infinity,
                 ),
               ),
             );
           },
           options: CarouselOptions(
-            height: 130,
+            height: 128,
             autoPlay: true,
             enlargeCenterPage: true,
             autoPlayCurve: Curves.easeInOut,

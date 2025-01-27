@@ -80,11 +80,12 @@ class MyApp extends StatelessWidget {
             ),
       },
       theme: ThemeData(
+        primaryColor: Appcolors.pureWhite,
         scaffoldBackgroundColor: Appcolors.pureWhite,
         appBarTheme: const AppBarTheme(
           backgroundColor: Appcolors.pureWhite,
         ),
-        fontFamily: GoogleFonts.montserrat().fontFamily,
+        fontFamily: GoogleFonts.poppins().fontFamily,
         useMaterial3: true,
       ),
       //home: const Splash(),

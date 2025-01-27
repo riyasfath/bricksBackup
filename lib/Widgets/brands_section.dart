@@ -33,8 +33,8 @@ class BrandSection extends StatelessWidget {
               maxLines: 1,
               style: TextStyle(
                 color: Appcolors.black,
-                fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
-                fontWeight: FontWeight.bold,
+                fontSize: ResponsiveInfo.isMobile(context) ? 14 : 20,
+                fontWeight: FontWeight.w600,
               ),
               textAlign: TextAlign.start,
             ),
