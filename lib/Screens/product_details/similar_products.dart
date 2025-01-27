@@ -281,8 +281,8 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                                 ),
                                                 Text(
                                                   // product.name,
-                                                  product.name.length > 9
-                                                      ? '${product.name.substring(0, 9)}..'
+                                                  product.name.length > 15
+                                                      ? '${product.name.substring(0, 10)}..'
                                                       : product.name,
                                                   maxLines: 1,
                                                   overflow:

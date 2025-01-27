@@ -262,8 +262,8 @@ class _CategoryFastMovingState extends State<CategoryFastMoving> {
                                                 Text(
                                                   controller.productList[i].name
                                                               .length >
-                                                          9
-                                                      ? '${controller.productList[i].name.substring(0, 7)}..'
+                                                          15
+                                                      ? '${controller.productList[i].name.substring(0, 10)}..'
                                                       : controller
                                                           .productList[i].name,
                                                   maxLines: 1,

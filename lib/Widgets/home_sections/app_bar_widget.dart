@@ -50,7 +50,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
             // locationController.getCurrentLocation();
           },
           child: CircleAvatar(
-            backgroundColor: Appcolors.logobackgroundgreen,
+            backgroundColor: Appcolors.darkSpringGreen,
             child: Transform.scale(
               scale: 0.8,
               child: Image.asset(

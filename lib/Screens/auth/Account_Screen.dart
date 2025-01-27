@@ -67,7 +67,7 @@ class _CreateAccountState extends State<CreateAccount> {
                     Text(
                       "Create your account",
                       style: TextStyle(
-                        fontSize: 22,
+                        fontSize: 26,
                         fontWeight: FontWeight.w700,
                         color: Appcolors.pureWhite,
                       ),
@@ -77,12 +77,15 @@ class _CreateAccountState extends State<CreateAccount> {
                 const SizedBox(
                   height: 30,
                 ),
-                const Row(
+                Row(
                   children: [
                     Text(
                       "Username",
-                      style: TextStyle(
-                        color: Appcolors.pureWhite,
+                      style: const TextStyle(
+                          color: Appcolors.pureWhite,
+                          fontWeight: FontWeight.w400),
+                      textScaler: TextScaler.linear(
+                        MediaQuery.of(context).textScaler.scale(1.0),
                       ),
                     ),
                   ],
@@ -124,12 +127,15 @@ class _CreateAccountState extends State<CreateAccount> {
                   height: 15,
                 ),
 
-                const Row(
+                Row(
                   children: [
                     Text(
                       "Email",
-                      style: TextStyle(
-                        color: Appcolors.pureWhite,
+                      style: const TextStyle(
+                          color: Appcolors.pureWhite,
+                          fontWeight: FontWeight.w400),
+                      textScaler: TextScaler.linear(
+                        MediaQuery.of(context).textScaler.scale(1.0),
                       ),
                     ),
                   ],
@@ -170,12 +176,15 @@ class _CreateAccountState extends State<CreateAccount> {
                   height: 15,
                 ),
 
-                const Row(
+                Row(
                   children: [
                     Text(
                       "Password",
-                      style: TextStyle(
-                        color: Appcolors.pureWhite,
+                      style: const TextStyle(
+                          color: Appcolors.pureWhite,
+                          fontWeight: FontWeight.w400),
+                      textScaler: TextScaler.linear(
+                        MediaQuery.of(context).textScaler.scale(1.0),
                       ),
                     ),
                   ],
@@ -239,12 +248,15 @@ class _CreateAccountState extends State<CreateAccount> {
                 const SizedBox(
                   height: 15,
                 ),
-                const Row(
+                Row(
                   children: [
                     Text(
                       "Confirm Password",
-                      style: TextStyle(
-                        color: Appcolors.pureWhite,
+                      style: const TextStyle(
+                          color: Appcolors.pureWhite,
+                          fontWeight: FontWeight.w400),
+                      textScaler: TextScaler.linear(
+                        MediaQuery.of(context).textScaler.scale(1.0),
                       ),
                     ),
                   ],

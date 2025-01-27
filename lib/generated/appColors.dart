@@ -41,6 +41,7 @@ class Appcolors {
   static const grey = Colors.grey;
   static const shadowGrey = Color.fromARGB(255, 220, 220, 220);
   static final pastelOrange = Colors.orange[100];
+
   static const darkMagenta = Color(0x59566245);
   static const pureWhite = Colors.white;
   static const navyBlue = Color(0xFF233FA3);

@@ -255,8 +255,8 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
                                                     .productList[i]
                                                     .name
                                                     .length >
-                                                9
-                                            ? '${trendingproductscontroller.productList[i].name.substring(0, 7)}..'
+                                                15
+                                            ? '${trendingproductscontroller.productList[i].name.substring(0, 10)}..'
                                             : trendingproductscontroller
                                                 .productList[i].name,
                                         maxLines: 1,

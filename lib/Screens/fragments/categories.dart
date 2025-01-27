@@ -22,7 +22,6 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Appcolors.pureWhite,
         title: const Text(
           'Categories',
           style: TextStyle(fontWeight: FontWeight.bold),

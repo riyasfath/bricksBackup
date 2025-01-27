@@ -63,12 +63,11 @@ class CategorySection extends StatelessWidget {
                         children: [
                           for (int row = 0; row < rows; row++)
                             SizedBox(
-                              height: height * 0.135,
+                              height:
+                                  ResponsiveInfo.isMobile(context) ? 90 : 150,
                               width: MediaQuery.of(context).size.width,
                               child: GridView.builder(
-                                // padding: EdgeInsets.zero,
-                                padding:
-                                    const EdgeInsets.symmetric(horizontal: 5),
+                                padding: EdgeInsets.zero,
                                 shrinkWrap: true,
                                 physics: const NeverScrollableScrollPhysics(),
                                 gridDelegate:
@@ -101,7 +100,9 @@ class CategorySection extends StatelessWidget {
                                         );
                                       },
                                       child: SizedBox(
-                                        height: height * 0.01,
+                                        height: ResponsiveInfo.isMobile(context)
+                                            ? 90
+                                            : 120,
                                         child: Column(
                                           mainAxisAlignment:
                                               MainAxisAlignment.start,

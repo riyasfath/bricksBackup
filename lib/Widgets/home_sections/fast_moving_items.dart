@@ -239,8 +239,8 @@ class _FastMovingItemSectionState extends State<FastMovingItemSection> {
                                       Text(
                                         fastmovingItemsController.productList[i]
                                                     .name.length >
-                                                9
-                                            ? '${fastmovingItemsController.productList[i].name.substring(0, 7)}..'
+                                                15
+                                            ? '${fastmovingItemsController.productList[i].name.substring(0, 10)}..'
                                             : fastmovingItemsController
                                                 .productList[i].name,
                                         maxLines: 1,

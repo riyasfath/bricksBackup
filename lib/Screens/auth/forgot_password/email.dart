@@ -1,6 +1,5 @@
 import 'package:bricksnmix/Controller/ForgotPasswordController.dart';
 import 'package:bricksnmix/Controller/GetStartedPageController.dart';
-import 'package:bricksnmix/Screens/auth/forgot_password/otp.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
@@ -88,11 +87,12 @@ class _EmailScreenSectionState extends State<EmailScreenSection> {
                     const Text(
                       "Forgot Password ?",
                       style: TextStyle(
-                        fontSize: 25,
+                        fontSize: 32,
                         fontWeight: FontWeight.bold,
                         color: Appcolors.pureWhite,
                       ),
                     ),
+                    const SizedBox(height: 5),
                     const Text(
                       "Enter your Email ID",
                       style: TextStyle(

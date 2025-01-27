@@ -251,8 +251,8 @@ class _TopRatedProductSectionState extends State<TopRatedProductSection> {
                                       Text(
                                         topRatedProductController.productList[i]
                                                     .name.length >
-                                                9
-                                            ? '${topRatedProductController.productList[i].name.substring(0, 7)}..'
+                                                15
+                                            ? '${topRatedProductController.productList[i].name.substring(0, 10)}..'
                                             : topRatedProductController
                                                 .productList[i].name,
                                         maxLines: 1,
