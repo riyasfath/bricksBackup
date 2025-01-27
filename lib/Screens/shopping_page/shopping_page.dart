@@ -44,46 +44,41 @@ class _ShoppingPageState extends State<ShoppingPage> {
               height: 10,
             ),
             Container(
-              width: width * 0.80,
-              height: height * 0.05,
+              // width: width * 0.80,
+              // height: height * 0.05,
+              width: width * 0.94,
+              height: 40,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(15),
-                color: Appcolors.cyan,
-              ),
-              child: TextFormField(
-                decoration: InputDecoration(
-                  hintText: 'Search',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8.0),
-                    borderSide: const BorderSide(
-                      color: Appcolors.grey,
-                      width: 1,
-                    ),
-                  ),
-                  filled: true,
-                  fillColor: Appcolors.filltextfield,
-                  suffixIcon: const Icon(Icons.search),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8.0),
-                    borderSide: const BorderSide(
-                      color: Appcolors.grey,
-                      style: BorderStyle.solid,
-                      width: 1,
-                    ),
-                  ),
-                  contentPadding: const EdgeInsets.symmetric(
-                    vertical: 8.0,
-                    horizontal: 10.0,
-                  ),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(
+                  width: 1,
+                  color: Appcolors.grey,
+                  style: BorderStyle.solid,
                 ),
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const ShoppingSerachPage(),
+              ),
+              child: Center(
+                child: TextField(
+                  decoration: const InputDecoration(
+                    hintText: 'Search',
+                    hintStyle: TextStyle(
+                        fontWeight: FontWeight.w400,
+                        color: Appcolors.searchColor),
+                    suffixIcon: Icon(Icons.search),
+                    contentPadding: EdgeInsets.symmetric(
+                      vertical: 10.0,
+                      horizontal: 10.0,
                     ),
-                  );
-                },
+                    border: InputBorder.none,
+                  ),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const ShoppingSerachPage(),
+                      ),
+                    );
+                  },
+                ),
               ),
             ),
           ],

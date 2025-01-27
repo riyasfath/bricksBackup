@@ -248,8 +248,13 @@ class _CategoryProductGridSectionState
                                                       ? " ₹${product.price}"
                                                       : " ₹0",
                                                   style: const TextStyle(
-                                                    fontSize: 14,
+                                                    fontSize: 12,
                                                     fontWeight: FontWeight.bold,
+                                                  ),
+                                                  textScaler: TextScaler.linear(
+                                                    MediaQuery.of(context)
+                                                        .textScaler
+                                                        .scale(1.0),
                                                   ),
                                                 ),
                                                 // InkWell(

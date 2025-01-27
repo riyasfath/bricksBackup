@@ -22,7 +22,7 @@ class _ShoppingSerachPageState extends State<ShoppingSerachPage> {
       Get.put(ProductDetailsController());
   final RatingController ratingController = Get.put(RatingController());
   Trendingproductscontroller trendingproductscontroller =
-        Get.put(Trendingproductscontroller());
+      Get.put(Trendingproductscontroller());
 
   @override
   Widget build(BuildContext context) {
@@ -41,14 +41,14 @@ class _ShoppingSerachPageState extends State<ShoppingSerachPage> {
             shoppingsearchController.searchShoppingCategories(query);
           },
           decoration: InputDecoration(
-            hintText: 'Search for products',
+            hintText: 'Search ',
             prefixIcon: const Icon(Icons.search),
             filled: true,
             fillColor: Appcolors.pureWhite,
             contentPadding:
                 const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.0),
+              borderRadius: BorderRadius.circular(10),
               borderSide: const BorderSide(
                 color: Appcolors.grey,
                 width: 1,
