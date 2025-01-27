@@ -25,12 +25,15 @@ class SubCategorySection extends StatelessWidget {
               children: [
                 Text(
                   "Sub Categories",
-                  style: TextStyle(
-                    fontSize: ResponsiveInfo.isMobile(context) ? 14 : 20,
+                  style: const TextStyle(
+                    fontSize: 15,
                     fontWeight: FontWeight.w600,
                     color: Appcolors.black,
                   ),
                   textAlign: TextAlign.center,
+                  textScaler: TextScaler.linear(
+                    MediaQuery.of(context).textScaler.scale(1.0),
+                  ),
                 ),
               ],
             ),
@@ -180,9 +183,14 @@ class SubCategorySection extends StatelessWidget {
                                                       context)
                                                   ? 10
                                                   : 13,
-                                              fontWeight: FontWeight.bold,
+                                              fontWeight: FontWeight.w600,
                                             ),
                                             textAlign: TextAlign.center,
+                                            textScaler: TextScaler.linear(
+                                              MediaQuery.of(context)
+                                                  .textScaler
+                                                  .scale(1.0),
+                                            ),
                                           ),
                                         ],
                                       ),

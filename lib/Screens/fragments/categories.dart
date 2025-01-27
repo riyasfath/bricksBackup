@@ -38,6 +38,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
         padding: const EdgeInsets.all(10),
         child: SingleChildScrollView(
           child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Padding(
                 padding: const EdgeInsets.all(5.0),
@@ -45,7 +46,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     SizedBox(
-                      width: width * 0.88,
+                      width: width * 0.90,
                       height: height * 0.05,
                       child: TextFormField(
                         decoration: InputDecoration(
@@ -69,7 +70,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                             ),
                           ),
                           contentPadding: const EdgeInsets.symmetric(
-                            vertical: 8.0,
+                            vertical: 10.0,
                             horizontal: 10.0,
                           ),
                         ),

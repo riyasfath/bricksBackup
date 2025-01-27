@@ -58,6 +58,7 @@ class Appcolors {
 
   // > color
   static const arrowforward = Color(0xFF1C1B1F);
+  static const bottomiconcolor = Color(0xFF8E8E8E);
 
   static const pinktext = Colors.pinkAccent;
   static const tabbarblue = Color(0xff03A3FC);

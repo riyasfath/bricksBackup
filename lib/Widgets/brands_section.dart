@@ -31,12 +31,15 @@ class BrandSection extends StatelessWidget {
             Text(
               "Brands",
               maxLines: 1,
-              style: TextStyle(
+              style: const TextStyle(
                 color: Appcolors.black,
-                fontSize: ResponsiveInfo.isMobile(context) ? 14 : 20,
+                fontSize: 15,
                 fontWeight: FontWeight.w600,
               ),
               textAlign: TextAlign.start,
+              textScaler: TextScaler.linear(
+                MediaQuery.of(context).textScaler.scale(1.0),
+              ),
             ),
             Obx(
               () => brandcontroller.isBrandApiLoading.isTrue

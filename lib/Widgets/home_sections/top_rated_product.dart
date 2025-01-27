@@ -1,14 +1,12 @@
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/RatingController.dart';
 import 'package:bricksnmix/Controller/home_controller/TopRatedProductController.dart';
-import 'package:bricksnmix/Screens/cart/add_to_cart_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
 
 class TopRatedProductSection extends StatefulWidget {
@@ -21,6 +19,9 @@ class TopRatedProductSection extends StatefulWidget {
 class _TopRatedProductSectionState extends State<TopRatedProductSection> {
   @override
   Widget build(BuildContext context) {
+    var screenSize = MediaQuery.of(context).size;
+    var width = screenSize.width;
+    var height = screenSize.height;
     TopRatedController topRatedProductController =
         Get.put(TopRatedController());
     final ProductDetailsController productDetailsController =
@@ -44,7 +45,8 @@ class _TopRatedProductSectionState extends State<TopRatedProductSection> {
       return Container(
         width: double.infinity,
         // height: MediaQuery.of(context).size.width / 1.50,
-        height: MediaQuery.of(context).size.width / 1.60,
+        // height: MediaQuery.of(context).size.width / 1.60,
+        height: height * 0.29,
         color: Appcolors.buttonDisableColor,
         child: Column(
           children: [
@@ -58,12 +60,15 @@ class _TopRatedProductSectionState extends State<TopRatedProductSection> {
                   child: Text(
                     "Top Rated Products",
                     maxLines: 1,
-                    style: TextStyle(
-                      fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
+                    style: const TextStyle(
+                      fontSize: 15,
                       fontWeight: FontWeight.bold,
                       color: Appcolors.black,
                     ),
                     textAlign: TextAlign.center,
+                    textScaler: TextScaler.linear(
+                      MediaQuery.of(context).textScaler.scale(1.0),
+                    ),
                   ),
                 ),
                 GestureDetector(
@@ -72,8 +77,8 @@ class _TopRatedProductSectionState extends State<TopRatedProductSection> {
                     offset: const Offset(-8, 10),
                     child: const Icon(
                       Icons.arrow_forward_ios,
-                      color: Appcolors.textGrey,
-                      size: 17,
+                      color: Appcolors.arrowforward,
+                      size: 16,
                     ),
                   ),
                 ),
@@ -252,15 +257,17 @@ class _TopRatedProductSectionState extends State<TopRatedProductSection> {
                                                 .productList[i].name,
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
+                                        style: const TextStyle(
                                           color: Appcolors.black,
-                                          fontSize:
-                                              ResponsiveInfo.isMobile(context)
-                                                  ? 13
-                                                  : 15,
+                                          fontSize: 12,
                                           fontWeight: FontWeight.bold,
                                         ),
                                         textAlign: TextAlign.center,
+                                        textScaler: TextScaler.linear(
+                                          MediaQuery.of(context)
+                                              .textScaler
+                                              .scale(1.0),
+                                        ),
                                       ),
                                       // RatingBar.builder(
                                       //   initialRating: controller
@@ -298,14 +305,16 @@ class _TopRatedProductSectionState extends State<TopRatedProductSection> {
                                                 ? "₹${double.parse(product.price.toStringAsFixed(1))}"
                                                 : "₹0",
                                             maxLines: 2,
-                                            style: TextStyle(
-                                              fontSize: ResponsiveInfo.isMobile(
-                                                      context)
-                                                  ? 13
-                                                  : 15,
+                                            style: const TextStyle(
+                                              fontSize: 12,
                                               fontWeight: FontWeight.bold,
                                             ),
                                             textAlign: TextAlign.center,
+                                            textScaler: TextScaler.linear(
+                                              MediaQuery.of(context)
+                                                  .textScaler
+                                                  .scale(1.0),
+                                            ),
                                           ),
                                           // add to cart
 

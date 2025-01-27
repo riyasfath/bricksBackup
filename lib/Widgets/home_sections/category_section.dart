@@ -128,33 +128,22 @@ class CategorySection extends StatelessWidget {
                                                   shape: BoxShape.circle,
                                                 ),
                                                 child: Center(
-                                                  child: homeCategoryController
-                                                                  .categories[
-                                                                      index]
-                                                                  .image !=
+                                                  child: category.image !=
                                                               null &&
-                                                          homeCategoryController
-                                                              .categories[index]
-                                                              .image!
-                                                              .isNotEmpty
+                                                          category
+                                                              .image!.isNotEmpty
                                                       ? ClipRRect(
                                                           borderRadius:
                                                               BorderRadius
                                                                   .circular(8),
                                                           child: Image.network(
-                                                            Uri.tryParse(homeCategoryController
-                                                                            .categories[
-                                                                                index]
+                                                            Uri.tryParse(category
                                                                             .image!)
                                                                         ?.isAbsolute ==
                                                                     true
-                                                                ? homeCategoryController
-                                                                    .categories[
-                                                                        index]
+                                                                ? category
                                                                     .image!
-                                                                : Uri.parse(homeCategoryController
-                                                                        .categories[
-                                                                            index]
+                                                                : Uri.parse(category
                                                                         .image!
                                                                         .replaceFirst(
                                                                             RegExp(r'^/+'),
@@ -203,7 +192,7 @@ class CategorySection extends StatelessWidget {
                                               overflow: TextOverflow.ellipsis,
                                               style: const TextStyle(
                                                 fontSize: 10,
-                                                fontWeight: FontWeight.bold,
+                                                fontWeight: FontWeight.w600,
                                               ),
                                               textAlign: TextAlign.center,
                                               textScaler: TextScaler.linear(
