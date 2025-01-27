@@ -37,10 +37,13 @@ class CategorySectionItems extends StatelessWidget {
             children: [
               Text(
                 "Categories",
-                style: TextStyle(
+                style: const TextStyle(
                   color: Appcolors.black,
                   fontWeight: FontWeight.bold,
-                  fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
+                  fontSize: 15,
+                ),
+                textScaler: TextScaler.linear(
+                  MediaQuery.of(context).textScaler.scale(1.0),
                 ),
               ),
               SingleChildScrollView(
@@ -123,10 +126,7 @@ class CategorySectionItems extends StatelessWidget {
                                                   shape: BoxShape.circle,
                                                 ),
                                                 child: Center(
-                                                  child: homeCategoryController
-                                                                  .categories[
-                                                                      index]
-                                                                  .image !=
+                                                  child: category.image !=
                                                               null &&
                                                           homeCategoryController
                                                               .categories[index]
@@ -137,19 +137,13 @@ class CategorySectionItems extends StatelessWidget {
                                                               BorderRadius
                                                                   .circular(8),
                                                           child: Image.network(
-                                                            Uri.tryParse(homeCategoryController
-                                                                            .categories[
-                                                                                index]
+                                                            Uri.tryParse(category
                                                                             .image!)
                                                                         ?.isAbsolute ==
                                                                     true
-                                                                ? homeCategoryController
-                                                                    .categories[
-                                                                        index]
+                                                                ? category
                                                                     .image!
-                                                                : Uri.parse(homeCategoryController
-                                                                        .categories[
-                                                                            index]
+                                                                : Uri.parse(category
                                                                         .image!
                                                                         .replaceFirst(
                                                                             RegExp(r'^/+'),
@@ -196,15 +190,16 @@ class CategorySectionItems extends StatelessWidget {
                                                   : category.name,
                                               maxLines: 1,
                                               overflow: TextOverflow.ellipsis,
-                                              style: TextStyle(
-                                                fontSize:
-                                                    ResponsiveInfo.isMobile(
-                                                            context)
-                                                        ? 10
-                                                        : 13,
+                                              style: const TextStyle(
+                                                fontSize: 12,
                                                 fontWeight: FontWeight.bold,
                                               ),
                                               textAlign: TextAlign.center,
+                                              textScaler: TextScaler.linear(
+                                                MediaQuery.of(context)
+                                                    .textScaler
+                                                    .scale(1.0),
+                                              ),
                                             ),
                                           ],
                                         ),

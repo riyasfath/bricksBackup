@@ -1,13 +1,11 @@
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/RatingController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
-import 'package:bricksnmix/Screens/cart/add_to_cart_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
 
 class TrendingProductsSections extends StatefulWidget {
@@ -63,7 +61,7 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
                     "Trending Products",
                     maxLines: 1,
                     style: const TextStyle(
-                      fontSize: 17,
+                      fontSize: 15,
                       fontWeight: FontWeight.bold,
                       color: Appcolors.black,
                     ),
@@ -81,8 +79,8 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
                     offset: const Offset(-8, 10),
                     child: const Icon(
                       Icons.arrow_forward_ios,
-                      color: Appcolors.textGrey,
-                      size: 17,
+                      color: Appcolors.arrowforward,
+                      size: 16,
                     ),
                   ),
                 ),
@@ -310,7 +308,7 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
                                             "₹${double.parse(product.price.toStringAsFixed(1))}",
                                             maxLines: 2,
                                             style: const TextStyle(
-                                              fontSize: 11,
+                                              fontSize: 12,
                                               fontWeight: FontWeight.bold,
                                             ),
                                             textAlign: TextAlign.center,

@@ -1,3 +1,4 @@
+import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
@@ -21,8 +22,23 @@ class _SponseredScreenState extends State<SponseredScreen> {
   @override
   Widget build(BuildContext context) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        Text(
+          "Sponsored",
+          maxLines: 1,
+          style: const TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.bold,
+            color: Appcolors.black,
+          ),
+          textAlign: TextAlign.center,
+          textScaler: TextScaler.linear(
+            MediaQuery.of(context).textScaler.scale(1.0),
+          ),
+        ),
+        const SizedBox(height: 10),
         CarouselSlider.builder(
           itemCount: bannerImg.length,
           itemBuilder: (context, index, realIdx) {
@@ -43,14 +59,14 @@ class _SponseredScreenState extends State<SponseredScreen> {
                 clipBehavior: Clip.antiAlias,
                 child: Image.asset(
                   bannerImg[index],
-                  fit: BoxFit.cover,
+                  fit: BoxFit.fill,
                   width: double.infinity,
                 ),
               ),
             );
           },
           options: CarouselOptions(
-            height: 130,
+            height: 128,
             autoPlay: true,
             enlargeCenterPage: true,
             autoPlayCurve: Curves.easeInOut,

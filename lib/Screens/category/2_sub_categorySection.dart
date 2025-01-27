@@ -28,12 +28,15 @@ class CategorySubcategory extends StatelessWidget {
                   Text(
                     "Sub Categories",
                     maxLines: 1,
-                    style: TextStyle(
-                      fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
+                    style: const TextStyle(
+                      fontSize: 15,
                       fontWeight: FontWeight.bold,
                       color: Appcolors.black,
                     ),
                     textAlign: TextAlign.center,
+                    textScaler: TextScaler.linear(
+                      MediaQuery.of(context).textScaler.scale(1.0),
+                    ),
                   ),
                 ],
               ),
@@ -195,6 +198,11 @@ class CategorySubcategory extends StatelessWidget {
                                                 fontWeight: FontWeight.bold,
                                               ),
                                               textAlign: TextAlign.center,
+                                              textScaler: TextScaler.linear(
+                                                MediaQuery.of(context)
+                                                    .textScaler
+                                                    .scale(1.0),
+                                              ),
                                             ),
                                           ],
                                         ),

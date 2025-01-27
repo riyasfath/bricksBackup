@@ -45,12 +45,15 @@ class _CategoryFastMovingState extends State<CategoryFastMoving> {
                 child: Text(
                   "Fast Moving Items",
                   maxLines: 1,
-                  style: TextStyle(
-                    fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
+                  style: const TextStyle(
+                    fontSize: 14,
                     fontWeight: FontWeight.bold,
                     color: Appcolors.black,
                   ),
                   textAlign: TextAlign.center,
+                  textScaler: TextScaler.linear(
+                    MediaQuery.of(context).textScaler.scale(1.0),
+                  ),
                 ),
               ),
             ],
@@ -266,16 +269,17 @@ class _CategoryFastMovingState extends State<CategoryFastMoving> {
                                                   maxLines: 1,
                                                   overflow:
                                                       TextOverflow.ellipsis,
-                                                  style: TextStyle(
+                                                  style: const TextStyle(
                                                     color: Appcolors.black,
-                                                    fontSize:
-                                                        ResponsiveInfo.isMobile(
-                                                                context)
-                                                            ? 13
-                                                            : 15,
+                                                    fontSize: 12,
                                                     fontWeight: FontWeight.bold,
                                                   ),
                                                   textAlign: TextAlign.center,
+                                                  textScaler: TextScaler.linear(
+                                                    MediaQuery.of(context)
+                                                        .textScaler
+                                                        .scale(1.0),
+                                                  ),
                                                 ),
                                                 // RatingBar.builder(
                                                 //   initialRating: controller
@@ -314,17 +318,19 @@ class _CategoryFastMovingState extends State<CategoryFastMoving> {
                                                           ? "₹${double.parse(product.price.toStringAsFixed(1))}"
                                                           : "₹0",
                                                       maxLines: 2,
-                                                      style: TextStyle(
-                                                        fontSize: ResponsiveInfo
-                                                                .isMobile(
-                                                                    context)
-                                                            ? 13
-                                                            : 15,
+                                                      style: const TextStyle(
+                                                        fontSize: 12,
                                                         fontWeight:
                                                             FontWeight.bold,
                                                       ),
                                                       textAlign:
                                                           TextAlign.center,
+                                                      textScaler:
+                                                          TextScaler.linear(
+                                                        MediaQuery.of(context)
+                                                            .textScaler
+                                                            .scale(1.0),
+                                                      ),
                                                     ),
                                                     // InkWell(
                                                     //   onTap: () {

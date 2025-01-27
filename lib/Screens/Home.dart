@@ -64,14 +64,14 @@ class _HomeScreenState extends State<HomeScreen> {
                 width: double.infinity,
                 height: ResponsiveInfo.isMobile(context) ? 60 : 75,
                 child: BottomNavigationBar(
-                  unselectedItemColor: Appcolors.black26,
+                  unselectedItemColor: Appcolors.bottomiconcolor,
                   items: <BottomNavigationBarItem>[
                     BottomNavigationBarItem(
                       icon: ColorFiltered(
                         colorFilter: ColorFilter.mode(
                           (_selectedIndex == 0)
                               ? Appcolors.forestGreen
-                              : Appcolors.black26,
+                              : Appcolors.bottomiconcolor,
                           BlendMode.srcIn,
                         ),
                         child: Image.asset(
@@ -87,7 +87,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         colorFilter: ColorFilter.mode(
                           (_selectedIndex == 1)
                               ? Appcolors.forestGreen
-                              : Appcolors.black26,
+                              : Appcolors.bottomiconcolor,
                           BlendMode.srcIn,
                         ),
                         child: Image.asset(
@@ -104,7 +104,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         colorFilter: ColorFilter.mode(
                           (_selectedIndex == 2)
                               ? Appcolors.forestGreen
-                              : Appcolors.black26,
+                              : Appcolors.bottomiconcolor,
                           BlendMode.srcIn,
                         ),
                         child: Image.asset(
@@ -120,7 +120,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         colorFilter: ColorFilter.mode(
                           (_selectedIndex == 3)
                               ? Appcolors.forestGreen
-                              : Appcolors.black26,
+                              : Appcolors.bottomiconcolor,
                           BlendMode.srcIn,
                         ),
                         child: Image.asset(
@@ -236,8 +236,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     //   label: 'Profile',
                     // )
                   ],
-                  selectedLabelStyle:
-                      const TextStyle(decoration: TextDecoration.none),
+                  selectedLabelStyle: const TextStyle(
+                      decoration: TextDecoration.none,
+                      fontWeight: FontWeight.bold),
                   type: BottomNavigationBarType.fixed,
                   currentIndex: _selectedIndex,
                   selectedItemColor: Appcolors.forestGreen,
