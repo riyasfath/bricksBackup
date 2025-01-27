@@ -15,11 +15,11 @@ class BannerScreen extends StatefulWidget {
 
 class _BannerScreenState extends State<BannerScreen> {
   final List<String> bannerImg = [
-    Assets.secondbanner,
-    Assets.fifthbanner,
-    Assets.thirdbanner,
-    Assets.fourthbanner,
-    Assets.firstbanner,
+    Assets.bannerone,
+    Assets.bannertwo,
+    Assets.bannerthree,
+    Assets.bannerfour,
+    Assets.bannerfive,
   ];
 
   int adsCurrentIndex = 0;

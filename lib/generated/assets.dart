@@ -149,4 +149,16 @@ class Assets {
   static const String thirdbanner = 'assets/banner/Banner3.jpg';
   static const String fourthbanner = 'assets/banner/Banner4.jpg';
   static const String fifthbanner = 'assets/banner/Banner5.jpg';
+
+// new banner
+  static const String bannerone = 'assets/banner/B_Mobile5.jpg';
+  static const String bannertwo = 'assets/banner/B_Mobile4.jpg';
+  static const String bannerthree = 'assets/banner/B_Mobile1.jpg';
+  static const String bannerfour = 'assets/banner/B_Mobile3.jpg';
+  static const String bannerfive = 'assets/banner/B_Mobile2.jpg';
+
+  // sponsered banner
+  static const String sponseredone = 'assets/banner/Sponsor_mobile1.jpg';
+  static const String sponseredtwo = 'assets/banner/Sponsor_mobile2.jpg';
+  static const String sponseredthree = 'assets/banner/Sponsor_Mobile3.jpg';
 }
