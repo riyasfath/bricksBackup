@@ -5,6 +5,7 @@ import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/services/user_services.dart';
 import 'package:get/get.dart';
+import 'package:hive/hive.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 class ProfileController extends GetxController {
@@ -16,13 +17,22 @@ class ProfileController extends GetxController {
   RxBool isLoggedIn = false.obs;
   RxBool isSimpleProfileLoading = false.obs;
   var simpleUserList = <SimpleProfileModel>[].obs;
+  RxString hiveEmailId = ''.obs;
+  RxString hiveMobileNumber = ''.obs;
 
   @override
   void onInit() {
     getUserProfile();
-    getSimpleUserProfile();
+    // getSimpleUserProfile();
+    getTemporaryUserFromHive();
     getAppVersion();
     super.onInit();
+  }
+
+  Future<void> getTemporaryUserFromHive() async {
+    var box = await Hive.openBox('userBox');
+    hiveEmailId(box.get('email'));
+    hiveMobileNumber(box.get('phone'));
   }
 
   Future<void> getAppVersion() async {

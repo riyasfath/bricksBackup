@@ -43,6 +43,7 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget build(BuildContext context) {
     Get.lazyPut(() => LoginController());
     LoginController loginController = Get.put(LoginController());
+    ProfileController profileController = Get.put(ProfileController());
 
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
@@ -56,45 +57,82 @@ class _ProfilePageState extends State<ProfilePage> {
             Column(
               children: [
                 SizedBox(height: height * 0.02),
-                SizedBox(height: height * 0.02),
-                GetBuilder(
-                    init: ProfileController(),
-                    builder: (controller) {
-                      if (controller.isSimpleProfileLoading.value) {
-                        return const CircularProgressIndicator();
-                      } else if (controller.simpleUserList.isNotEmpty) {
-                        return Column(
-                          children: [
-                            Text(
-                              loginController.checkingIsLoggedIn.value
-                                  ? controller.simpleUserList[0].username
-                                  : controller.simpleUserList[0].email,
-                              style: TextStyle(
-                                fontSize: width * 0.05,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.black,
-                              ),
+
+                Obx(
+                  () {
+                    if (profileController.hiveEmailId.isNotEmpty ||
+                        profileController.hiveMobileNumber.isNotEmpty) {
+                      return Column(
+                        children: [
+                          Text(
+                            profileController.hiveEmailId.toString(),
+                            style: TextStyle(
+                              fontSize: width * 0.05,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black,
                             ),
-                            Text(
-                              controller.simpleUserList[0].mobile,
-                              style: TextStyle(
-                                fontSize: width * 0.04,
-                                color: Appcolors.black,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        );
-                      } else {
-                        return const Text(
-                          'No profile information available',
-                          style: TextStyle(
-                            fontSize: 16,
-                            color: Colors.grey,
                           ),
-                        );
-                      }
-                    }),
+                          Text(
+                            profileController.hiveMobileNumber.toString(),
+                            style: TextStyle(
+                              fontSize: width * 0.04,
+                              color: Appcolors.black,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      );
+                    } else {
+                      return const Text(
+                        'No profile information available',
+                        style: TextStyle(
+                          fontSize: 16,
+                          color: Colors.grey,
+                        ),
+                      );
+                    }
+                  },
+                ),
+
+                // GetBuilder(
+                //   init: ProfileController(),
+                //   builder: (controller) {
+                //     if (controller.isSimpleProfileLoading.value) {
+                //       return const CircularProgressIndicator();
+                //     } else if (controller.simpleUserList.isNotEmpty) {
+                //       return Column(
+                //         children: [
+                //           Text(
+                //             loginController.checkingIsLoggedIn.value
+                //                 ? controller.simpleUserList[0].username
+                //                 : controller.simpleUserList[0].email,
+                //             style: TextStyle(
+                //               fontSize: width * 0.05,
+                //               fontWeight: FontWeight.bold,
+                //               color: Colors.black,
+                //             ),
+                //           ),
+                //           Text(
+                //             controller.simpleUserList[0].mobile,
+                //             style: TextStyle(
+                //               fontSize: width * 0.04,
+                //               color: Appcolors.black,
+                //               fontWeight: FontWeight.bold,
+                //             ),
+                //           ),
+                //         ],
+                //       );
+                //     } else {
+                //       return const Text(
+                //         'No profile information available',
+                //         style: TextStyle(
+                //           fontSize: 16,
+                //           color: Colors.grey,
+                //         ),
+                //       );
+                //     }
+                //   },
+                // ),
               ],
             ),
             SizedBox(height: height * 0.02),
@@ -117,15 +155,15 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
               child: Column(
                 children: [
-                  buildListTile(
-                    iconData: Icons.edit_document,
-                    title: 'Edit Profile',
-                    subtitle: 'Edit User Profile',
-                    color: Appcolors.red,
-                    context: context,
-                    targetPage: const EditProfile(),
-                    fieldName: 'edit_profile',
-                  ),
+                  // buildListTile(
+                  //   iconData: Icons.edit_document,
+                  //   title: 'Edit Profile',
+                  //   subtitle: 'Edit User Profile',
+                  //   color: Appcolors.red,
+                  //   context: context,
+                  //   targetPage: const EditProfile(),
+                  //   fieldName: 'edit_profile',
+                  // ),
                   // buildListTile(
                   //   iconData: Icons.payment,
                   //   title: 'Payments',
@@ -171,6 +209,15 @@ class _ProfilePageState extends State<ProfilePage> {
                     targetPage: const Sellonbricksnmix(),
                     fieldName: 'sell_on_bricksnmix',
                   ),
+                  buildListTile(
+                    iconData: Icons.info_outline,
+                    title: 'Privacy Policy',
+                    subtitle: 'Privacy Policy of Bricksnmix',
+                    color: Appcolors.amber,
+                    context: context,
+                    targetPage: const LegalInfoPage(),
+                    fieldName: 'privacy_policy',
+                  ),
                   // buildListTile(
                   //   iconData: Icons.language,
                   //   title: 'Visit our website',
@@ -180,29 +227,29 @@ class _ProfilePageState extends State<ProfilePage> {
                   //   targetPage: const VisitWebsitePage(),
                   //   fieldName: 'visit_out_website',
                   // ),
-                  buildListTile(
-                    iconData: Icons.star_rate_outlined,
-                    title: 'Rate us',
-                    subtitle: 'How did you like Bricksnmix app',
-                    color: Appcolors.amber,
-                    context: context,
-                    targetPage: const RateUsPage(),
-                    fieldName: 'rate_us',
-                  ),
+                  // buildListTile(
+                  //   iconData: Icons.star_rate_outlined,
+                  //   title: 'Rate us',
+                  //   subtitle: 'How did you like Bricksnmix app',
+                  //   color: Appcolors.amber,
+                  //   context: context,
+                  //   targetPage: const RateUsPage(),
+                  //   fieldName: 'rate_us',
+                  // ),
                 ],
               ),
             ),
             SizedBox(height: height * 0.02),
             Column(
               children: [
-                buildListTile(
-                  iconData: Icons.info_outline,
-                  title: 'Privacy Policy',
-                  color: Appcolors.legal,
-                  context: context,
-                  targetPage: const LegalInfoPage(),
-                  fieldName: 'privacy_policy',
-                ),
+                // buildListTile(
+                //   iconData: Icons.info_outline,
+                //   title: 'Privacy Policy',
+                //   color: Appcolors.legal,
+                //   context: context,
+                //   targetPage: const LegalInfoPage(),
+                //   fieldName: 'privacy_policy',
+                // ),
                 // buildListTile(
                 //   iconData: Icons.person_search_rounded,
                 //   title: 'About',

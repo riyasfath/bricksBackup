@@ -334,7 +334,6 @@ class UserService {
       );
     } else {
       final sessionId = await getStoredSessionId();
-
       if (sessionId == null) {
         print("No session id found for this user");
         return [];
