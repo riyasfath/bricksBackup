@@ -34,18 +34,23 @@ class _BrandProductListSectionState extends State<BrandProductListSection> {
 
   @override
   Widget build(BuildContext context) {
+    var screenSize = MediaQuery.of(context).size;
+    var width = screenSize.width;
+    var height = screenSize.height;
     return Obx(() {
       if (brandController.isbrandProductLoading.value) {
         return const Center(child: CircularProgressIndicator());
       }
 
       if (brandController.brandProductList.isEmpty) {
-        return const Center(
-          child: Text(
-            'No Product Available For this Brand !!',
-            style: TextStyle(
+        return Padding(
+          padding: EdgeInsets.only(top: height * 0.02),
+          child: Center(
+            child: Image.asset(
+              Assets.noProductFound,
+              width: width * 0.5,
+              height: height * 0.3,
               color: Appcolors.black,
-              fontWeight: FontWeight.bold,
             ),
           ),
         );
@@ -74,6 +79,7 @@ class _BrandProductListSectionState extends State<BrandProductListSection> {
                         children: [
                           for (int row = 0; row < rows; row++)
                             SizedBox(
+                              // height: height * 0.3,
                               height:
                                   ResponsiveInfo.isMobile(context) ? 220 : 220,
                               width: MediaQuery.of(context).size.width,
@@ -84,8 +90,8 @@ class _BrandProductListSectionState extends State<BrandProductListSection> {
                                 gridDelegate:
                                     const SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: columns,
-                                  crossAxisSpacing: 0.2,
-                                  mainAxisSpacing: 0.2,
+                                  crossAxisSpacing: 0.1,
+                                  mainAxisSpacing: 0.1,
                                   childAspectRatio: 0.65,
                                 ),
                                 itemCount: columns,
@@ -110,7 +116,8 @@ class _BrandProductListSectionState extends State<BrandProductListSection> {
                                           MaterialPageRoute(
                                             builder: (context) =>
                                                 ProductDetailsPage(
-                                                    prodId: product.id),
+                                              prodId: product.id,
+                                            ),
                                           ),
                                         );
                                       },
@@ -146,10 +153,8 @@ class _BrandProductListSectionState extends State<BrandProductListSection> {
                                                         const EdgeInsets.all(
                                                             8.0),
                                                     child: Container(
-                                                      width: ResponsiveInfo
-                                                              .isMobile(context)
-                                                          ? 40
-                                                          : 50,
+                                                      height: height * 0.026,
+                                                      width: width * 0.1,
                                                       padding: EdgeInsets.all(
                                                           ResponsiveInfo
                                                                   .isMobile(
@@ -164,22 +169,31 @@ class _BrandProductListSectionState extends State<BrandProductListSection> {
                                                         borderRadius:
                                                             const BorderRadius
                                                                 .all(
-                                                                Radius.circular(
-                                                                    5)),
+                                                          Radius.circular(5),
+                                                        ),
                                                       ),
-                                                      child: Text(
-                                                        product.offerPercent
-                                                                ?.toString() ??
-                                                            '0',
-                                                        textAlign:
-                                                            TextAlign.center,
-                                                        style: TextStyle(
-                                                          fontSize: ResponsiveInfo
-                                                                  .isMobile(
-                                                                      context)
-                                                              ? 7
-                                                              : 10,
-                                                          color: Colors.white,
+                                                      child: Center(
+                                                        child: Text(
+                                                          product.offerPercent
+                                                                  ?.toString() ??
+                                                              '0',
+                                                          textAlign:
+                                                              TextAlign.center,
+                                                          style:
+                                                              const TextStyle(
+                                                            fontSize: 10,
+                                                            color: Appcolors
+                                                                .pureWhite,
+                                                            fontWeight:
+                                                                FontWeight.bold,
+                                                          ),
+                                                          textScaler:
+                                                              TextScaler.linear(
+                                                            MediaQuery.of(
+                                                                    context)
+                                                                .textScaler
+                                                                .scale(1.0),
+                                                          ),
                                                         ),
                                                       ),
                                                     ),
@@ -221,8 +235,8 @@ class _BrandProductListSectionState extends State<BrandProductListSection> {
                                             ),
                                             Center(
                                               child: SizedBox(
-                                                height: 70,
-                                                width: 90,
+                                                height: height * 0.1,
+                                                width: width * 0.22,
                                                 child: Uri.tryParse(product
                                                                 .productImages[
                                                                     0]
@@ -260,19 +274,21 @@ class _BrandProductListSectionState extends State<BrandProductListSection> {
                                                         maxLines: 1,
                                                         overflow: TextOverflow
                                                             .ellipsis,
-                                                        style: TextStyle(
+                                                        style: const TextStyle(
                                                           color:
                                                               Appcolors.black,
-                                                          fontSize: ResponsiveInfo
-                                                                  .isMobile(
-                                                                      context)
-                                                              ? 13
-                                                              : 15,
+                                                          fontSize: 14,
                                                           fontWeight:
                                                               FontWeight.bold,
                                                         ),
                                                         textAlign:
                                                             TextAlign.center,
+                                                        textScaler:
+                                                            TextScaler.linear(
+                                                          MediaQuery.of(context)
+                                                              .textScaler
+                                                              .scale(1.0),
+                                                        ),
                                                       ),
                                                       // RatingBar.builder(
                                                       //   initialRating: product
@@ -310,23 +326,25 @@ class _BrandProductListSectionState extends State<BrandProductListSection> {
                                                                 .spaceBetween,
                                                         children: [
                                                           Text(
-                                                            product.price !=
-                                                                    null
-                                                                ? "₹ ${double.parse(product.price.toStringAsFixed(1))}"
-                                                                : "₹ 0",
+                                                            "₹ ${double.parse(product.price.toStringAsFixed(1))}",
                                                             maxLines: 2,
-                                                            style: TextStyle(
-                                                              fontSize: ResponsiveInfo
-                                                                      .isMobile(
-                                                                          context)
-                                                                  ? 13
-                                                                  : 15,
+                                                            style:
+                                                                const TextStyle(
+                                                              fontSize: 12,
                                                               fontWeight:
                                                                   FontWeight
                                                                       .bold,
                                                             ),
                                                             textAlign: TextAlign
                                                                 .center,
+                                                            textScaler:
+                                                                TextScaler
+                                                                    .linear(
+                                                              MediaQuery.of(
+                                                                      context)
+                                                                  .textScaler
+                                                                  .scale(1.0),
+                                                            ),
                                                           ),
 
                                                           // Add to cart

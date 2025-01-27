@@ -161,4 +161,7 @@ class Assets {
   static const String sponseredone = 'assets/banner/Sponsor_mobile1.jpg';
   static const String sponseredtwo = 'assets/banner/Sponsor_mobile2.jpg';
   static const String sponseredthree = 'assets/banner/Sponsor_Mobile3.jpg';
+
+  // no product found
+  static const String noProductFound = 'assets/images/no_product_found.png';
 }

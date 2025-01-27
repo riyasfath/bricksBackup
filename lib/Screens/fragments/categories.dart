@@ -27,12 +27,12 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
           'Categories',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
-        leading: IconButton(
-          onPressed: () {
-            Navigator.pop(context);
-          },
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
-        ),
+        // leading: IconButton(
+        //   onPressed: () {
+        //     Navigator.pop(context);
+        //   },
+        //   icon: const Icon(Icons.arrow_back, color: Colors.black),
+        // ),
       ),
       body: Padding(
         padding: const EdgeInsets.all(10),

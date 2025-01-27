@@ -2,6 +2,7 @@ import 'package:bricksnmix/Controller/HomeCategoryController.dart';
 import 'package:bricksnmix/Screens/search/shopping_search_page.dart';
 import 'package:bricksnmix/Screens/shopping_page/product_card.dart';
 import 'package:bricksnmix/generated/appColors.dart';
+import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -136,16 +137,12 @@ class _ShoppingPageState extends State<ShoppingPage> {
                   );
                 } else if (controller.productList.isEmpty) {
                   return Padding(
-                    padding: EdgeInsets.only(top: height * 0.2),
-                    child: const Center(
-                      child: Text(
-                        "No products found !!!",
-                        style: TextStyle(
-                          color: Appcolors.black,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 20,
-                        ),
-                      ),
+                    padding: EdgeInsets.only(top: height * 0.1),
+                    child: Image.asset(
+                      Assets.noProductFound,
+                      width: width * 0.5,
+                      height: height * 0.3,
+                      color: Appcolors.black,
                     ),
                   );
                 } else {

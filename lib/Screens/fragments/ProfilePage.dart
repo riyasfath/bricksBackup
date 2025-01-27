@@ -326,7 +326,7 @@ class _ProfilePageState extends State<ProfilePage> {
             Get.to(() => const Login());
           }
         } else if (title == 'Sell on bricksnmix') {
-          final Uri url = Uri.parse('https://www.bricksnmix.com/seller/login');
+          final Uri url = Uri.parse('https://www.bricksnmix.com/seller');
           await _launchUrl(url);
         } else if (title == 'Visit our website') {
           final Uri url = Uri.parse('https://flutter.dev');

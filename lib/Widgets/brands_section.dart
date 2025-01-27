@@ -19,7 +19,6 @@ class BrandSection extends StatelessWidget {
     final NearestSuppliersController nearestSuppliersController =
         Get.put(NearestSuppliersController());
     final Brandcontroller brandcontroller = Get.put(Brandcontroller());
-    String SERVER_URL = ApiConfig.baseUrl;
 
     return SafeArea(
       child: SizedBox(
