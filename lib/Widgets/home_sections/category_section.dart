@@ -12,6 +12,8 @@ class CategorySection extends StatelessWidget {
   CategorySection({super.key});
   @override
   Widget build(BuildContext context) {
+    var screenSize = MediaQuery.of(context).size;
+    var height = screenSize.height;
     return Obx(() {
       if (homeCategoryController.isLoading.value) {
         return const Center(child: CircularProgressIndicator());
@@ -38,10 +40,13 @@ class CategorySection extends StatelessWidget {
             children: [
               Text(
                 "Categories",
-                style: TextStyle(
+                style: const TextStyle(
                   color: Appcolors.black,
                   fontWeight: FontWeight.w600,
-                  fontSize: ResponsiveInfo.isMobile(context) ? 14 : 20,
+                  fontSize: 15,
+                ),
+                textScaler: TextScaler.linear(
+                  MediaQuery.of(context).textScaler.scale(1.0),
                 ),
               ),
               SingleChildScrollView(
@@ -58,13 +63,12 @@ class CategorySection extends StatelessWidget {
                         children: [
                           for (int row = 0; row < rows; row++)
                             SizedBox(
-                              height:
-                                  ResponsiveInfo.isMobile(context) ? 100 : 150,
+                              height: height * 0.135,
                               width: MediaQuery.of(context).size.width,
                               child: GridView.builder(
                                 // padding: EdgeInsets.zero,
                                 padding:
-                                    const EdgeInsets.symmetric(horizontal: 10),
+                                    const EdgeInsets.symmetric(horizontal: 5),
                                 shrinkWrap: true,
                                 physics: const NeverScrollableScrollPhysics(),
                                 gridDelegate:
@@ -97,9 +101,7 @@ class CategorySection extends StatelessWidget {
                                         );
                                       },
                                       child: SizedBox(
-                                        height: ResponsiveInfo.isMobile(context)
-                                            ? 80
-                                            : 120,
+                                        height: height * 0.01,
                                         child: Column(
                                           mainAxisAlignment:
                                               MainAxisAlignment.start,
@@ -112,7 +114,7 @@ class CategorySection extends StatelessWidget {
                                               child: Container(
                                                 width: ResponsiveInfo.isMobile(
                                                         context)
-                                                    ? 60
+                                                    ? 50
                                                     : 70,
                                                 height: ResponsiveInfo.isMobile(
                                                         context)
@@ -199,15 +201,16 @@ class CategorySection extends StatelessWidget {
                                                   : category.name,
                                               maxLines: 1,
                                               overflow: TextOverflow.ellipsis,
-                                              style: TextStyle(
-                                                fontSize:
-                                                    ResponsiveInfo.isMobile(
-                                                            context)
-                                                        ? 10
-                                                        : 13,
+                                              style: const TextStyle(
+                                                fontSize: 10,
                                                 fontWeight: FontWeight.bold,
                                               ),
                                               textAlign: TextAlign.center,
+                                              textScaler: TextScaler.linear(
+                                                MediaQuery.of(context)
+                                                    .textScaler
+                                                    .scale(1.0),
+                                              ),
                                             ),
                                           ],
                                         ),
