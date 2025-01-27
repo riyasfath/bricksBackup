@@ -56,6 +56,9 @@ class Appcolors {
   static const textcolor = Color(0xff6F6F6F);
   static const cyan = Colors.cyan;
 
+  // > color
+  static const arrowforward = Color(0xFF1C1B1F);
+
   static const pinktext = Colors.pinkAccent;
   static const tabbarblue = Color(0xff03A3FC);
   static const circularprogressindicator = Color.fromARGB(229, 1, 49, 131);

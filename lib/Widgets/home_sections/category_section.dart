@@ -40,8 +40,8 @@ class CategorySection extends StatelessWidget {
                 "Categories",
                 style: TextStyle(
                   color: Appcolors.black,
-                  fontWeight: FontWeight.bold,
-                  fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
+                  fontWeight: FontWeight.w600,
+                  fontSize: ResponsiveInfo.isMobile(context) ? 14 : 20,
                 ),
               ),
               SingleChildScrollView(
@@ -59,10 +59,12 @@ class CategorySection extends StatelessWidget {
                           for (int row = 0; row < rows; row++)
                             SizedBox(
                               height:
-                                  ResponsiveInfo.isMobile(context) ? 90 : 150,
+                                  ResponsiveInfo.isMobile(context) ? 100 : 150,
                               width: MediaQuery.of(context).size.width,
                               child: GridView.builder(
-                                padding: EdgeInsets.zero,
+                                // padding: EdgeInsets.zero,
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 10),
                                 shrinkWrap: true,
                                 physics: const NeverScrollableScrollPhysics(),
                                 gridDelegate:
@@ -96,7 +98,7 @@ class CategorySection extends StatelessWidget {
                                       },
                                       child: SizedBox(
                                         height: ResponsiveInfo.isMobile(context)
-                                            ? 90
+                                            ? 80
                                             : 120,
                                         child: Column(
                                           mainAxisAlignment:
@@ -110,11 +112,11 @@ class CategorySection extends StatelessWidget {
                                               child: Container(
                                                 width: ResponsiveInfo.isMobile(
                                                         context)
-                                                    ? 50
+                                                    ? 60
                                                     : 70,
                                                 height: ResponsiveInfo.isMobile(
                                                         context)
-                                                    ? 50
+                                                    ? 60
                                                     : 70,
                                                 decoration: BoxDecoration(
                                                   border: Border.all(
