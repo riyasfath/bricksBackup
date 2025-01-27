@@ -21,6 +21,9 @@ class TrendingProductsSections extends StatefulWidget {
 class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
   @override
   Widget build(BuildContext context) {
+    var screenSize = MediaQuery.of(context).size;
+    var width = screenSize.width;
+    var height = screenSize.height;
     final Trendingproductscontroller trendingproductscontroller =
         Get.put(Trendingproductscontroller());
     final ProductDetailsController productDetailsController =
@@ -45,7 +48,7 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
       return Container(
         width: double.infinity,
         // height: MediaQuery.of(context).size.width / 1.50,
-        height: MediaQuery.of(context).size.width / 1.60,
+        height: height * 0.29,
         color: Appcolors.forestGreenDisableColor,
         child: Column(
           children: [
@@ -59,12 +62,15 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
                   child: Text(
                     "Trending Products",
                     maxLines: 1,
-                    style: TextStyle(
-                      fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
+                    style: const TextStyle(
+                      fontSize: 17,
                       fontWeight: FontWeight.bold,
                       color: Appcolors.black,
                     ),
                     textAlign: TextAlign.center,
+                    textScaler: TextScaler.linear(
+                      MediaQuery.of(context).textScaler.scale(1.0),
+                    ),
                   ),
                 ),
                 GestureDetector(
@@ -91,7 +97,8 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
               child: SizedBox(
                 width: double.infinity,
                 // height: ResponsiveInfo.isMobile(context) ? 200 : 200,
-                height: ResponsiveInfo.isMobile(context) ? 170 : 170,
+                // height: ResponsiveInfo.isMobile(context) ? 170 : 170,
+                height: height * 0.22,
                 child: ListView.builder(
                   controller: trendingproductscontroller.scrollController,
                   scrollDirection: Axis.horizontal,
@@ -160,7 +167,8 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
                                           border:
                                               Border.all(color: Appcolors.red),
                                           borderRadius: const BorderRadius.all(
-                                              Radius.circular(5)),
+                                            Radius.circular(5),
+                                          ),
                                         ),
                                         child: Text(
                                           trendingproductscontroller
@@ -217,23 +225,21 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
                                   ],
                                 ),
                               ),
-                              Center(
-                                child: SizedBox(
-                                  height: 70,
-                                  width: 90,
-                                  child: product.productImages.isNotEmpty &&
-                                          product.productImages[0].imageUrl
-                                              .isNotEmpty
-                                      ? Image.network(
-                                          product.productImages[0].imageUrl,
-                                          fit: BoxFit.cover,
-                                          errorBuilder:
-                                              (context, error, stackTrace) =>
-                                                  Image.asset(
-                                                      Assets.noImageAvailable),
-                                        )
-                                      : Image.asset(Assets.noImageAvailable),
-                                ),
+                              SizedBox(
+                                height: height * 0.08,
+                                width: width * 0.2,
+                                child: product.productImages.isNotEmpty &&
+                                        product.productImages[0].imageUrl
+                                            .isNotEmpty
+                                    ? Image.network(
+                                        product.productImages[0].imageUrl,
+                                        fit: BoxFit.cover,
+                                        errorBuilder:
+                                            (context, error, stackTrace) =>
+                                                Image.asset(
+                                                    Assets.noImageAvailable),
+                                      )
+                                    : Image.asset(Assets.noImageAvailable),
                               ),
                               Expanded(
                                 child: Padding(
@@ -257,15 +263,17 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
                                                 .productList[i].name,
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
+                                        style: const TextStyle(
                                           color: Appcolors.black,
-                                          fontSize:
-                                              ResponsiveInfo.isMobile(context)
-                                                  ? 13
-                                                  : 15,
+                                          fontSize: 12,
                                           fontWeight: FontWeight.bold,
                                         ),
                                         textAlign: TextAlign.center,
+                                        textScaler: TextScaler.linear(
+                                          MediaQuery.of(context)
+                                              .textScaler
+                                              .scale(1.0),
+                                        ),
                                       ),
                                       // RatingBar.builder(
                                       //   initialRating: controller
@@ -299,18 +307,18 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
                                             MainAxisAlignment.spaceBetween,
                                         children: [
                                           Text(
-                                            product.price != null
-                                                ? "₹${double.parse(product.price.toStringAsFixed(1))}"
-                                                : "₹0",
+                                            "₹${double.parse(product.price.toStringAsFixed(1))}",
                                             maxLines: 2,
-                                            style: TextStyle(
-                                              fontSize: ResponsiveInfo.isMobile(
-                                                      context)
-                                                  ? 13
-                                                  : 15,
+                                            style: const TextStyle(
+                                              fontSize: 11,
                                               fontWeight: FontWeight.bold,
                                             ),
                                             textAlign: TextAlign.center,
+                                            textScaler: TextScaler.linear(
+                                              MediaQuery.of(context)
+                                                  .textScaler
+                                                  .scale(1.0),
+                                            ),
                                           ),
                                           // add to cart
 
