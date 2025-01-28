@@ -148,51 +148,56 @@ class _BrandProductListSectionState extends State<BrandProductListSection> {
                                                         .spaceBetween,
                                                 children: [
                                                   // remove expanded. if wishlist uncomment add expanded widget here
-                                                  Padding(
-                                                    padding:
-                                                        const EdgeInsets.all(
-                                                            8.0),
-                                                    child: Container(
-                                                      height: height * 0.026,
-                                                      width: width * 0.1,
-                                                      padding: EdgeInsets.all(
-                                                          ResponsiveInfo
-                                                                  .isMobile(
-                                                                      context)
-                                                              ? 3
-                                                              : 5),
-                                                      decoration: BoxDecoration(
-                                                        color: Appcolors.red,
-                                                        border: Border.all(
-                                                            color:
-                                                                Appcolors.red),
-                                                        borderRadius:
-                                                            const BorderRadius
-                                                                .all(
-                                                          Radius.circular(5),
-                                                        ),
-                                                      ),
-                                                      child: Center(
-                                                        child: Text(
-                                                          product.offerPercent
-                                                                  ?.toString() ??
-                                                              '0',
-                                                          textAlign:
-                                                              TextAlign.center,
-                                                          style:
-                                                              const TextStyle(
-                                                            fontSize: 10,
-                                                            color: Appcolors
-                                                                .pureWhite,
-                                                            fontWeight:
-                                                                FontWeight.bold,
+                                                  Expanded(
+                                                    child: Padding(
+                                                      padding:
+                                                          const EdgeInsets.all(
+                                                              8.0),
+                                                      child: Container(
+                                                        height: height * 0.026,
+                                                        width: width * 0.1,
+                                                        padding: EdgeInsets.all(
+                                                            ResponsiveInfo
+                                                                    .isMobile(
+                                                                        context)
+                                                                ? 3
+                                                                : 5),
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          color: Appcolors.red,
+                                                          border: Border.all(
+                                                              color: Appcolors
+                                                                  .red),
+                                                          borderRadius:
+                                                              const BorderRadius
+                                                                  .all(
+                                                            Radius.circular(5),
                                                           ),
-                                                          textScaler:
-                                                              TextScaler.linear(
-                                                            MediaQuery.of(
-                                                                    context)
-                                                                .textScaler
-                                                                .scale(1.0),
+                                                        ),
+                                                        child: Center(
+                                                          child: Text(
+                                                            product.offerPercent
+                                                                    ?.toString() ??
+                                                                '0',
+                                                            textAlign: TextAlign
+                                                                .center,
+                                                            style:
+                                                                const TextStyle(
+                                                              fontSize: 10,
+                                                              color: Appcolors
+                                                                  .pureWhite,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .bold,
+                                                            ),
+                                                            textScaler:
+                                                                TextScaler
+                                                                    .linear(
+                                                              MediaQuery.of(
+                                                                      context)
+                                                                  .textScaler
+                                                                  .scale(1.0),
+                                                            ),
                                                           ),
                                                         ),
                                                       ),

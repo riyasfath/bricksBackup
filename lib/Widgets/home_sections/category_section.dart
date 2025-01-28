@@ -119,7 +119,7 @@ class CategorySection extends StatelessWidget {
                                                     : 70,
                                                 height: ResponsiveInfo.isMobile(
                                                         context)
-                                                    ? 60
+                                                    ? 50
                                                     : 70,
                                                 decoration: BoxDecoration(
                                                   border: Border.all(
