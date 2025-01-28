@@ -1,6 +1,5 @@
 import 'package:bricksnmix/Controller/ForgotPasswordController.dart';
 import 'package:bricksnmix/Controller/GetStartedPageController.dart';
-import 'package:bricksnmix/Screens/auth/forgot_password/verification.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
@@ -25,10 +24,6 @@ class _OtpScreenState extends State<OtpScreen> {
 
   @override
   Widget build(BuildContext context) {
-    var screenSize = MediaQuery.of(context).size;
-    var width = screenSize.width;
-    var height = screenSize.height;
-
     return Scaffold(
       backgroundColor: Appcolors.darkSpringGreen,
       appBar: AppBar(
@@ -152,33 +147,33 @@ class _OtpScreenState extends State<OtpScreen> {
                         );
                       }),
                     ),
-                    const SizedBox(height: 20),
-                    const Center(
-                      child: Text(
-                        "Didn't get code yet?",
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.bold,
-                          color: Appcolors.pureWhite,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 5),
-                    Center(
-                      child: InkWell(
-                        onTap: () {
-                          //
-                        },
-                        child: const Text(
-                          "Resend OTP",
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w400,
-                            color: Appcolors.pureWhite,
-                          ),
-                        ),
-                      ),
-                    ),
+                    // const SizedBox(height: 20),
+                    // const Center(
+                    //   child: Text(
+                    //     "Didn't get code yet?",
+                    //     style: TextStyle(
+                    //       fontSize: 13,
+                    //       fontWeight: FontWeight.bold,
+                    //       color: Appcolors.pureWhite,
+                    //     ),
+                    //   ),
+                    // ),
+                    // const SizedBox(height: 5),
+                    // Center(
+                    //   child: InkWell(
+                    //     onTap: () {
+                    //       //
+                    //     },
+                    //     child: const Text(
+                    //       "Resend OTP",
+                    //       style: TextStyle(
+                    //         fontSize: 13,
+                    //         fontWeight: FontWeight.w400,
+                    //         color: Appcolors.pureWhite,
+                    //       ),
+                    //     ),
+                    //   ),
+                    // ),
                     const SizedBox(height: 45),
                     SizedBox(
                       width: double.infinity,

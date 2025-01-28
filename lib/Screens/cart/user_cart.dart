@@ -4,7 +4,7 @@ import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/RatingController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Screens/OrderFlow/order_summary.dart';
-import 'package:bricksnmix/Screens/auth/login.dart';
+import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
 import 'package:bricksnmix/Screens/cart/delete_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/cart/empty_cart.dart';
 import 'package:bricksnmix/Screens/cart/update_bottom_sheet.dart';

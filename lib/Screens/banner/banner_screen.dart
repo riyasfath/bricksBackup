@@ -1,5 +1,5 @@
 import 'package:bricksnmix/Controller/HomeCategoryController.dart';
-import 'package:bricksnmix/Screens/auth/login.dart';
+import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
 import 'package:bricksnmix/Screens/shopping_page/shopping_page.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:carousel_slider/carousel_slider.dart';

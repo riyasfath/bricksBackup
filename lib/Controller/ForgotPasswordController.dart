@@ -1,4 +1,4 @@
-import 'package:bricksnmix/Screens/auth/login.dart';
+import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
 import 'package:bricksnmix/Screens/auth/forgot_password/otp.dart';
 import 'package:bricksnmix/Screens/auth/forgot_password/verification.dart';
 import 'package:bricksnmix/generated/appColors.dart';

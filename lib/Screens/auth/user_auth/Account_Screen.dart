@@ -1,6 +1,6 @@
 import 'package:bricksnmix/Controller/CreateAccountController.dart';
-import 'package:bricksnmix/Screens/auth/login.dart';
-import 'package:bricksnmix/Screens/privacy_policy_page.dart';
+import 'package:bricksnmix/Screens/auth/privacy_policy_page.dart';
+import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';

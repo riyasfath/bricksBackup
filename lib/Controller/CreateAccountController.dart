@@ -1,4 +1,4 @@
-import 'package:bricksnmix/Screens/auth/login.dart';
+import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/services/user_services.dart';
 import 'package:dio/dio.dart';

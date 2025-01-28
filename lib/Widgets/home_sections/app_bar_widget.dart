@@ -1,7 +1,7 @@
 import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Controller/home_controller/LocationController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/logout_popup.dart';
-import 'package:bricksnmix/Screens/auth/login.dart';
+import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
 import 'package:bricksnmix/Widgets/home_sections/notification_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -47,7 +47,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
       children: [
         InkWell(
           onTap: () {
-            // locationController.getCurrentLocation();
+            // Get.to(() => ());
           },
           child: CircleAvatar(
             backgroundColor: Appcolors.darkSpringGreen,

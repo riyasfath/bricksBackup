@@ -1,4 +1,3 @@
-import 'package:bricksnmix/Screens/sellers_dashboardscreen.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:flutter/material.dart';
 
@@ -120,13 +119,7 @@ class _SellersHomepageState extends State<SellersHomepage> {
                             height: ResponsiveInfo.isMobile(context) ? 60 : 75,
                             child: ElevatedButton(
                               onPressed: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) =>
-                                        const SellersDashboardscreen(),
-                                  ),
-                                );
+                               
                               },
                               style: ElevatedButton.styleFrom(
                                   backgroundColor:

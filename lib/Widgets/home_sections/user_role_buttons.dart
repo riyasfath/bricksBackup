@@ -1,6 +1,6 @@
 import 'package:bricksnmix/Screens/Seller/seller_home_page.dart';
 import 'package:bricksnmix/Screens/Seller/seller_login_page.dart';
-import 'package:bricksnmix/Screens/auth/login.dart';
+import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

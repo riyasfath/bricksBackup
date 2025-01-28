@@ -1,5 +1,5 @@
 import 'package:bricksnmix/Controller/LoginController.dart';
-import 'package:bricksnmix/Screens/auth/Account_Screen.dart';
+import 'package:bricksnmix/Screens/auth/user_auth/Account_Screen.dart';
 import 'package:bricksnmix/Screens/auth/forgot_password/email.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -41,15 +41,6 @@ class _LoginState extends State<Login> {
 
     return Scaffold(
       backgroundColor: Appcolors.darkSpringGreen,
-      // appBar: AppBar(
-      //   backgroundColor: Appcolors.darkSpringGreen,
-      //   leading: IconButton(
-      //     onPressed: () {
-      //       Navigator.pop(context);
-      //     },
-      //     icon: const Icon(Icons.arrow_back, color: Appcolors.pureWhite),
-      //   ),
-      // ),
       body: Stack(
         children: [
           Align(

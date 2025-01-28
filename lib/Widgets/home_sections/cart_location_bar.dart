@@ -1,5 +1,5 @@
 import 'package:bricksnmix/Controller/LoginController.dart';
-import 'package:bricksnmix/Screens/auth/login.dart';
+import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
 import 'package:bricksnmix/Screens/cart/user_cart.dart';
 
 import 'package:bricksnmix/generated/appColors.dart';

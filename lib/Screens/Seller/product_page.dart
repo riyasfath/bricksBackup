@@ -1,7 +1,6 @@
 import 'package:bricksnmix/Controller/seller/sellerProductController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/product_delete_popup.dart';
 import 'package:bricksnmix/Screens/Seller/add_product.dart';
-import 'package:bricksnmix/Screens/sellers_dashboardscreen.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/utils/config.dart';
@@ -32,7 +31,7 @@ class ProductPage extends StatelessWidget {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
-            Get.offAll(() => const SellersDashboardscreen());
+            Get.offAll(() => const ());
           },
         ),
         centerTitle: false,

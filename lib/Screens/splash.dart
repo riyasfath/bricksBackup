@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Screens/Home.dart';
-import 'package:bricksnmix/Screens/UserInfoScreen/getStartedPage.dart';
+import 'package:bricksnmix/Screens/auth/user_info_screens/getStartedPage.dart';
 import 'package:bricksnmix/Widgets/no_internet_screen.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';

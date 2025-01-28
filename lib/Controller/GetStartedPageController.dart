@@ -1,5 +1,5 @@
 import 'package:bricksnmix/Screens/Home.dart';
-import 'package:bricksnmix/Screens/UserInfoScreen/UserInfoScreen.dart';
+import 'package:bricksnmix/Screens/auth/user_info_screens/userInfoScreen.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/services/user_services.dart';
 import 'package:get/get.dart';
