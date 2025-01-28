@@ -13,6 +13,7 @@ class HomeCategoryController extends GetxController {
   var subCategoryLoading = false.obs;
   var isProductLoading = false.obs;
   var isSubcategoryWithCategoryLoading = false.obs;
+  var isAllProductLoading = false.obs;
   var errorMessage = ''.obs;
   var productList = <ProductModel>[].obs;
   var subCategoriesProductList = <ProductModel>[].obs;
@@ -155,6 +156,25 @@ class HomeCategoryController extends GetxController {
       print(e);
     } finally {
       isProductLoading(false);
+      update();
+    }
+  }
+
+  Future<void> getAllProducts() async {
+    try {
+      isAllProductLoading(true);
+
+      List<ProductModel> products =
+          await CategoryService.getAllProducts(loginController);
+      if (products.isNotEmpty) {
+        productList.value = products;
+      } else {
+        productList.clear();
+      }
+    } catch (e) {
+      print(e);
+    } finally {
+      isAllProductLoading(false);
       update();
     }
   }

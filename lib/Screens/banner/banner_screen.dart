@@ -1,8 +1,10 @@
+import 'package:bricksnmix/Controller/HomeCategoryController.dart';
 import 'package:bricksnmix/Screens/auth/login.dart';
 import 'package:bricksnmix/Screens/shopping_page/shopping_page.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -14,6 +16,9 @@ class BannerScreen extends StatefulWidget {
 }
 
 class _BannerScreenState extends State<BannerScreen> {
+  final HomeCategoryController homeCategoryController =
+      Get.put(HomeCategoryController());
+
   final List<String> bannerImg = [
     Assets.bannerone,
     Assets.bannertwo,
@@ -27,6 +32,7 @@ class _BannerScreenState extends State<BannerScreen> {
   void _handleBannerTap(int index) {
     switch (index) {
       case 0:
+        homeCategoryController.getAllProducts();
         Navigator.push(
           context,
           MaterialPageRoute(builder: (context) => const ShoppingPage()),

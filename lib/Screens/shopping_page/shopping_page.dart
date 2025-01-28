@@ -145,7 +145,7 @@ class _ShoppingPageState extends State<ShoppingPage> {
                     child: GridView.builder(
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: width > 600 ? 3 : 2,
-                        childAspectRatio: (width / (height / 1.7)),
+                        childAspectRatio: (width / (height / 1.65)),
                         crossAxisSpacing: width * 0.03,
                         mainAxisSpacing: width * 0.03,
                       ),
