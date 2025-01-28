@@ -41,15 +41,15 @@ class _LoginState extends State<Login> {
 
     return Scaffold(
       backgroundColor: Appcolors.darkSpringGreen,
-      appBar: AppBar(
-        backgroundColor: Appcolors.darkSpringGreen,
-        leading: IconButton(
-          onPressed: () {
-            Navigator.pop(context);
-          },
-          icon: const Icon(Icons.arrow_back, color: Appcolors.pureWhite),
-        ),
-      ),
+      // appBar: AppBar(
+      //   backgroundColor: Appcolors.darkSpringGreen,
+      //   leading: IconButton(
+      //     onPressed: () {
+      //       Navigator.pop(context);
+      //     },
+      //     icon: const Icon(Icons.arrow_back, color: Appcolors.pureWhite),
+      //   ),
+      // ),
       body: Stack(
         children: [
           Align(
