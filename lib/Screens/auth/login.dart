@@ -41,6 +41,15 @@ class _LoginState extends State<Login> {
 
     return Scaffold(
       backgroundColor: Appcolors.darkSpringGreen,
+      appBar: AppBar(
+        backgroundColor: Appcolors.darkSpringGreen,
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          icon: const Icon(Icons.arrow_back, color: Appcolors.pureWhite),
+        ),
+      ),
       body: Stack(
         children: [
           Align(
@@ -59,21 +68,24 @@ class _LoginState extends State<Login> {
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
+                      Text(
                         "Hey, Hello 👋",
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 32,
                           color: Appcolors.pureWhite,
                           fontWeight: FontWeight.w700,
                         ),
+                        textScaler: TextScaler.linear(
+                          MediaQuery.of(context).textScaler.scale(1.0),
+                        ),
                       ),
                       const SizedBox(height: 10),
                       const Text(
-                        "Enter your details to access\nyour account",
+                        "Enter your details to access your \naccount",
                         style: TextStyle(
                           fontSize: 14,
                           color: Appcolors.pureWhite,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w400,
                         ),
                       ),
                       const SizedBox(height: 30),
@@ -86,9 +98,14 @@ class _LoginState extends State<Login> {
                         ),
                       ),
                       const SizedBox(height: 30),
-                      const Text(
+                      Text(
                         "Username",
-                        style: TextStyle(color: Appcolors.pureWhite),
+                        style: const TextStyle(
+                            color: Appcolors.pureWhite,
+                            fontWeight: FontWeight.w400),
+                        textScaler: TextScaler.linear(
+                          MediaQuery.of(context).textScaler.scale(1.0),
+                        ),
                       ),
                       const SizedBox(height: 5),
                       SizedBox(
@@ -140,8 +157,8 @@ class _LoginState extends State<Login> {
                             child: const Text(
                               "Forgot Password?",
                               style: TextStyle(
-                                color: Appcolors.yellowOrange,
-                              ),
+                                  color: Appcolors.yellowOrange,
+                                  fontWeight: FontWeight.w400),
                             ),
                           ),
                         ],
@@ -220,12 +237,17 @@ class _LoginState extends State<Login> {
                                         },
                                   child: loginController.loading.isTrue
                                       ? const CircularProgressIndicator()
-                                      : const Text(
+                                      : Text(
                                           'SIGN IN',
-                                          style: TextStyle(
+                                          style: const TextStyle(
                                             fontSize: 15,
                                             color: Appcolors.white,
                                             fontWeight: FontWeight.w600,
+                                          ),
+                                          textScaler: TextScaler.linear(
+                                            MediaQuery.of(context)
+                                                .textScaler
+                                                .scale(1.0),
                                           ),
                                         ),
                                 ),

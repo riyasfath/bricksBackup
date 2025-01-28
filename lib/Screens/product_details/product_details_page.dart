@@ -426,11 +426,12 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                             fontSize: 16,
                                             color: Appcolors.black,
                                           ),
+                                          textAlign: TextAlign.justify,
                                         ),
                                       ),
                                       SizedBox(height: height * 0.01),
                                       const MakeYourOrderSection(),
-                                      // SizedBox(height: height * 0.01),
+
                                       const SimilarProductSection(),
                                       SizedBox(height: height * 0.01),
 
@@ -683,6 +684,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                                     fontSize: 14,
                                                     color: Appcolors.black,
                                                   ),
+                                                  textAlign: TextAlign.justify,
                                                 ),
                                                 const SizedBox(height: 16.0),
                                               ],

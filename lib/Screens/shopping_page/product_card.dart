@@ -68,7 +68,7 @@ class _ProductCardState extends State<ProductCard> {
                   ],
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.all(1.0),
+                  padding: const EdgeInsets.all(10.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
@@ -121,8 +121,12 @@ class _ProductCardState extends State<ProductCard> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              homeCategoryController
-                                  .productList[widget.index].name,
+                              homeCategoryController.productList[widget.index]
+                                          .name.length >
+                                      15
+                                  ? "${homeCategoryController.productList[widget.index].name.substring(0, 15)}.."
+                                  : homeCategoryController
+                                      .productList[widget.index].name,
                               style: const TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold,
