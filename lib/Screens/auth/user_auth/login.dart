@@ -59,15 +59,12 @@ class _LoginState extends State<Login> {
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      const Text(
                         "Hey, Hello 👋",
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 32,
                           color: Appcolors.pureWhite,
                           fontWeight: FontWeight.w700,
-                        ),
-                        textScaler: TextScaler.linear(
-                          MediaQuery.of(context).textScaler.scale(1.0),
                         ),
                       ),
                       const SizedBox(height: 10),
@@ -89,13 +86,11 @@ class _LoginState extends State<Login> {
                         ),
                       ),
                       const SizedBox(height: 30),
-                      Text(
+                      const Text(
                         "Username",
-                        style: const TextStyle(
-                            color: Appcolors.pureWhite,
-                            fontWeight: FontWeight.w400),
-                        textScaler: TextScaler.linear(
-                          MediaQuery.of(context).textScaler.scale(1.0),
+                        style: TextStyle(
+                          color: Appcolors.pureWhite,
+                          fontWeight: FontWeight.w400,
                         ),
                       ),
                       const SizedBox(height: 5),
@@ -148,8 +143,9 @@ class _LoginState extends State<Login> {
                             child: const Text(
                               "Forgot Password?",
                               style: TextStyle(
-                                  color: Appcolors.yellowOrange,
-                                  fontWeight: FontWeight.w400),
+                                color: Appcolors.yellowOrange,
+                                fontWeight: FontWeight.w400,
+                              ),
                             ),
                           ),
                         ],
@@ -228,17 +224,12 @@ class _LoginState extends State<Login> {
                                         },
                                   child: loginController.loading.isTrue
                                       ? const CircularProgressIndicator()
-                                      : Text(
+                                      : const Text(
                                           'SIGN IN',
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 15,
                                             color: Appcolors.white,
                                             fontWeight: FontWeight.w600,
-                                          ),
-                                          textScaler: TextScaler.linear(
-                                            MediaQuery.of(context)
-                                                .textScaler
-                                                .scale(1.0),
                                           ),
                                         ),
                                 ),
