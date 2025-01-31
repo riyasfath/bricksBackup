@@ -89,7 +89,7 @@ class NearestSuppliers extends StatelessWidget {
                                 onPressed: () {
                                   Navigator.of(context).pop();
                                   controller.setPopupShown(true);
-                                  controller.fetchNearestSuppliers();
+                                  // controller.fetchNearestSuppliers();
                                 },
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: Appcolors.blueAccent,

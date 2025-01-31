@@ -4,7 +4,6 @@ import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/domain/sponsorModel.dart';
 import 'package:bricksnmix/domain/supplierBrandModel.dart';
 import 'package:bricksnmix/services/home_services.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 
 class NearestSuppliersController extends GetxController {
@@ -28,51 +27,51 @@ class NearestSuppliersController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    fetchNearestSuppliers();
+    // fetchNearestSuppliers();
   }
 
-  Future<void> fetchNearestSuppliers() async {
-    try {
-      nearestSupplierLoading.value = true;
-      Position position = await getCurrentLocation();
-      final latitude = position.latitude;
-      final longitude = position.longitude;
-      // const latitude = 11.8745;
-      // const longitude = 75.3704;
-      const radius = 10;
-      var suppliers = await HomeServices.getNearestSuppliers(
-        latitude: latitude,
-        longitude: longitude,
-        radius: radius,
-      );
+  // Future<void> fetchNearestSuppliers() async {
+  //   try {
+  //     nearestSupplierLoading.value = true;
+  //     Position position = await getCurrentLocation();
+  //     final latitude = position.latitude;
+  //     final longitude = position.longitude;
+  //     // const latitude = 11.8745;
+  //     // const longitude = 75.3704;
+  //     const radius = 10;
+  //     var suppliers = await HomeServices.getNearestSuppliers(
+  //       latitude: latitude,
+  //       longitude: longitude,
+  //       radius: radius,
+  //     );
 
-      nearestSuppliers.value = suppliers;
-      if (nearestSuppliers.isEmpty) {
-        isPopupShown(false);
-      } else {
-        isPopupShown(true);
-      }
-    } catch (e) {
-      errorMessage.value = e.toString();
-    } finally {
-      nearestSupplierLoading.value = false;
-    }
-  }
+  //     nearestSuppliers.value = suppliers;
+  //     if (nearestSuppliers.isEmpty) {
+  //       isPopupShown(false);
+  //     } else {
+  //       isPopupShown(true);
+  //     }
+  //   } catch (e) {
+  //     errorMessage.value = e.toString();
+  //   } finally {
+  //     nearestSupplierLoading.value = false;
+  //   }
+  // }
 
-  Future<Position> getCurrentLocation() async {
-    bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
-    if (!serviceEnabled) {
-      throw Exception("Location services are disabled");
-    }
+  // Future<Position> getCurrentLocation() async {
+  //   bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+  //   if (!serviceEnabled) {
+  //     throw Exception("Location services are disabled");
+  //   }
 
-    LocationPermission permission = await Geolocator.requestPermission();
-    if (permission == LocationPermission.denied) {
-      throw Exception("Location permission denied");
-    }
+  //   LocationPermission permission = await Geolocator.requestPermission();
+  //   if (permission == LocationPermission.denied) {
+  //     throw Exception("Location permission denied");
+  //   }
 
-    return await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high);
-  }
+  //   return await Geolocator.getCurrentPosition(
+  //       desiredAccuracy: LocationAccuracy.high);
+  // }
 
   Future<void> getAllSupplierBrands(supplierId) async {
     try {
