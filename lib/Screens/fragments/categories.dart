@@ -102,8 +102,9 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
               ),
 
               CategorySectionItems(),
-              const CategorySubcategory(),
-              const CategoryProductGridSection(),
+              CategorySubcategory(),
+
+              //const CategoryProductGridSection(),
               const CategoryFastMoving(),
               // GetBuilder(
               //     init: BannerController(),

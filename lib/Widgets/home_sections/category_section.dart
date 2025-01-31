@@ -64,7 +64,7 @@ class CategorySection extends StatelessWidget {
                           for (int row = 0; row < rows; row++)
                             SizedBox(
                               height:
-                                  ResponsiveInfo.isMobile(context) ? 90 : 150,
+                                  ResponsiveInfo.isMobile(context) ? 100 : 150,
                               width: MediaQuery.of(context).size.width,
                               child: GridView.builder(
                                 padding: EdgeInsets.zero,
@@ -186,11 +186,10 @@ class CategorySection extends StatelessWidget {
                                               ),
                                             ),
                                             Text(
-                                              category.name.length > 7
-                                                  ? '${category.name.substring(0, 7)}..'
-                                                  : category.name,
-                                              maxLines: 1,
-                                              overflow: TextOverflow.ellipsis,
+                                              category.name,
+                                              maxLines: 2,
+                                              overflow: TextOverflow.visible,
+                                              softWrap: true,
                                               style: const TextStyle(
                                                 fontSize: 10,
                                                 fontWeight: FontWeight.w600,
