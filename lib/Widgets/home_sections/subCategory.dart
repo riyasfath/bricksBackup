@@ -54,7 +54,8 @@ class SubCategorySection extends StatelessWidget {
                           removeTop: false,
                           child: SizedBox(
                             width: double.infinity,
-                            height: ResponsiveInfo.isMobile(context) ? 90 : 100,
+                            height:
+                                ResponsiveInfo.isMobile(context) ? 100 : 150,
                             child: ListView.builder(
                               controller:
                                   todaySpecialOfferController.scrollController,
@@ -172,24 +173,27 @@ class SubCategorySection extends StatelessWidget {
                                               ),
                                             ),
                                           ),
-                                          Text(
-                                            category.name.length > 7
-                                                ? '${category.name.substring(0, 7)}..'
-                                                : category.name,
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: TextStyle(
-                                              fontSize: ResponsiveInfo.isMobile(
-                                                      context)
-                                                  ? 10
-                                                  : 13,
-                                              fontWeight: FontWeight.w600,
-                                            ),
-                                            textAlign: TextAlign.center,
-                                            textScaler: TextScaler.linear(
-                                              MediaQuery.of(context)
-                                                  .textScaler
-                                                  .scale(1.0),
+                                          const SizedBox(height: 3),
+                                          SizedBox(
+                                            width: 70,
+                                            child: Text(
+                                              category.name,
+                                              maxLines: 2,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: TextStyle(
+                                                fontSize:
+                                                    ResponsiveInfo.isMobile(
+                                                            context)
+                                                        ? 10
+                                                        : 13,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                              textAlign: TextAlign.center,
+                                              textScaler: TextScaler.linear(
+                                                MediaQuery.of(context)
+                                                    .textScaler
+                                                    .scale(1.0),
+                                              ),
                                             ),
                                           ),
                                         ],
