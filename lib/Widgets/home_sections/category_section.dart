@@ -73,7 +73,7 @@ class CategorySection extends StatelessWidget {
                                 gridDelegate:
                                     const SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: columns,
-                                  childAspectRatio: 0.85,
+                                  childAspectRatio: 0.45,
                                 ),
                                 itemCount: columns,
                                 itemBuilder: (context, index) {
