@@ -169,8 +169,9 @@ class _DashboardState extends State<Dashboard> {
                               const BannerScreen(),
                               SizedBox(height: height * 0.001),
                               CategorySection(),
+                              SizedBox(height: height * 0.01),
                               const SubCategorySection(),
-                              SizedBox(height: height * 0.001),
+                              SizedBox(height: height * 0.01),
                               GetBuilder(
                                 init: Brandcontroller(),
                                 builder: (controller) {

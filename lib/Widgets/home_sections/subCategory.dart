@@ -15,14 +15,21 @@ class SubCategorySection extends StatelessWidget {
     OfferProductController todaySpecialOfferController =
         Get.put(OfferProductController());
 
-    return SizedBox(
+    return Container(
+      color: Appcolors.mintGreen,
       width: double.infinity,
       child: Padding(
         padding: const EdgeInsets.all(5.0),
         child: Column(
           children: [
+            const SizedBox(
+              height: 5,
+            ),
             Row(
               children: [
+                const SizedBox(
+                  width: 5,
+                ),
                 Text(
                   "Sub Categories",
                   style: const TextStyle(
@@ -55,7 +62,7 @@ class SubCategorySection extends StatelessWidget {
                           child: SizedBox(
                             width: double.infinity,
                             height:
-                                ResponsiveInfo.isMobile(context) ? 100 : 150,
+                                ResponsiveInfo.isMobile(context) ? 120 : 150,
                             child: ListView.builder(
                               controller:
                                   todaySpecialOfferController.scrollController,
@@ -96,26 +103,20 @@ class SubCategorySection extends StatelessWidget {
                                             child: Container(
                                               width: ResponsiveInfo.isMobile(
                                                       context)
-                                                  ? 50
-                                                  : 70,
+                                                  ? 55
+                                                  : 80,
                                               height: ResponsiveInfo.isMobile(
                                                       context)
-                                                  ? 50
-                                                  : 70,
+                                                  ? 55
+                                                  : 80,
                                               decoration: BoxDecoration(
                                                 shape: BoxShape.circle,
-                                                gradient: const LinearGradient(
-                                                  colors: [
-                                                    Appcolors.pureWhite,
-                                                    Appcolors.pureWhite,
-                                                  ],
-                                                ),
                                                 border: Border.all(
-                                                  color: Colors.grey,
-                                                  width: 1.5,
+                                                  color: Appcolors.forestGreen,
+                                                  width: 2.0,
                                                 ),
                                               ),
-                                              child: Center(
+                                              child: ClipOval(
                                                 child: controller
                                                                 .subCategoriesList[
                                                                     i]
@@ -146,9 +147,9 @@ class SubCategorySection extends StatelessWidget {
                                                                             r'^/+'),
                                                                         ""))
                                                                 .toString(),
-                                                        height: 30,
-                                                        width: 30,
-                                                        fit: BoxFit.fill,
+                                                        width: double.infinity,
+                                                        height: double.infinity,
+                                                        fit: BoxFit.cover,
                                                         loadingBuilder: (context,
                                                             child,
                                                             loadingProgress) {
@@ -164,12 +165,17 @@ class SubCategorySection extends StatelessWidget {
                                                         },
                                                         errorBuilder: (context,
                                                             error, stackTrace) {
-                                                          return Image.asset(Assets
-                                                              .noImageAvailable);
+                                                          return Image.asset(
+                                                            Assets
+                                                                .noImageAvailable,
+                                                            fit: BoxFit.cover,
+                                                          );
                                                         },
                                                       )
-                                                    : Image.asset(Assets
-                                                        .noImageAvailable),
+                                                    : Image.asset(
+                                                        Assets.noImageAvailable,
+                                                        fit: BoxFit.cover,
+                                                      ),
                                               ),
                                             ),
                                           ),
