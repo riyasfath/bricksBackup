@@ -500,4 +500,74 @@ class UserService {
       return 'An unexpected error occurred';
     }
   }
+
+  static Future<String?> completeSignup(
+    String pUsername,
+    String pFirstname,
+    String pLastname,
+    String pEmail,
+    String pPassword,
+    String pConfirmPassword,
+  ) async {
+    final dio = Dio();
+    try {
+      var data = {
+        'username': pUsername,
+        'firstname': pFirstname,
+        'lastname': pLastname,
+        'email': pEmail,
+        'password': pPassword,
+        'confirm_password': pConfirmPassword,
+      };
+
+      final response = await dio.post(
+        ApiConstants.customerSignupEndpoint,
+        data: data,
+      );
+
+      if (response.statusCode == 201) {
+        return null;
+      } else {
+        return formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
+
+  static Future<String?> createprofiledetail(
+    String pcountry,
+    String pState,
+    String pCity,
+    String pAddress,
+    String pPincode,
+  ) async {
+    final dio = Dio();
+    try {
+      var data = {
+        'country': pcountry,
+        'state': pState,
+        'city': pCity,
+        'address': pAddress,
+        'pincode': pPincode,
+      };
+
+      final response = await dio.post(
+        ApiConstants.customerSignupEndpoint,
+        data: data,
+      );
+
+      if (response.statusCode == 201) {
+        return null;
+      } else {
+        return formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
 }
