@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bricksnmix/Screens/auth/user_auth/Complete_detailspage.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -13,6 +15,26 @@ class OrganizationDetails extends StatefulWidget {
 class _OrganizationDetailsState extends State<OrganizationDetails> {
   bool is_checked = false;
   bool showError = false;
+  bool isMessageVisible = false;
+
+  @override
+  void initState() {
+    super.initState();
+    Future.delayed(const Duration(seconds: 3), () {
+      if (mounted) {
+        setState(() {
+          isMessageVisible = true;
+        });
+      }
+      Timer(const Duration(seconds: 3), () {
+        if (mounted) {
+          setState(() {
+            isMessageVisible = false;
+          });
+        }
+      });
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -145,6 +167,29 @@ class _OrganizationDetailsState extends State<OrganizationDetails> {
                   child: Image.asset(Assets.bricksNewLogo),
                 ),
               ),
+              if (isMessageVisible)
+                AnimatedOpacity(
+                  opacity: isMessageVisible ? 1.0 : 0.0,
+                  duration: const Duration(seconds: 3),
+                  child: Center(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20, vertical: 5),
+                      decoration: BoxDecoration(
+                        color: Appcolors.red,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: const Text(
+                        'Please tick the check box and enter details',
+                        style: TextStyle(
+                          color: Appcolors.pureWhite,
+                          fontWeight: FontWeight.w900,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
             ],
           ),
         ),

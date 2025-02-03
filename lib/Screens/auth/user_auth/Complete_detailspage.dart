@@ -21,6 +21,10 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
   late final TextEditingController pincodeController;
   final GlobalKey<FormState> anFormKey = GlobalKey<FormState>();
 
+  final List<String> countries = ["USA", "India", "Canada"];
+  final List<String> states = ["California", "Texas", "Maharashtra"];
+  final List<String> cities = ["Los Angeles", "Mumbai", "Toronto"];
+
   @override
   void dispose() {
     countryController.dispose();
@@ -46,7 +50,6 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
     CreateProfileDetailsController createprofileController =
         Get.put(CreateProfileDetailsController());
 
-    final anFormKey = GlobalKey<FormState>();
     return Scaffold(
       backgroundColor: Appcolors.darkSpringGreen,
       body: Padding(
@@ -56,9 +59,7 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
             key: anFormKey,
             child: Column(
               children: [
-                const SizedBox(
-                  height: 90,
-                ),
+                const SizedBox(height: 90),
                 const Row(
                   children: [
                     Text(
@@ -71,283 +72,112 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
                     ),
                   ],
                 ),
-                const SizedBox(
-                  height: 25,
-                ),
-                const Row(
-                  children: [
-                    Text(
-                      "Country",
-                      style: TextStyle(
-                        color: Appcolors.pureWhite,
-                      ),
-                    ),
-                    Text(
-                      "*",
-                      style: TextStyle(
-                        color: Appcolors.red,
-                      ),
-                    ),
+                const SizedBox(height: 25),
+                _buildTextFieldDropdown(
+                  controller: countryController,
+                  label: "Country",
+                  isReadOnly: true,
+                  hintText: "Country",
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Required';
+                    }
+                    return null;
+                  },
+                  options: [
+                    'USA',
+                    'India',
+                    'Canada',
+                    "United Arab Emirates",
+                    "United Kingdom",
+                    "United States",
+                    "Vatican City",
+                    "Venezuela",
                   ],
                 ),
-                const SizedBox(
-                  height: 4,
-                ),
-                SizedBox(
-                  width: double.infinity,
-                  height: 40,
-                  child: TextFormField(
-                    obscureText: false,
-                    controller: countryController,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'required';
-                      }
-                      return null;
-                    },
-                    decoration: const InputDecoration(
-                      contentPadding: EdgeInsets.symmetric(
-                          vertical: 16.0, horizontal: 10.0),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.all(
-                          Radius.circular(10),
-                        ),
-                        borderSide: BorderSide.none,
-                      ),
-                      filled: true,
-                      fillColor: Appcolors.white,
-                      hintText: "Country",
-                      hintStyle: TextStyle(fontSize: 12),
-                      errorStyle: TextStyle(height: 0.2),
-                      suffixIcon: Icon(Icons.arrow_drop_down,
-                          color: Appcolors.textGrey),
-                    ),
-                  ),
-                ),
-                const SizedBox(
-                  height: 15,
-                ),
+                const SizedBox(height: 15),
                 Row(
                   children: [
                     Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Row(
-                            children: [
-                              Text(
-                                "State",
-                                style: TextStyle(
-                                  color: Appcolors.pureWhite,
-                                ),
-                              ),
-                              Text(
-                                "*",
-                                style: TextStyle(
-                                  color: Appcolors.red,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 4),
-                          SizedBox(
-                            height: 40,
-                            child: TextFormField(
-                              controller: stateController,
-                              readOnly: true,
-                              validator: (value) {
-                                if (value == null || value.isEmpty) {
-                                  return 'Required';
-                                }
-                                return null;
-                              },
-                              onTap: () {},
-                              decoration: InputDecoration(
-                                contentPadding: const EdgeInsets.symmetric(
-                                    vertical: 16.0, horizontal: 10.0),
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                  borderSide: BorderSide.none,
-                                ),
-                                filled: true,
-                                fillColor: Appcolors.white,
-                                hintText: "State",
-                                hintStyle: const TextStyle(fontSize: 12),
-                                errorStyle: const TextStyle(
-                                  height: 0.2,
-                                ),
-                                suffixIcon: const Icon(Icons.arrow_drop_down,
-                                    color: Appcolors.textGrey),
-                              ),
-                            ),
-                          ),
+                      child: _buildTextFieldDropdown(
+                        controller: stateController,
+                        label: "State",
+                        hintText: "State",
+                        isReadOnly: true,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Required';
+                          }
+                          return null;
+                        },
+                        options: [
+                          "Karnataka",
+                          "Kerala",
+                          "Madhya Pradesh",
+                          "Maharashtra",
+                          "Manipur",
+                          "Meghalaya",
+                          "Mizoram",
+                          "Nagaland",
+                          "Odisha",
                         ],
                       ),
                     ),
                     const SizedBox(width: 20),
                     Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Row(
-                            children: [
-                              Text(
-                                "City",
-                                style: TextStyle(
-                                  color: Appcolors.pureWhite,
-                                ),
-                              ),
-                              Text(
-                                "*",
-                                style: TextStyle(
-                                  color: Appcolors.red,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 4),
-                          SizedBox(
-                            height: 40,
-                            child: TextFormField(
-                              controller: cityController,
-                              readOnly: true,
-                              validator: (value) {
-                                if (value == null || value.isEmpty) {
-                                  return 'Required';
-                                }
-                                return null;
-                              },
-                              onTap: () {},
-                              decoration: InputDecoration(
-                                contentPadding: const EdgeInsets.symmetric(
-                                    vertical: 16.0, horizontal: 10.0),
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                  borderSide: BorderSide.none,
-                                ),
-                                filled: true,
-                                fillColor: Appcolors.white,
-                                hintText: "City",
-                                hintStyle: const TextStyle(fontSize: 12),
-                                errorStyle: const TextStyle(
-                                    height: 0.8, color: Colors.red),
-                                suffixIcon: const Icon(Icons.arrow_drop_down,
-                                    color: Appcolors.textGrey),
-                              ),
-                            ),
-                          ),
+                      child: _buildTextFieldDropdown(
+                        controller: cityController,
+                        label: "City",
+                        hintText: "City",
+                        isReadOnly: true,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Required';
+                          }
+                          return null;
+                        },
+                        options: [
+                          'Palakkad',
+                          'Pathanamthitta',
+                          'Kannur',
+                          'Kozhikkod',
+                          'Wayanad',
+                          'Thrivandrum'
                         ],
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(
-                  height: 10,
+                const SizedBox(height: 10),
+                _buildTextField(
+                  controller: addressController,
+                  label: "Address",
+                  hintText: "Address",
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Required';
+                    }
+                    return null;
+                  },
+                  suffixIcon: null, // Remove the suffix icon
                 ),
-                const Row(
-                  children: [
-                    Text(
-                      "Address",
-                      style: TextStyle(
-                        color: Appcolors.pureWhite,
-                      ),
-                    ),
-                    Text(
-                      "*",
-                      style: TextStyle(
-                        color: Appcolors.red,
-                      ),
-                    ),
-                  ],
+                const SizedBox(height: 10),
+                _buildTextField(
+                  controller: pincodeController,
+                  label: "Pincode",
+                  hintText: "000000",
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Pincode is required';
+                    }
+                    if (!RegExp(r'^\d{6}$').hasMatch(value)) {
+                      return 'Pincode must be 6 digits';
+                    }
+                    return null;
+                  },
+                  suffixIcon: null, // Remove the suffix icon
                 ),
-                const SizedBox(
-                  height: 4,
-                ),
-                SizedBox(
-                  width: double.infinity,
-                  height: 40,
-                  child: TextFormField(
-                    obscureText: false,
-                    controller: addressController,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'required';
-                      }
-                      return null;
-                    },
-                    decoration: const InputDecoration(
-                      contentPadding: EdgeInsets.symmetric(
-                          vertical: 16.0, horizontal: 10.0),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.all(
-                          Radius.circular(10),
-                        ),
-                        borderSide: BorderSide.none,
-                      ),
-                      filled: true,
-                      fillColor: Appcolors.white,
-                      hintText: "Address",
-                      hintStyle: TextStyle(fontSize: 12),
-                      errorStyle: TextStyle(height: 0.2),
-                    ),
-                  ),
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-                const Row(
-                  children: [
-                    Text(
-                      "Pincode",
-                      style: TextStyle(
-                        color: Appcolors.pureWhite,
-                      ),
-                    ),
-                    Text(
-                      "*",
-                      style: TextStyle(
-                        color: Appcolors.red,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(
-                  height: 4,
-                ),
-                SizedBox(
-                  width: double.infinity,
-                  height: 40,
-                  child: TextFormField(
-                    controller: pincodeController,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Pincode is required';
-                      }
-                      if (!RegExp(r'^\d{6}$').hasMatch(value)) {
-                        return 'Pincode must be 6 digits';
-                      }
-                      return null;
-                    },
-                    decoration: const InputDecoration(
-                      contentPadding: EdgeInsets.symmetric(
-                          vertical: 16.0, horizontal: 10.0),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.all(
-                          Radius.circular(10),
-                        ),
-                        borderSide: BorderSide.none,
-                      ),
-                      filled: true,
-                      fillColor: Appcolors.white,
-                      hintText: "000000",
-                      hintStyle: TextStyle(fontSize: 12),
-                      errorStyle: TextStyle(height: 0.2),
-                    ),
-                  ),
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
+                const SizedBox(height: 10),
                 Row(
                   children: [
                     Checkbox(
@@ -364,23 +194,28 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
                         width: 1,
                       ),
                     ),
+                    const Text(
+                      "I understand the ",
+                      style: TextStyle(
+                        color: Appcolors.pureWhite,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
                     InkWell(
                       onTap: () {
                         Get.to(const PrivacyPolicyPage());
                       },
                       child: const Text(
-                        "I understand the terms & policy",
+                        "terms & policy",
                         style: TextStyle(
-                          color: Appcolors.pureWhite,
-                          fontWeight: FontWeight.w400,
+                          color: Appcolors.yellowOrange,
+                          fontWeight: FontWeight.w900,
                         ),
                       ),
-                    )
+                    ),
                   ],
                 ),
-                const SizedBox(
-                  height: 10,
-                ),
+                const SizedBox(height: 10),
                 Obx(() {
                   return SizedBox(
                     width: double.infinity,
@@ -439,6 +274,174 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildTextFieldDropdown({
+    required TextEditingController controller,
+    required String label,
+    required String hintText,
+    required String? Function(String?) validator,
+    bool isReadOnly = false,
+    Widget? suffixIcon,
+    TextInputType keyboardType = TextInputType.text,
+    required List<String> options, // Options list for country/state/city
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Text(
+              label,
+              style: const TextStyle(
+                color: Appcolors.pureWhite,
+              ),
+            ),
+            const Text(
+              "*",
+              style: TextStyle(
+                color: Appcolors.red,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        SizedBox(
+          height: 40,
+          child: TextFormField(
+            cursorColor: Appcolors.darkGreen,
+            controller: controller,
+            readOnly: isReadOnly,
+            keyboardType: keyboardType,
+            validator: validator,
+            decoration: InputDecoration(
+              contentPadding:
+                  const EdgeInsets.symmetric(vertical: 16.0, horizontal: 10.0),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: BorderSide.none,
+              ),
+              filled: true,
+              fillColor: Appcolors.white,
+              hintText: hintText,
+              hintStyle: const TextStyle(fontSize: 12),
+              errorStyle:
+                  const TextStyle(height: 0.2, fontWeight: FontWeight.bold),
+              suffixIcon: GestureDetector(
+                onTap: () => _showDropdownDialog(context, options, controller),
+                child: const Icon(Icons.arrow_drop_down,
+                    color: Appcolors.textGrey),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildTextField({
+    required TextEditingController controller,
+    required String label,
+    required String hintText,
+    required String? Function(String?) validator,
+    bool isReadOnly = false,
+    Widget? suffixIcon,
+    TextInputType keyboardType = TextInputType.text,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Text(
+              label,
+              style: const TextStyle(
+                color: Appcolors.pureWhite,
+              ),
+            ),
+            const Text(
+              "*",
+              style: TextStyle(
+                color: Appcolors.red,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        SizedBox(
+          height: 40,
+          child: TextFormField(
+            cursorColor: Appcolors.darkGreen,
+            controller: controller,
+            readOnly: isReadOnly,
+            keyboardType: keyboardType,
+            validator: validator,
+            decoration: InputDecoration(
+              contentPadding:
+                  const EdgeInsets.symmetric(vertical: 16.0, horizontal: 10.0),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: BorderSide.none,
+              ),
+              filled: true,
+              fillColor: Appcolors.white,
+              hintText: hintText,
+              hintStyle: const TextStyle(fontSize: 12),
+              errorStyle: const TextStyle(height: 0.2),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  void _showDropdownDialog(BuildContext context, List<String> options,
+      TextEditingController controller) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Container(
+            width:
+                MediaQuery.of(context).size.width * 0.8, // 80% of screen width
+            height: 300, // Fixed height for better visibility
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text(
+                  'Select an option',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 10),
+                Expanded(
+                  child: ListView.builder(
+                    shrinkWrap: true,
+                    itemCount: options.length,
+                    itemBuilder: (context, index) {
+                      return ListTile(
+                        title: Text(options[index]),
+                        onTap: () {
+                          controller.text =
+                              options[index]; // Set selected value
+                          Navigator.of(context).pop(); // Close the dialog
+                        },
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

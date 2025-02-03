@@ -16,37 +16,22 @@ class CreateProfile extends StatefulWidget {
 class _CreateProfileState extends State<CreateProfile> {
   bool passwordVisible = true;
   bool confirmPasswordVisible = true;
-  late final TextEditingController usernameController;
-  late final TextEditingController firstnameController;
-  late final TextEditingController lastnameController;
-  late final TextEditingController emailController;
-  late final TextEditingController passwordController;
-  late final TextEditingController confirmPasswordController;
-  final GlobalKey<FormState> anFormKey = GlobalKey<FormState>();
+  final TextEditingController firstnameController = TextEditingController();
+  final TextEditingController lastnameController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+  final TextEditingController confirmPasswordController =
+      TextEditingController();
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   @override
   void dispose() {
-    usernameController.dispose();
     firstnameController.dispose();
     lastnameController.dispose();
     emailController.dispose();
     passwordController.dispose();
     confirmPasswordController.dispose();
-
     super.dispose();
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    passwordVisible = true;
-    confirmPasswordVisible = true;
-    usernameController = TextEditingController();
-    firstnameController = TextEditingController();
-    lastnameController = TextEditingController();
-    emailController = TextEditingController();
-    passwordController = TextEditingController();
-    confirmPasswordController = TextEditingController();
   }
 
   @override
@@ -54,388 +39,115 @@ class _CreateProfileState extends State<CreateProfile> {
     CreateProfileController completesignupController =
         Get.put(CreateProfileController());
 
-    final anFormKey = GlobalKey<FormState>();
     return Scaffold(
       backgroundColor: Appcolors.darkSpringGreen,
       body: Padding(
-        padding: const EdgeInsets.only(left: 30, right: 30, top: 8, bottom: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 8),
         child: SingleChildScrollView(
           child: Form(
-            key: anFormKey,
+            key: formKey,
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(
-                  height: 90,
+                const SizedBox(height: 90),
+                const Text(
+                  "Complete your profile",
+                  style: TextStyle(
+                      fontSize: 26,
+                      fontWeight: FontWeight.w600,
+                      color: Appcolors.pureWhite),
                 ),
-                const Row(
-                  children: [
-                    Text(
-                      "Complete your profile",
-                      style: TextStyle(
-                        fontSize: 26,
-                        fontWeight: FontWeight.w600,
-                        color: Appcolors.pureWhite,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(
-                  height: 30,
-                ),
-                const Row(
-                  children: [
-                    Text(
-                      "Username",
-                      style: TextStyle(
-                        color: Appcolors.pureWhite,
-                      ),
-                    ),
-                    Text(
-                      "*",
-                      style: TextStyle(
-                        color: Appcolors.red,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(
-                  height: 4,
-                ),
-                SizedBox(
-                  width: double.infinity,
-                  height: 40,
-                  child: TextFormField(
-                    obscureText: false,
-                    controller: usernameController,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'required';
-                      }
-                      return null;
-                    },
-                    decoration: const InputDecoration(
-                      contentPadding: EdgeInsets.symmetric(
-                          vertical: 16.0, horizontal: 10.0),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.all(
-                          Radius.circular(10),
-                        ),
-                        borderSide: BorderSide.none,
-                      ),
-                      filled: true,
-                      fillColor: Appcolors.white,
-                      hintText: "Enter Username",
-                      hintStyle: TextStyle(fontSize: 13),
-                      errorStyle: TextStyle(height: 0.2),
-                    ),
-                  ),
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-                const Row(
-                  children: [
-                    Text(
-                      "First Name",
-                      style: TextStyle(
-                        color: Appcolors.pureWhite,
-                      ),
-                    ),
-                    Text(
-                      "*",
-                      style: TextStyle(
-                        color: Appcolors.red,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(
-                  height: 4,
-                ),
-                SizedBox(
-                  width: double.infinity,
-                  height: 40,
-                  child: TextFormField(
-                    obscureText: false,
-                    controller: firstnameController,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'required';
-                      }
-                      return null;
-                    },
-                    decoration: const InputDecoration(
-                      contentPadding: EdgeInsets.symmetric(
-                          vertical: 16.0, horizontal: 10.0),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.all(
-                          Radius.circular(10),
-                        ),
-                        borderSide: BorderSide.none,
-                      ),
-                      filled: true,
-                      fillColor: Appcolors.white,
-                      hintText: "Enter First name",
-                      hintStyle: TextStyle(fontSize: 13),
-                      errorStyle: TextStyle(height: 0.2),
-                    ),
-                  ),
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-                const Row(
-                  children: [
-                    Text(
-                      "Last Name",
-                      style: TextStyle(
-                        color: Appcolors.pureWhite,
-                      ),
-                    ),
-                    Text(
-                      "*",
-                      style: TextStyle(
-                        color: Appcolors.red,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(
-                  height: 4,
-                ),
-                SizedBox(
-                  width: double.infinity,
-                  height: 40,
-                  child: TextFormField(
-                    obscureText: false,
-                    controller: lastnameController,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'required';
-                      }
-                      return null;
-                    },
-                    decoration: const InputDecoration(
-                      contentPadding: EdgeInsets.symmetric(
-                          vertical: 16.0, horizontal: 10.0),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.all(
-                          Radius.circular(10),
-                        ),
-                        borderSide: BorderSide.none,
-                      ),
-                      filled: true,
-                      fillColor: Appcolors.white,
-                      hintText: "Enter Last name",
-                      hintStyle: TextStyle(fontSize: 13),
-                      errorStyle: TextStyle(height: 0.2),
-                    ),
-                  ),
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-                const Row(
-                  children: [
-                    Text(
-                      "Email ID",
-                      style: TextStyle(
-                        color: Appcolors.pureWhite,
-                      ),
-                    ),
-                    Text(
-                      "*",
-                      style: TextStyle(
-                        color: Appcolors.red,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(
-                  height: 4,
-                ),
-                SizedBox(
-                  width: double.infinity,
-                  height: 40,
-                  child: TextFormField(
-                    obscureText: false,
-                    controller: emailController,
-                    validator: (value) {
-                      value = value?.trim();
+                const SizedBox(height: 30),
 
-                      if (value == null || value.isEmpty) {
-                        return 'Please enter your email';
-                      }
-                      if (!RegExp(r'^[^@]+@gmail\.com$').hasMatch(value)) {
-                        return 'Please enter a valid email with @gmail.com';
-                      }
-                      return null;
-                    },
-                    decoration: const InputDecoration(
-                      contentPadding: EdgeInsets.symmetric(
-                          vertical: 16.0, horizontal: 10.0),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.all(
-                          Radius.circular(10),
-                        ),
-                        borderSide: BorderSide.none,
-                      ),
-                      filled: true,
-                      fillColor: Appcolors.white,
-                      hintText: "Enter Email",
-                      hintStyle: TextStyle(fontSize: 13),
-                      errorStyle: TextStyle(height: 0.2),
-                    ),
-                  ),
+                // First Name Field
+                _buildTextField(
+                  label: "First Name",
+                  controller: firstnameController,
+                  hintText: "Enter First Name",
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'First Name is required';
+                    }
+                    return null;
+                  },
                 ),
-                const SizedBox(
-                  height: 10,
-                ),
-                const Row(
-                  children: [
-                    Text(
-                      "Password",
-                      style: TextStyle(
-                        color: Appcolors.pureWhite,
-                      ),
-                    ),
-                    Text(
-                      "*",
-                      style: TextStyle(
-                        color: Appcolors.red,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(
-                  height: 4,
-                ),
-                SizedBox(
-                  width: double.infinity,
-                  height: 40,
-                  child: TextFormField(
-                    obscureText: passwordVisible,
-                    controller: passwordController,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'required';
-                      }
 
-                      if (value.length < 8) {
-                        return 'minimum 8 digits required';
-                      }
+                // Last Name Field
+                _buildTextField(
+                  label: "Last Name",
+                  controller: lastnameController,
+                  hintText: "Enter Last Name",
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Last Name is required';
+                    }
+                    return null;
+                  },
+                ),
 
-                      if (RegExp(r'^[0-9]+$').hasMatch(value)) {
-                        return 'password cannot contain only numeric values';
-                      }
-                      if (!RegExp(r'[!@#$%^&*(),.?":{}|<>]').hasMatch(value)) {
-                        return 'Password must contain at least one special character';
-                      }
+                // Email Field
+                _buildTextField(
+                  label: "Email ID",
+                  controller: emailController,
+                  hintText: "Enter Email",
+                  validator: (value) {
+                    if (value == null || value.trim().isEmpty) {
+                      return 'Please enter your email';
+                    }
+                    if (!RegExp(r'^[a-zA-Z0-9_.+-]+@gmail\.com$')
+                        .hasMatch(value.trim())) {
+                      return 'Please enter a valid email with @gmail.com';
+                    }
+                    return null;
+                  },
+                ),
 
-                      return null;
-                    },
-                    decoration: InputDecoration(
-                      contentPadding: const EdgeInsets.symmetric(
-                          vertical: 16.0, horizontal: 10.0),
-                      border: const OutlineInputBorder(
-                        borderRadius: BorderRadius.all(
-                          Radius.circular(10),
-                        ),
-                        borderSide: BorderSide.none,
-                      ),
-                      filled: true,
-                      fillColor: Appcolors.white,
-                      hintText: "Enter Password",
-                      hintStyle: const TextStyle(fontSize: 13),
-                      errorStyle: const TextStyle(height: 0.2),
-                      suffixIcon: IconButton(
-                        icon: Icon(
-                          passwordVisible
-                              ? Icons.visibility_off
-                              : Icons.visibility,
-                        ),
-                        onPressed: () {
-                          setState(() {
-                            passwordVisible = !passwordVisible;
-                          });
-                        },
-                      ),
-                    ),
-                  ),
+                // Password Field
+                _buildTextField(
+                  label: "Password",
+                  controller: passwordController,
+                  hintText: "Enter Password",
+                  isPassword: true,
+                  passwordVisible: passwordVisible,
+                  toggleVisibility: () =>
+                      setState(() => passwordVisible = !passwordVisible),
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Password is required';
+                    }
+                    if (value.length < 8) {
+                      return 'Password must be at least 8 characters';
+                    }
+                    if (RegExp(r'^[0-9]+$').hasMatch(value)) {
+                      return "Password can't be only numbers";
+                    }
+                    if (!RegExp(r'[!@#$%^&*(),.?":{}|<>]').hasMatch(value)) {
+                      return 'Password must contain at least one special character';
+                    }
+                    return null;
+                  },
                 ),
-                const SizedBox(
-                  height: 10,
-                ),
-                const Row(
-                  children: [
-                    Text(
-                      "Confirm Password",
-                      style: TextStyle(
-                        color: Appcolors.pureWhite,
-                      ),
-                    ),
-                    Text(
-                      "*",
-                      style: TextStyle(
-                        color: Appcolors.red,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(
-                  height: 4,
-                ),
-                SizedBox(
-                  width: double.infinity,
-                  height: 40,
-                  child: TextFormField(
-                    obscureText: confirmPasswordVisible,
-                    controller: confirmPasswordController,
-                    onChanged: (value) {
-                      confirmPasswordController.text = value;
-                    },
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'required';
-                      }
-                      if (value != passwordController.text) {
-                        return 'Confirm password not matching';
-                      }
 
-                      return null;
-                    },
-                    decoration: InputDecoration(
-                      contentPadding: const EdgeInsets.symmetric(
-                          vertical: 16.0, horizontal: 10.0),
-                      border: const OutlineInputBorder(
-                        borderRadius: BorderRadius.all(
-                          Radius.circular(10),
-                        ),
-                        borderSide: BorderSide.none,
-                      ),
-                      filled: true,
-                      fillColor: Appcolors.white,
-                      hintText: "Enter Confirm Password",
-                      hintStyle: const TextStyle(fontSize: 13),
-                      errorStyle: const TextStyle(height: 0.2),
-                      suffixIcon: IconButton(
-                        icon: Icon(
-                          confirmPasswordVisible
-                              ? Icons.visibility_off
-                              : Icons.visibility,
-                        ),
-                        onPressed: () {
-                          setState(() {
-                            confirmPasswordVisible = !confirmPasswordVisible;
-                          });
-                        },
-                      ),
-                    ),
-                  ),
+                // Confirm Password Field
+                _buildTextField(
+                  label: "Confirm Password",
+                  controller: confirmPasswordController,
+                  hintText: "Enter Confirm Password",
+                  isPassword: true,
+                  passwordVisible: confirmPasswordVisible,
+                  toggleVisibility: () => setState(
+                      () => confirmPasswordVisible = !confirmPasswordVisible),
+                  validator: (value) {
+                    if (value == null || value.trim().isEmpty) {
+                      return 'Confirm password is required';
+                    }
+                    if (value != passwordController.text) {
+                      return 'Passwords do not match';
+                    }
+                    return null;
+                  },
                 ),
-                const SizedBox(
-                  height: 20,
-                ),
+                const SizedBox(height: 20),
                 Obx(() {
                   return SizedBox(
                     width: double.infinity,
@@ -445,16 +157,14 @@ class _CreateProfileState extends State<CreateProfile> {
                         backgroundColor: Appcolors.yellowOrange,
                         foregroundColor: Appcolors.white,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
+                            borderRadius: BorderRadius.circular(10)),
                       ),
                       onPressed: completesignupController.isLoading.isTrue
                           ? null
                           : () async {
                               // {
-                              //   if (anFormKey.currentState!.validate()) {
+                              //   if (formKey.currentState!.validate()) {
                               //     completesignupController.postSignup(
-                              //       usernameController.text,
                               //       firstnameController.text,
                               //       lastnameController.text,
                               //       emailController.text,
@@ -470,51 +180,92 @@ class _CreateProfileState extends State<CreateProfile> {
                           : const Text(
                               'Next',
                               style: TextStyle(
-                                fontSize: 15,
-                                color: Appcolors.black,
-                                fontWeight: FontWeight.w600,
-                              ),
+                                  fontSize: 15,
+                                  color: Appcolors.black,
+                                  fontWeight: FontWeight.w600),
                             ),
                     ),
                   );
                 }),
-                const SizedBox(
-                  height: 10,
-                ),
+                const SizedBox(height: 10),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
-                      "Have an account?",
-                      style: TextStyle(color: Appcolors.pureWhite),
-                    ),
+                    const Text("Have an account?",
+                        style: TextStyle(color: Appcolors.pureWhite)),
                     TextButton(
-                      onPressed: () {
-                        Get.offAll(() => const Login());
-                      },
-                      child: const Text(
-                        "SIGN IN ",
-                        style: TextStyle(
-                          color: Appcolors.yellowOrange,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
+                      onPressed: () => Get.offAll(() => const Login()),
+                      child: const Text("SIGN IN",
+                          style: TextStyle(
+                              color: Appcolors.yellowOrange,
+                              fontWeight: FontWeight.bold)),
                     ),
                   ],
                 ),
-                const SizedBox(
-                  height: 15,
-                ),
+                const SizedBox(height: 15),
                 SizedBox(
                   height: 50,
-                  child: Center(
-                    child: Image.asset(Assets.bricksNewLogo),
-                  ),
+                  child: Center(child: Image.asset(Assets.bricksNewLogo)),
                 ),
               ],
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildTextField({
+    required String label,
+    required TextEditingController controller,
+    required String hintText,
+    bool isPassword = false,
+    bool passwordVisible = true,
+    void Function()? toggleVisibility,
+    String? Function(String?)? validator,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Text(label, style: const TextStyle(color: Appcolors.pureWhite)),
+              const Text("*", style: TextStyle(color: Appcolors.red)),
+            ],
+          ),
+          const SizedBox(height: 4),
+          SizedBox(
+            width: double.infinity,
+            height: 40,
+            child: TextFormField(
+              obscureText: isPassword ? passwordVisible : false,
+              controller: controller,
+              validator: validator,
+              decoration: InputDecoration(
+                contentPadding: const EdgeInsets.symmetric(
+                    vertical: 16.0, horizontal: 10.0),
+                border: const OutlineInputBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(10)),
+                    borderSide: BorderSide.none),
+                filled: true,
+                fillColor: Appcolors.white,
+                hintText: hintText,
+                hintStyle: const TextStyle(fontSize: 12),
+                errorStyle: const TextStyle(
+                    height: 0.4, fontSize: 10, fontWeight: FontWeight.bold),
+                suffixIcon: isPassword
+                    ? IconButton(
+                        icon: Icon(passwordVisible
+                            ? Icons.visibility_off
+                            : Icons.visibility),
+                        onPressed: toggleVisibility)
+                    : null,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

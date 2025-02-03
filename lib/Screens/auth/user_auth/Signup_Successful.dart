@@ -1,4 +1,4 @@
-import 'package:bricksnmix/Screens/fragments/Dashboard.dart';
+import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
@@ -23,7 +23,7 @@ class _SignupSuccessfullPageState extends State<SignupSuccessfullPage> {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Image.asset("assets/check_circle.png"),
+                Image.asset(Assets.successfullogo),
                 const Text(
                   "Great!",
                   style: TextStyle(
@@ -58,7 +58,7 @@ class _SignupSuccessfullPageState extends State<SignupSuccessfullPage> {
                       ),
                     ),
                     onPressed: () {
-                      Get.offAll(() => const Dashboard());
+                      Get.offAll(() => const HomeScreen());
                     },
                     child: const Text(
                       'Explore Bricksnmix',
