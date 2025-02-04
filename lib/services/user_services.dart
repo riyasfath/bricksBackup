@@ -149,7 +149,7 @@ class UserService {
 
     final options = Options(
       headers: {
-        'Authorization': 'Token $token',
+        'Authorization': 'JWT $token',
       },
     );
 
@@ -196,7 +196,7 @@ class UserService {
 
       final options = Options(
         headers: {
-          'Authorization': 'Token $token',
+          'Authorization': 'JWT $token',
         },
       );
 
@@ -239,7 +239,7 @@ class UserService {
 
       final options = Options(
         headers: {
-          'Authorization': 'Token $token',
+          'Authorization': 'JWT $token',
         },
       );
 
@@ -324,7 +324,7 @@ class UserService {
 
       final options = Options(
         headers: {
-          'Authorization': 'Token $token',
+          'Authorization': 'JWT $token',
         },
       );
 
