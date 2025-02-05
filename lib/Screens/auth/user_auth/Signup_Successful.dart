@@ -1,4 +1,4 @@
-import 'package:bricksnmix/Screens/fragments/Dashboard.dart';
+import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
@@ -58,7 +58,7 @@ class _SignupSuccessfullPageState extends State<SignupSuccessfullPage> {
                       ),
                     ),
                     onPressed: () {
-                      Get.offAll(() => const Dashboard());
+                      Get.offAll(() => const HomeScreen());
                     },
                     child: const Text(
                       'Explore Bricksnmix',
