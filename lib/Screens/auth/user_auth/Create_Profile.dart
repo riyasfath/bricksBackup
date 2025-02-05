@@ -1,6 +1,5 @@
 import 'package:bricksnmix/Controller/CreateProfileController.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/Organization_Details.dart';
-import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
@@ -49,11 +48,11 @@ class _CreateProfileState extends State<CreateProfile> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(height: 90),
+                const SizedBox(height: 150),
                 const Text(
                   "Complete your profile",
                   style: TextStyle(
-                      fontSize: 26,
+                      fontSize: 24,
                       fontWeight: FontWeight.w600,
                       color: Appcolors.pureWhite),
                 ),
@@ -101,52 +100,68 @@ class _CreateProfileState extends State<CreateProfile> {
                     return null;
                   },
                 ),
-
-                // Password Field
+                // Email Field
                 _buildTextField(
-                  label: "Password",
-                  controller: passwordController,
-                  hintText: "Enter Password",
-                  isPassword: true,
-                  passwordVisible: passwordVisible,
-                  toggleVisibility: () =>
-                      setState(() => passwordVisible = !passwordVisible),
+                  label: "Mobile Number",
+                  controller: emailController,
+                  hintText: "Enter Mobile Number",
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Password is required';
+                      return 'Please enter your phone number';
                     }
-                    if (value.length < 8) {
-                      return 'Password must be at least 8 characters';
-                    }
-                    if (RegExp(r'^[0-9]+$').hasMatch(value)) {
-                      return "Password can't be only numbers";
-                    }
-                    if (!RegExp(r'[!@#$%^&*(),.?":{}|<>]').hasMatch(value)) {
-                      return 'Password must contain at least one special character';
+                    if (value.length != 10 ||
+                        !RegExp(r'^[0-9]+$').hasMatch(value)) {
+                      return 'Please enter a valid 10-digit phone number';
                     }
                     return null;
                   },
                 ),
 
-                // Confirm Password Field
-                _buildTextField(
-                  label: "Confirm Password",
-                  controller: confirmPasswordController,
-                  hintText: "Enter Confirm Password",
-                  isPassword: true,
-                  passwordVisible: confirmPasswordVisible,
-                  toggleVisibility: () => setState(
-                      () => confirmPasswordVisible = !confirmPasswordVisible),
-                  validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
-                      return 'Confirm password is required';
-                    }
-                    if (value != passwordController.text) {
-                      return 'Passwords do not match';
-                    }
-                    return null;
-                  },
-                ),
+                // Password Field
+                // _buildTextField(
+                //   label: "Password",
+                //   controller: passwordController,
+                //   hintText: "Enter Password",
+                //   isPassword: true,
+                //   passwordVisible: passwordVisible,
+                //   toggleVisibility: () =>
+                //       setState(() => passwordVisible = !passwordVisible),
+                //   validator: (value) {
+                //     if (value == null || value.isEmpty) {
+                //       return 'Password is required';
+                //     }
+                //     if (value.length < 8) {
+                //       return 'Password must be at least 8 characters';
+                //     }
+                //     if (RegExp(r'^[0-9]+$').hasMatch(value)) {
+                //       return "Password can't be only numbers";
+                //     }
+                //     if (!RegExp(r'[!@#$%^&*(),.?":{}|<>]').hasMatch(value)) {
+                //       return 'Password must contain at least one special character';
+                //     }
+                //     return null;
+                //   },
+                // ),
+
+                // // Confirm Password Field
+                // _buildTextField(
+                //   label: "Confirm Password",
+                //   controller: confirmPasswordController,
+                //   hintText: "Enter Confirm Password",
+                //   isPassword: true,
+                //   passwordVisible: confirmPasswordVisible,
+                //   toggleVisibility: () => setState(
+                //       () => confirmPasswordVisible = !confirmPasswordVisible),
+                //   validator: (value) {
+                //     if (value == null || value.trim().isEmpty) {
+                //       return 'Confirm password is required';
+                //     }
+                //     if (value != passwordController.text) {
+                //       return 'Passwords do not match';
+                //     }
+                //     return null;
+                //   },
+                // ),
                 const SizedBox(height: 20),
                 Obx(() {
                   return SizedBox(
@@ -188,21 +203,21 @@ class _CreateProfileState extends State<CreateProfile> {
                   );
                 }),
                 const SizedBox(height: 10),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text("Have an account?",
-                        style: TextStyle(color: Appcolors.pureWhite)),
-                    TextButton(
-                      onPressed: () => Get.offAll(() => const Login()),
-                      child: const Text("SIGN IN",
-                          style: TextStyle(
-                              color: Appcolors.yellowOrange,
-                              fontWeight: FontWeight.bold)),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 15),
+                // Row(
+                //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                //   children: [
+                //     const Text("Have an account?",
+                //         style: TextStyle(color: Appcolors.pureWhite)),
+                //     TextButton(
+                //       onPressed: () => Get.offAll(() => const Login()),
+                //       child: const Text("SIGN IN",
+                //           style: TextStyle(
+                //               color: Appcolors.yellowOrange,
+                //               fontWeight: FontWeight.bold)),
+                //     ),
+                //   ],
+                // ),
+                const SizedBox(height: 50),
                 SizedBox(
                   height: 50,
                   child: Center(child: Image.asset(Assets.bricksNewLogo)),
@@ -231,7 +246,11 @@ class _CreateProfileState extends State<CreateProfile> {
         children: [
           Row(
             children: [
-              Text(label, style: const TextStyle(color: Appcolors.pureWhite)),
+              Text(label,
+                  style: const TextStyle(
+                      color: Appcolors.pureWhite,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w400)),
               const Text("*", style: TextStyle(color: Appcolors.red)),
             ],
           ),

@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:bricksnmix/Screens/auth/user_auth/Complete_detailspage.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -51,7 +50,7 @@ class _OrganizationDetailsState extends State<OrganizationDetails> {
                 "Organization Details",
                 style: TextStyle(
                   fontSize: 24,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                   color: Appcolors.pureWhite,
                 ),
               ),
@@ -203,7 +202,10 @@ class _OrganizationDetailsState extends State<OrganizationDetails> {
       children: [
         Text(
           label,
-          style: const TextStyle(color: Appcolors.pureWhite),
+          style: const TextStyle(
+              fontSize: 16,
+              color: Appcolors.pureWhite,
+              fontWeight: FontWeight.w400),
         ),
         const SizedBox(height: 4),
         SizedBox(

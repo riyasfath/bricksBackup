@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Controller/GetStartedPageController.dart';
+import 'package:bricksnmix/Screens/auth/otp_login/Email_Screen.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -99,7 +100,8 @@ class GetStartedPage extends StatelessWidget {
                               children: [
                                 InkWell(
                                   onTap: () {
-                                    controller.onButtonPressed();
+                                    // controller.onButtonPressed();
+                                    Get.offAll(() => const EmailScreen());
                                   },
                                   child: Container(
                                     height: 40,
@@ -117,8 +119,8 @@ class GetStartedPage extends StatelessWidget {
                                                 style: TextStyle(
                                                   color: controller
                                                           .buttonLoading.isTrue
-                                                      ? Appcolors.white
-                                                      : Appcolors.white,
+                                                      ? Appcolors.black
+                                                      : Appcolors.black,
                                                   fontSize: 15,
                                                   fontWeight: FontWeight.w600,
                                                 ),

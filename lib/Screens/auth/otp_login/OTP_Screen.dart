@@ -1,0 +1,158 @@
+import 'package:bricksnmix/Screens/auth/otp_login/Name_Screen.dart';
+import 'package:bricksnmix/generated/appColors.dart';
+import 'package:bricksnmix/generated/assets.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:get/get.dart';
+
+class OTPScreen extends StatefulWidget {
+  final String enteredEmailId;
+  const OTPScreen({super.key, required this.enteredEmailId});
+
+  @override
+  State<OTPScreen> createState() => _OTPScreenState();
+}
+
+class _OTPScreenState extends State<OTPScreen> {
+  final _formKey = GlobalKey<FormState>();
+  final List<String> otpValues = List.generate(6, (_) => '');
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Appcolors.darkSpringGreen,
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.only(
+            left: 30,
+            top: 150,
+            right: 30,
+          ),
+          child: Column(
+            children: [
+              const SizedBox(height: 100),
+              Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      "Sign In with OTP",
+                      style: TextStyle(
+                        fontSize: 32,
+                        fontWeight: FontWeight.w600,
+                        color: Appcolors.pureWhite,
+                      ),
+                    ),
+                    const SizedBox(height: 50),
+                    const Text(
+                      "Enter One-Time OTP",
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w400,
+                        color: Appcolors.pureWhite,
+                      ),
+                    ),
+                    const SizedBox(height: 15),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: List.generate(6, (index) {
+                        return SizedBox(
+                          width: 53,
+                          height: 40,
+                          child: Center(
+                            child: TextFormField(
+                              maxLength: 1,
+                              textAlign: TextAlign.center,
+                              keyboardType: TextInputType.number,
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w500,
+                                color: Appcolors.black,
+                              ),
+                              inputFormatters: [
+                                FilteringTextInputFormatter.digitsOnly
+                              ],
+                              decoration: InputDecoration(
+                                filled: true,
+                                fillColor: Appcolors.pureWhite,
+                                counterText: '',
+                                errorStyle: const TextStyle(height: 0.1),
+                                contentPadding:
+                                    const EdgeInsets.symmetric(vertical: 10),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderSide: const BorderSide(
+                                    color: Appcolors.pureWhite,
+                                  ),
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                              ),
+                              onChanged: (value) {
+                                if (value.isNotEmpty) {
+                                  setState(() {
+                                    otpValues[index] = value;
+                                  });
+                                  FocusScope.of(context).nextFocus();
+                                } else {
+                                  FocusScope.of(context).previousFocus();
+                                }
+                              },
+                            ),
+                          ),
+                        );
+                      }),
+                    ),
+                    const SizedBox(height: 30),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 40,
+                      child: ElevatedButton(
+                        onPressed: () async {
+                          // if (_formKey.currentState!.validate()) {
+                          //   String otp = otpValues.join();
+                          // } else {
+                          //   ScaffoldMessenger.of(context).showSnackBar(
+                          //     const SnackBar(content: Text("Invalid")),
+                          //   );
+                          // }
+                          Get.to(const NameScreen());
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Appcolors.yellowOrange,
+                          foregroundColor: Appcolors.white,
+                          minimumSize: const Size(100, 30),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                        child: const Text(
+                          'Confirm',
+                          style: TextStyle(
+                            fontSize: 15,
+                            color: Appcolors.black,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 150),
+                    SizedBox(
+                      height: 50,
+                      child: Center(
+                        child: Image.asset(Assets.bricksNewLogo),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
