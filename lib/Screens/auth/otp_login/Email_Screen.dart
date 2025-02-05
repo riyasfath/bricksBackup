@@ -120,7 +120,7 @@ class _EmailScreenState extends State<EmailScreen> {
                         //     const SnackBar(content: Text("Invalid")),
                         //   );
                         // }
-                        Get.to(const OTPScreen(
+                        Get.to(() => const OTPScreen(
                           enteredEmailId: '',
                         ));
                       },

@@ -122,7 +122,7 @@ class CategoryService {
 
       final options = Options(
         headers: {
-          'Authorization': 'Bearer $token',
+          'Authorization': 'JWT $token',
         },
       );
 
@@ -182,7 +182,7 @@ class CategoryService {
 
       final options = Options(
         headers: {
-          'Authorization': 'Bearer $token',
+          'Authorization': 'JWT $token',
         },
       );
 
@@ -263,7 +263,7 @@ class CategoryService {
 
       final options = Options(
         headers: {
-          'Authorization': 'Bearer $token',
+          'Authorization': 'JWT $token',
         },
       );
 

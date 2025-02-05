@@ -1,4 +1,3 @@
-import 'package:bricksnmix/domain/offerProductModel.dart';
 import 'package:bricksnmix/domain/offerProductSearchModel.dart';
 import 'package:bricksnmix/utils/constants.dart';
 import 'package:dio/dio.dart';

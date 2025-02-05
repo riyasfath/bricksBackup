@@ -22,7 +22,7 @@ class ProductService {
 
       final options = Options(
         headers: {
-          'Authorization': 'Bearer $token',
+          'Authorization': 'JWT $token',
         },
       );
 

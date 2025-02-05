@@ -1,10 +1,12 @@
 import 'dart:async';
 import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Screens/Home.dart';
+import 'package:bricksnmix/Screens/auth/otp_login/Email_Screen.dart';
 import 'package:bricksnmix/Screens/auth/user_info_screens/getStartedPage.dart';
 import 'package:bricksnmix/Widgets/no_internet_screen.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
+import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/services/session_services.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
@@ -30,16 +32,13 @@ class _SplashState extends State<Splash> {
     var box = await Hive.openBox('userBox');
     String? email = box.get('email');
     String? phone = box.get('phone');
+    String? getStartedStatus = box.get('getStartedStatus');
+    bool loginStatus = await getLoginStatus();
     final LoginController loginController = Get.find();
 
     if (connectionResult == ConnectivityResult.none) {
-      Timer(
-        const Duration(seconds: 3),
-        () => Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (context) => const ScreenNoInternet()),
-        ),
-      );
+      Timer(const Duration(seconds: 3),
+          () => Get.to(() => const ScreenNoInternet()));
     } else {
       SessionServices.getSessionId(
         loginController,
@@ -48,20 +47,13 @@ class _SplashState extends State<Splash> {
       Timer(
         const Duration(seconds: 3),
         () {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(builder: (context) => const HomeScreen()),
-          );
-          if (email == null || phone == null) {
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(builder: (context) => const GetStartedPage()),
-            );
+          Get.offAll(() => const HomeScreen());
+          if (getStartedStatus == null) {
+            Get.offAll(() => const GetStartedPage());
           } else {
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(builder: (context) => const HomeScreen()),
-            );
+            loginStatus
+                ? Get.offAll(() => const HomeScreen())
+                : Get.to(() => const EmailScreen());
           }
         },
       );

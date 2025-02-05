@@ -119,7 +119,7 @@ class _OTPScreenState extends State<OTPScreen> {
                           //     const SnackBar(content: Text("Invalid")),
                           //   );
                           // }
-                          Get.to(const NameScreen());
+                          Get.to(() => const NameScreen());
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Appcolors.yellowOrange,

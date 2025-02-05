@@ -103,7 +103,7 @@ class _NameScreenState extends State<NameScreen> {
                           //     const SnackBar(content: Text("Invalid")),
                           //   );
                           // }
-                          Get.to(const HomeScreen());
+                          Get.to(() => const HomeScreen());
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Appcolors.yellowOrange,

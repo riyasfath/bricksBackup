@@ -5,6 +5,7 @@ import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:hive/hive.dart';
 
 class GetStartedPage extends StatelessWidget {
   const GetStartedPage({super.key});
@@ -99,9 +100,10 @@ class GetStartedPage extends StatelessWidget {
                               alignment: Alignment.center,
                               children: [
                                 InkWell(
-                                  onTap: () {
-                                    // controller.onButtonPressed();
-                                    Get.offAll(() => const EmailScreen());
+                                  onTap: () async {
+                                    var box = await Hive.openBox('userBox');
+                                    box.put('getStartedStatus', "getStarted Clicked");
+                                    Get.to(() => const EmailScreen());
                                   },
                                   child: Container(
                                     height: 40,

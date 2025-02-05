@@ -56,6 +56,7 @@ class UserService {
         print("accessToken ==> $accessToken");
 
         await storeToken(accessToken);
+        await storeLoginStatus(true);
 
         return UserSignInResponse(
           username: username,
@@ -250,6 +251,7 @@ class UserService {
 
       if (response.statusCode == 200) {
         deleteToken();
+        storeLoginStatus(false);
         return null;
       } else {
         return formatErrorMessages(response.data);
