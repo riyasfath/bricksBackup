@@ -31,7 +31,7 @@ class WishlistServices {
 
         final options = Options(
           headers: {
-            'Authorization': 'Token $token',
+            'Authorization': 'JWT $token',
           },
         );
 
@@ -91,7 +91,7 @@ class WishlistServices {
 
       final options = Options(
         headers: {
-          'Authorization': 'Token $token',
+          'Authorization': 'JWT $token',
         },
       );
 
@@ -152,7 +152,7 @@ class WishlistServices {
 
         final options = Options(
           headers: {
-            'Authorization': 'Token $token',
+            'Authorization': 'JWT $token',
           },
         );
 
@@ -212,7 +212,7 @@ class WishlistServices {
 
         final options = Options(
           headers: {
-            'Authorization': 'Token $token',
+            'Authorization': 'JWT $token',
           },
         );
 

@@ -89,6 +89,7 @@ class _LoginState extends State<Login> {
                       const Text(
                         "Username",
                         style: TextStyle(
+                          fontSize: 16,
                           color: Appcolors.pureWhite,
                           fontWeight: FontWeight.w400,
                         ),
@@ -134,7 +135,11 @@ class _LoginState extends State<Login> {
                         children: [
                           const Text(
                             "Password",
-                            style: TextStyle(color: Appcolors.pureWhite),
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: Appcolors.pureWhite,
+                              fontWeight: FontWeight.w400,
+                            ),
                           ),
                           InkWell(
                             onTap: () {
@@ -143,6 +148,7 @@ class _LoginState extends State<Login> {
                             child: const Text(
                               "Forgot Password?",
                               style: TextStyle(
+                                fontSize: 15,
                                 color: Appcolors.yellowOrange,
                                 fontWeight: FontWeight.w400,
                               ),
@@ -228,7 +234,7 @@ class _LoginState extends State<Login> {
                                           'SIGN IN',
                                           style: TextStyle(
                                             fontSize: 15,
-                                            color: Appcolors.white,
+                                            color: Appcolors.black,
                                             fontWeight: FontWeight.w600,
                                           ),
                                         ),
@@ -295,7 +301,7 @@ class _LoginState extends State<Login> {
                           const Text(
                             "Don't Have an account?",
                             style: TextStyle(
-                              fontSize: 15,
+                              fontSize: 16,
                               fontWeight: FontWeight.w400,
                               color: Appcolors.pureWhite,
                             ),
@@ -314,7 +320,7 @@ class _LoginState extends State<Login> {
                               "SIGN UP ",
                               style: TextStyle(
                                 color: Appcolors.yellowOrange,
-                                fontSize: 15,
+                                fontSize: 16,
                                 fontWeight: FontWeight.w400,
                               ),
                             ),

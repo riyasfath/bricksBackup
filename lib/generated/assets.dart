@@ -20,6 +20,7 @@ class Assets {
   static const String assetsBricksnmixsplashlogo =
       'assets/splash/BricksnmixSplashLogo.png';
   static const String bricksNewLogo = 'assets/images/bricksnmix_new_logo.png';
+  static const String successfullogo = 'assets/check_circle.png';
   // static const String assetsFacebook.....RemovebgPreview = 'assets/facebook.....-removebg-preview.png';
   static const String assetsGoods = 'assets/goods.png';
   // static const String assetsGoogle....RemovebgPreview = 'assets/google....-removebg-preview.png';

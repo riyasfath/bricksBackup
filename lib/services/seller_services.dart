@@ -21,7 +21,7 @@ class SellerServices {
 
     final options = Options(
       headers: {
-        'Authorization': 'Token $token',
+        'Authorization': 'JWT $token',
       },
     );
     final response = await dio.get(
@@ -57,7 +57,7 @@ class SellerServices {
 
     final options = Options(
       headers: {
-        'Authorization': 'Token $token',
+        'Authorization': 'JWT $token',
       },
     );
 
@@ -109,7 +109,7 @@ class SellerServices {
 
       final options = Options(
         headers: {
-          'Authorization': 'Token $token',
+          'Authorization': 'JWT $token',
         },
       );
 
@@ -146,7 +146,7 @@ class SellerServices {
 
       final options = Options(
         headers: {
-          'Authorization': 'Token $token',
+          'Authorization': 'JWT $token',
         },
       );
 

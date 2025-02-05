@@ -149,7 +149,7 @@ class UserService {
 
     final options = Options(
       headers: {
-        'Authorization': 'Token $token',
+        'Authorization': 'JWT $token',
       },
     );
 
@@ -196,7 +196,7 @@ class UserService {
 
       final options = Options(
         headers: {
-          'Authorization': 'Token $token',
+          'Authorization': 'JWT $token',
         },
       );
 
@@ -239,7 +239,7 @@ class UserService {
 
       final options = Options(
         headers: {
-          'Authorization': 'Token $token',
+          'Authorization': 'JWT $token',
         },
       );
 
@@ -324,7 +324,7 @@ class UserService {
 
       final options = Options(
         headers: {
-          'Authorization': 'Token $token',
+          'Authorization': 'JWT $token',
         },
       );
 
@@ -502,7 +502,7 @@ class UserService {
   }
 
   static Future<String?> completeSignup(
-    String pUsername,
+    // String pUsername,
     String pFirstname,
     String pLastname,
     String pEmail,
@@ -512,7 +512,7 @@ class UserService {
     final dio = Dio();
     try {
       var data = {
-        'username': pUsername,
+        // 'username': pUsername,
         'firstname': pFirstname,
         'lastname': pLastname,
         'email': pEmail,

@@ -9,12 +9,11 @@ class CreateProfileController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool loginResult = false.obs;
 
-  void postSignup(pUsername, pFirstname, pLastname, pEmail, pPassword,
-      pConfirmPassword) async {
+  void postSignup(
+      pFirstname, pLastname, pEmail, pPassword, pConfirmPassword) async {
     try {
       isLoading(true);
       String? errorMessage = await UserService.completeSignup(
-        pUsername,
         pFirstname,
         pLastname,
         pEmail,

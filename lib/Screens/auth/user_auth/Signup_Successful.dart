@@ -23,7 +23,7 @@ class _SignupSuccessfullPageState extends State<SignupSuccessfullPage> {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Image.asset("assets/check_circle.png"),
+                Image.asset(Assets.successfullogo),
                 const Text(
                   "Great!",
                   style: TextStyle(
