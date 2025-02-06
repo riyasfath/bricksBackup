@@ -1,4 +1,4 @@
-import 'package:bricksnmix/Screens/auth/otp_login/OTP_Screen.dart';
+import 'package:bricksnmix/Controller/AuthController.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/Create_Profile.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -14,6 +14,7 @@ class EmailScreen extends StatefulWidget {
 }
 
 class _EmailScreenState extends State<EmailScreen> {
+  final AuthController authController = Get.put(AuthController());
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _emailController = TextEditingController();
 
@@ -112,33 +113,40 @@ class _EmailScreenState extends State<EmailScreen> {
                   SizedBox(
                     width: double.infinity,
                     height: 40,
-                    child: ElevatedButton(
-                      onPressed: () async {
-                        // if (_formKey.currentState!.validate()) {
-                        // } else {
-                        //   ScaffoldMessenger.of(context).showSnackBar(
-                        //     const SnackBar(content: Text("Invalid")),
-                        //   );
-                        // }
-                        Get.to(() => const OTPScreen(
-                          enteredEmailId: '',
-                        ));
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Appcolors.yellowOrange,
-                        foregroundColor: Appcolors.pureWhite,
-                        minimumSize: const Size(100, 30),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
+                    child: Obx(
+                      () => ElevatedButton(
+                        onPressed: authController.isEmailLoading.isTrue
+                            ? null
+                            : () async {
+                                if (_formKey.currentState!.validate()) {
+                                  authController.postEmailLogin(
+                                    _emailController.text,
+                                    context,
+                                  );
+                                } else {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(content: Text("Invalid")),
+                                  );
+                                }
+                              },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Appcolors.yellowOrange,
+                          foregroundColor: Appcolors.pureWhite,
+                          minimumSize: const Size(100, 30),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
                         ),
-                      ),
-                      child: const Text(
-                        'Get OTP',
-                        style: TextStyle(
-                          fontSize: 15,
-                          color: Appcolors.black,
-                          fontWeight: FontWeight.w600,
-                        ),
+                        child: authController.isEmailLoading.isTrue
+                            ? const CircularProgressIndicator()
+                            : const Text(
+                                'Get OTP',
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  color: Appcolors.black,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
                       ),
                     ),
                   ),
@@ -152,7 +160,7 @@ class _EmailScreenState extends State<EmailScreen> {
                         children: [
                           InkWell(
                             onTap: () {
-                              Get.to(const Login());
+                              Get.to(() => const Login());
                             },
                             child: const Text(
                               "SIGN IN ",
@@ -183,7 +191,7 @@ class _EmailScreenState extends State<EmailScreen> {
                       ),
                       InkWell(
                         onTap: () {
-                          Get.to(const CreateProfile());
+                          Get.to(() => const CreateProfile());
                         },
                         child: const Text(
                           "Register Now",

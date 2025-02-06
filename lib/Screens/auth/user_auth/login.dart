@@ -86,14 +86,27 @@ class _LoginState extends State<Login> {
                         ),
                       ),
                       const SizedBox(height: 30),
-                      const Text(
-                        "Username",
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: Appcolors.pureWhite,
-                          fontWeight: FontWeight.w400,
+                      RichText(
+                        text: const TextSpan(
+                          text: "Email Id ",
+                          style: TextStyle(
+                            fontSize: 16,
+                            color: Appcolors.pureWhite,
+                            fontWeight: FontWeight.w400,
+                          ),
+                          children: [
+                            TextSpan(
+                              text: "*",
+                              style: TextStyle(
+                                color: Appcolors.red,
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
+
                       const SizedBox(height: 5),
                       SizedBox(
                         width: double.infinity,
@@ -120,7 +133,7 @@ class _LoginState extends State<Login> {
                             ),
                             filled: true,
                             fillColor: Appcolors.white,
-                            hintText: "Enter Username",
+                            hintText: "Enter Email Id",
                             errorStyle: TextStyle(height: 0.1),
                             hintStyle: TextStyle(
                               fontSize: 13,
@@ -133,12 +146,24 @@ class _LoginState extends State<Login> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text(
-                            "Password",
-                            style: TextStyle(
-                              fontSize: 16,
-                              color: Appcolors.pureWhite,
-                              fontWeight: FontWeight.w400,
+                          RichText(
+                            text: const TextSpan(
+                              text: "Password ",
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: Appcolors.pureWhite,
+                                fontWeight: FontWeight.w400,
+                              ),
+                              children: [
+                                TextSpan(
+                                  text: "*",
+                                  style: TextStyle(
+                                    color: Appcolors.red,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                           InkWell(
@@ -185,9 +210,11 @@ class _LoginState extends State<Login> {
                             hintStyle: const TextStyle(
                                 fontSize: 13, color: Appcolors.textcolor),
                             suffixIcon: IconButton(
-                              icon: Icon(passwordVisible
-                                  ? Icons.visibility_off
-                                  : Icons.visibility),
+                              icon: Icon(
+                                passwordVisible
+                                    ? Icons.visibility_off
+                                    : Icons.visibility,
+                              ),
                               onPressed: () {
                                 setState(() {
                                   passwordVisible = !passwordVisible;

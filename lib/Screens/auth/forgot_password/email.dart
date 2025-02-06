@@ -161,7 +161,9 @@ class _EmailScreenSectionState extends State<EmailScreenSection> {
                           onPressed: () async {
                             if (_formKey.currentState!.validate()) {
                               forgotPasswordController.postRequestOtp(
-                                  _emailController.text, context);
+                                _emailController.text,
+                                context,
+                              );
                             } else {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(content: Text("Invalid")),
