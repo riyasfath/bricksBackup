@@ -14,11 +14,14 @@ class CompleteDetailsPage extends StatefulWidget {
 
 class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
   bool is_checked = false;
+  bool passwordVisible = true;
   late final TextEditingController countryController;
   late final TextEditingController stateController;
   late final TextEditingController cityController;
   late final TextEditingController addressController;
   late final TextEditingController pincodeController;
+  late final TextEditingController passwordController;
+  late final TextEditingController confirmpasswordController;
   final GlobalKey<FormState> anFormKey = GlobalKey<FormState>();
 
   final List<String> countries = ["USA", "India", "Canada"];
@@ -32,6 +35,8 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
     cityController.dispose();
     addressController.dispose();
     pincodeController.dispose();
+    passwordController.dispose();
+    confirmpasswordController.dispose();
     super.dispose();
   }
 
@@ -43,6 +48,8 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
     cityController = TextEditingController();
     addressController = TextEditingController();
     pincodeController = TextEditingController();
+    passwordController = TextEditingController();
+    confirmpasswordController = TextEditingController();
   }
 
   @override
@@ -59,7 +66,7 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
             key: anFormKey,
             child: Column(
               children: [
-                const SizedBox(height: 90),
+                const SizedBox(height: 60),
                 const Row(
                   children: [
                     Text(
@@ -148,7 +155,7 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 15),
                 _buildTextField(
                   controller: addressController,
                   label: "Address",
@@ -161,7 +168,7 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
                   },
                   suffixIcon: null, // Remove the suffix icon
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 15),
                 _buildTextField(
                   controller: pincodeController,
                   label: "Pincode",
@@ -177,7 +184,75 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
                   },
                   suffixIcon: null, // Remove the suffix icon
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 15),
+                _buildTextField(
+                  controller: passwordController,
+                  label: "Password",
+                  hintText: "******",
+                  isPassword: true,
+                  passwordVisible: passwordVisible,
+                  toggleVisibility: () =>
+                      setState(() => passwordVisible = !passwordVisible),
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Password is required';
+                    }
+                    if (value.length < 8) {
+                      return 'Password must be at least 8 characters';
+                    }
+                    return null;
+                  },
+                  suffixIcon: null, // Remove the suffix icon
+                ),
+                const SizedBox(height: 5),
+                Align(
+                  alignment: Alignment.bottomLeft,
+                  child: RichText(
+                    text: const TextSpan(
+                      style: TextStyle(
+                        fontSize: 10,
+                        color: Appcolors.pureWhite,
+                      ),
+                      children: [
+                        TextSpan(text: "Password must be minimum "),
+                        TextSpan(
+                          text: "8 characters",
+                          style: TextStyle(
+                            color: Appcolors.yellowOrange,
+                          ),
+                        ),
+                        TextSpan(text: " including "),
+                        TextSpan(
+                          text: "uppercase",
+                          style: TextStyle(
+                            color: Appcolors.yellowOrange,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 15),
+                _buildTextField(
+                  controller: confirmpasswordController,
+                  label: "Confirm Password",
+                  hintText: "******",
+                  isPassword: true,
+                  passwordVisible: passwordVisible,
+                  toggleVisibility: () =>
+                      setState(() => passwordVisible = !passwordVisible),
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Password is required';
+                    }
+                    if (value.length < 8) {
+                      return 'Password must be at least 8 characters';
+                    }
+                    return null;
+                  },
+                  suffixIcon: null, // Remove the suffix icon
+                ),
+                const SizedBox(height: 15),
                 Row(
                   children: [
                     Checkbox(
@@ -215,7 +290,7 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 15),
                 Obx(() {
                   return SizedBox(
                     width: double.infinity,
@@ -348,6 +423,9 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
     bool isReadOnly = false,
     Widget? suffixIcon,
     TextInputType keyboardType = TextInputType.text,
+    bool isPassword = false,
+    bool passwordVisible = true,
+    void Function()? toggleVisibility,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -372,6 +450,7 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
         SizedBox(
           height: 40,
           child: TextFormField(
+            obscureText: isPassword ? passwordVisible : false,
             cursorColor: Appcolors.darkGreen,
             controller: controller,
             readOnly: isReadOnly,
@@ -389,6 +468,14 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
               hintText: hintText,
               hintStyle: const TextStyle(fontSize: 12),
               errorStyle: const TextStyle(height: 0.2),
+              suffixIcon: isPassword
+                  ? IconButton(
+                      icon: Icon(passwordVisible
+                          ? Icons.visibility_off
+                          : Icons.visibility),
+                      onPressed: toggleVisibility,
+                    )
+                  : null,
             ),
           ),
         ),

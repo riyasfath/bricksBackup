@@ -19,12 +19,25 @@ class Wishlist extends StatelessWidget {
     var height = screenSize.height;
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Wishlist',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Appcolors.black,
-          ),
+        title: const Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              'Wishlist',
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: Appcolors.black,
+              ),
+            ),
+            Text(
+              "Complete Your Profile !",
+              style: TextStyle(
+                color: Appcolors.red,
+                fontSize: 14,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ],
         ),
       ),
       body: RefreshIndicator(
@@ -35,64 +48,6 @@ class Wishlist extends StatelessWidget {
           padding: const EdgeInsets.all(10.0),
           child: Column(
             children: [
-              // Row(
-              //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              //   children: [
-              //     SizedBox(
-              //       width: width * 0.76,
-              //       height: height * 0.05,
-              //       child: TextFormField(
-              //         decoration: InputDecoration(
-              //           hintText: 'Search',
-              //           border: OutlineInputBorder(
-              //             borderRadius: BorderRadius.circular(9.0),
-              //             borderSide: const BorderSide(
-              //               color: Appcolors.grey,
-              //               width: 1,
-              //             ),
-              //           ),
-              //           filled: true,
-              //           fillColor: Appcolors.pureWhite,
-              //           suffixIcon: const Icon(Icons.search),
-              //           focusedBorder: OutlineInputBorder(
-              //             borderRadius: BorderRadius.circular(8.0),
-              //             borderSide: const BorderSide(
-              //               color: Appcolors.grey,
-              //               style: BorderStyle.solid,
-              //               width: 1,
-              //             ),
-              //           ),
-              //           contentPadding: const EdgeInsets.symmetric(
-              //             vertical: 8.0,
-              //             horizontal: 10.0,
-              //           ),
-              //         ),
-              //         onTap: () {
-              //           Navigator.push(
-              //             context,
-              //             MaterialPageRoute(
-              //               builder: (context) => const CategorySearchPage(),
-              //             ),
-              //           );
-              //         },
-              //       ),
-              //     ),
-              //     const SizedBox(width: 8),
-              //     Container(
-              //       decoration: BoxDecoration(
-              //         borderRadius: BorderRadius.circular(10),
-              //         border: Border.all(
-              //           color: Appcolors.grey,
-              //           width: 1,
-              //         ),
-              //         color: Appcolors.pureWhite,
-              //       ),
-              //       width: width * 0.12,
-              //       height: height * 0.047,
-              //       child: Image.asset("assets/filtericon.png"),
-              //     ),
-              //   ],
-              // ),
               SizedBox(
                 height: height * 0.01,
               ),
@@ -133,6 +88,30 @@ class Wishlist extends StatelessWidget {
               ),
             ],
           ),
+        ),
+      ),
+      bottomNavigationBar: const Padding(
+        padding: EdgeInsets.only(
+          bottom: 5.0,
+          right: 12,
+          left: 12,
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              "Total : ",
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            Text(
+              "5000 ",
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+              ),
+            )
+          ],
         ),
       ),
     );

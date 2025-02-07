@@ -37,8 +37,10 @@ class _SplashState extends State<Splash> {
     final LoginController loginController = Get.find();
 
     if (connectionResult == ConnectivityResult.none) {
-      Timer(const Duration(seconds: 3),
-          () => Get.to(() => const ScreenNoInternet()));
+      Timer(
+        const Duration(seconds: 3),
+        () => Get.to(() => const ScreenNoInternet()),
+      );
     } else {
       SessionServices.getSessionId(
         loginController,
@@ -53,7 +55,8 @@ class _SplashState extends State<Splash> {
           } else {
             loginStatus
                 ? Get.offAll(() => const HomeScreen())
-                : Get.to(() => const EmailScreen());
+                : Get.to(() => const HomeScreen());
+                // Get.to(() => const EmailScreen());
           }
         },
       );

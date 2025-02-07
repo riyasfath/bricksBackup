@@ -52,9 +52,10 @@ class _CreateProfileState extends State<CreateProfile> {
                 const Text(
                   "Complete your profile",
                   style: TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.w600,
-                      color: Appcolors.pureWhite),
+                    fontSize: 24,
+                    fontWeight: FontWeight.w600,
+                    color: Appcolors.pureWhite,
+                  ),
                 ),
                 const SizedBox(height: 30),
 
@@ -71,6 +72,10 @@ class _CreateProfileState extends State<CreateProfile> {
                   },
                 ),
 
+                const SizedBox(
+                  height: 7,
+                ),
+
                 // Last Name Field
                 _buildTextField(
                   label: "Last Name",
@@ -84,6 +89,9 @@ class _CreateProfileState extends State<CreateProfile> {
                   },
                 ),
 
+                const SizedBox(
+                  height: 7,
+                ),
                 // Email Field
                 _buildTextField(
                   label: "Email ID",
@@ -99,6 +107,9 @@ class _CreateProfileState extends State<CreateProfile> {
                     }
                     return null;
                   },
+                ),
+                const SizedBox(
+                  height: 7,
                 ),
                 // Email Field
                 _buildTextField(
@@ -246,15 +257,20 @@ class _CreateProfileState extends State<CreateProfile> {
         children: [
           Row(
             children: [
-              Text(label,
-                  style: const TextStyle(
-                      color: Appcolors.pureWhite,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w400)),
-              const Text("*", style: TextStyle(color: Appcolors.red)),
+              Text(
+                label,
+                style: const TextStyle(
+                  color: Appcolors.pureWhite,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
+              const Text(
+                "*",
+                style: TextStyle(color: Appcolors.red),
+              ),
             ],
           ),
-          const SizedBox(height: 4),
           SizedBox(
             width: double.infinity,
             height: 40,
@@ -266,20 +282,25 @@ class _CreateProfileState extends State<CreateProfile> {
                 contentPadding: const EdgeInsets.symmetric(
                     vertical: 16.0, horizontal: 10.0),
                 border: const OutlineInputBorder(
-                    borderRadius: BorderRadius.all(Radius.circular(10)),
-                    borderSide: BorderSide.none),
+                  borderRadius: BorderRadius.all(Radius.circular(10)),
+                  borderSide: BorderSide.none,
+                ),
                 filled: true,
                 fillColor: Appcolors.white,
                 hintText: hintText,
                 hintStyle: const TextStyle(fontSize: 12),
                 errorStyle: const TextStyle(
-                    height: 0.4, fontSize: 10, fontWeight: FontWeight.bold),
+                  height: 0.4,
+                  fontSize: 10,
+                  fontWeight: FontWeight.bold,
+                ),
                 suffixIcon: isPassword
                     ? IconButton(
                         icon: Icon(passwordVisible
                             ? Icons.visibility_off
                             : Icons.visibility),
-                        onPressed: toggleVisibility)
+                        onPressed: toggleVisibility,
+                      )
                     : null,
               ),
             ),

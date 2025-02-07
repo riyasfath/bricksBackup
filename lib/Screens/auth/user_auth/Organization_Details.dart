@@ -98,12 +98,21 @@ class _OrganizationDetailsState extends State<OrganizationDetails> {
                 ),
               const SizedBox(height: 10),
               buildInputField("Organization Name", "Name"),
+              const SizedBox(height: 5),
               buildInputField("License Number", "License Number"),
-              buildInputField("Account Details", "Account Details"),
+              const SizedBox(height: 5),
+              buildInputField("Bank Name", "Bank Name"),
+              const SizedBox(height: 5),
+              buildInputField("Account Number", "Account Number"),
+              const SizedBox(height: 5),
+              buildInputField("IFSC Code", "IFSC Code"),
+              const SizedBox(height: 5),
               buildInputField("Tax Number", "Tax"),
-              buildInputField("Organization Address", "Organization Address"),
+              const SizedBox(height: 5),
+              buildInputField("Organization Address", "Address"),
+              const SizedBox(height: 5),
               buildInputField("Location", "Location"),
-              const SizedBox(height: 14),
+              const SizedBox(height: 15),
               SizedBox(
                 width: double.infinity,
                 height: 40,
@@ -134,7 +143,7 @@ class _OrganizationDetailsState extends State<OrganizationDetails> {
                   ),
                 ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 14),
               SizedBox(
                 width: double.infinity,
                 height: 40,
@@ -173,7 +182,9 @@ class _OrganizationDetailsState extends State<OrganizationDetails> {
                   child: Center(
                     child: Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 20, vertical: 5),
+                        horizontal: 20,
+                        vertical: 5,
+                      ),
                       decoration: BoxDecoration(
                         color: Appcolors.red,
                         borderRadius: BorderRadius.circular(20),
@@ -203,14 +214,15 @@ class _OrganizationDetailsState extends State<OrganizationDetails> {
         Text(
           label,
           style: const TextStyle(
-              fontSize: 16,
-              color: Appcolors.pureWhite,
-              fontWeight: FontWeight.w400),
+            fontSize: 14,
+            color: Appcolors.pureWhite,
+            fontWeight: FontWeight.w400,
+          ),
         ),
-        const SizedBox(height: 4),
+        // const SizedBox(height: 4),
         SizedBox(
           width: double.infinity,
-          height: 40,
+          height: 38,
           child: TextFormField(
             enabled: is_checked,
             decoration: InputDecoration(
@@ -221,7 +233,7 @@ class _OrganizationDetailsState extends State<OrganizationDetails> {
                 borderSide: BorderSide.none,
               ),
               filled: true,
-              fillColor: is_checked ? Appcolors.white : Colors.grey.shade300,
+              fillColor: is_checked ? Appcolors.pureWhite : Appcolors.pureWhite,
               hintText: hintText,
               hintStyle: const TextStyle(fontSize: 13),
               errorStyle: const TextStyle(height: 0.2),
