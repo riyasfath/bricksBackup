@@ -93,7 +93,7 @@ class BrandRow extends StatelessWidget {
                                                           .selectedIndex
                                                           .value ==
                                                       i
-                                                  ? Appcolors.forestGreen
+                                                  ? Appcolors.royalBlue
                                                   : Appcolors.textGrey
                                                       .withOpacity(0.3),
                                               blurRadius: 3,
@@ -105,7 +105,7 @@ class BrandRow extends StatelessWidget {
                                             color: brandController
                                                         .selectedIndex.value ==
                                                     i
-                                                ? Appcolors.forestGreen
+                                                ? Appcolors.royalBlue
                                                 : Appcolors.textGrey
                                                     .withOpacity(0.4),
                                             width: 1.5,

@@ -1,0 +1,142 @@
+import 'package:bricksnmix/Screens/Home.dart';
+import 'package:bricksnmix/generated/appColors.dart';
+import 'package:bricksnmix/generated/assets.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+class NameScreen extends StatefulWidget {
+  const NameScreen({super.key});
+
+  @override
+  State<NameScreen> createState() => _NameScreenState();
+}
+
+class _NameScreenState extends State<NameScreen> {
+  final _formKey = GlobalKey<FormState>();
+  final TextEditingController _emailController = TextEditingController();
+
+  @override
+  void initState() {
+    _emailController.clear();
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Appcolors.darkSpringGreen,
+      resizeToAvoidBottomInset: true,
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.only(
+            left: 30,
+            top: 150,
+            right: 30,
+            bottom: 0,
+          ),
+          child: Column(
+            children: [
+              const SizedBox(height: 100),
+              Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(height: 100),
+                    const Text(
+                      "First Name",
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w400,
+                        color: Appcolors.pureWhite,
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 8,
+                    ),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 40,
+                      child: TextFormField(
+                        cursorColor: Appcolors.black,
+                        controller: _emailController,
+                        decoration: const InputDecoration(
+                          hintText: "First Name",
+                          errorStyle: TextStyle(
+                            height: 0.1,
+                          ),
+                          hintStyle: TextStyle(
+                            fontSize: 13,
+                            color: Appcolors.textcolor,
+                          ),
+                          filled: true,
+                          fillColor: Appcolors.pureWhite,
+                          contentPadding: EdgeInsets.symmetric(
+                            vertical: 16.0,
+                            horizontal: 10.0,
+                          ),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.all(
+                              Radius.circular(10),
+                            ),
+                            borderSide: BorderSide.none,
+                          ),
+                        ),
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Please enter first name';
+                          }
+
+                          return null;
+                        },
+                      ),
+                    ),
+                    const SizedBox(height: 30),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 40,
+                      child: ElevatedButton(
+                        onPressed: () async {
+                          // if (_formKey.currentState!.validate()) {
+                          // } else {
+                          //   ScaffoldMessenger.of(context).showSnackBar(
+                          //     const SnackBar(content: Text("Invalid")),
+                          //   );
+                          // }
+                          Get.to(() => const HomeScreen());
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Appcolors.yellowOrange,
+                          foregroundColor: Appcolors.pureWhite,
+                          minimumSize: const Size(100, 30),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                        child: const Text(
+                          'Confirm',
+                          style: TextStyle(
+                            fontSize: 15,
+                            color: Appcolors.black,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 150),
+                    SizedBox(
+                      height: 50,
+                      child: Center(
+                        child: Image.asset(Assets.bricksNewLogo),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

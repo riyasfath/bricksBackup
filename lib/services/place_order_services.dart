@@ -18,7 +18,7 @@ class PlaceOrderServices {
 
       final options = Options(
         headers: {
-          'Authorization': 'Token $token',
+          'Authorization': 'JWT $token',
         },
       );
 

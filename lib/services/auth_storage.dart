@@ -27,3 +27,15 @@ Future<void> storeSessionId(String sessionId) async {
 Future<String?> getStoredSessionId() async {
   return await storage.read(key: 'sessionid');
 }
+
+Future<void> storeLoginStatus(bool status) async {
+  await storage.write(
+    key: 'login_status',
+    value: status.toString(),
+  );
+}
+
+Future<bool> getLoginStatus() async {
+  String? status = await storage.read(key: 'login_status');
+  return status == 'true';
+}

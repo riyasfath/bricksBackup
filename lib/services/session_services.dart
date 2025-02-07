@@ -57,7 +57,7 @@ class SessionServices {
     } else {
       final options = Options(
         headers: {
-          'Authorization': 'Token $token',
+          'Authorization': 'JWT $token',
         },
       );
       response = await dioInstance.get(

@@ -19,7 +19,7 @@ class OrderSummaryServices {
 
     final options = Options(
       headers: {
-        'Authorization': 'Token $token',
+        'Authorization': 'JWT $token',
       },
     );
 
@@ -62,7 +62,7 @@ class OrderSummaryServices {
 
     final options = Options(
       headers: {
-        'Authorization': 'Token $token',
+        'Authorization': 'JWT $token',
       },
     );
 

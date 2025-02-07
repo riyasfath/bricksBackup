@@ -73,7 +73,7 @@ class BrandSection extends StatelessWidget {
                                     ));
                               },
                               child: SizedBox(
-                                width: avatarSize + 20,
+                                width: avatarSize + 30,
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -84,26 +84,16 @@ class BrandSection extends StatelessWidget {
                                       decoration: BoxDecoration(
                                         color: Appcolors.pureWhite,
                                         borderRadius: BorderRadius.circular(10),
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color: Appcolors.textGrey
-                                                .withOpacity(0.3),
-                                            blurRadius: 5,
-                                            spreadRadius: 2,
-                                            offset: const Offset(0, 3),
-                                          ),
-                                        ],
                                         border: Border.all(
-                                          color: Appcolors.textGrey
-                                              .withOpacity(0.4),
-                                          width: 1.5,
+                                          color: Appcolors.royalBlue,
+                                          width: 2,
                                         ),
                                       ),
                                       child: isValidUri
                                           ? Center(
                                               child: SizedBox(
-                                                width: 30,
-                                                height: 30,
+                                                width: 40,
+                                                height: 40,
                                                 child: Image.network(
                                                   imageUri,
                                                   fit: BoxFit.fill,

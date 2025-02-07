@@ -26,7 +26,7 @@ class CartServices {
 
       final options = Options(
         headers: {
-          'Authorization': 'Token $token',
+          'Authorization': 'JWT $token',
         },
       );
 
@@ -94,7 +94,7 @@ class CartServices {
 
         final options = Options(
           headers: {
-            'Authorization': 'Token $token',
+            'Authorization': 'JWT $token',
           },
         );
 
@@ -182,7 +182,7 @@ class CartServices {
 
         final options = Options(
           headers: {
-            'Authorization': 'Token $token',
+            'Authorization': 'JWT $token',
           },
         );
 
@@ -245,7 +245,7 @@ class CartServices {
         }
         final options = Options(
           headers: {
-            'Authorization': 'Token $token',
+            'Authorization': 'JWT $token',
           },
         );
         response = await dioInstance.post(

@@ -56,6 +56,7 @@ class UserService {
         print("accessToken ==> $accessToken");
 
         await storeToken(accessToken);
+        await storeLoginStatus(true);
 
         return UserSignInResponse(
           username: username,
@@ -149,7 +150,7 @@ class UserService {
 
     final options = Options(
       headers: {
-        'Authorization': 'Token $token',
+        'Authorization': 'JWT $token',
       },
     );
 
@@ -196,7 +197,7 @@ class UserService {
 
       final options = Options(
         headers: {
-          'Authorization': 'Token $token',
+          'Authorization': 'JWT $token',
         },
       );
 
@@ -239,7 +240,7 @@ class UserService {
 
       final options = Options(
         headers: {
-          'Authorization': 'Token $token',
+          'Authorization': 'JWT $token',
         },
       );
 
@@ -250,6 +251,7 @@ class UserService {
 
       if (response.statusCode == 200) {
         deleteToken();
+        storeLoginStatus(false);
         return null;
       } else {
         return formatErrorMessages(response.data);
@@ -324,7 +326,7 @@ class UserService {
 
       final options = Options(
         headers: {
-          'Authorization': 'Token $token',
+          'Authorization': 'JWT $token',
         },
       );
 
@@ -486,6 +488,125 @@ class UserService {
 
       final response = await dio.post(
         ApiConstants.sendDeviceTokenEndpoint,
+        data: data,
+      );
+
+      if (response.statusCode == 200) {
+        return null;
+      } else {
+        return formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
+
+  static Future<String?> completeSignup(
+    // String pUsername,
+    String pFirstname,
+    String pLastname,
+    String pEmail,
+    String pPassword,
+    String pConfirmPassword,
+  ) async {
+    final dio = Dio();
+    try {
+      var data = {
+        // 'username': pUsername,
+        'firstname': pFirstname,
+        'lastname': pLastname,
+        'email': pEmail,
+        'password': pPassword,
+        'confirm_password': pConfirmPassword,
+      };
+
+      final response = await dio.post(
+        ApiConstants.customerSignupEndpoint,
+        data: data,
+      );
+
+      if (response.statusCode == 201) {
+        return null;
+      } else {
+        return formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
+
+  static Future<String?> createprofiledetail(
+    String pcountry,
+    String pState,
+    String pCity,
+    String pAddress,
+    String pPincode,
+  ) async {
+    final dio = Dio();
+    try {
+      var data = {
+        'country': pcountry,
+        'state': pState,
+        'city': pCity,
+        'address': pAddress,
+        'pincode': pPincode,
+      };
+
+      final response = await dio.post(
+        ApiConstants.customerSignupEndpoint,
+        data: data,
+      );
+
+      if (response.statusCode == 201) {
+        return null;
+      } else {
+        return formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
+
+  static Future<String?> requestEmailLogin(String pEmailId) async {
+    final dio = Dio();
+    try {
+      var data = {'email': pEmailId};
+
+      final response = await dio.post(
+        ApiConstants.requestEmailLoginEndpoint,
+        data: data,
+      );
+
+      print("response.statusCode ${response.statusCode}");
+
+      if (response.statusCode == 200) {
+        return null;
+      } else {
+        return formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
+
+  static Future<String?> sendOtpForLogin(
+    String pEmailId,
+    String pOtp,
+  ) async {
+    final dio = Dio();
+    try {
+      var data = {'email': pEmailId, 'otp': pOtp};
+
+      final response = await dio.post(
+        ApiConstants.otpVerifyEndpoint,
         data: data,
       );
 

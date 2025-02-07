@@ -28,6 +28,7 @@ class Appcolors {
   static const yellow = Colors.yellow;
 
   static const amber = Colors.amber;
+  static const mintGreen = Color(0xFFE8FDE7);
   static const forestGreen = Color(0xFF05BF02);
   static const forestGreenBorderColor = Color.fromARGB(255, 144, 243, 141);
   static const buttonDisableColor = Color.fromARGB(255, 197, 246, 197);
@@ -45,6 +46,7 @@ class Appcolors {
   static const darkMagenta = Color(0x59566245);
   static const pureWhite = Colors.white;
   static const navyBlue = Color(0xFF233FA3);
+  static const royalBlue = Color(0xFF3658D0);
   static const stockColor = Color.fromARGB(255, 228, 229, 230);
   static const cobaltBlue = Color.fromARGB(85, 230, 97, 119);
   static const backgroundsplash = Color.fromARGB(255, 3, 110, 57);

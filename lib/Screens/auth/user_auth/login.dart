@@ -1,6 +1,6 @@
 import 'package:bricksnmix/Controller/LoginController.dart';
-import 'package:bricksnmix/Screens/auth/user_auth/Account_Screen.dart';
 import 'package:bricksnmix/Screens/auth/forgot_password/email.dart';
+import 'package:bricksnmix/Screens/auth/user_auth/Create_Profile.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
@@ -86,13 +86,27 @@ class _LoginState extends State<Login> {
                         ),
                       ),
                       const SizedBox(height: 30),
-                      const Text(
-                        "Username",
-                        style: TextStyle(
-                          color: Appcolors.pureWhite,
-                          fontWeight: FontWeight.w400,
+                      RichText(
+                        text: const TextSpan(
+                          text: "Email Id ",
+                          style: TextStyle(
+                            fontSize: 16,
+                            color: Appcolors.pureWhite,
+                            fontWeight: FontWeight.w400,
+                          ),
+                          children: [
+                            TextSpan(
+                              text: "*",
+                              style: TextStyle(
+                                color: Appcolors.red,
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
+
                       const SizedBox(height: 5),
                       SizedBox(
                         width: double.infinity,
@@ -119,7 +133,7 @@ class _LoginState extends State<Login> {
                             ),
                             filled: true,
                             fillColor: Appcolors.white,
-                            hintText: "Enter Username",
+                            hintText: "Enter Email Id",
                             errorStyle: TextStyle(height: 0.1),
                             hintStyle: TextStyle(
                               fontSize: 13,
@@ -132,9 +146,25 @@ class _LoginState extends State<Login> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text(
-                            "Password",
-                            style: TextStyle(color: Appcolors.pureWhite),
+                          RichText(
+                            text: const TextSpan(
+                              text: "Password ",
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: Appcolors.pureWhite,
+                                fontWeight: FontWeight.w400,
+                              ),
+                              children: [
+                                TextSpan(
+                                  text: "*",
+                                  style: TextStyle(
+                                    color: Appcolors.red,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                           InkWell(
                             onTap: () {
@@ -143,6 +173,7 @@ class _LoginState extends State<Login> {
                             child: const Text(
                               "Forgot Password?",
                               style: TextStyle(
+                                fontSize: 15,
                                 color: Appcolors.yellowOrange,
                                 fontWeight: FontWeight.w400,
                               ),
@@ -179,9 +210,11 @@ class _LoginState extends State<Login> {
                             hintStyle: const TextStyle(
                                 fontSize: 13, color: Appcolors.textcolor),
                             suffixIcon: IconButton(
-                              icon: Icon(passwordVisible
-                                  ? Icons.visibility_off
-                                  : Icons.visibility),
+                              icon: Icon(
+                                passwordVisible
+                                    ? Icons.visibility_off
+                                    : Icons.visibility,
+                              ),
                               onPressed: () {
                                 setState(() {
                                   passwordVisible = !passwordVisible;
@@ -228,7 +261,7 @@ class _LoginState extends State<Login> {
                                           'SIGN IN',
                                           style: TextStyle(
                                             fontSize: 15,
-                                            color: Appcolors.white,
+                                            color: Appcolors.black,
                                             fontWeight: FontWeight.w600,
                                           ),
                                         ),
@@ -295,7 +328,7 @@ class _LoginState extends State<Login> {
                           const Text(
                             "Don't Have an account?",
                             style: TextStyle(
-                              fontSize: 15,
+                              fontSize: 16,
                               fontWeight: FontWeight.w400,
                               color: Appcolors.pureWhite,
                             ),
@@ -305,15 +338,16 @@ class _LoginState extends State<Login> {
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) => const CreateAccount(),
-                                ),
+                                    builder: (context) => const CreateProfile()
+                                    //const CreateAccount(),
+                                    ),
                               );
                             },
                             child: const Text(
                               "SIGN UP ",
                               style: TextStyle(
                                 color: Appcolors.yellowOrange,
-                                fontSize: 15,
+                                fontSize: 16,
                                 fontWeight: FontWeight.w400,
                               ),
                             ),

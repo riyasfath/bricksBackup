@@ -4,6 +4,7 @@ import 'package:bricksnmix/Controller/ProfileController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/logout_popup.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/coming_soon_snackbar.dart';
 import 'package:bricksnmix/Screens/address/select_address.dart';
+import 'package:bricksnmix/Screens/auth/user_auth/Create_Profile.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/edit_profile.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
 import 'package:bricksnmix/Screens/profile/about_screen.dart';
@@ -52,12 +53,38 @@ class _ProfilePageState extends State<ProfilePage> {
     return Scaffold(
       body: SafeArea(
         child: ListView(
-          padding: EdgeInsets.all(width * 0.04),
+          padding: EdgeInsets.only(
+            left: width * 0.04,
+            right: width * 0.04,
+            top: width * 0.02,
+            bottom: width * 0.04,
+          ),
           children: [
             Column(
               children: [
-                SizedBox(height: height * 0.02),
-
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      "Complete Your Registration !",
+                      style: TextStyle(
+                        fontSize: 12,
+                      ),
+                    ),
+                    InkWell(
+                      onTap: () => Get.to(() => const CreateProfile()),
+                      child: const Text(
+                        "Click Here",
+                        style: TextStyle(
+                          color: Appcolors.forestGreen,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 12,
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+                SizedBox(height: height * 0.01),
                 Obx(
                   () {
                     if (profileController.hiveEmailId.isNotEmpty ||

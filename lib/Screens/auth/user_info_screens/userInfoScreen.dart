@@ -67,8 +67,54 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        // const Text(
+                        //   "Email ID",
+                        //   style: TextStyle(color: Appcolors.pureWhite),
+                        // ),
+                        // const SizedBox(height: 5),
+                        // SizedBox(
+                        //   width: double.infinity,
+                        //   height: 40,
+                        //   child: TextFormField(
+                        //     cursorColor: Appcolors.darkSpringGreen,
+                        //     obscureText: false,
+                        //     controller: _emailController,
+                        //     validator: (value) {
+                        //       value = value?.trim();
+
+                        //       if (value == null || value.isEmpty) {
+                        //         return 'Please enter your email';
+                        //       }
+                        //       if (!RegExp(r'^[^@]+@gmail\.com$')
+                        //           .hasMatch(value)) {
+                        //         return 'Please enter a valid email with @gmail.com';
+                        //       }
+                        //       return null;
+                        //     },
+                        //     decoration: const InputDecoration(
+                        //       contentPadding: EdgeInsets.symmetric(
+                        //         vertical: 16.0,
+                        //         horizontal: 10.0,
+                        //       ),
+                        //       border: OutlineInputBorder(
+                        //         borderRadius: BorderRadius.all(
+                        //           Radius.circular(10),
+                        //         ),
+                        //         borderSide: BorderSide.none,
+                        //       ),
+                        //       filled: true,
+                        //       fillColor: Appcolors.white,
+                        //       hintText: "Enter Email",
+                        //       errorStyle: TextStyle(height: 0.1),
+                        //       hintStyle: TextStyle(
+                        //         fontSize: 13,
+                        //         color: Appcolors.textcolor,
+                        //       ),
+                        //     ),
+                        //   ),
+                        // ),
                         const Text(
-                          "Email ID",
+                          "First Name",
                           style: TextStyle(color: Appcolors.pureWhite),
                         ),
                         const SizedBox(height: 5),
@@ -85,10 +131,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                               if (value == null || value.isEmpty) {
                                 return 'Please enter your email';
                               }
-                              if (!RegExp(r'^[^@]+@gmail\.com$')
-                                  .hasMatch(value)) {
-                                return 'Please enter a valid email with @gmail.com';
-                              }
+
                               return null;
                             },
                             decoration: const InputDecoration(
@@ -104,7 +147,7 @@ class _UserInfoScreenState extends State<UserInfoScreen> {
                               ),
                               filled: true,
                               fillColor: Appcolors.white,
-                              hintText: "Enter Email",
+                              hintText: "Enter Firstname",
                               errorStyle: TextStyle(height: 0.1),
                               hintStyle: TextStyle(
                                 fontSize: 13,

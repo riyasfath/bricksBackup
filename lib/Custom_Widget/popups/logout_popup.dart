@@ -1,6 +1,7 @@
 import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Controller/ProfileController.dart';
 import 'package:bricksnmix/Screens/Home.dart';
+import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -43,14 +44,16 @@ void showLogoutDialog(BuildContext context,
                 child: const Text(
                   "Cancel",
                   style: TextStyle(
-                      fontSize: 15,
-                      color: Colors.black,
-                      fontWeight: FontWeight.bold),
+                    fontSize: 15,
+                    color: Colors.black,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
               TextButton(
                 onPressed: () async {
                   Get.back();
+                  await storeLoginStatus(false);
                   await loginController.userLogout();
                   onConfirmLogout();
                   Get.offAll(

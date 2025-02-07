@@ -66,6 +66,9 @@ class ApiConstants {
       '$SERVER_URL/accounts/customer/signup/';
   static String userSimpleProfileEndpoint =
       '$SERVER_URL/accounts/simple-profile/';
+  static String requestEmailLoginEndpoint =
+      '$SERVER_URL/accounts/otp/login/request/';
+  static String otpVerifyEndpoint = '$SERVER_URL/accounts/otp/login/verify/';
 
   // Get all products
   static String getSimilarProductEndpoint =

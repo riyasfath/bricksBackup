@@ -39,7 +39,7 @@ class HomeServices {
 
       final options = Options(
         headers: {
-          'Authorization': 'Token $token',
+          'Authorization': 'JWT $token',
         },
       );
 
@@ -146,7 +146,7 @@ class HomeServices {
 
       final options = Options(
         headers: {
-          'Authorization': 'Token $token',
+          'Authorization': 'JWT $token',
         },
       );
 
@@ -209,7 +209,7 @@ class HomeServices {
 
       final options = Options(
         headers: {
-          'Authorization': 'Bearer $token',
+          'Authorization': 'JWT $token',
         },
       );
       response = await dioInstance.get(
@@ -283,7 +283,7 @@ class HomeServices {
     } else {
       final options = Options(
         headers: {
-          'Authorization': 'Bearer $token',
+          'Authorization': 'JWT $token',
         },
       );
 
@@ -337,7 +337,7 @@ class HomeServices {
     } else {
       final options = Options(
         headers: {
-          'Authorization': 'Bearer $token',
+          'Authorization': 'JWT $token',
         },
       );
 
@@ -517,7 +517,7 @@ class HomeServices {
 
       final options = Options(
         headers: {
-          'Authorization': 'Token $token',
+          'Authorization': 'JWT $token',
         },
       );
 
@@ -573,7 +573,7 @@ class HomeServices {
 
       final options = Options(
         headers: {
-          'Authorization': 'Token $token',
+          'Authorization': 'JWT $token',
         },
       );
       final response = await dio.get(
@@ -618,7 +618,7 @@ class HomeServices {
 
       final options = Options(
         headers: {
-          'Authorization': 'Token $token',
+          'Authorization': 'JWT $token',
         },
       );
 

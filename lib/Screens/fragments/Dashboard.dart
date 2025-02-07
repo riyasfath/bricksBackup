@@ -108,7 +108,19 @@ class _DashboardState extends State<Dashboard> {
               ),
               child: Column(
                 children: [
-                  const SizedBox(height: 15),
+                  const SizedBox(height: 5),
+                  const Align(
+                    alignment: Alignment.topRight,
+                    child: Text(
+                      "Complete Your Profile!",
+                      style: TextStyle(
+                        color: Appcolors.red,
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 3),
                   AppBarWidget(onExpandToggle: toggleExpandedContainer),
                   Expanded(
                     flex: 6,
@@ -169,8 +181,9 @@ class _DashboardState extends State<Dashboard> {
                               const BannerScreen(),
                               SizedBox(height: height * 0.001),
                               CategorySection(),
+                              SizedBox(height: height * 0.01),
                               const SubCategorySection(),
-                              SizedBox(height: height * 0.001),
+                              SizedBox(height: height * 0.01),
                               GetBuilder(
                                 init: Brandcontroller(),
                                 builder: (controller) {

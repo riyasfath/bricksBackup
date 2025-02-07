@@ -64,7 +64,7 @@ class CategorySection extends StatelessWidget {
                           for (int row = 0; row < rows; row++)
                             SizedBox(
                               height:
-                                  ResponsiveInfo.isMobile(context) ? 100 : 150,
+                                  ResponsiveInfo.isMobile(context) ? 110 : 150,
                               width: MediaQuery.of(context).size.width,
                               child: GridView.builder(
                                 padding: EdgeInsets.zero,
@@ -73,7 +73,7 @@ class CategorySection extends StatelessWidget {
                                 gridDelegate:
                                     const SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: columns,
-                                  childAspectRatio: 0.45,
+                                  childAspectRatio: 0.40,
                                 ),
                                 itemCount: columns,
                                 itemBuilder: (context, index) {
@@ -85,7 +85,6 @@ class CategorySection extends StatelessWidget {
                                           .categories.length) {
                                     var category = homeCategoryController
                                         .categories[categoryIndex];
-                                    // String? imageUrl = category.image;
 
                                     return GestureDetector(
                                       onTap: () {
@@ -112,77 +111,112 @@ class CategorySection extends StatelessWidget {
                                             Padding(
                                               padding:
                                                   const EdgeInsets.all(8.0),
-                                              child: Container(
-                                                width: ResponsiveInfo.isMobile(
-                                                        context)
-                                                    ? 50
-                                                    : 70,
-                                                height: ResponsiveInfo.isMobile(
-                                                        context)
-                                                    ? 50
-                                                    : 70,
-                                                decoration: BoxDecoration(
-                                                  border: Border.all(
-                                                    color: Appcolors.grey,
-                                                    width: 1.5,
+                                              child: Stack(
+                                                alignment: Alignment.center,
+                                                children: [
+                                                  // Outer Circle
+                                                  Container(
+                                                    width: (ResponsiveInfo
+                                                                .isMobile(
+                                                                    context)
+                                                            ? 50
+                                                            : 70) +
+                                                        10,
+                                                    height: (ResponsiveInfo
+                                                                .isMobile(
+                                                                    context)
+                                                            ? 50
+                                                            : 70) +
+                                                        10,
+                                                    decoration: BoxDecoration(
+                                                      shape: BoxShape.circle,
+                                                      border: Border.all(
+                                                        color: Appcolors
+                                                            .forestGreen,
+                                                        width: 2.5,
+                                                      ),
+                                                    ),
                                                   ),
-                                                  shape: BoxShape.circle,
-                                                ),
-                                                child: Center(
-                                                  child: category.image !=
-                                                              null &&
-                                                          category
-                                                              .image!.isNotEmpty
-                                                      ? ClipRRect(
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(8),
-                                                          child: Image.network(
-                                                            Uri.tryParse(category
-                                                                            .image!)
-                                                                        ?.isAbsolute ==
-                                                                    true
-                                                                ? category
-                                                                    .image!
-                                                                : Uri.parse(category
+
+                                                  // Inner Circle (Existing Code)
+                                                  Container(
+                                                    width:
+                                                        ResponsiveInfo.isMobile(
+                                                                context)
+                                                            ? 50
+                                                            : 70,
+                                                    height:
+                                                        ResponsiveInfo.isMobile(
+                                                                context)
+                                                            ? 50
+                                                            : 70,
+                                                    decoration: BoxDecoration(
+                                                      border: Border.all(
+                                                        color: Appcolors.grey,
+                                                        width: 1.5,
+                                                      ),
+                                                      shape: BoxShape.circle,
+                                                    ),
+                                                    child: Center(
+                                                      child: category.image !=
+                                                                  null &&
+                                                              category.image!
+                                                                  .isNotEmpty
+                                                          ? ClipOval(
+                                                              // Changed ClipRRect to ClipOval for circular effect
+                                                              child:
+                                                                  Image.network(
+                                                                Uri.tryParse(category.image!)
+                                                                            ?.isAbsolute ==
+                                                                        true
+                                                                    ? category
                                                                         .image!
-                                                                        .replaceFirst(
+                                                                    : Uri.parse(category.image!.replaceFirst(
                                                                             RegExp(r'^/+'),
                                                                             ""))
-                                                                    .toString(),
-                                                            fit: BoxFit.contain,
-                                                            loadingBuilder:
-                                                                (context, child,
-                                                                    loadingProgress) {
-                                                              if (loadingProgress ==
-                                                                  null) {
-                                                                return child;
-                                                              } else {
-                                                                return const Center(
-                                                                  child:
-                                                                      CircularProgressIndicator(),
-                                                                );
-                                                              }
-                                                            },
-                                                            errorBuilder:
-                                                                (context, error,
-                                                                    stackTrace) {
-                                                              return Image
-                                                                  .asset(
-                                                                Assets
-                                                                    .noImageAvailable,
+                                                                        .toString(),
                                                                 fit: BoxFit
-                                                                    .contain,
-                                                              );
-                                                            },
-                                                          ),
-                                                        )
-                                                      : Image.asset(
-                                                          Assets
-                                                              .noImageAvailable,
-                                                          fit: BoxFit.contain,
-                                                        ),
-                                                ),
+                                                                    .cover,
+                                                                width: double
+                                                                    .infinity,
+                                                                height: double
+                                                                    .infinity,
+                                                                loadingBuilder:
+                                                                    (context,
+                                                                        child,
+                                                                        loadingProgress) {
+                                                                  if (loadingProgress ==
+                                                                      null) {
+                                                                    return child;
+                                                                  } else {
+                                                                    return const Center(
+                                                                      child:
+                                                                          CircularProgressIndicator(),
+                                                                    );
+                                                                  }
+                                                                },
+                                                                errorBuilder:
+                                                                    (context,
+                                                                        error,
+                                                                        stackTrace) {
+                                                                  return Image
+                                                                      .asset(
+                                                                    Assets
+                                                                        .noImageAvailable,
+                                                                    fit: BoxFit
+                                                                        .cover,
+                                                                  );
+                                                                },
+                                                              ),
+                                                            )
+                                                          : Image.asset(
+                                                              Assets
+                                                                  .noImageAvailable,
+                                                              fit: BoxFit.cover,
+                                                            ),
+                                                    ),
+                                                  ),
+                                                ],
                                               ),
                                             ),
                                             Text(

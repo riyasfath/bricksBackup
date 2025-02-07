@@ -194,14 +194,6 @@ class _OtpScreenState extends State<OtpScreen> {
                                 const SnackBar(content: Text("Invalid")),
                               );
                             }
-                            // Navigator.push(
-                            //   context,
-                            //   MaterialPageRoute(
-                            //       builder: (context) => VerificationScreen(  // Given for Screen checking purpose
-                            //             otp: '',
-                            //             enteredEmailId: '',
-                            //           )),
-                            // );
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Appcolors.yellowOrange,
