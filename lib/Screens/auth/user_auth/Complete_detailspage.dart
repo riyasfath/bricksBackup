@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Controller/CreateProfileDetailController.dart';
+import 'package:bricksnmix/Controller/dropdown_controller/countrystateController.dart';
 import 'package:bricksnmix/Screens/auth/privacy_policy_page.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/Signup_Successful.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -15,7 +16,6 @@ class CompleteDetailsPage extends StatefulWidget {
 class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
   bool is_checked = false;
   bool passwordVisible = true;
-  late final TextEditingController countryController;
   late final TextEditingController stateController;
   late final TextEditingController cityController;
   late final TextEditingController addressController;
@@ -23,10 +23,7 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
   late final TextEditingController passwordController;
   late final TextEditingController confirmpasswordController;
   final GlobalKey<FormState> anFormKey = GlobalKey<FormState>();
-
-  final List<String> countries = ["USA", "India", "Canada"];
-  final List<String> states = ["California", "Texas", "Maharashtra"];
-  final List<String> cities = ["Los Angeles", "Mumbai", "Toronto"];
+  final CountryController countryController = Get.put(CountryController());
 
   @override
   void dispose() {
@@ -43,7 +40,7 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
   @override
   void initState() {
     super.initState();
-    countryController = TextEditingController();
+
     stateController = TextEditingController();
     cityController = TextEditingController();
     addressController = TextEditingController();
@@ -80,80 +77,172 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
                   ],
                 ),
                 const SizedBox(height: 25),
-                _buildTextFieldDropdown(
-                  controller: countryController,
-                  label: "Country",
-                  isReadOnly: true,
-                  hintText: "Country",
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Required';
-                    }
-                    return null;
-                  },
-                  options: [
-                    'USA',
-                    'India',
-                    'Canada',
-                    "United Arab Emirates",
-                    "United Kingdom",
-                    "United States",
-                    "Vatican City",
-                    "Venezuela",
-                  ],
-                ),
-                const SizedBox(height: 15),
-                Row(
-                  children: [
-                    Expanded(
-                      child: _buildTextFieldDropdown(
-                        controller: stateController,
-                        label: "State",
-                        hintText: "State",
-                        isReadOnly: true,
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Required';
-                          }
-                          return null;
-                        },
-                        options: [
-                          "Karnataka",
-                          "Kerala",
-                          "Madhya Pradesh",
-                          "Maharashtra",
-                          "Manipur",
-                          "Meghalaya",
-                          "Mizoram",
-                          "Nagaland",
-                          "Odisha",
+                SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          buildLabel("Country"),
+                          SizedBox(
+                            height: 40,
+                            child: Obx(() {
+                              return Container(
+                                decoration: BoxDecoration(
+                                  color: Appcolors.white,
+                                  borderRadius: BorderRadius.circular(10),
+                                  border:
+                                      Border.all(color: Colors.grey.shade300),
+                                ),
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 10),
+                                child: DropdownButtonHideUnderline(
+                                  child: DropdownButton<String>(
+                                    isExpanded: true,
+                                    value: countryController
+                                            .selectedCountry.value.isEmpty
+                                        ? null
+                                        : countryController
+                                            .selectedCountry.value,
+                                    hint: const Text(
+                                      "Country",
+                                      style: TextStyle(fontSize: 12),
+                                    ),
+                                    items: countryController.countryList
+                                        .map((country) {
+                                      return DropdownMenuItem<String>(
+                                        value: country.name,
+                                        child: Text(
+                                          country.name,
+                                          style: const TextStyle(
+                                            color: Appcolors.darkSpringGreen,
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w900,
+                                          ),
+                                        ),
+                                      );
+                                    }).toList(),
+                                    onChanged: (String? newValue) {
+                                      if (newValue != null) {
+                                        countryController
+                                            .selectCountry(newValue);
+                                        countryController.selectedState.value =
+                                            "";
+                                        countryController.stateList.clear();
+                                      }
+                                    },
+                                    dropdownColor: Appcolors.white,
+                                  ),
+                                ),
+                              );
+                            }),
+                          ),
                         ],
                       ),
-                    ),
-                    const SizedBox(width: 20),
-                    Expanded(
-                      child: _buildTextFieldDropdown(
-                        controller: cityController,
-                        label: "City",
-                        hintText: "City",
-                        isReadOnly: true,
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Required';
-                          }
-                          return null;
-                        },
-                        options: [
-                          'Palakkad',
-                          'Pathanamthitta',
-                          'Kannur',
-                          'Kozhikkod',
-                          'Wayanad',
-                          'Thrivandrum'
+                      const SizedBox(height: 15),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Flexible(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                buildLabel("State"),
+                                Obx(() {
+                                  return Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Container(
+                                        height: 40,
+                                        decoration: BoxDecoration(
+                                          color: Appcolors.white,
+                                          borderRadius:
+                                              BorderRadius.circular(10),
+                                          border: Border.all(
+                                              color: Colors.grey.shade300),
+                                        ),
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 10),
+                                        child: DropdownButtonHideUnderline(
+                                          child: DropdownButton<String>(
+                                            isExpanded: true,
+                                            value: countryController
+                                                    .selectedState.value.isEmpty
+                                                ? null
+                                                : countryController
+                                                    .selectedState.value,
+                                            hint: const Text(
+                                              "State",
+                                              style: TextStyle(
+                                                  fontSize: 12,
+                                                  color: Colors.grey),
+                                            ),
+                                            items: countryController.stateList
+                                                .map((state) {
+                                              return DropdownMenuItem<String>(
+                                                value: state.name,
+                                                child: Text(
+                                                  state.name,
+                                                  style: const TextStyle(
+                                                    color: Appcolors
+                                                        .darkSpringGreen,
+                                                    fontSize: 13,
+                                                    fontWeight: FontWeight.w900,
+                                                  ),
+                                                ),
+                                              );
+                                            }).toList(),
+                                            onChanged: (String? newValue) {
+                                              if (newValue != null) {
+                                                countryController
+                                                    .selectState(newValue);
+                                              }
+                                            },
+                                            dropdownColor: Appcolors.white,
+                                          ),
+                                        ),
+                                      ),
+                                      if (countryController
+                                          .selectedCountry.value.isEmpty)
+                                        const Padding(
+                                          padding:
+                                              EdgeInsets.only(top: 5, left: 8),
+                                          child: Text(
+                                            "Please select a country",
+                                            style: TextStyle(
+                                              color: Appcolors.red,
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          ),
+                                        ),
+                                    ],
+                                  );
+                                }),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 20),
+                          // City Input Field
+                          Flexible(
+                            child: _buildTextField(
+                              controller: cityController,
+                              label: "City",
+                              hintText: "City",
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return 'Required';
+                                }
+                                return null;
+                              },
+                            ),
+                          ),
                         ],
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 15),
                 _buildTextField(
@@ -166,7 +255,7 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
                     }
                     return null;
                   },
-                  suffixIcon: null, // Remove the suffix icon
+                  suffixIcon: null,
                 ),
                 const SizedBox(height: 15),
                 _buildTextField(
@@ -182,7 +271,7 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
                     }
                     return null;
                   },
-                  suffixIcon: null, // Remove the suffix icon
+                  suffixIcon: null,
                 ),
                 const SizedBox(height: 15),
                 _buildTextField(
@@ -311,7 +400,7 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
                               // if (is_checked) {
                               //   if (anFormKey.currentState!.validate()) {
                               //     createprofileController.completeSignup(
-                              //       countryController.text,
+                              //       countryController,
                               //       stateController.text,
                               //       cityController.text,
                               //       addressController.text,
@@ -352,23 +441,14 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
     );
   }
 
-  Widget _buildTextFieldDropdown({
-    required TextEditingController controller,
-    required String label,
-    required String hintText,
-    required String? Function(String?) validator,
-    bool isReadOnly = false,
-    Widget? suffixIcon,
-    TextInputType keyboardType = TextInputType.text,
-    required List<String> options, // Options list for country/state/city
-  }) {
+  Widget buildLabel(String text) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
           children: [
             Text(
-              label,
+              text,
               style: const TextStyle(
                 color: Appcolors.pureWhite,
               ),
@@ -380,36 +460,6 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
               ),
             ),
           ],
-        ),
-        const SizedBox(height: 4),
-        SizedBox(
-          height: 40,
-          child: TextFormField(
-            cursorColor: Appcolors.darkGreen,
-            controller: controller,
-            readOnly: isReadOnly,
-            keyboardType: keyboardType,
-            validator: validator,
-            decoration: InputDecoration(
-              contentPadding:
-                  const EdgeInsets.symmetric(vertical: 16.0, horizontal: 10.0),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: BorderSide.none,
-              ),
-              filled: true,
-              fillColor: Appcolors.white,
-              hintText: hintText,
-              hintStyle: const TextStyle(fontSize: 12),
-              errorStyle:
-                  const TextStyle(height: 0.2, fontWeight: FontWeight.bold),
-              suffixIcon: GestureDetector(
-                onTap: () => _showDropdownDialog(context, options, controller),
-                child: const Icon(Icons.arrow_drop_down,
-                    color: Appcolors.textGrey),
-              ),
-            ),
-          ),
         ),
       ],
     );
@@ -480,55 +530,6 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
           ),
         ),
       ],
-    );
-  }
-
-  void _showDropdownDialog(BuildContext context, List<String> options,
-      TextEditingController controller) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return Dialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Container(
-            width:
-                MediaQuery.of(context).size.width * 0.8, // 80% of screen width
-            height: 300, // Fixed height for better visibility
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Text(
-                  'Select an option',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(height: 10),
-                Expanded(
-                  child: ListView.builder(
-                    shrinkWrap: true,
-                    itemCount: options.length,
-                    itemBuilder: (context, index) {
-                      return ListTile(
-                        title: Text(options[index]),
-                        onTap: () {
-                          controller.text =
-                              options[index]; // Set selected value
-                          Navigator.of(context).pop(); // Close the dialog
-                        },
-                      );
-                    },
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
     );
   }
 }
