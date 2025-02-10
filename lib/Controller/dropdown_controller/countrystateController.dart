@@ -3,7 +3,7 @@ import 'package:bricksnmix/domain/stateModel.dart';
 import 'package:bricksnmix/services/countries_state_services.dart';
 import 'package:get/get.dart';
 
-class CountryController extends GetxController {
+class CountryStateController extends GetxController {
   RxList<CountriesModel> countryList = <CountriesModel>[].obs;
   RxBool isLoading = false.obs;
   RxString selectedCountry = "".obs;

@@ -1,5 +1,5 @@
 import 'package:bricksnmix/Controller/CreateProfileController.dart';
-import 'package:bricksnmix/Screens/auth/user_auth/Organization_Details.dart';
+import 'package:bricksnmix/Screens/auth/user_auth/sign_up/Organization_Details.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
@@ -18,9 +18,7 @@ class _CreateProfileState extends State<CreateProfile> {
   final TextEditingController firstnameController = TextEditingController();
   final TextEditingController lastnameController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
-  final TextEditingController passwordController = TextEditingController();
-  final TextEditingController confirmPasswordController =
-      TextEditingController();
+  final TextEditingController mobileController = TextEditingController();
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   @override
@@ -28,8 +26,7 @@ class _CreateProfileState extends State<CreateProfile> {
     firstnameController.dispose();
     lastnameController.dispose();
     emailController.dispose();
-    passwordController.dispose();
-    confirmPasswordController.dispose();
+    mobileController.dispose();
     super.dispose();
   }
 
@@ -114,7 +111,7 @@ class _CreateProfileState extends State<CreateProfile> {
                 // Email Field
                 _buildTextField(
                   label: "Mobile Number",
-                  controller: emailController,
+                  controller: mobileController,
                   hintText: "Enter Mobile Number",
                   validator: (value) {
                     if (value == null || value.isEmpty) {
@@ -128,51 +125,6 @@ class _CreateProfileState extends State<CreateProfile> {
                   },
                 ),
 
-                // Password Field
-                // _buildTextField(
-                //   label: "Password",
-                //   controller: passwordController,
-                //   hintText: "Enter Password",
-                //   isPassword: true,
-                //   passwordVisible: passwordVisible,
-                //   toggleVisibility: () =>
-                //       setState(() => passwordVisible = !passwordVisible),
-                //   validator: (value) {
-                //     if (value == null || value.isEmpty) {
-                //       return 'Password is required';
-                //     }
-                //     if (value.length < 8) {
-                //       return 'Password must be at least 8 characters';
-                //     }
-                //     if (RegExp(r'^[0-9]+$').hasMatch(value)) {
-                //       return "Password can't be only numbers";
-                //     }
-                //     if (!RegExp(r'[!@#$%^&*(),.?":{}|<>]').hasMatch(value)) {
-                //       return 'Password must contain at least one special character';
-                //     }
-                //     return null;
-                //   },
-                // ),
-
-                // // Confirm Password Field
-                // _buildTextField(
-                //   label: "Confirm Password",
-                //   controller: confirmPasswordController,
-                //   hintText: "Enter Confirm Password",
-                //   isPassword: true,
-                //   passwordVisible: confirmPasswordVisible,
-                //   toggleVisibility: () => setState(
-                //       () => confirmPasswordVisible = !confirmPasswordVisible),
-                //   validator: (value) {
-                //     if (value == null || value.trim().isEmpty) {
-                //       return 'Confirm password is required';
-                //     }
-                //     if (value != passwordController.text) {
-                //       return 'Passwords do not match';
-                //     }
-                //     return null;
-                //   },
-                // ),
                 const SizedBox(height: 20),
                 Obx(() {
                   return SizedBox(
@@ -183,32 +135,34 @@ class _CreateProfileState extends State<CreateProfile> {
                         backgroundColor: Appcolors.yellowOrange,
                         foregroundColor: Appcolors.white,
                         shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10)),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
                       ),
                       onPressed: completesignupController.isLoading.isTrue
                           ? null
                           : () async {
-                              // {
-                              //   if (formKey.currentState!.validate()) {
-                              //     completesignupController.postSignup(
-                              //       firstnameController.text,
-                              //       lastnameController.text,
-                              //       emailController.text,
-                              //       passwordController.text,
-                              //       confirmPasswordController.text,
-                              //     );
-                              //   }
-                              // }
-                              Get.offAll(() => const OrganizationDetails());
+                              {
+                                if (formKey.currentState!.validate()) {
+                                  Get.to(() => OrganizationDetails(
+                                        firstnameController:
+                                            firstnameController.text,
+                                        lastnameController:
+                                            lastnameController.text,
+                                        emailIdController: emailController.text,
+                                        mobileController: mobileController.text,
+                                      ));
+                                }
+                              }
                             },
                       child: completesignupController.isLoading.isTrue
                           ? const CircularProgressIndicator()
                           : const Text(
                               'Next',
                               style: TextStyle(
-                                  fontSize: 15,
-                                  color: Appcolors.black,
-                                  fontWeight: FontWeight.w600),
+                                fontSize: 15,
+                                color: Appcolors.black,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                     ),
                   );
@@ -286,7 +240,7 @@ class _CreateProfileState extends State<CreateProfile> {
                   borderSide: BorderSide.none,
                 ),
                 filled: true,
-                fillColor: Appcolors.white,
+                fillColor: Appcolors.pureWhite,
                 hintText: hintText,
                 hintStyle: const TextStyle(fontSize: 12),
                 errorStyle: const TextStyle(

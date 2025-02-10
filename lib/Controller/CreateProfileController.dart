@@ -1,4 +1,4 @@
-import 'package:bricksnmix/Screens/auth/user_auth/Organization_Details.dart';
+import 'package:bricksnmix/Screens/auth/user_auth/sign_up/Organization_Details.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/services/user_services.dart';
 import 'package:dio/dio.dart';
@@ -23,7 +23,6 @@ class CreateProfileController extends GetxController {
 
       if (errorMessage == null) {
         // Get.offAll(() => const Login());
-        Get.offAll(() => const OrganizationDetails());
       } else {
         loginResult(false);
         Get.snackbar(

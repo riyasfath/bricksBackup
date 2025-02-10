@@ -10,20 +10,48 @@ class CreateProfileDetailsController extends GetxController {
   RxBool loginResult = false.obs;
 
   void completeSignup(
-    pcountry,
-    pState,
-    pCity,
-    pAddress,
-    pPincode,
+    firstName,
+    lastName,
+    emailId,
+    mobileNumber,
+    organizationName,
+    licenseNumber,
+    bankName,
+    accountNumber,
+    ifscCode,
+    taxNumber,
+    organizationAddress,
+    location,
+    country,
+    state,
+    city,
+    address,
+    pincode,
+    password,
+    confirmPassword,
   ) async {
     try {
       isLoading(true);
-      String? errorMessage = await UserService.createprofiledetail(
-        pcountry,
-        pState,
-        pCity,
-        pAddress,
-        pPincode,
+      String? errorMessage = await UserService.createUserAccount(
+        firstName,
+        lastName,
+        emailId,
+        mobileNumber,
+        organizationName,
+        licenseNumber,
+        bankName,
+        accountNumber,
+        ifscCode,
+        taxNumber,
+        organizationAddress,
+        location,
+        country,
+        state,
+        city,
+        address,
+        pincode,
+        password,
+        confirmPassword,
       );
 
       if (errorMessage == null) {

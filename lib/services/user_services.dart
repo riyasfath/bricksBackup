@@ -621,4 +621,70 @@ class UserService {
       return 'An unexpected error occurred';
     }
   }
+
+  static Future<String?> createUserAccount(
+    String firstName,
+    String lastName,
+    String emailId,
+    String mobileNumber,
+    String organizationName,
+    String licenseNumber,
+    String bankName,
+    String accountNumber,
+    String ifscCode,
+    String taxNumber,
+    String organizationAddress,
+    String location,
+    String country,
+    String state,
+    String city,
+    String address,
+    String pincode,
+    String password,
+    String confirmPassword,
+  ) async {
+    final dio = Dio();
+    try {
+      var data = {
+        'first_name': firstName,
+        'last_name': lastName,
+        'email': emailId,
+        'password': password,
+        'confirm_password': confirmPassword,
+        'profile': {
+          'mobile_number': mobileNumber,
+          'address': address,
+          'city': city,
+          'post_code': pincode,
+          'country': country,
+          'state': state
+        },
+        'organization': {
+          'name': organizationName,
+          'license_number': licenseNumber,
+          'bank_name': bankName,
+          'account_number': accountNumber,
+          'ifsc': ifscCode,
+          'tax_number': taxNumber,
+          'address': organizationAddress,
+          'location': location,
+        }
+      };
+
+      final response = await dio.post(
+        ApiConstants.customerSignupEndpoint,
+        data: data,
+      );
+
+      if (response.statusCode == 200) {
+        return null;
+      } else {
+        return formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
 }

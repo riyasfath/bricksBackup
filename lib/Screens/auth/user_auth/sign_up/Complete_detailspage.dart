@@ -1,13 +1,38 @@
 import 'package:bricksnmix/Controller/CreateProfileDetailController.dart';
 import 'package:bricksnmix/Controller/dropdown_controller/countrystateController.dart';
 import 'package:bricksnmix/Screens/auth/privacy_policy_page.dart';
-import 'package:bricksnmix/Screens/auth/user_auth/Signup_Successful.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class CompleteDetailsPage extends StatefulWidget {
-  const CompleteDetailsPage({super.key});
+  final String firstnameController;
+  final String lastnameController;
+  final String emailIdController;
+  final String mobileController;
+  final String organizationNameController;
+  final String licenseNumberController;
+  final String bankNameController;
+  final String accountNumberController;
+  final String ifscCodeController;
+  final String taxNumberController;
+  final String organizationAddressController;
+  final String locationController;
+  const CompleteDetailsPage({
+    super.key,
+    required this.firstnameController,
+    required this.lastnameController,
+    required this.emailIdController,
+    required this.mobileController,
+    required this.organizationNameController,
+    required this.licenseNumberController,
+    required this.bankNameController,
+    required this.accountNumberController,
+    required this.ifscCodeController,
+    required this.taxNumberController,
+    required this.organizationAddressController,
+    required this.locationController,
+  });
 
   @override
   State<CompleteDetailsPage> createState() => _CompleteDetailsPageState();
@@ -23,11 +48,12 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
   late final TextEditingController passwordController;
   late final TextEditingController confirmpasswordController;
   final GlobalKey<FormState> anFormKey = GlobalKey<FormState>();
-  final CountryController countryController = Get.put(CountryController());
+  final CountryStateController countryStateController =
+      Get.put(CountryStateController());
 
   @override
   void dispose() {
-    countryController.dispose();
+    countryStateController.dispose();
     stateController.dispose();
     cityController.dispose();
     addressController.dispose();
@@ -100,16 +126,16 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
                                 child: DropdownButtonHideUnderline(
                                   child: DropdownButton<String>(
                                     isExpanded: true,
-                                    value: countryController
+                                    value: countryStateController
                                             .selectedCountry.value.isEmpty
                                         ? null
-                                        : countryController
+                                        : countryStateController
                                             .selectedCountry.value,
                                     hint: const Text(
                                       "Country",
                                       style: TextStyle(fontSize: 12),
                                     ),
-                                    items: countryController.countryList
+                                    items: countryStateController.countryList
                                         .map((country) {
                                       return DropdownMenuItem<String>(
                                         value: country.name,
@@ -125,11 +151,12 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
                                     }).toList(),
                                     onChanged: (String? newValue) {
                                       if (newValue != null) {
-                                        countryController
+                                        countryStateController
                                             .selectCountry(newValue);
-                                        countryController.selectedState.value =
-                                            "";
-                                        countryController.stateList.clear();
+                                        countryStateController
+                                            .selectedState.value = "";
+                                        countryStateController.stateList
+                                            .clear();
                                       }
                                     },
                                     dropdownColor: Appcolors.white,
@@ -168,10 +195,10 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
                                         child: DropdownButtonHideUnderline(
                                           child: DropdownButton<String>(
                                             isExpanded: true,
-                                            value: countryController
+                                            value: countryStateController
                                                     .selectedState.value.isEmpty
                                                 ? null
-                                                : countryController
+                                                : countryStateController
                                                     .selectedState.value,
                                             hint: const Text(
                                               "State",
@@ -179,7 +206,8 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
                                                   fontSize: 12,
                                                   color: Colors.grey),
                                             ),
-                                            items: countryController.stateList
+                                            items: countryStateController
+                                                .stateList
                                                 .map((state) {
                                               return DropdownMenuItem<String>(
                                                 value: state.name,
@@ -196,7 +224,7 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
                                             }).toList(),
                                             onChanged: (String? newValue) {
                                               if (newValue != null) {
-                                                countryController
+                                                countryStateController
                                                     .selectState(newValue);
                                               }
                                             },
@@ -204,7 +232,7 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
                                           ),
                                         ),
                                       ),
-                                      if (countryController
+                                      if (countryStateController
                                           .selectedCountry.value.isEmpty)
                                         const Padding(
                                           padding:
@@ -397,28 +425,42 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
                       onPressed: createprofileController.isLoading.isTrue
                           ? null
                           : () async {
-                              // if (is_checked) {
-                              //   if (anFormKey.currentState!.validate()) {
-                              //     createprofileController.completeSignup(
-                              //       countryController,
-                              //       stateController.text,
-                              //       cityController.text,
-                              //       addressController.text,
-                              //       pincodeController.text,
-                              //     );
-                              //   }
-                              // } else {
-                              //   ScaffoldMessenger.of(context)
-                              //       .showSnackBar(const SnackBar(
-                              //     content: Text(
-                              //       "You must agree to the terms & policy",
-                              //       style:
-                              //           TextStyle(color: Appcolors.pureWhite),
-                              //     ),
-                              //     backgroundColor: Appcolors.red,
-                              //   ));
-                              // }
-                              Get.offAll(() => const SignupSuccessfullPage());
+                              if (is_checked) {
+                                if (anFormKey.currentState!.validate()) {
+                                  createprofileController.completeSignup(
+                                    widget.firstnameController,
+                                    widget.lastnameController,
+                                    widget.emailIdController,
+                                    widget.mobileController,
+                                    widget.organizationNameController,
+                                    widget.licenseNumberController,
+                                    widget.bankNameController,
+                                    widget.accountNumberController,
+                                    widget.ifscCodeController,
+                                    widget.taxNumberController,
+                                    widget.organizationAddressController,
+                                    widget.locationController,
+                                    countryStateController
+                                        .selectedCountry.value,
+                                    countryStateController.selectedState.value,
+                                    cityController.text,
+                                    addressController.text,
+                                    pincodeController.text,
+                                    passwordController.text,
+                                    confirmpasswordController.text,
+                                  );
+                                }
+                              } else {
+                                ScaffoldMessenger.of(context)
+                                    .showSnackBar(const SnackBar(
+                                  content: Text(
+                                    "You must agree to the terms & policy",
+                                    style:
+                                        TextStyle(color: Appcolors.pureWhite),
+                                  ),
+                                  backgroundColor: Appcolors.red,
+                                ));
+                              }
                             },
                       child: createprofileController.isLoading.isTrue
                           ? const CircularProgressIndicator()
