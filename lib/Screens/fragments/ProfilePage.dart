@@ -92,12 +92,12 @@ class _ProfilePageState extends State<ProfilePage> {
                 SizedBox(height: height * 0.01),
                 Obx(
                   () {
-                    if (profileController.hiveEmailId.isNotEmpty ||
-                        profileController.hiveMobileNumber.isNotEmpty) {
+                    if (profileController.simpleUserList.isNotEmpty) {
                       return Column(
                         children: [
                           Text(
-                            profileController.hiveEmailId.toString(),
+                            profileController.simpleUserList[0].name
+                                .toString(),
                             style: TextStyle(
                               fontSize: width * 0.05,
                               fontWeight: FontWeight.bold,
@@ -105,7 +105,15 @@ class _ProfilePageState extends State<ProfilePage> {
                             ),
                           ),
                           Text(
-                            profileController.hiveMobileNumber.toString(),
+                            profileController.simpleUserList[0].mobileNumber.toString(),
+                            style: TextStyle(
+                              fontSize: width * 0.04,
+                              color: Appcolors.black,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          Text(
+                            profileController.simpleUserList[0].country.toString(),
                             style: TextStyle(
                               fontSize: width * 0.04,
                               color: Appcolors.black,

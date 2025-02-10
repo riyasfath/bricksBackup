@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
+import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
 import 'package:bricksnmix/domain/loginModel.dart';
 import 'package:bricksnmix/domain/simpleProfileModel.dart';
 import 'package:bricksnmix/domain/userModel.dart';
@@ -58,6 +59,7 @@ class UserService {
         await storeUserType(userType);
         await accessController.checkUserType();
         await storeLoginStatus(true);
+        await accessController.isLogin();
 
         return UserSignInResponse(
           username: username,
@@ -392,6 +394,7 @@ class UserService {
         options: options,
       );
     } else {
+      print("---------- user is not logged in ===>");
       final sessionId = await getStoredSessionId();
       if (sessionId == null) {
         print("No session id found for this user");
@@ -673,6 +676,7 @@ class UserService {
         String userType = (response.data["name"]);
         await storeUserType(userType);
         await accessController.checkUserType();
+        await accessController.isLogin();
         return name.isNotEmpty ? name : null;
       } else {
         return "Error: ${formatErrorMessages(response.data)}";

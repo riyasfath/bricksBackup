@@ -8,7 +8,7 @@ class AccessController extends GetxController {
 
   @override
   void onInit() {
-    checkLoginStatus();
+    // checkLoginStatus();
     super.onInit();
   }
 
