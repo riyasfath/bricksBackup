@@ -168,4 +168,7 @@ class ApiConstants {
   // Country
   static String countriesEndpoint = '$SERVER_URL/accounts/countries/';
   static String statesEndpoint = '$SERVER_URL/accounts/states/';
+
+  // organisation
+  static String organizationEndpoint = '$SERVER_URL/accounts/organization/';
 }

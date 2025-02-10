@@ -1,5 +1,7 @@
+import 'package:bricksnmix/Controller/OrganisationController.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class EditOrganisation extends StatefulWidget {
   const EditOrganisation({super.key});
@@ -9,16 +11,37 @@ class EditOrganisation extends StatefulWidget {
 }
 
 class _EditOrganisationState extends State<EditOrganisation> {
-  final TextEditingController organizationNameController =
-      TextEditingController();
-  final TextEditingController taxnumberController = TextEditingController();
-  final TextEditingController mobileController = TextEditingController();
-  final TextEditingController licenssenumberController =
-      TextEditingController();
-  final TextEditingController organisationaddressController =
-      TextEditingController();
-  final TextEditingController organizationlocationController =
-      TextEditingController();
+  final OrganizationController organizationController =
+      Get.put(OrganizationController());
+
+  final TextEditingController organNameController = TextEditingController();
+  final TextEditingController licenseNumberController = TextEditingController();
+  final TextEditingController bankNumberController = TextEditingController();
+  final TextEditingController accountNumberController = TextEditingController();
+  final TextEditingController ifscNumberController = TextEditingController();
+  final TextEditingController taxNumberController = TextEditingController();
+  final TextEditingController organAddressController = TextEditingController();
+  final TextEditingController organLocationController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    loadOrganizationDetails();
+  }
+
+  void loadOrganizationDetails() {
+    if (organizationController.organizationList.isNotEmpty) {
+      var org = organizationController.organizationList.first;
+      organNameController.text = org.name;
+      licenseNumberController.text = org.licenseNumber;
+      bankNumberController.text = org.bankName;
+      accountNumberController.text = org.accountNumber;
+      ifscNumberController.text = org.ifsc;
+      taxNumberController.text = org.taxNumber;
+      organAddressController.text = org.address;
+      organLocationController.text = org.location;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +52,7 @@ class _EditOrganisationState extends State<EditOrganisation> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: 100),
+              const SizedBox(height: 30),
               const Text(
                 "Edit Organization Details",
                 style: TextStyle(
@@ -37,20 +60,25 @@ class _EditOrganisationState extends State<EditOrganisation> {
                     fontWeight: FontWeight.w600,
                     color: Appcolors.forestGreen),
               ),
-              const SizedBox(height: 60),
+              const SizedBox(height: 10),
               _buildLabel("Organization Name"),
-              _buildTextField(organizationNameController, "Name"),
-              _buildLabel("Tax Number"),
-              _buildTextField(taxnumberController, "Number",
-                  keyboardType: TextInputType.number),
+              _buildTextField(organNameController, "Name"),
               _buildLabel("License Number"),
-              _buildTextField(licenssenumberController, "Number",
+              _buildTextField(licenseNumberController, "License Number",
                   keyboardType: TextInputType.number),
+              _buildLabel("Bank Name"),
+              _buildTextField(bankNumberController, "Bank Name"),
+              _buildLabel("Account Number"),
+              _buildTextField(accountNumberController, "Account Number",
+                  keyboardType: TextInputType.number),
+              _buildLabel("IFSC Code"),
+              _buildTextField(ifscNumberController, "IFSC Number"),
+              _buildLabel("Tax Number"),
+              _buildTextField(taxNumberController, "Tax Number"),
               _buildLabel("Organization Address"),
-              _buildTextField(organisationaddressController, "Address",
-                  maxLines: 3),
+              _buildTextField(organAddressController, "Address", maxLines: 3),
               _buildLabel("Organization Location"),
-              _buildTextField(organizationlocationController, "Location"),
+              _buildTextField(organLocationController, "Location"),
               const SizedBox(height: 20),
               _buildConfirmButton(),
               const SizedBox(height: 10),
@@ -103,30 +131,6 @@ class _EditOrganisationState extends State<EditOrganisation> {
     );
   }
 
-  Widget _buildDropdown(List<String> items, Function(String?) onChanged) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      decoration: BoxDecoration(
-        border: Border.all(color: Colors.grey.shade400),
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: DropdownButtonHideUnderline(
-        child: DropdownButton<String>(
-          isExpanded: true,
-          hint: const Text("Select"),
-          value: items.isNotEmpty ? items.first : null,
-          items: items.map((String value) {
-            return DropdownMenuItem<String>(
-              value: value,
-              child: Text(value),
-            );
-          }).toList(),
-          onChanged: onChanged,
-        ),
-      ),
-    );
-  }
-
   Widget _buildConfirmButton() {
     return SizedBox(
       width: double.infinity,
@@ -137,7 +141,18 @@ class _EditOrganisationState extends State<EditOrganisation> {
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         ),
-        onPressed: () {},
+        onPressed: () async {
+          await organizationController.updateOrganization(
+            organNameController.text,
+            licenseNumberController.text,
+            bankNumberController.text,
+            accountNumberController.text,
+            ifscNumberController.text,
+            taxNumberController.text,
+            organAddressController.text,
+            organLocationController.text,
+          );
+        },
         child: const Text("Confirm",
             style: TextStyle(
                 fontSize: 16,

@@ -91,10 +91,10 @@ class _EditProfileState extends State<EditProfile> {
                       if (profileController.userList.isNotEmpty) {
                         final user = profileController.userList[0];
 
-                        phoneController?.text = user.mobile;
+                        phoneController?.text = user.mobileNumber;
                         addressController?.text = user.address;
                         cityController?.text = user.city;
-                        pincodeController?.text = user.pincode;
+                        pincodeController?.text = user.postCode;
                         stateController?.text = user.state;
                         countryController?.text = user.country;
 
