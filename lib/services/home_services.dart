@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/domain/bannerModel.dart';
 import 'package:bricksnmix/domain/bannerProductModel.dart';
@@ -23,13 +24,13 @@ class HomeServices {
   static String SERVER_URL = ApiConfig.baseUrl;
 
   static Future<List<ProductModel>> getTrendingProducts(
-      LoginController loginController) async {
+    AccessController accessController,
+  ) async {
     final dioInstance = Dio();
     final dio.Response response;
     final token = await getToken();
-    print("token --=> $token");
 
-    if (loginController.checkingIsLoggedIn.value) {
+    if (accessController.checkingIsLoggedIn.value) {
       final token = await getToken();
 
       if (token == null) {
@@ -130,13 +131,12 @@ class HomeServices {
 
 //Top Rated
   static Future<List<ProductModel>> getTopRatedProducts(
-      LoginController loginController) async {
+    AccessController accessController,
+  ) async {
     final dioInstance = Dio();
     final dio.Response response;
-    final token = await getToken();
-    print("token --=> $token");
 
-    if (loginController.checkingIsLoggedIn.value) {
+    if (accessController.checkingIsLoggedIn.value) {
       final token = await getToken();
 
       if (token == null) {
@@ -192,13 +192,13 @@ class HomeServices {
 
   static Future<List<ProductModel>> getSingleProduct(
     int productId,
-    LoginController loginController,
+    AccessController accessController,
   ) async {
     print("get single product PRODUCTID ==> $productId");
     final dioInstance = dio.Dio();
     final dio.Response response;
 
-    if (loginController.checkingIsLoggedIn.value) {
+    if (accessController.checkingIsLoggedIn.value) {
       print("----- login success -->");
       final token = await getToken();
 
@@ -502,12 +502,12 @@ class HomeServices {
 
   static Future<List<ProductModel>> getSimilarProduct(
     int productId,
-    LoginController loginController,
+    AccessController accessController,
   ) async {
     final dioInstance = dio.Dio();
     final dio.Response response;
 
-    if (loginController.checkingIsLoggedIn.value) {
+    if (accessController.checkingIsLoggedIn.value) {
       final token = await getToken();
 
       if (token == null) {

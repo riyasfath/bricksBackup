@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
@@ -7,12 +8,13 @@ import 'package:dio/dio.dart' as dio;
 import 'package:dio/dio.dart';
 
 class ProductService {
+  
   static Future<List<ProductModel>> getProductsList(
-    LoginController loginController,
+    AccessController accessController,
   ) async {
     final dioInstance = dio.Dio();
     final dio.Response response;
-    if (loginController.checkingIsLoggedIn.value) {
+    if (accessController.checkingIsLoggedIn.value) {
       final token = await getToken();
 
       if (token == null) {

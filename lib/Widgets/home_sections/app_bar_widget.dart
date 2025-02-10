@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/Controller/home_controller/LocationController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/logout_popup.dart';
@@ -40,6 +41,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
   Widget build(BuildContext context) {
     // LocationController locationController = Get.put(LocationController());
     final LoginController loginController = Get.put(LoginController());
+    final AccessController accessController = Get.find<AccessController>();
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
     var height = screenSize.height;
@@ -70,7 +72,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
               // Notification
               InkWell(
                 onTap: () {
-                  if (loginController.checkingIsLoggedIn.isTrue) {
+                  if (accessController.checkingIsLoggedIn.isTrue) {
                     Get.to(() => const NotificationScreen());
                   } else {
                     Get.to(() => const Login());
@@ -94,11 +96,11 @@ class _AppBarWidgetState extends State<AppBarWidget> {
 
               InkWell(
                 onTap: () {
-                  if (loginController.checkingIsLoggedIn.isTrue) {
+                  if (accessController.checkingIsLoggedIn.isTrue) {
                     showLogoutDialog(
                       context,
                       onConfirmLogout: () {
-                        loginController.isLogout();
+                        accessController.isLogout();
                       },
                     );
                   } else {
@@ -118,7 +120,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(
                         width: 2,
-                        color: loginController.checkingIsLoggedIn.isTrue
+                        color: accessController.checkingIsLoggedIn.isTrue
                             ? Appcolors.red
                             : Appcolors.grey,
                         style: BorderStyle.solid,
@@ -128,20 +130,20 @@ class _AppBarWidgetState extends State<AppBarWidget> {
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
                         Icon(
-                          loginController.checkingIsLoggedIn.isTrue
+                          accessController.checkingIsLoggedIn.isTrue
                               ? Icons.logout
                               : Icons.person_add,
                           size: 16,
-                          color: loginController.checkingIsLoggedIn.isTrue
+                          color: accessController.checkingIsLoggedIn.isTrue
                               ? Appcolors.red
                               : Appcolors.grey,
                         ),
                         Text(
-                          loginController.checkingIsLoggedIn.isTrue
+                          accessController.checkingIsLoggedIn.isTrue
                               ? "SIGN OUT"
                               : "SIGN IN",
                           style: TextStyle(
-                            color: loginController.checkingIsLoggedIn.isTrue
+                            color: accessController.checkingIsLoggedIn.isTrue
                                 ? Appcolors.red
                                 : Appcolors.grey,
                             fontWeight: FontWeight.bold,

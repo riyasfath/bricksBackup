@@ -1,4 +1,4 @@
-import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/domain/cartModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/utils/config.dart';
@@ -11,12 +11,12 @@ class CartServices {
   static String SERVER_URL = ApiConfig.baseUrl;
 
   static Future<List<CartModel>> getCart(
-    LoginController loginController,
+    AccessController accessController
   ) async {
     final dioInstance = dio.Dio();
     final dio.Response response;
 
-    if (loginController.checkingIsLoggedIn.value) {
+    if (accessController.checkingIsLoggedIn.value) {
       final token = await getToken();
 
       if (token == null) {
@@ -74,7 +74,7 @@ class CartServices {
   static Future<String?> addToCart(
     int pProductId,
     int pSelectedQuantity,
-    LoginController loginController,
+    AccessController accessController
   ) async {
     try {
       final dioInstance = dio.Dio();
@@ -85,7 +85,7 @@ class CartServices {
         'quantity': pSelectedQuantity,
       };
 
-      if (loginController.checkingIsLoggedIn.value) {
+      if (accessController.checkingIsLoggedIn.value) {
         final token = await getToken();
 
         if (token == null) {
@@ -163,7 +163,7 @@ class CartServices {
 
   static Future<String?> deleteFromCart(
     int pProductId,
-    LoginController loginController,
+    AccessController accessController
   ) async {
     try {
       final dioInstance = dio.Dio();
@@ -173,7 +173,7 @@ class CartServices {
         'product_id': pProductId,
       };
 
-      if (loginController.checkingIsLoggedIn.value) {
+      if (accessController.checkingIsLoggedIn.value) {
         final token = await getToken();
 
         if (token == null) {
@@ -227,7 +227,7 @@ class CartServices {
   static Future<String?> updateCart(
     int pProductId,
     int pQuantity,
-    LoginController loginController,
+    AccessController accessController
   ) async {
     try {
       final dioInstance = dio.Dio();
@@ -237,7 +237,7 @@ class CartServices {
         'product_id': pProductId,
         'quantity': pQuantity,
       };
-      if (loginController.checkingIsLoggedIn.value) {
+      if (accessController.checkingIsLoggedIn.value) {
         final token = await getToken();
 
         if (token == null) {

@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/domain/wishlistModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
@@ -12,7 +13,7 @@ class WishlistServices {
 
   static Future<String?> addToWishlistFromCart(
     int pProductId,
-    LoginController loginController,
+    AccessController accessController,
   ) async {
     try {
       final dioInstance = dio.Dio();
@@ -22,7 +23,7 @@ class WishlistServices {
         'product_id': pProductId,
       };
 
-      if (loginController.checkingIsLoggedIn.value) {
+      if (accessController.checkingIsLoggedIn.value) {
         final token = await getToken();
 
         if (token == null) {
@@ -76,12 +77,12 @@ class WishlistServices {
   }
 
   static Future<List<WishlistModel>> getWishlistProducts(
-    LoginController loginController,
+    AccessController accessController,
   ) async {
     final dioInstance = dio.Dio();
     final dio.Response response;
 
-    if (loginController.checkingIsLoggedIn.value) {
+    if (accessController.checkingIsLoggedIn.value) {
       final token = await getToken();
 
       if (token == null) {
@@ -137,13 +138,13 @@ class WishlistServices {
 
   static Future<String?> deleteFromWishlist(
     int pProductId,
-    LoginController loginController,
+    AccessController accessController,
   ) async {
     try {
       final dioInstance = dio.Dio();
       final dio.Response response;
 
-      if (loginController.checkingIsLoggedIn.value) {
+      if (accessController.checkingIsLoggedIn.value) {
         final token = await getToken();
 
         if (token == null) {
@@ -194,7 +195,7 @@ class WishlistServices {
 
   static Future<String?> addToWishlist(
     int pProductId,
-    LoginController loginController,
+    AccessController accessController,
   ) async {
     try {
       final dioInstance = dio.Dio();
@@ -204,7 +205,7 @@ class WishlistServices {
         'product_id': pProductId,
       };
 
-      if (loginController.checkingIsLoggedIn.value) {
+      if (accessController.checkingIsLoggedIn.value) {
         final token = await getToken();
         if (token == null) {
           return 'No Token Found';

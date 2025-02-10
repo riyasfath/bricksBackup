@@ -1,4 +1,4 @@
-import 'package:bricksnmix/Controller/CreateProfileDetailController.dart';
+import 'package:bricksnmix/Controller/auth_controllers/UserSignupController.dart';
 import 'package:bricksnmix/Controller/dropdown_controller/countrystateController.dart';
 import 'package:bricksnmix/Screens/auth/privacy_policy_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -41,6 +41,7 @@ class CompleteDetailsPage extends StatefulWidget {
 class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
   bool is_checked = false;
   bool passwordVisible = true;
+  bool confirmPasswordVisible = true;
   late final TextEditingController stateController;
   late final TextEditingController cityController;
   late final TextEditingController addressController;
@@ -77,8 +78,8 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
 
   @override
   Widget build(BuildContext context) {
-    CreateProfileDetailsController createprofileController =
-        Get.put(CreateProfileDetailsController());
+    UsersignupController usersignupController =
+        Get.put(UsersignupController());
 
     return Scaffold(
       backgroundColor: Appcolors.darkSpringGreen,
@@ -355,9 +356,9 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
                   label: "Confirm Password",
                   hintText: "******",
                   isPassword: true,
-                  passwordVisible: passwordVisible,
+                  passwordVisible: confirmPasswordVisible,
                   toggleVisibility: () =>
-                      setState(() => passwordVisible = !passwordVisible),
+                      setState(() => confirmPasswordVisible = !confirmPasswordVisible),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return 'Password is required';
@@ -422,12 +423,12 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
                           borderRadius: BorderRadius.circular(10),
                         ),
                       ),
-                      onPressed: createprofileController.isLoading.isTrue
+                      onPressed: usersignupController.isLoading.isTrue
                           ? null
                           : () async {
                               if (is_checked) {
                                 if (anFormKey.currentState!.validate()) {
-                                  createprofileController.completeSignup(
+                                  usersignupController.completeSignup(
                                     widget.firstnameController,
                                     widget.lastnameController,
                                     widget.emailIdController,
@@ -462,7 +463,7 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
                                 ));
                               }
                             },
-                      child: createprofileController.isLoading.isTrue
+                      child: usersignupController.isLoading.isTrue
                           ? const CircularProgressIndicator()
                           : const Text(
                               'Sign Up',

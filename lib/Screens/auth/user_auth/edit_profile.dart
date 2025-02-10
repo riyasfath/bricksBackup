@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Controller/ProfileController.dart';
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -51,6 +52,7 @@ class _EditProfileState extends State<EditProfile> {
   Widget build(BuildContext context) {
     final ProfileController profileController = Get.find<ProfileController>();
     final LoginController loginController = Get.find<LoginController>();
+    final AccessController accessController = Get.find<AccessController>();
 
     return Scaffold(
       appBar: AppBar(
@@ -87,7 +89,7 @@ class _EditProfileState extends State<EditProfile> {
                           child: CircularProgressIndicator(),
                         ),
                       );
-                    } else if (loginController.checkingIsLoggedIn.value) {
+                    } else if (accessController.checkingIsLoggedIn.value) {
                       if (profileController.userList.isNotEmpty) {
                         final user = profileController.userList[0];
 

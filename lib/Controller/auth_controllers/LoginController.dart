@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Controller/CartController.dart';
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/Screens/Seller/seller_home_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -19,34 +20,13 @@ class LoginController extends GetxController {
   String username = '';
   RxBool loading = false.obs;
   RxBool isLoggedIn = false.obs;
-  RxBool checkingIsLoggedIn = false.obs;
   RxBool isLoading = false.obs;
   RxInt cartCount = 0.obs;
   RxBool isCartProductAvailable = false.obs;
 
-  @override
-  void onInit() {
-    checkLoginStatus();
-
-    super.onInit();
-  }
-
-  Future<void> checkLoginStatus() async {
-    String? token = await storage.read(key: 'jwt_token');
-    checkingIsLoggedIn.value = token != null;
-  }
-
-  Future<void> isLogout() async {
-    await storage.delete(key: 'jwt_token');
-    checkingIsLoggedIn.value = false;
-  }
-
-  Future<void> isLogin() async {
-    checkingIsLoggedIn.value = true;
-  }
-
   void postLogin(pUsername, pPassword, context) async {
     final CartController cartController = Get.find<CartController>();
+    final AccessController accessController = Get.find<AccessController>();
     try {
       loading(true);
 
@@ -67,7 +47,7 @@ class LoginController extends GetxController {
       print(cartCount);
 
       if (res != null) {
-        isLogin();
+        accessController.isLogin();
         isLoggedIn(true);
         if (res.userType == 'seller') {
           Get.offAll(() => const SellersHomepage());

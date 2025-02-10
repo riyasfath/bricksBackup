@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/domain/simpleProfileModel.dart';
 import 'package:bricksnmix/domain/userModel.dart';
@@ -10,6 +11,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 class ProfileController extends GetxController {
   final LoginController loginController = Get.find();
+  final AccessController accessController = Get.find<AccessController>();
   RxString appVersion = ''.obs;
   RxBool isLoading = false.obs;
   RxBool editLoading = false.obs;
@@ -161,7 +163,7 @@ class ProfileController extends GetxController {
       isSimpleProfileLoading(true);
 
       List<SimpleProfileModel> simpleUser =
-          await UserService.getUserSimpleProfile(loginController);
+          await UserService.getUserSimpleProfile(accessController);
 
       if (simpleUser.isNotEmpty) {
         simpleUserList.value = simpleUser;

@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/failure_snackbar.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/success_snackbar.dart';
@@ -10,6 +11,7 @@ import 'package:get/get.dart';
 
 class ProductDetailsController extends GetxController {
   final LoginController loginController = Get.find();
+  final AccessController accessController = Get.find<AccessController>();
 
   var cartCount = 1.obs;
   RxBool isLoading = false.obs;
@@ -45,7 +47,7 @@ class ProductDetailsController extends GetxController {
       isLoading(true);
       List<ProductModel> products = await HomeServices.getSingleProduct(
         prodId,
-        loginController,
+        accessController,
       );
 
       if (products.isNotEmpty) {
@@ -64,7 +66,7 @@ class ProductDetailsController extends GetxController {
       isAddToWishlist(true);
 
       String? errorMessage =
-          await WishlistServices.addToWishlist(prodId, loginController);
+          await WishlistServices.addToWishlist(prodId, accessController);
 
       if (errorMessage == null) {
         isFavourite.value = !isFavourite.value;
@@ -84,7 +86,7 @@ class ProductDetailsController extends GetxController {
       isDeleteFromWishlist(true);
 
       String? errorMessage =
-          await WishlistServices.deleteFromWishlist(prodId, loginController);
+          await WishlistServices.deleteFromWishlist(prodId, accessController);
 
       if (errorMessage == null) {
         isFavourite.value = !isFavourite.value;
@@ -123,7 +125,7 @@ class ProductDetailsController extends GetxController {
       isLoading(true);
       List<ProductModel> products = await HomeServices.getSimilarProduct(
         prodId,
-        loginController,
+        accessController,
       );
 
       if (products.isNotEmpty) {

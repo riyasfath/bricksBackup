@@ -1,4 +1,4 @@
-import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/domain/loginModel.dart';
 import 'package:bricksnmix/domain/simpleProfileModel.dart';
 import 'package:bricksnmix/domain/userModel.dart';
@@ -367,12 +367,12 @@ class UserService {
   }
 
   static Future<List<SimpleProfileModel>> getUserSimpleProfile(
-    LoginController loginController,
+    AccessController accessController,
   ) async {
     final dioInstance = dio.Dio();
     final dio.Response response;
 
-    if (loginController.checkingIsLoggedIn.value) {
+    if (accessController.checkingIsLoggedIn.value) {
       final token = await getToken();
 
       if (token == null) {
@@ -698,6 +698,7 @@ class UserService {
     String pincode,
     String password,
     String confirmPassword,
+    AccessController accessController,
   ) async {
     final dio = Dio();
     try {
@@ -733,6 +734,13 @@ class UserService {
       );
 
       if (response.statusCode == 200) {
+        final data = response.data['Data'];
+        final String accessToken = data['access'];
+        final String userType = data['user_type'];
+
+        await storeToken(accessToken);
+        await storeUserType(userType);
+        await accessController.checkUserType();
         return null;
       } else {
         return formatErrorMessages(response.data);

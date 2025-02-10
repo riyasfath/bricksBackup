@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Controller/CartController.dart';
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/failure_snackbar.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/success_snackbar.dart';
@@ -11,6 +12,7 @@ import 'package:get/get.dart';
 class WishlistController extends GetxController {
   final LoginController loginController = Get.find();
   final CartController cartController = Get.find();
+  final AccessController accessController = Get.find<AccessController>();
   RxBool addWishlistLoading = false.obs;
   RxBool wishlistDataLoading = false.obs;
   var wishlistList = <WishlistModel>[].obs;
@@ -28,7 +30,7 @@ class WishlistController extends GetxController {
 
       String? errorMessage = await WishlistServices.addToWishlistFromCart(
         prodId,
-        loginController,
+        accessController,
       );
 
       if (errorMessage == null) {
@@ -48,7 +50,7 @@ class WishlistController extends GetxController {
     try {
       wishlistDataLoading(true);
       List<WishlistModel> wishlistItems =
-          await WishlistServices.getWishlistProducts(loginController);
+          await WishlistServices.getWishlistProducts(accessController);
 
       if (wishlistItems.isNotEmpty) {
         // wishlistItems.sort((a, b) => a.createdAt.compareTo(b.createdAt));
@@ -67,7 +69,7 @@ class WishlistController extends GetxController {
     try {
       var result = await WishlistServices.deleteFromWishlist(
         productId,
-        loginController,
+        accessController,
       );
 
       if (result == null) {
@@ -87,7 +89,7 @@ class WishlistController extends GetxController {
       addWishlistLoading(true);
 
       String? errorMessage =
-          await WishlistServices.addToWishlist(prodId, loginController);
+          await WishlistServices.addToWishlist(prodId, accessController);
 
       if (errorMessage == null) {
         showCustomSnackbar('Item Added to Wishlist');

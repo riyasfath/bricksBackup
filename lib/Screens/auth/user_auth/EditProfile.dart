@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Controller/ProfileController.dart';
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/Edit_Organisation.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -52,6 +53,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   Widget build(BuildContext context) {
     final ProfileController profileController = Get.find<ProfileController>();
     final LoginController loginController = Get.find<LoginController>();
+    final AccessController accessController = Get.find<AccessController>();
     return Scaffold(
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -62,7 +64,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               width: MediaQuery.of(context).size.width,
               child: const Center(child: CircularProgressIndicator()),
             );
-          } else if (loginController.checkingIsLoggedIn.value) {
+          } else if (accessController.checkingIsLoggedIn.value) {
             if (profileController.userList.isNotEmpty) {
               final user = profileController.userList[0];
               firstNameController.text = user.name;

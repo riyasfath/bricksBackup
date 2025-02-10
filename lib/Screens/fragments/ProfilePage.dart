@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Bindings/profile_binding.dart';
 import 'package:bricksnmix/Controller/ProfileController.dart';
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/logout_popup.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/coming_soon_snackbar.dart';
@@ -44,7 +45,6 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     Get.lazyPut(() => LoginController());
-    LoginController loginController = Get.put(LoginController());
     ProfileController profileController = Get.put(ProfileController());
 
     var screenSize = MediaQuery.of(context).size;
@@ -296,8 +296,8 @@ class _ProfilePageState extends State<ProfilePage> {
                 // ),
                 Obx(
                   () {
-                    final LoginController controller =
-                        Get.find<LoginController>();
+                    final AccessController controller =
+                        Get.find<AccessController>();
                     return buildListTile(
                       iconData: Icons.logout,
                       title: controller.checkingIsLoggedIn.value
@@ -346,7 +346,7 @@ class _ProfilePageState extends State<ProfilePage> {
     required Widget targetPage,
     String? fieldName,
   }) {
-    final LoginController controller = Get.find<LoginController>();
+    final AccessController controller = Get.find<AccessController>();
     return ListTile(
       leading: CircleAvatar(
         backgroundColor: color.withOpacity(0.2),

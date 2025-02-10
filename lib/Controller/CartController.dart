@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/failure_snackbar.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/success_snackbar.dart';
@@ -11,6 +12,7 @@ import 'package:hive/hive.dart';
 
 class CartController extends GetxController {
   final LoginController loginController = Get.find();
+  final AccessController accessController = Get.find<AccessController>();
 
   RxBool currentStatus = false.obs;
   RxBool isLoading = false.obs;
@@ -113,7 +115,7 @@ class CartController extends GetxController {
       String? errorMessage = await CartServices.addToCart(
         prodId,
         selectedQuantity,
-        loginController,
+        accessController,
       );
 
       if (errorMessage == null) {
@@ -135,7 +137,7 @@ class CartController extends GetxController {
   Future<void> getCartProduct() async {
     try {
       cartDataLoading(true);
-      List<CartModel> cartItems = await CartServices.getCart(loginController);
+      List<CartModel> cartItems = await CartServices.getCart(accessController);
       if (cartItems.isNotEmpty) {
         cartItems.sort((a, b) => a.createdAt.compareTo(b.createdAt));
         cartList.value = cartItems;
@@ -153,7 +155,7 @@ class CartController extends GetxController {
     try {
       var result = await CartServices.deleteFromCart(
         productId,
-        loginController,
+        accessController,
       );
 
       if (result == null) {
@@ -174,7 +176,7 @@ class CartController extends GetxController {
       var result = await CartServices.updateCart(
         productId,
         newQuantity,
-        loginController,
+        accessController,
       );
 
       if (result == null) {
