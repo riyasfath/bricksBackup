@@ -54,14 +54,64 @@ class ProfileController extends GetxController {
       isLoading(false);
     }
   }
+// old edit profile
+  // void editProfile(
+  //   pPhoneNumber,
+  //   pAddress,
+  //   pPincode,
+  //   pCity,
+  //   pState,
+  //   pCountry,
+  // ) async {
+  //   final token = await getToken();
 
+  //   if (token == null) {
+  //     print('No token found');
+  //     return;
+  //   }
+
+  //   try {
+  //     editLoading(true);
+
+  //     var result = await UserService.editUserProfile(
+  //       pPhoneNumber,
+  //       pAddress,
+  //       pPincode,
+  //       pCity,
+  //       pState,
+  //       pCountry,
+  //     );
+
+  //     if (result == null) {
+  //       onInit();
+  //     } else {
+  //       Get.snackbar(
+  //         'Error',
+  //         'failed to update',
+  //         backgroundColor: Appcolors.red,
+  //         colorText: Appcolors.white,
+  //       );
+  //     }
+  //   } catch (e) {
+  //     Get.snackbar(
+  //       'Error',
+  //       'failed to update',
+  //       backgroundColor: Appcolors.red,
+  //       colorText: Appcolors.white,
+  //     );
+  //   } finally {
+  //     editLoading(false);
+  //   }
+  // }
   void editProfile(
-    pPhoneNumber,
+    pFirstname,
+    pLastname,
+    pMobileNumber,
     pAddress,
-    pPincode,
-    pCity,
     pState,
     pCountry,
+    pCity,
+    pPincode,
   ) async {
     final token = await getToken();
 
@@ -74,12 +124,14 @@ class ProfileController extends GetxController {
       editLoading(true);
 
       var result = await UserService.editUserProfile(
-        pPhoneNumber,
+        pFirstname,
+        pLastname,
+        pMobileNumber,
         pAddress,
-        pPincode,
-        pCity,
         pState,
         pCountry,
+        pCity,
+        pPincode,
       );
 
       if (result == null) {
