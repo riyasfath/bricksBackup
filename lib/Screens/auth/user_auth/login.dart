@@ -15,21 +15,21 @@ class Login extends StatefulWidget {
 
 class _LoginState extends State<Login> {
   bool passwordVisible = true;
-  late final TextEditingController usernameController;
+  late final TextEditingController emailController;
   late final TextEditingController passwordController;
   final GlobalKey<FormState> anFormKey = GlobalKey<FormState>();
 
   @override
   void initState() {
     super.initState();
-    usernameController = TextEditingController();
+    emailController = TextEditingController();
     passwordController = TextEditingController();
     passwordVisible = true;
   }
 
   @override
   void dispose() {
-    usernameController.dispose();
+    emailController.dispose();
     passwordController.dispose();
     super.dispose();
   }
@@ -113,7 +113,7 @@ class _LoginState extends State<Login> {
                         height: 40,
                         child: TextFormField(
                           obscureText: false,
-                          controller: usernameController,
+                          controller: emailController,
                           validator: (value) {
                             if (value == null || value.isEmpty) {
                               return 'required';
@@ -249,7 +249,7 @@ class _LoginState extends State<Login> {
                                           if (anFormKey.currentState!
                                               .validate()) {
                                             loginController.postLogin(
-                                              usernameController.text,
+                                              emailController.text,
                                               passwordController.text,
                                               context,
                                             );

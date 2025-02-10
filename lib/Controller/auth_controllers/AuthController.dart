@@ -1,3 +1,5 @@
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
+import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/Screens/auth/otp_login/Name_Screen.dart';
 import 'package:bricksnmix/Screens/auth/otp_login/OTP_Screen.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -8,6 +10,7 @@ import 'package:get/get.dart';
 class AuthController extends GetxController {
   RxBool isEmailLoading = false.obs;
   RxBool isOtpLoading = false.obs;
+  RxBool isNameLoading = false.obs;
 
   Future<void> postEmailLogin(pEmailId, BuildContext context) async {
     try {
@@ -45,12 +48,21 @@ class AuthController extends GetxController {
     }
   }
 
-  Future<void> sendOtpForLogin(pEmailId, pOtp, BuildContext context) async {
+  Future<void> sendOtpForLogin(
+    String pEmailId,
+    String pOtp,
+    BuildContext context,
+  ) async {
+    final AccessController accessController = Get.find<AccessController>();
     try {
       isOtpLoading(true);
-      String? errorMessage = await UserService.sendOtpForLogin(pEmailId, pOtp);
+      String? response = await UserService.sendOtpForLogin(
+        pEmailId,
+        pOtp,
+        accessController,
+      );
 
-      if (errorMessage == null) {
+      if (response == null) {
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
@@ -58,7 +70,57 @@ class AuthController extends GetxController {
             ),
           );
         }
-        Get.to(() => const NameScreen());
+        Get.to(() => NameScreen(enteredEmailId: pEmailId));
+      } else if (!response.startsWith("Error:")) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text("OTP verified successfully"),
+            ),
+          );
+        }
+        Get.to(() => const HomeScreen());
+      } else {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(response),
+              backgroundColor: Colors.red,
+            ),
+          );
+        }
+      }
+    } catch (e) {
+      Get.snackbar(
+        'Error',
+        'OTP validation Failed',
+        backgroundColor: Appcolors.red,
+        colorText: Appcolors.white,
+      );
+    } finally {
+      isOtpLoading(false);
+    }
+  }
+
+  Future<void> addNameForLogin(
+    emailId,
+    firstName,
+    BuildContext context,
+  ) async {
+    try {
+      isNameLoading(true);
+      String? errorMessage =
+          await UserService.addNameForLogin(emailId, firstName);
+
+      if (errorMessage == null) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text("Name Added Successfully"),
+            ),
+          );
+        }
+        Get.to(() => const HomeScreen());
       } else {
         Get.snackbar(
           'Error',
@@ -75,7 +137,7 @@ class AuthController extends GetxController {
         colorText: Appcolors.white,
       );
     } finally {
-      isOtpLoading(false);
+      isNameLoading(false);
     }
   }
 }

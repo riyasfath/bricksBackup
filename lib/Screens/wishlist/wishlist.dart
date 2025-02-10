@@ -94,29 +94,33 @@ class Wishlist extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar: const Padding(
-        padding: EdgeInsets.only(
-          bottom: 5.0,
-          right: 12,
-          left: 12,
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              "Total : ",
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
+      bottomNavigationBar: Obx(
+        () => wishlistController.wishlistList.isEmpty
+            ? const SizedBox()
+            : const Padding(
+                padding: EdgeInsets.only(
+                  bottom: 5.0,
+                  right: 12,
+                  left: 12,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      "Total : ",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Text(
+                      "5000 ",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    )
+                  ],
+                ),
               ),
-            ),
-            Text(
-              "5000 ",
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-              ),
-            )
-          ],
-        ),
       ),
     );
   }

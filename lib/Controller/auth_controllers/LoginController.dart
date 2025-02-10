@@ -24,17 +24,22 @@ class LoginController extends GetxController {
   RxInt cartCount = 0.obs;
   RxBool isCartProductAvailable = false.obs;
 
-  void postLogin(pUsername, pPassword, context) async {
+  void postLogin(pEmailId, pPassword, context) async {
     final CartController cartController = Get.find<CartController>();
     final AccessController accessController = Get.find<AccessController>();
     try {
       loading(true);
 
-      var res = await UserService.userSignIn(pUsername, pPassword, context);
+      var res = await UserService.userSignIn(
+        pEmailId,
+        pPassword,
+        context,
+        accessController,
+      );
 
       if (res != null && res.username.isNotEmpty) {
-        sendDeviceToken();
-        WebSocketService.webSocket();
+        // sendDeviceToken();
+        // WebSocketService.webSocket();
         username = res.username;
         res.cartCount != null ? cartCount.value = res.cartCount : 0;
         cartController.updateCartCount(cartCount.value);
@@ -49,11 +54,7 @@ class LoginController extends GetxController {
       if (res != null) {
         accessController.isLogin();
         isLoggedIn(true);
-        if (res.userType == 'seller') {
-          Get.offAll(() => const SellersHomepage());
-        } else {
-          Get.offAll(() => const HomeScreen());
-        }
+        Get.offAll(() => const HomeScreen());
       } else {
         isLoggedIn(false);
         Get.snackbar(

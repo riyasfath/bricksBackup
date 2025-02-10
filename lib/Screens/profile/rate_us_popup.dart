@@ -1,6 +1,5 @@
 import 'package:bricksnmix/Controller/RatingController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
-import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/showLoginRequiredBottomSheet.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';

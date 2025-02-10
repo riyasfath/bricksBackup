@@ -1,4 +1,3 @@
-import 'package:bricksnmix/Bindings/profile_binding.dart';
 import 'package:bricksnmix/Controller/ProfileController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
@@ -6,7 +5,6 @@ import 'package:bricksnmix/Custom_Widget/popups/logout_popup.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/coming_soon_snackbar.dart';
 import 'package:bricksnmix/Screens/address/select_address.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/EditProfile.dart';
-import 'package:bricksnmix/Screens/auth/user_auth/edit_profile.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/sign_up/Create_Profile.dart';
 import 'package:bricksnmix/Screens/profile/about_screen.dart';
@@ -46,6 +44,7 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget build(BuildContext context) {
     Get.lazyPut(() => LoginController());
     ProfileController profileController = Get.put(ProfileController());
+    AccessController accessController = Get.put(AccessController());
 
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
@@ -63,28 +62,33 @@ class _ProfilePageState extends State<ProfilePage> {
           children: [
             Column(
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
-                      "Complete Your Registration !",
-                      style: TextStyle(
-                        fontSize: 12,
-                      ),
-                    ),
-                    InkWell(
-                      onTap: () => Get.to(() => const CreateProfile()),
-                      child: const Text(
-                        "Click Here",
-                        style: TextStyle(
-                          color: Appcolors.forestGreen,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 12,
+                Obx(
+                  () => accessController.isCustomer.isTrue
+                      ? const SizedBox()
+                      : Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            const Text(
+                              "Complete Your Registration !",
+                              style: TextStyle(
+                                fontSize: 12,
+                              ),
+                            ),
+                            InkWell(
+                              onTap: () => Get.to(() => const CreateProfile()),
+                              child: const Text(
+                                "Click Here",
+                                style: TextStyle(
+                                  color: Appcolors.forestGreen,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 12,
+                                ),
+                              ),
+                            )
+                          ],
                         ),
-                      ),
-                    )
-                  ],
                 ),
+
                 SizedBox(height: height * 0.01),
                 Obx(
                   () {

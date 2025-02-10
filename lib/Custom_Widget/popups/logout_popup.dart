@@ -10,9 +10,6 @@ void showLogoutDialog(BuildContext context,
   Get.lazyPut(() => LoginController());
   Get.lazyPut(() => ProfileController());
 
-  final LoginController loginController = Get.find<LoginController>();
-  final ProfileController profileController = Get.find<ProfileController>();
-
   showGeneralDialog(
     context: context,
     pageBuilder: (context, animation1, animation2) {
@@ -53,12 +50,12 @@ void showLogoutDialog(BuildContext context,
               TextButton(
                 onPressed: () async {
                   Get.back();
-                  await storeLoginStatus(false);
-                  await loginController.userLogout();
+                  await deleteToken();
+                  await deleteUserType();
                   onConfirmLogout();
                   Get.offAll(
                     () => const HomeScreen(),
-                  ); // Navigate to the HomeScreen
+                  );
                 },
                 child: const Text(
                   "Logout",

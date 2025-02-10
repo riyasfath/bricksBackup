@@ -115,19 +115,19 @@ class _OTPScreenState extends State<OTPScreen> {
                       child: Obx(
                         () => ElevatedButton(
                           onPressed: () async {
-                            // if (_formKey.currentState!.validate()) {
-                            //   String otp = otpValues.join();
-                            //   authController.sendOtpForLogin(
-                            //     widget.enteredEmailId,
-                            //     otp,
-                            //     context,
-                            //   );
-                            // } else {
-                            //   ScaffoldMessenger.of(context).showSnackBar(
-                            //     const SnackBar(content: Text("Invalid")),
-                            //   );
-                            // }
-                            Get.to(() => const NameScreen());
+                            if (_formKey.currentState!.validate()) {
+                              String otp = otpValues.join();
+                              authController.sendOtpForLogin(
+                                widget.enteredEmailId,
+                                otp,
+                                context,
+                              );
+                            } else {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(content: Text("Invalid")),
+                              );
+                            }
+                            // Get.to(() => const NameScreen(enteredEmailId: ,));
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Appcolors.yellowOrange,

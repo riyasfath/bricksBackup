@@ -13,16 +13,17 @@ class UserService {
   static String SERVER_URL = ApiConfig.baseUrl;
 
   static Future<UserSignInResponse?> userSignIn(
-    String pUsername,
+    String pEmailId,
     String pPassword,
     context,
+    AccessController accessController,
   ) async {
     try {
       final dioInstance = dio.Dio();
       final dio.Response response;
 
       var data = {
-        'username': pUsername,
+        'username': pEmailId,
         'password': pPassword,
       };
 
@@ -53,9 +54,9 @@ class UserService {
         final String userType = data['user_type'];
         final int cartCount = data['total_items'];
 
-        print("accessToken ==> $accessToken");
-
         await storeToken(accessToken);
+        await storeUserType(userType);
+        await accessController.checkUserType();
         await storeLoginStatus(true);
 
         return UserSignInResponse(
@@ -656,6 +657,7 @@ class UserService {
   static Future<String?> sendOtpForLogin(
     String pEmailId,
     String pOtp,
+    AccessController accessController,
   ) async {
     final dio = Dio();
     try {
@@ -663,6 +665,35 @@ class UserService {
 
       final response = await dio.post(
         ApiConstants.otpVerifyEndpoint,
+        data: data,
+      );
+
+      if (response.statusCode == 200) {
+        String name = (response.data["name"] ?? "").trim();
+        String userType = (response.data["name"]);
+        await storeUserType(userType);
+        await accessController.checkUserType();
+        return name.isNotEmpty ? name : null;
+      } else {
+        return "Error: ${formatErrorMessages(response.data)}";
+      }
+    } on DioException catch (e) {
+      return formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
+
+  static Future<String?> addNameForLogin(
+    String emailId,
+    String firstName,
+  ) async {
+    final dio = Dio();
+    try {
+      var data = {'email': emailId, 'name': firstName};
+
+      final response = await dio.post(
+        ApiConstants.userTempRegisterEndpoint,
         data: data,
       );
 

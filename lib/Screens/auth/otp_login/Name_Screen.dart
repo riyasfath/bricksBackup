@@ -1,11 +1,12 @@
-import 'package:bricksnmix/Screens/Home.dart';
+import 'package:bricksnmix/Controller/auth_controllers/AuthController.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class NameScreen extends StatefulWidget {
-  const NameScreen({super.key});
+  final String enteredEmailId;
+  const NameScreen({super.key, required this.enteredEmailId});
 
   @override
   State<NameScreen> createState() => _NameScreenState();
@@ -13,11 +14,12 @@ class NameScreen extends StatefulWidget {
 
 class _NameScreenState extends State<NameScreen> {
   final _formKey = GlobalKey<FormState>();
-  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _nameController = TextEditingController();
+  final AuthController authController = Get.put(AuthController());
 
   @override
   void initState() {
-    _emailController.clear();
+    _nameController.clear();
     super.initState();
   }
 
@@ -59,7 +61,7 @@ class _NameScreenState extends State<NameScreen> {
                       height: 40,
                       child: TextFormField(
                         cursorColor: Appcolors.black,
-                        controller: _emailController,
+                        controller: _nameController,
                         decoration: const InputDecoration(
                           hintText: "First Name",
                           errorStyle: TextStyle(
@@ -93,36 +95,47 @@ class _NameScreenState extends State<NameScreen> {
                     ),
                     const SizedBox(height: 30),
                     SizedBox(
-                      width: double.infinity,
-                      height: 40,
-                      child: ElevatedButton(
-                        onPressed: () async {
-                          // if (_formKey.currentState!.validate()) {
-                          // } else {
-                          //   ScaffoldMessenger.of(context).showSnackBar(
-                          //     const SnackBar(content: Text("Invalid")),
-                          //   );
-                          // }
-                          Get.to(() => const HomeScreen());
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Appcolors.yellowOrange,
-                          foregroundColor: Appcolors.pureWhite,
-                          minimumSize: const Size(100, 30),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
+                        width: double.infinity,
+                        height: 40,
+                        child: Obx(
+                          () => ElevatedButton(
+                            onPressed: authController.isNameLoading.isTrue
+                                ? null
+                                : () async {
+                                    if (_formKey.currentState!.validate()) {
+                                      authController.addNameForLogin(
+                                        widget.enteredEmailId,
+                                        _nameController.text,
+                                        context,
+                                      );
+                                    } else {
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                        const SnackBar(
+                                            content: Text("Invalid")),
+                                      );
+                                    }
+                                  },
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Appcolors.yellowOrange,
+                              foregroundColor: Appcolors.pureWhite,
+                              minimumSize: const Size(100, 30),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                            ),
+                            child: authController.isNameLoading.isTrue
+                                ? const CircularProgressIndicator()
+                                : const Text(
+                                    'Confirm',
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      color: Appcolors.black,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
                           ),
-                        ),
-                        child: const Text(
-                          'Confirm',
-                          style: TextStyle(
-                            fontSize: 15,
-                            color: Appcolors.black,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ),
+                        )),
                     const SizedBox(height: 150),
                     SizedBox(
                       height: 50,
