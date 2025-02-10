@@ -5,6 +5,7 @@ import 'package:bricksnmix/Custom_Widget/popups/logout_popup.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/coming_soon_snackbar.dart';
 import 'package:bricksnmix/Screens/address/select_address.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/Create_Profile.dart';
+import 'package:bricksnmix/Screens/auth/user_auth/EditProfile.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/edit_profile.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
 import 'package:bricksnmix/Screens/profile/about_screen.dart';
@@ -191,6 +192,15 @@ class _ProfilePageState extends State<ProfilePage> {
                   //   targetPage: const EditProfile(),
                   //   fieldName: 'edit_profile',
                   // ),
+                  buildListTile(
+                    iconData: Icons.edit_document,
+                    title: 'Edit Profile',
+                    subtitle: 'Edit User Profile',
+                    color: Appcolors.red,
+                    context: context,
+                    targetPage: const EditProfileScreen(),
+                    fieldName: 'edit_profile',
+                  ),
                   // buildListTile(
                   //   iconData: Icons.payment,
                   //   title: 'Payments',
@@ -390,9 +400,13 @@ class _ProfilePageState extends State<ProfilePage> {
           await _launchUrl(url);
         } else if (fieldName == 'edit_profile') {
           Get.to(
-            () => const EditProfile(),
-            binding: ProfileBinding(),
+            () => const EditProfileScreen(),
           );
+          // } else if (fieldName == 'edit_profile') {
+          //   Get.to(
+          //     () => const EditProfile(),
+          //     binding: ProfileBinding(),
+          //   );
         } else if (fieldName == 'address') {
           if (controller.checkingIsLoggedIn.isTrue) {
             Get.to(() => const SelectAddress());

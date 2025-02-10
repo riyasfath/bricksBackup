@@ -177,13 +177,67 @@ class UserService {
     }
   }
 
+//========= old edit profile =============
+
+  // static Future<String?> editUserProfile(
+  //   String pPhoneNumber,
+  //   String pAddress,
+  //   String pPincode,
+  //   String pCity,
+  //   String pState,
+  //   String pCountry,
+  // ) async {
+  //   final dio = Dio();
+
+  //   try {
+  //     final token = await getToken();
+
+  //     if (token == null) {
+  //       print('No token found');
+  //       return null;
+  //     }
+
+  //     final options = Options(
+  //       headers: {
+  //         'Authorization': 'JWT $token',
+  //       },
+  //     );
+
+  //     var data = {
+  //       'phone': pPhoneNumber,
+  //       'address': pAddress,
+  //       'city': pCity,
+  //       'post_code': pPincode,
+  //       'country': pCountry,
+  //       'state': pState,
+  //     };
+
+  //     final response = await dio.patch(
+  //       ApiConstants.userProfileEndpoint,
+  //       options: options,
+  //       data: data,
+  //     );
+
+  //     if (response.statusCode == 200) {
+  //       return null;
+  //     } else {
+  //       return formatErrorMessages(response.data);
+  //     }
+  //   } on DioException catch (e) {
+  //     return formatErrorMessages(e.response?.data);
+  //   } catch (e) {
+  //     return 'An unexpected error occurred';
+  //   }
+  // }
   static Future<String?> editUserProfile(
-    String pPhoneNumber,
+    String pFirstname,
+    String pLastname,
+    String pMobileNumber,
     String pAddress,
-    String pPincode,
-    String pCity,
     String pState,
     String pCountry,
+    String pCity,
+    String pPincode,
   ) async {
     final dio = Dio();
 
@@ -202,12 +256,14 @@ class UserService {
       );
 
       var data = {
-        'phone': pPhoneNumber,
+        'firstname': pFirstname,
+        'lastname': pLastname,
+        'phone': pMobileNumber,
         'address': pAddress,
-        'city': pCity,
-        'post_code': pPincode,
         'country': pCountry,
         'state': pState,
+        'city': pCity,
+        'post_code': pPincode,
       };
 
       final response = await dio.patch(

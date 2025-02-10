@@ -279,14 +279,14 @@ class _EditProfileState extends State<EditProfile> {
                               child: ElevatedButton(
                                 onPressed: () {
                                   // FocusScope.of(context).unfocus();
-                                  profileController.editProfile(
-                                    phoneController?.text ?? '',
-                                    addressController?.text ?? '',
-                                    pincodeController?.text ?? '',
-                                    cityController?.text ?? '',
-                                    stateController?.text ?? '',
-                                    countryController?.text ?? '',
-                                  );
+                                  // profileController.editProfile(
+                                  //   phoneController?.text ?? '',
+                                  //   addressController?.text ?? '',
+                                  //   pincodeController?.text ?? '',
+                                  //   cityController?.text ?? '',                  // old edit profile
+                                  //   stateController?.text ?? '',
+                                  //   countryController?.text ?? '',
+                                  // );
                                 },
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: Appcolors.forestGreen,
