@@ -10,6 +10,7 @@ import 'package:bricksnmix/Screens/auth/user_auth/sign_up/Create_Profile.dart';
 import 'package:bricksnmix/Screens/profile/about_screen.dart';
 import 'package:bricksnmix/Screens/profile/rate_us_popup.dart';
 import 'package:bricksnmix/generated/appColors.dart';
+import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get/get.dart';
@@ -25,7 +26,7 @@ class ProfilePage extends StatefulWidget {
 class _ProfilePageState extends State<ProfilePage> {
   final FlutterSecureStorage storage = const FlutterSecureStorage();
   final ProfileController profileController = Get.put(ProfileController());
-  bool isLoggedIn = false;
+  bool? loginStatus;
 
   @override
   void initState() {
@@ -33,10 +34,10 @@ class _ProfilePageState extends State<ProfilePage> {
     checkLoginStatus();
   }
 
-  Future<void> checkLoginStatus() async {
-    String? token = await storage.read(key: 'jwt_token');
+  void checkLoginStatus() async {
+    bool status = await getLoginStatus();
     setState(() {
-      isLoggedIn = token != null;
+      loginStatus = status;
     });
   }
 
@@ -96,8 +97,7 @@ class _ProfilePageState extends State<ProfilePage> {
                       return Column(
                         children: [
                           Text(
-                            profileController.simpleUserList[0].name
-                                .toString(),
+                            profileController.simpleUserList[0].name.toString(),
                             style: TextStyle(
                               fontSize: width * 0.05,
                               fontWeight: FontWeight.bold,
@@ -105,7 +105,8 @@ class _ProfilePageState extends State<ProfilePage> {
                             ),
                           ),
                           Text(
-                            profileController.simpleUserList[0].mobileNumber.toString(),
+                            profileController.simpleUserList[0].mobileNumber
+                                .toString(),
                             style: TextStyle(
                               fontSize: width * 0.04,
                               color: Appcolors.black,
@@ -113,7 +114,8 @@ class _ProfilePageState extends State<ProfilePage> {
                             ),
                           ),
                           Text(
-                            profileController.simpleUserList[0].country.toString(),
+                            profileController.simpleUserList[0].country
+                                .toString(),
                             style: TextStyle(
                               fontSize: width * 0.04,
                               color: Appcolors.black,
@@ -306,21 +308,13 @@ class _ProfilePageState extends State<ProfilePage> {
                 //   context: context,
                 //   targetPage: const AboutScreen(),
                 // ),
-                Obx(
-                  () {
-                    final AccessController controller =
-                        Get.find<AccessController>();
-                    return buildListTile(
-                      iconData: Icons.logout,
-                      title: controller.checkingIsLoggedIn.value
-                          ? 'Logout'
-                          : 'Login',
-                      color: Appcolors.pinkrose,
-                      context: context,
-                      targetPage: const Login(),
-                      fieldName: 'auth',
-                    );
-                  },
+                buildListTile(
+                  iconData: Icons.logout,
+                  title: loginStatus == true ? 'Logout' : 'Login',
+                  color: Appcolors.pinkrose,
+                  context: context,
+                  targetPage: const Login(),
+                  fieldName: 'auth',
                 ),
                 Obx(() {
                   return Padding(
@@ -389,7 +383,7 @@ class _ProfilePageState extends State<ProfilePage> {
       ),
       onTap: () async {
         if (fieldName == 'auth') {
-          if (controller.checkingIsLoggedIn.value) {
+          if (loginStatus == true) {
             showLogoutDialog(
               context,
               onConfirmLogout: () {

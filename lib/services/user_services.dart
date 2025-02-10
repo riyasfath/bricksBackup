@@ -694,15 +694,54 @@ class UserService {
   static Future<String?> addNameForLogin(
     String emailId,
     String firstName,
+    AccessController accessController,
   ) async {
-    final dio = Dio();
     try {
+      final dioInstance = dio.Dio();
+      final dio.Response response;
+
       var data = {'email': emailId, 'name': firstName};
 
-      final response = await dio.post(
-        ApiConstants.userTempRegisterEndpoint,
-        data: data,
-      );
+      if (accessController.checkingIsLoggedIn.value) {
+        final token = await getToken();
+
+        if (token == null) {
+          return 'No Token Found';
+        }
+
+        final options = Options(
+          headers: {
+            'Authorization': 'JWT $token',
+          },
+        );
+
+        response = await dioInstance.post(
+          ApiConstants.userTempRegisterEndpoint,
+          options: options,
+          data: data,
+        );
+      } else {
+        final sessionId = await getStoredSessionId();
+
+        if (sessionId == null) {
+          response = await dioInstance.post(
+            ApiConstants.userTempRegisterEndpoint,
+            data: data,
+          );
+        } else {
+          final options = Options(
+            headers: {
+              'Cookie': 'sessionid=$sessionId',
+            },
+          );
+
+          response = await dioInstance.post(
+            ApiConstants.userTempRegisterEndpoint,
+            options: options,
+            data: data,
+          );
+        }
+      }
 
       if (response.statusCode == 200) {
         return null;

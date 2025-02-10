@@ -107,10 +107,14 @@ class AuthController extends GetxController {
     firstName,
     BuildContext context,
   ) async {
+    final AccessController accessController = Get.find<AccessController>();
     try {
       isNameLoading(true);
-      String? errorMessage =
-          await UserService.addNameForLogin(emailId, firstName);
+      String? errorMessage = await UserService.addNameForLogin(
+        emailId,
+        firstName,
+        accessController,
+      );
 
       if (errorMessage == null) {
         if (context.mounted) {
