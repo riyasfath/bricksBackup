@@ -396,6 +396,8 @@ class UserService {
     } else {
       print("---------- user is not logged in ===>");
       final sessionId = await getStoredSessionId();
+      print("session idd ==>");
+      print(sessionId);
       if (sessionId == null) {
         print("No session id found for this user");
         return [];
@@ -675,6 +677,7 @@ class UserService {
         String name = (response.data["name"] ?? "").trim();
         String userType = (response.data["name"]);
         await storeUserType(userType);
+        await storeLoginStatus(true);
         await accessController.checkUserType();
         await accessController.isLogin();
         return name.isNotEmpty ? name : null;
@@ -772,6 +775,7 @@ class UserService {
         final data = response.data['Data'];
         final String accessToken = data['access'];
         final String userType = data['user_type'];
+        await storeLoginStatus(true);
 
         await storeToken(accessToken);
         await storeUserType(userType);

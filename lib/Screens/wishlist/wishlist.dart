@@ -97,8 +97,8 @@ class Wishlist extends StatelessWidget {
       bottomNavigationBar: Obx(
         () => wishlistController.wishlistList.isEmpty
             ? const SizedBox()
-            : const Padding(
-                padding: EdgeInsets.only(
+            : Padding(
+                padding: const EdgeInsets.only(
                   bottom: 5.0,
                   right: 12,
                   left: 12,
@@ -106,15 +106,15 @@ class Wishlist extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
+                    const Text(
                       "Total : ",
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     Text(
-                      "5000 ",
-                      style: TextStyle(
+                      wishlistController.wishlistTotalPrice.toString(),
+                      style: const TextStyle(
                         fontWeight: FontWeight.bold,
                       ),
                     )

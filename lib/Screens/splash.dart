@@ -7,6 +7,7 @@ import 'package:bricksnmix/Screens/auth/user_info_screens/getStartedPage.dart';
 import 'package:bricksnmix/Widgets/no_internet_screen.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
+import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/services/session_services.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
@@ -33,7 +34,7 @@ class _SplashState extends State<Splash> {
     String? email = box.get('email');
     String? phone = box.get('phone');
     String? getStartedStatus = box.get('getStartedStatus');
-    AccessController accessController = Get.put(AccessController());
+    bool loginStatus = await getLoginStatus();
 
     final LoginController loginController = Get.find();
 
@@ -54,7 +55,7 @@ class _SplashState extends State<Splash> {
           if (getStartedStatus == null) {
             Get.offAll(() => const GetStartedPage());
           } else {
-            accessController.checkingIsLoggedIn.isTrue
+            loginStatus
                 ? Get.offAll(() => const HomeScreen())
                 : Get.to(() => const EmailScreen());
             // Get.to(() => const HomeScreen());

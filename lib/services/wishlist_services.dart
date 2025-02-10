@@ -76,7 +76,7 @@ class WishlistServices {
     }
   }
 
-  static Future<List<WishlistModel>> getWishlistProducts(
+  static Future<Map<String, dynamic>> getWishlistProducts(
     AccessController accessController,
   ) async {
     final dioInstance = dio.Dio();
@@ -87,7 +87,7 @@ class WishlistServices {
 
       if (token == null) {
         print('No token found');
-        return [];
+        return {"total_price": 0.0, "items": []};
       }
 
       final options = Options(
@@ -105,7 +105,7 @@ class WishlistServices {
 
       if (sessionId == null) {
         print("No session id found for this user");
-        return [];
+        return {"total_price": 0.0, "items": []};
       }
 
       final options = Options(
@@ -121,13 +121,16 @@ class WishlistServices {
 
     if (response.statusCode == 200) {
       Map<String, dynamic> jsonData = response.data;
-      List<dynamic> wishlistJson = jsonData["items"];
-
       if (jsonData["Status"] == "1") {
-        List<WishlistModel> wishlistList =
-            wishlistJson.map((json) => WishlistModel.fromJson(json)).toList();
+        double totalPrice = (jsonData["total_price"] ?? 0.0).toDouble();
+        List<WishlistModel> wishlistList = (jsonData["items"] as List)
+            .map((json) => WishlistModel.fromJson(json))
+            .toList();
 
-        return wishlistList;
+        return {
+          "total_price": totalPrice,
+          "items": wishlistList,
+        };
       } else {
         throw Exception('Error: ${jsonData["message"]}');
       }

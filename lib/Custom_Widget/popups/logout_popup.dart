@@ -52,6 +52,7 @@ void showLogoutDialog(BuildContext context,
                   Get.back();
                   await deleteToken();
                   await deleteUserType();
+                  await storeLoginStatus(false);
                   onConfirmLogout();
                   Get.offAll(
                     () => const HomeScreen(),

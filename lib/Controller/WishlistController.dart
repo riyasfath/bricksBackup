@@ -17,6 +17,7 @@ class WishlistController extends GetxController {
   RxBool wishlistDataLoading = false.obs;
   var wishlistList = <WishlistModel>[].obs;
   var hiveWishlistList = <WishlistItems>[].obs;
+  var wishlistTotalPrice = 0.0.obs;
 
   @override
   void onInit() {
@@ -49,12 +50,14 @@ class WishlistController extends GetxController {
   Future<void> getWishlistProduct() async {
     try {
       wishlistDataLoading(true);
-      List<WishlistModel> wishlistItems =
+      Map<String, dynamic> wishlistData =
           await WishlistServices.getWishlistProducts(accessController);
+      double totalPrice = wishlistData["total_price"];
+      List<WishlistModel> wishlistItems = wishlistData["items"];
 
       if (wishlistItems.isNotEmpty) {
-        // wishlistItems.sort((a, b) => a.createdAt.compareTo(b.createdAt));
         wishlistList.value = wishlistItems;
+        wishlistTotalPrice.value = totalPrice;
       } else {
         wishlistList.clear();
       }
