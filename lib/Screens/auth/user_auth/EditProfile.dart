@@ -26,6 +26,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   @override
   void initState() {
     super.initState();
+    firstNameController = TextEditingController();
+    lastNameController = TextEditingController();
     mobileController = TextEditingController();
     addressController = TextEditingController();
     cityController = TextEditingController();
@@ -39,6 +41,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
   @override
   void dispose() {
+    firstNameController.dispose();
+    lastNameController.dispose();
     mobileController.dispose();
     addressController.dispose();
     cityController.dispose();
@@ -67,13 +71,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           } else if (accessController.checkingIsLoggedIn.value) {
             if (profileController.userList.isNotEmpty) {
               final user = profileController.userList[0];
-              firstNameController.text = user.name;
-              lastNameController.text = user.displayName;
-              mobileController.text = user.mobile;
-              addressController.text = user.address;
-              cityController.text = user.city;
-              pincodeController.text = user.pincode;
-              stateController.text = user.state;
+              // firstNameController.text = user.;
+              // lastNameController.text = user.;
+              // mobileController.text = user.mobileNumber;
+              // addressController.text = user.address;
+              // cityController.text = user.city;
+              // pincodeController.text = user.postCode;
+              // stateController.text = user.state;
             }
           }
           return SingleChildScrollView(
@@ -99,11 +103,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 _buildLabel("Address"),
                 _buildTextField(addressController, "Address", maxLines: 3),
                 _buildLabel("Country"),
-                // _buildDropdown(countries, (value) => selectedCountry = value),
-
                 _buildTextField(countryController, "Country"),
                 _buildLabel("State"),
-                // _buildDropdown(states, (value) => selectedState = value),
                 _buildTextField(countryController, "State"),
                 _buildLabel("City"),
                 _buildTextField(cityController, "City"),
@@ -111,7 +112,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 _buildTextField(pincodeController, "Pincode",
                     keyboardType: TextInputType.number),
                 const SizedBox(height: 20),
-                _buildConfirmButton(),
+                _buildConfirmButton(profileController),
                 const SizedBox(height: 10),
                 _buildAddOrganization(),
               ],
@@ -164,7 +165,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     );
   }
 
-  Widget _buildConfirmButton() {
+  Widget _buildConfirmButton(ProfileController profileController) {
     return SizedBox(
       width: double.infinity,
       child: ElevatedButton(
@@ -174,7 +175,19 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         ),
-        onPressed: () {},
+        onPressed: () {
+          // FocusScope.of(context).unfocus();
+          // profileController.editProfile(
+          //   firstNameController.text,
+          //   lastNameController.text,
+          //   mobileController.text,
+          //   addressController.text,
+          //   stateController.text,
+          //   countryController.text,
+          //   cityController.text,
+          //   pincodeController.text,
+          // );
+        },
         child: const Text("Confirm",
             style: TextStyle(
                 fontSize: 16,

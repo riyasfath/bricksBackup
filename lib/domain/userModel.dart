@@ -1,28 +1,18 @@
 import 'dart:convert';
 
 class UserModel {
-  String displayName;
-  String name;
-  String mobile;
+  String mobileNumber;
   String address;
-  String email;
-  String phone;
-  String slug;
+  String postCode;
   String city;
-  String pincode;
   String state;
   String country;
 
   UserModel({
-    required this.displayName,
-    required this.name,
-    required this.mobile,
+    required this.mobileNumber,
     required this.address,
-    required this.email,
-    required this.phone,
-    required this.slug,
+    required this.postCode,
     required this.city,
-    required this.pincode,
     required this.state,
     required this.country,
   });
@@ -33,29 +23,19 @@ class UserModel {
   String toRawJson() => json.encode(toJson());
 
   factory UserModel.fromJson(Map<String, dynamic> json) => UserModel(
-        displayName: json["display_name"] ?? '',
-        name: json["name"] ?? '',
-        mobile: json["mobile_number"] ?? '',
-        address: json["address"] ?? '',
-        email: json["email"] ?? '',
-        phone: json["phone"] ?? '',
-        slug: json["slug"] ?? '',
-        city: json["city"] ?? '',
-        pincode: json["post_code"] ?? '',
-        state: json["state"] ?? '',
-        country: json["country"] ?? '',
+        mobileNumber: json['mobile_number'],
+        address: json['address'],
+        postCode: json['post_code'],
+        city: json['city'],
+        state: json['state'],
+        country: json['country'],
       );
 
   Map<String, dynamic> toJson() => {
-        "display_name": displayName,
-        "name": name,
-        "mobile_number": mobile,
+        "mobile_number": mobileNumber,
         "address": address,
-        "email": email,
-        "phone": phone,
-        "slug": slug,
+        "post_code": postCode,
         "city": city,
-        "post_code": pincode,
         "state": state,
         "country": country,
       };
