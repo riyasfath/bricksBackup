@@ -1,4 +1,4 @@
-import 'package:bricksnmix/Controller/CreateAccountController.dart';
+import 'package:bricksnmix/Controller/auth_controllers/CreateAccountController.dart';
 import 'package:bricksnmix/Screens/auth/privacy_policy_page.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
 import 'package:bricksnmix/generated/appColors.dart';

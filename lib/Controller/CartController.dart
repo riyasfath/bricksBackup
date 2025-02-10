@@ -1,4 +1,4 @@
-import 'package:bricksnmix/Controller/LoginController.dart';
+import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/failure_snackbar.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/success_snackbar.dart';
 import 'package:bricksnmix/domain/Hive/cart_item.dart';

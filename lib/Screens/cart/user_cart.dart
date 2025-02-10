@@ -1,7 +1,7 @@
 import 'package:bricksnmix/Controller/CartController.dart';
-import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/RatingController.dart';
+import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Screens/OrderFlow/order_summary.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/login.dart';

@@ -1,5 +1,4 @@
 import 'package:bricksnmix/Controller/CartController.dart';
-import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Screens/cart/old_my_cart.dart';
 import 'package:bricksnmix/generated/appColors.dart';

@@ -1,5 +1,5 @@
 
-import 'package:bricksnmix/Controller/LoginController.dart';
+import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/Custom_Widget/GoogleCustomwidget.dart';
 import 'package:bricksnmix/Screens/Seller/seller_signup_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';

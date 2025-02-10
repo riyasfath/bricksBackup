@@ -1,4 +1,4 @@
-import 'package:bricksnmix/Controller/LoginController.dart';
+import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/domain/bannerModel.dart';
 import 'package:bricksnmix/domain/bannerProductModel.dart';
 import 'package:bricksnmix/domain/brandModel.dart';

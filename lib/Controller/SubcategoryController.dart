@@ -1,4 +1,4 @@
-import 'package:bricksnmix/Controller/LoginController.dart';
+import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/services/subcategory_services.dart';
 import 'package:flutter/material.dart';

@@ -47,8 +47,6 @@ class AuthController extends GetxController {
 
   Future<void> sendOtpForLogin(pEmailId, pOtp, BuildContext context) async {
     try {
-      print("entered email --> $pEmailId");
-      print("otp -> $pOtp");
       isOtpLoading(true);
       String? errorMessage = await UserService.sendOtpForLogin(pEmailId, pOtp);
 

@@ -1,5 +1,5 @@
 import 'package:bricksnmix/Controller/CartController.dart';
-import 'package:bricksnmix/Controller/LoginController.dart';
+import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/Screens/OrderFlow/payment_screen.dart';
 import 'package:bricksnmix/Screens/splash.dart';
 import 'package:bricksnmix/domain/Hive/cartcount_items.dart';

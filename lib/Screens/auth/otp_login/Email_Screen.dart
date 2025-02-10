@@ -1,4 +1,4 @@
-import 'package:bricksnmix/Controller/AuthController.dart';
+import 'package:bricksnmix/Controller/auth_controllers/AuthController.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/sign_up/Create_Profile.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
 import 'package:bricksnmix/generated/appColors.dart';

@@ -1,5 +1,5 @@
-import 'package:bricksnmix/Controller/LoginController.dart';
 import 'package:bricksnmix/Controller/WishlistController.dart';
+import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
