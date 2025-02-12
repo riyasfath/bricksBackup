@@ -19,6 +19,8 @@ class HomeCategoryController extends GetxController {
   var subCategoriesProductList = <ProductModel>[].obs;
   final LoginController loginController = Get.find();
 
+  var selectedIndex = (-1).obs;
+
   @override
   void onInit() {
     super.onInit();
