@@ -49,15 +49,12 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     pincodeController.dispose();
     stateController.dispose();
     countryController.dispose();
-    final ProfileController profileController = Get.put(ProfileController());
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final ProfileController profileController = Get.find<ProfileController>();
-    final LoginController loginController = Get.find<LoginController>();
-    final AccessController accessController = Get.find<AccessController>();
     return Scaffold(
       appBar: AppBar(
         title: const Text(
@@ -94,14 +91,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // const SizedBox(height: 30),
-                // const Text(
-                //   "Edit Profile",
-                //   style: TextStyle(
-                //       fontSize: 20,
-                //       fontWeight: FontWeight.w600,
-                //       color: Appcolors.forestGreen),
-                // ),
                 const SizedBox(height: 5),
                 _buildLabel("First Name"),
                 _buildTextField(firstNameController, "Name"),
@@ -124,7 +113,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 const SizedBox(height: 20),
                 _buildConfirmButton(profileController),
                 const SizedBox(height: 10),
-                _buildAddOrganization(),
+                _buildAddOrganization(profileController),
               ],
             ),
           );
@@ -217,15 +206,21 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     );
   }
 
-  Widget _buildAddOrganization() {
+  Widget _buildAddOrganization(ProfileController profileController) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Text("Edit & Add your organization",
-            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w400)),
+        const Text(
+          "Edit & Add your organization",
+          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
+        ),
         IconButton(
-          icon: const Icon(Icons.add, color: Appcolors.forestGreen),
+          icon: const Icon(
+            Icons.add,
+            color: Appcolors.forestGreen,
+          ),
           onPressed: () {
+             profileController.fetchOrganization();
             Get.to(
               () => const EditOrganisation(),
             );

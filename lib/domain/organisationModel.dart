@@ -1,47 +1,47 @@
 class OrganizationModel {
-  String name;
+  String orgName;
   String licenseNumber;
   String bankName;
   String accountNumber;
-  String ifsc;
+  String ifscCode;
   String taxNumber;
-  String address;
-  String location;
+  String orgAddress;
+  String orgLocation;
 
   OrganizationModel({
-    required this.name,
+    required this.orgName,
     required this.licenseNumber,
     required this.bankName,
     required this.accountNumber,
-    required this.ifsc,
+    required this.ifscCode,
     required this.taxNumber,
-    required this.address,
-    required this.location,
+    required this.orgAddress,
+    required this.orgLocation,
   });
 
   factory OrganizationModel.fromJson(Map<String, dynamic> json) {
     return OrganizationModel(
-      name: json['name'],
+      orgName: json['name'],
       licenseNumber: json['license_number'],
       bankName: json['bank_name'],
       accountNumber: json['account_number'],
-      ifsc: json['ifsc'],
+      ifscCode: json['ifsc'],
       taxNumber: json['tax_number'],
-      address: json['address'],
-      location: json['location'],
+      orgAddress: json['address'],
+      orgLocation: json['location'],
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
-      'name': name,
+      'name': orgName,
       'license_number': licenseNumber,
       'bank_name': bankName,
       'account_number': accountNumber,
-      'ifsc': ifsc,
+      'ifsc': ifscCode,
       'tax_number': taxNumber,
-      'address': address,
-      'location': location,
+      'address': orgAddress,
+      'location': orgLocation,
     };
   }
 }
