@@ -1,5 +1,4 @@
 import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
-import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
 import 'package:bricksnmix/domain/loginModel.dart';
 import 'package:bricksnmix/domain/simpleProfileModel.dart';
 import 'package:bricksnmix/domain/userModel.dart';
@@ -259,14 +258,14 @@ class UserService {
       );
 
       var data = {
-        'firstname': pFirstname,
-        'lastname': pLastname,
-        'phone': pMobileNumber,
+        'first_name': pFirstname,
+        'last_name': pLastname,
+        'mobile_number': pMobileNumber,
         'address': pAddress,
-        'country': pCountry,
-        'state': pState,
         'city': pCity,
         'post_code': pPincode,
+        'country': pCountry,
+        'state': pState,
       };
 
       final response = await dio.patch(
@@ -703,6 +702,7 @@ class UserService {
       var data = {'email': emailId, 'name': firstName};
 
       if (accessController.checkingIsLoggedIn.value) {
+        print("---------- user is === login ------");
         final token = await getToken();
 
         if (token == null) {
@@ -721,14 +721,17 @@ class UserService {
           data: data,
         );
       } else {
+        print("---------- user is not login ------");
         final sessionId = await getStoredSessionId();
 
         if (sessionId == null) {
+          print("---------- session id is null ------");
           response = await dioInstance.post(
             ApiConstants.userTempRegisterEndpoint,
             data: data,
           );
         } else {
+          print("---------- session id is not null ------");
           final options = Options(
             headers: {
               'Cookie': 'sessionid=$sessionId',

@@ -4,7 +4,7 @@ import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/logout_popup.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/coming_soon_snackbar.dart';
 import 'package:bricksnmix/Screens/address/select_address.dart';
-import 'package:bricksnmix/Screens/auth/user_auth/EditProfile.dart';
+import 'package:bricksnmix/Screens/auth/edit_profile/editProfile.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/sign_up/Create_Profile.dart';
 import 'package:bricksnmix/Screens/profile/about_screen.dart';
@@ -405,6 +405,7 @@ class _ProfilePageState extends State<ProfilePage> {
           final Uri url = Uri.parse('https://bricksnmix-100b2.web.app/');
           await _launchUrl(url);
         } else if (fieldName == 'edit_profile') {
+          profileController.getUserProfile();
           Get.to(
             () => const EditProfileScreen(),
           );

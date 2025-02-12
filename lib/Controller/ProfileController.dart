@@ -24,8 +24,7 @@ class ProfileController extends GetxController {
 
   @override
   void onInit() {
-    getUserProfile();
-    getSimpleUserProfile();
+    // getSimpleUserProfile();
     // getTemporaryUserFromHive();
     getAppVersion();
     super.onInit();
@@ -42,7 +41,7 @@ class ProfileController extends GetxController {
     appVersion.value = packageInfo.version;
   }
 
-  void getUserProfile() async {
+  Future<void> getUserProfile() async {
     try {
       isLoading(true);
       List<UserModel> user = await UserService.getUserProfile();
@@ -56,72 +55,17 @@ class ProfileController extends GetxController {
       isLoading(false);
     }
   }
-// old edit profile
-  // void editProfile(
-  //   pPhoneNumber,
-  //   pAddress,
-  //   pPincode,
-  //   pCity,
-  //   pState,
-  //   pCountry,
-  // ) async {
-  //   final token = await getToken();
 
-  //   if (token == null) {
-  //     print('No token found');
-  //     return;
-  //   }
-
-  //   try {
-  //     editLoading(true);
-
-  //     var result = await UserService.editUserProfile(
-  //       pPhoneNumber,
-  //       pAddress,
-  //       pPincode,
-  //       pCity,
-  //       pState,
-  //       pCountry,
-  //     );
-
-  //     if (result == null) {
-  //       onInit();
-  //     } else {
-  //       Get.snackbar(
-  //         'Error',
-  //         'failed to update',
-  //         backgroundColor: Appcolors.red,
-  //         colorText: Appcolors.white,
-  //       );
-  //     }
-  //   } catch (e) {
-  //     Get.snackbar(
-  //       'Error',
-  //       'failed to update',
-  //       backgroundColor: Appcolors.red,
-  //       colorText: Appcolors.white,
-  //     );
-  //   } finally {
-  //     editLoading(false);
-  //   }
-  // }
-  void editProfile(
+  Future<void> editProfile(
     pFirstname,
     pLastname,
     pMobileNumber,
     pAddress,
-    pState,
     pCountry,
+    pState,
     pCity,
     pPincode,
   ) async {
-    final token = await getToken();
-
-    if (token == null) {
-      print('No token found');
-      return;
-    }
-
     try {
       editLoading(true);
 
@@ -138,6 +82,12 @@ class ProfileController extends GetxController {
 
       if (result == null) {
         onInit();
+        Get.snackbar(
+          'Success',
+          'Profile updated successfully',
+          backgroundColor: Appcolors.forestGreen,
+          colorText: Appcolors.pureWhite,
+        );
       } else {
         Get.snackbar(
           'Error',

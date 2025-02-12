@@ -136,7 +136,7 @@ class AuthController extends GetxController {
     } catch (e) {
       Get.snackbar(
         'Error',
-        'OTP validation Failed',
+        'Name added failed',
         backgroundColor: Appcolors.red,
         colorText: Appcolors.white,
       );
