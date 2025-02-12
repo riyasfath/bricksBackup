@@ -1,7 +1,5 @@
-import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
-import 'package:bricksnmix/Controller/home_controller/LocationController.dart';
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/logout_popup.dart';
-import 'package:bricksnmix/Screens/Seller/add_product.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
 import 'package:bricksnmix/Widgets/home_sections/notification_screen.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
@@ -21,6 +19,20 @@ class AppBarWidget extends StatefulWidget {
 }
 
 class _AppBarWidgetState extends State<AppBarWidget> {
+  bool? loginStatus;
+  @override
+  void initState() {
+    super.initState();
+    checkLoginStatus();
+  }
+
+  void checkLoginStatus() async {
+    bool status = await getLoginStatus();
+    setState(() {
+      loginStatus = status;
+    });
+  }
+
   bool isExpanded = false;
 
   void toggleContainer() {
@@ -30,7 +42,6 @@ class _AppBarWidgetState extends State<AppBarWidget> {
       isExpanded = !isExpanded;
     });
 
-    // Notify the Dashboard about the expansion
     if (widget.onExpandToggle != null) {
       widget.onExpandToggle!(isExpanded);
     }
@@ -39,7 +50,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
   @override
   Widget build(BuildContext context) {
     // LocationController locationController = Get.put(LocationController());
-    final LoginController loginController = Get.put(LoginController());
+    final AccessController accessController = Get.find<AccessController>();
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
     var height = screenSize.height;
@@ -70,7 +81,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
               // Notification
               InkWell(
                 onTap: () {
-                  if (loginController.checkingIsLoggedIn.isTrue) {
+                  if (accessController.checkingIsLoggedIn.isTrue) {
                     Get.to(() => const NotificationScreen());
                   } else {
                     Get.to(() => const Login());
@@ -94,11 +105,11 @@ class _AppBarWidgetState extends State<AppBarWidget> {
 
               InkWell(
                 onTap: () {
-                  if (loginController.checkingIsLoggedIn.isTrue) {
+                  if (loginStatus == true) {
                     showLogoutDialog(
                       context,
                       onConfirmLogout: () {
-                        loginController.isLogout();
+                        accessController.isLogout();
                       },
                     );
                   } else {
@@ -110,46 +121,39 @@ class _AppBarWidgetState extends State<AppBarWidget> {
                     );
                   }
                 },
-                child: Obx(
-                  () => Container(
-                    height: height * 0.04,
-                    width: width * 0.24,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(
-                        width: 2,
-                        color: loginController.checkingIsLoggedIn.isTrue
+                child: Container(
+                  height: height * 0.04,
+                  width: width * 0.24,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      width: 2,
+                      color:
+                          loginStatus == true ? Appcolors.red : Appcolors.grey,
+                      style: BorderStyle.solid,
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      Icon(
+                        loginStatus == true ? Icons.logout : Icons.person_add,
+                        size: 16,
+                        color: loginStatus == true
                             ? Appcolors.red
                             : Appcolors.grey,
-                        style: BorderStyle.solid,
                       ),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        Icon(
-                          loginController.checkingIsLoggedIn.isTrue
-                              ? Icons.logout
-                              : Icons.person_add,
-                          size: 16,
-                          color: loginController.checkingIsLoggedIn.isTrue
+                      Text(
+                        loginStatus == true ? "SIGN OUT" : "SIGN IN",
+                        style: TextStyle(
+                          color: loginStatus == true
                               ? Appcolors.red
                               : Appcolors.grey,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 12,
                         ),
-                        Text(
-                          loginController.checkingIsLoggedIn.isTrue
-                              ? "SIGN OUT"
-                              : "SIGN IN",
-                          style: TextStyle(
-                            color: loginController.checkingIsLoggedIn.isTrue
-                                ? Appcolors.red
-                                : Appcolors.grey,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 12,
-                          ),
-                        ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
               ),

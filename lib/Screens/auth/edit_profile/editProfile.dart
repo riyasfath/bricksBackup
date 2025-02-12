@@ -1,6 +1,7 @@
 import 'package:bricksnmix/Controller/ProfileController.dart';
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
-import 'package:bricksnmix/Screens/auth/user_auth/Edit_Organisation.dart';
+import 'package:bricksnmix/Screens/auth/edit_profile/editOrganization.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -48,17 +49,24 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     pincodeController.dispose();
     stateController.dispose();
     countryController.dispose();
-    final ProfileController profileController = Get.put(ProfileController());
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final ProfileController profileController = Get.find<ProfileController>();
-    final LoginController loginController = Get.find<LoginController>();
     return Scaffold(
+      appBar: AppBar(
+        title: const Text(
+          'Edit Profile',
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: Appcolors.forestGreen,
+          ),
+        ),
+      ),
       body: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.only(left: 16.0, right: 16.0, bottom: 16.0),
         child: Obx(() {
           if (profileController.isLoading.isTrue) {
             return SizedBox(
@@ -66,30 +74,23 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               width: MediaQuery.of(context).size.width,
               child: const Center(child: CircularProgressIndicator()),
             );
-          } else if (loginController.checkingIsLoggedIn.value) {
+          } else {
             if (profileController.userList.isNotEmpty) {
               final user = profileController.userList[0];
-              // firstNameController.text = user.;
-              // lastNameController.text = user.;
-              // mobileController.text = user.mobileNumber;
-              // addressController.text = user.address;
-              // cityController.text = user.city;
-              // pincodeController.text = user.postCode;
-              // stateController.text = user.state;
+              firstNameController.text = user.firstName;
+              lastNameController.text = user.lastName;
+              mobileController.text = user.mobileNumber;
+              addressController.text = user.address;
+              cityController.text = user.city;
+              pincodeController.text = user.postCode;
+              stateController.text = user.state;
+              countryController.text = user.country;
             }
           }
           return SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(height: 30),
-                const Text(
-                  "Edit Profile",
-                  style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w600,
-                      color: Appcolors.forestGreen),
-                ),
                 const SizedBox(height: 5),
                 _buildLabel("First Name"),
                 _buildTextField(firstNameController, "Name"),
@@ -103,7 +104,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 _buildLabel("Country"),
                 _buildTextField(countryController, "Country"),
                 _buildLabel("State"),
-                _buildTextField(countryController, "State"),
+                _buildTextField(stateController, "State"),
                 _buildLabel("City"),
                 _buildTextField(cityController, "City"),
                 _buildLabel("Pincode"),
@@ -112,7 +113,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 const SizedBox(height: 20),
                 _buildConfirmButton(profileController),
                 const SizedBox(height: 10),
-                _buildAddOrganization(),
+                _buildAddOrganization(profileController),
               ],
             ),
           );
@@ -164,46 +165,62 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   }
 
   Widget _buildConfirmButton(ProfileController profileController) {
-    return SizedBox(
-      width: double.infinity,
-      child: ElevatedButton(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: Appcolors.forestGreen,
-          padding: const EdgeInsets.symmetric(vertical: 14),
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-        ),
-        onPressed: () {
-          // FocusScope.of(context).unfocus();
-          // profileController.editProfile(
-          //   firstNameController.text,
-          //   lastNameController.text,
-          //   mobileController.text,
-          //   addressController.text,
-          //   stateController.text,
-          //   countryController.text,
-          //   cityController.text,
-          //   pincodeController.text,
-          // );
-        },
-        child: const Text("Confirm",
-            style: TextStyle(
-                fontSize: 16,
-                color: Appcolors.pureWhite,
-                fontWeight: FontWeight.w500)),
-      ),
+    return Obx(
+      () {
+        return SizedBox(
+          width: double.infinity,
+          child: ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Appcolors.forestGreen,
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10)),
+            ),
+            onPressed: profileController.editLoading.isTrue
+                ? null
+                : () async {
+                    profileController.editProfile(
+                      firstNameController.text,
+                      lastNameController.text,
+                      mobileController.text,
+                      addressController.text,
+                      countryController.text,
+                      stateController.text,
+                      cityController.text,
+                      pincodeController.text,
+                    );
+                  },
+            child: profileController.editLoading.isTrue
+                ? const CircularProgressIndicator()
+                : const Text(
+                    "Confirm",
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Appcolors.pureWhite,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+          ),
+        );
+      },
     );
   }
 
-  Widget _buildAddOrganization() {
+  Widget _buildAddOrganization(ProfileController profileController) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Text("Edit & Add your organization",
-            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w400)),
+        const Text(
+          "Edit & Add your organization",
+          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
+        ),
         IconButton(
-          icon: const Icon(Icons.add, color: Appcolors.forestGreen),
+          icon: const Icon(
+            Icons.add,
+            color: Appcolors.forestGreen,
+          ),
           onPressed: () {
+             profileController.fetchOrganization();
             Get.to(
               () => const EditOrganisation(),
             );

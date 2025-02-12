@@ -1,5 +1,5 @@
 import 'package:bricksnmix/Controller/RatingController.dart';
-import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/showLoginRequiredBottomSheet.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
@@ -10,7 +10,7 @@ void RateUsPopup(BuildContext context,
     {required VoidCallback onConfirmLogout}) {
   double selectedRating = 0.0;
   final RatingController ratingController = Get.put(RatingController());
-  final LoginController loginController = Get.find<LoginController>();
+  final AccessController accessController = Get.find<AccessController>();
 
   showGeneralDialog(
     context: context,
@@ -115,7 +115,7 @@ void RateUsPopup(BuildContext context,
               ),
               InkWell(
                 onTap: () {
-                  if (loginController.checkingIsLoggedIn.isTrue) {
+                  if (accessController.checkingIsLoggedIn.isTrue) {
                     ratingController.addAppReview(selectedRating);
                     Get.back();
                   } else {
@@ -127,7 +127,7 @@ void RateUsPopup(BuildContext context,
                     height: 40,
                     width: 90,
                     decoration: BoxDecoration(
-                      color: loginController.checkingIsLoggedIn.isTrue
+                      color: accessController.checkingIsLoggedIn.isTrue
                           ? Appcolors.forestGreen
                           : Appcolors.grey,
                       border: Border.all(color: Appcolors.grey),

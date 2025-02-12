@@ -1,6 +1,7 @@
 import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/RatingController.dart';
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Screens/OrderFlow/order_summary.dart';
@@ -33,6 +34,7 @@ class _MyCartState extends State<MyCart> {
   final RatingController ratingController = Get.put(RatingController());
   Trendingproductscontroller trendingproductscontroller =
       Get.put(Trendingproductscontroller());
+  final AccessController accessController = Get.find<AccessController>();
 
   void initializeControllers() {
     final currentCartList = cartController.cartList;
@@ -398,7 +400,7 @@ class _MyCartState extends State<MyCart> {
       // bottom
       bottomNavigationBar: Obx(
         () {
-          final isUserLoggedIn = loginController.checkingIsLoggedIn.isTrue;
+          final isUserLoggedIn = accessController.checkingIsLoggedIn.isTrue;
 
           final isCartEmpty = cartController.cartList.isEmpty;
 

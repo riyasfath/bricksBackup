@@ -1,4 +1,4 @@
-import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/domain/wishlistModel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/utils/config.dart';
@@ -12,7 +12,7 @@ class WishlistServices {
 
   static Future<String?> addToWishlistFromCart(
     int pProductId,
-    LoginController loginController,
+    AccessController accessController,
   ) async {
     try {
       final dioInstance = dio.Dio();
@@ -22,7 +22,7 @@ class WishlistServices {
         'product_id': pProductId,
       };
 
-      if (loginController.checkingIsLoggedIn.value) {
+      if (accessController.checkingIsLoggedIn.value) {
         final token = await getToken();
 
         if (token == null) {
@@ -75,18 +75,18 @@ class WishlistServices {
     }
   }
 
-  static Future<List<WishlistModel>> getWishlistProducts(
-    LoginController loginController,
+  static Future<Map<String, dynamic>> getWishlistProducts(
+    AccessController accessController,
   ) async {
     final dioInstance = dio.Dio();
     final dio.Response response;
 
-    if (loginController.checkingIsLoggedIn.value) {
+    if (accessController.checkingIsLoggedIn.value) {
       final token = await getToken();
 
       if (token == null) {
         print('No token found');
-        return [];
+        return {"total_price": 0.0, "items": []};
       }
 
       final options = Options(
@@ -104,7 +104,7 @@ class WishlistServices {
 
       if (sessionId == null) {
         print("No session id found for this user");
-        return [];
+        return {"total_price": 0.0, "items": []};
       }
 
       final options = Options(
@@ -120,13 +120,16 @@ class WishlistServices {
 
     if (response.statusCode == 200) {
       Map<String, dynamic> jsonData = response.data;
-      List<dynamic> wishlistJson = jsonData["items"];
-
       if (jsonData["Status"] == "1") {
-        List<WishlistModel> wishlistList =
-            wishlistJson.map((json) => WishlistModel.fromJson(json)).toList();
+        double totalPrice = (jsonData["total_price"] ?? 0.0).toDouble();
+        List<WishlistModel> wishlistList = (jsonData["items"] as List)
+            .map((json) => WishlistModel.fromJson(json))
+            .toList();
 
-        return wishlistList;
+        return {
+          "total_price": totalPrice,
+          "items": wishlistList,
+        };
       } else {
         throw Exception('Error: ${jsonData["message"]}');
       }
@@ -137,13 +140,13 @@ class WishlistServices {
 
   static Future<String?> deleteFromWishlist(
     int pProductId,
-    LoginController loginController,
+    AccessController accessController,
   ) async {
     try {
       final dioInstance = dio.Dio();
       final dio.Response response;
 
-      if (loginController.checkingIsLoggedIn.value) {
+      if (accessController.checkingIsLoggedIn.value) {
         final token = await getToken();
 
         if (token == null) {
@@ -194,7 +197,7 @@ class WishlistServices {
 
   static Future<String?> addToWishlist(
     int pProductId,
-    LoginController loginController,
+    AccessController accessController,
   ) async {
     try {
       final dioInstance = dio.Dio();
@@ -204,7 +207,7 @@ class WishlistServices {
         'product_id': pProductId,
       };
 
-      if (loginController.checkingIsLoggedIn.value) {
+      if (accessController.checkingIsLoggedIn.value) {
         final token = await getToken();
         if (token == null) {
           return 'No Token Found';

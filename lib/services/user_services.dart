@@ -1,4 +1,4 @@
-import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/domain/loginModel.dart';
 import 'package:bricksnmix/domain/simpleProfileModel.dart';
 import 'package:bricksnmix/domain/userModel.dart';
@@ -13,16 +13,17 @@ class UserService {
   static String SERVER_URL = ApiConfig.baseUrl;
 
   static Future<UserSignInResponse?> userSignIn(
-    String pUsername,
+    String pEmailId,
     String pPassword,
     context,
+    AccessController accessController,
   ) async {
     try {
       final dioInstance = dio.Dio();
       final dio.Response response;
 
       var data = {
-        'username': pUsername,
+        'username': pEmailId,
         'password': pPassword,
       };
 
@@ -53,10 +54,11 @@ class UserService {
         final String userType = data['user_type'];
         final int cartCount = data['total_items'];
 
-        print("accessToken ==> $accessToken");
-
         await storeToken(accessToken);
+        await storeUserType(userType);
+        await accessController.checkUserType();
         await storeLoginStatus(true);
+        await accessController.isLogin();
 
         return UserSignInResponse(
           username: username,
@@ -256,14 +258,14 @@ class UserService {
       );
 
       var data = {
-        'firstname': pFirstname,
-        'lastname': pLastname,
-        'phone': pMobileNumber,
+        'first_name': pFirstname,
+        'last_name': pLastname,
+        'mobile_number': pMobileNumber,
         'address': pAddress,
-        'country': pCountry,
-        'state': pState,
         'city': pCity,
         'post_code': pPincode,
+        'country': pCountry,
+        'state': pState,
       };
 
       final response = await dio.patch(
@@ -367,12 +369,12 @@ class UserService {
   }
 
   static Future<List<SimpleProfileModel>> getUserSimpleProfile(
-    LoginController loginController,
+    AccessController accessController,
   ) async {
     final dioInstance = dio.Dio();
     final dio.Response response;
 
-    if (loginController.checkingIsLoggedIn.value) {
+    if (accessController.checkingIsLoggedIn.value) {
       final token = await getToken();
 
       if (token == null) {
@@ -391,7 +393,10 @@ class UserService {
         options: options,
       );
     } else {
+      print("---------- user is not logged in ===>");
       final sessionId = await getStoredSessionId();
+      print("session idd ==>");
+      print(sessionId);
       if (sessionId == null) {
         print("No session id found for this user");
         return [];
@@ -656,6 +661,7 @@ class UserService {
   static Future<String?> sendOtpForLogin(
     String pEmailId,
     String pOtp,
+    AccessController accessController,
   ) async {
     final dio = Dio();
     try {
@@ -665,6 +671,80 @@ class UserService {
         ApiConstants.otpVerifyEndpoint,
         data: data,
       );
+
+      if (response.statusCode == 200) {
+        String name = (response.data["name"] ?? "").trim();
+        String userType = (response.data["name"]);
+        await storeUserType(userType);
+        await storeLoginStatus(true);
+        await accessController.checkUserType();
+        await accessController.isLogin();
+        return name.isNotEmpty ? name : null;
+      } else {
+        return "Error: ${formatErrorMessages(response.data)}";
+      }
+    } on DioException catch (e) {
+      return formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
+
+  static Future<String?> addNameForLogin(
+    String emailId,
+    String firstName,
+    AccessController accessController,
+  ) async {
+    try {
+      final dioInstance = dio.Dio();
+      final dio.Response response;
+
+      var data = {'email': emailId, 'name': firstName};
+
+      if (accessController.checkingIsLoggedIn.value) {
+        print("---------- user is === login ------");
+        final token = await getToken();
+
+        if (token == null) {
+          return 'No Token Found';
+        }
+
+        final options = Options(
+          headers: {
+            'Authorization': 'JWT $token',
+          },
+        );
+
+        response = await dioInstance.post(
+          ApiConstants.userTempRegisterEndpoint,
+          options: options,
+          data: data,
+        );
+      } else {
+        print("---------- user is not login ------");
+        final sessionId = await getStoredSessionId();
+
+        if (sessionId == null) {
+          print("---------- session id is null ------");
+          response = await dioInstance.post(
+            ApiConstants.userTempRegisterEndpoint,
+            data: data,
+          );
+        } else {
+          print("---------- session id is not null ------");
+          final options = Options(
+            headers: {
+              'Cookie': 'sessionid=$sessionId',
+            },
+          );
+
+          response = await dioInstance.post(
+            ApiConstants.userTempRegisterEndpoint,
+            options: options,
+            data: data,
+          );
+        }
+      }
 
       if (response.statusCode == 200) {
         return null;
@@ -698,6 +778,7 @@ class UserService {
     String pincode,
     String password,
     String confirmPassword,
+    AccessController accessController,
   ) async {
     final dio = Dio();
     try {
@@ -733,6 +814,14 @@ class UserService {
       );
 
       if (response.statusCode == 200) {
+        final data = response.data['Data'];
+        final String accessToken = data['access'];
+        final String userType = data['user_type'];
+        await storeLoginStatus(true);
+
+        await storeToken(accessToken);
+        await storeUserType(userType);
+        await accessController.checkUserType();
         return null;
       } else {
         return formatErrorMessages(response.data);

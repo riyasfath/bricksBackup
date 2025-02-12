@@ -1,5 +1,5 @@
 import 'package:bricksnmix/Controller/WishlistController.dart';
-import 'package:bricksnmix/Screens/search/category_search_page.dart';
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Screens/wishlist/empty_wishlist.dart';
 import 'package:bricksnmix/Screens/wishlist/wishlist_card.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -12,30 +12,34 @@ class Wishlist extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final WishlistController wishlistController = Get.put(WishlistController());
+    final AccessController accessController = Get.put(AccessController());
     wishlistController.onInit();
 
     var screenSize = MediaQuery.of(context).size;
-    var width = screenSize.width;
     var height = screenSize.height;
     return Scaffold(
       appBar: AppBar(
-        title: const Row(
+        title: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
+            const Text(
               'Wishlist',
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 color: Appcolors.black,
               ),
             ),
-            Text(
-              "Complete Your Profile !",
-              style: TextStyle(
-                color: Appcolors.red,
-                fontSize: 14,
-                fontWeight: FontWeight.bold,
-              ),
+            Obx(
+              () => accessController.isCustomer.isTrue
+                  ? const SizedBox()
+                  : const Text(
+                      "Complete Your Profile !",
+                      style: TextStyle(
+                        color: Appcolors.red,
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
             ),
           ],
         ),
@@ -90,29 +94,33 @@ class Wishlist extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar: const Padding(
-        padding: EdgeInsets.only(
-          bottom: 5.0,
-          right: 12,
-          left: 12,
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              "Total : ",
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
+      bottomNavigationBar: Obx(
+        () => wishlistController.wishlistList.isEmpty
+            ? const SizedBox()
+            : Padding(
+                padding: const EdgeInsets.only(
+                  bottom: 5.0,
+                  right: 12,
+                  left: 12,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      "Total : ",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Text(
+                      wishlistController.wishlistTotalPrice.toString(),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    )
+                  ],
+                ),
               ),
-            ),
-            Text(
-              "5000 ",
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-              ),
-            )
-          ],
-        ),
       ),
     );
   }

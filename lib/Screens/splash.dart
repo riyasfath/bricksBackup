@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/Screens/Home.dart';
+import 'package:bricksnmix/Screens/auth/otp_login/Email_Screen.dart';
 import 'package:bricksnmix/Screens/auth/user_info_screens/getStartedPage.dart';
 import 'package:bricksnmix/Widgets/no_internet_screen.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -33,6 +35,7 @@ class _SplashState extends State<Splash> {
     String? phone = box.get('phone');
     String? getStartedStatus = box.get('getStartedStatus');
     bool loginStatus = await getLoginStatus();
+
     final LoginController loginController = Get.find();
 
     if (connectionResult == ConnectivityResult.none) {
@@ -54,8 +57,8 @@ class _SplashState extends State<Splash> {
           } else {
             loginStatus
                 ? Get.offAll(() => const HomeScreen())
-                : Get.to(() => const HomeScreen());
-                // Get.to(() => const EmailScreen());
+                : Get.to(() => const EmailScreen());
+            // Get.to(() => const HomeScreen());
           }
         },
       );

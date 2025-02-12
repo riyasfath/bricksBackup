@@ -101,6 +101,7 @@
 // }
 
 import 'package:bricksnmix/Controller/CartController.dart';
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
 import 'package:bricksnmix/Screens/cart/user_cart.dart';
@@ -172,7 +173,7 @@ class _AppbarWidgettState extends State<AppbarWidgett> {
             width: width * 0.03,
           ),
           GetBuilder(
-            init: LoginController(),
+            init: AccessController(),
             builder: (controller) {
               final CartController cartController = Get.find<CartController>();
 
@@ -214,7 +215,7 @@ class _AppbarWidgettState extends State<AppbarWidgett> {
                             child: Container(
                               padding: const EdgeInsets.all(4),
                               decoration: const BoxDecoration(
-                                color: Appcolors.red, 
+                                color: Appcolors.red,
                                 shape: BoxShape.circle,
                               ),
                               child: Text(

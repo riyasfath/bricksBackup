@@ -1,14 +1,18 @@
 import 'dart:convert';
 
 class SimpleProfileModel {
-  String email;
-  String mobile;
-  String username;
+  String name;
+  String organization;
+  String emailId;
+  String mobileNumber;
+  String country;
 
   SimpleProfileModel({
-    required this.email,
-    required this.mobile,
-    required this.username,
+    required this.name,
+    required this.organization,
+    required this.emailId,
+    required this.mobileNumber,
+    required this.country,
   });
 
   factory SimpleProfileModel.fromRawJson(String str) =>
@@ -18,14 +22,18 @@ class SimpleProfileModel {
 
   factory SimpleProfileModel.fromJson(Map<String, dynamic> json) =>
       SimpleProfileModel(
-        email: json["email"] ?? '',
-        mobile: json["mobile"] ?? '',
-        username: json["username"] ?? '',
+        name: json["name"] ?? '',
+        organization: json["organization"] ?? '',
+        emailId: json["email"] ?? '',
+        mobileNumber: json["mobile"] ?? '',
+        country: json["country"] ?? '',
       );
 
   Map<String, dynamic> toJson() => {
-        "email": email,
-        "mobile": mobile,
-        "username": username,
+        "name": name,
+        "organization": organization,
+        "email": emailId,
+        "mobile": mobileNumber,
+        "country": country,
       };
 }

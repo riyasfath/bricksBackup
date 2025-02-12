@@ -1,6 +1,10 @@
 import 'dart:convert';
 
 class UserModel {
+  String firstName;
+  String lastName;
+  String emailId;
+  String username;
   String mobileNumber;
   String address;
   String postCode;
@@ -9,6 +13,10 @@ class UserModel {
   String country;
 
   UserModel({
+    required this.firstName,
+    required this.lastName,
+    required this.emailId,
+    required this.username,
     required this.mobileNumber,
     required this.address,
     required this.postCode,
@@ -23,15 +31,23 @@ class UserModel {
   String toRawJson() => json.encode(toJson());
 
   factory UserModel.fromJson(Map<String, dynamic> json) => UserModel(
-        mobileNumber: json['mobile_number'],
-        address: json['address'],
-        postCode: json['post_code'],
-        city: json['city'],
-        state: json['state'],
-        country: json['country'],
+        firstName: json['first_name'] ?? '',
+        lastName: json['last_name'] ?? '',
+        emailId: json['email'] ?? '',
+        username: json['username'] ?? '',
+        mobileNumber: json['mobile_number'] ?? '',
+        address: json['address'] ?? '',
+        postCode: json['post_code'] ?? '',
+        city: json['city'] ?? '',
+        state: json['state'] ?? '',
+        country: json['country'] ?? '',
       );
 
   Map<String, dynamic> toJson() => {
+        "first_name": firstName,
+        "last_name": lastName,
+        "email": emailId,
+        "username": username,
         "mobile_number": mobileNumber,
         "address": address,
         "post_code": postCode,

@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/cart_delete_popup.dart';
 import 'package:bricksnmix/Screens/Home.dart';
@@ -64,6 +65,7 @@ class _MyCartState extends State<MyCart> {
     var width = screenSize.width;
     var height = screenSize.height;
     final LoginController loginController = Get.find<LoginController>();
+    final AccessController accessController = Get.find<AccessController>();
 
     return Scaffold(
       appBar: AppBar(
@@ -85,7 +87,7 @@ class _MyCartState extends State<MyCart> {
 
               initializeControllers();
 
-              if (loginController.checkingIsLoggedIn.isFalse) {
+              if (accessController.checkingIsLoggedIn.isFalse) {
                 Future.microtask(() => Get.to(() => const Login()));
                 return const SizedBox();
               } else if (controller.cartList.isEmpty) {

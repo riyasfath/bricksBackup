@@ -39,3 +39,18 @@ Future<bool> getLoginStatus() async {
   String? status = await storage.read(key: 'login_status');
   return status == 'true';
 }
+
+Future<void> storeUserType(String userType) async {
+  await storage.write(
+    key: 'user_type',
+    value: userType,
+  );
+}
+
+Future<String?> getUserType() async {
+  return await storage.read(key: 'user_type');
+}
+
+Future<void> deleteUserType() async {
+  await storage.delete(key: 'user_type');
+}

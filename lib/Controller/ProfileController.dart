@@ -1,8 +1,10 @@
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
+import 'package:bricksnmix/domain/organisationModel.dart';
 import 'package:bricksnmix/domain/simpleProfileModel.dart';
 import 'package:bricksnmix/domain/userModel.dart';
 import 'package:bricksnmix/generated/appColors.dart';
-import 'package:bricksnmix/services/auth_storage.dart';
+import 'package:bricksnmix/services/organisation_services.dart';
 import 'package:bricksnmix/services/user_services.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
@@ -10,21 +12,25 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 class ProfileController extends GetxController {
   final LoginController loginController = Get.find();
+  final AccessController accessController = Get.find<AccessController>();
   RxString appVersion = ''.obs;
   RxBool isLoading = false.obs;
   RxBool editLoading = false.obs;
+  RxBool isOrganizationLoading = false.obs;
+  RxBool editOrganizationLoading = false.obs;
   var userList = <UserModel>[].obs;
   RxBool isLoggedIn = false.obs;
   RxBool isSimpleProfileLoading = false.obs;
   var simpleUserList = <SimpleProfileModel>[].obs;
   RxString hiveEmailId = ''.obs;
   RxString hiveMobileNumber = ''.obs;
+  var errorMessage = ''.obs;
+  var organizationList = <OrganizationModel>[].obs;
 
   @override
   void onInit() {
-    getUserProfile();
     // getSimpleUserProfile();
-    getTemporaryUserFromHive();
+    // getTemporaryUserFromHive();
     getAppVersion();
     super.onInit();
   }
@@ -40,7 +46,7 @@ class ProfileController extends GetxController {
     appVersion.value = packageInfo.version;
   }
 
-  void getUserProfile() async {
+  Future<void> getUserProfile() async {
     try {
       isLoading(true);
       List<UserModel> user = await UserService.getUserProfile();
@@ -54,72 +60,17 @@ class ProfileController extends GetxController {
       isLoading(false);
     }
   }
-// old edit profile
-  // void editProfile(
-  //   pPhoneNumber,
-  //   pAddress,
-  //   pPincode,
-  //   pCity,
-  //   pState,
-  //   pCountry,
-  // ) async {
-  //   final token = await getToken();
 
-  //   if (token == null) {
-  //     print('No token found');
-  //     return;
-  //   }
-
-  //   try {
-  //     editLoading(true);
-
-  //     var result = await UserService.editUserProfile(
-  //       pPhoneNumber,
-  //       pAddress,
-  //       pPincode,
-  //       pCity,
-  //       pState,
-  //       pCountry,
-  //     );
-
-  //     if (result == null) {
-  //       onInit();
-  //     } else {
-  //       Get.snackbar(
-  //         'Error',
-  //         'failed to update',
-  //         backgroundColor: Appcolors.red,
-  //         colorText: Appcolors.white,
-  //       );
-  //     }
-  //   } catch (e) {
-  //     Get.snackbar(
-  //       'Error',
-  //       'failed to update',
-  //       backgroundColor: Appcolors.red,
-  //       colorText: Appcolors.white,
-  //     );
-  //   } finally {
-  //     editLoading(false);
-  //   }
-  // }
-  void editProfile(
+  Future<void> editProfile(
     pFirstname,
     pLastname,
     pMobileNumber,
     pAddress,
-    pState,
     pCountry,
+    pState,
     pCity,
     pPincode,
   ) async {
-    final token = await getToken();
-
-    if (token == null) {
-      print('No token found');
-      return;
-    }
-
     try {
       editLoading(true);
 
@@ -136,6 +87,12 @@ class ProfileController extends GetxController {
 
       if (result == null) {
         onInit();
+        Get.snackbar(
+          'Success',
+          'Profile updated successfully',
+          backgroundColor: Appcolors.forestGreen,
+          colorText: Appcolors.pureWhite,
+        );
       } else {
         Get.snackbar(
           'Error',
@@ -161,7 +118,7 @@ class ProfileController extends GetxController {
       isSimpleProfileLoading(true);
 
       List<SimpleProfileModel> simpleUser =
-          await UserService.getUserSimpleProfile(loginController);
+          await UserService.getUserSimpleProfile(accessController);
 
       if (simpleUser.isNotEmpty) {
         simpleUserList.value = simpleUser;
@@ -171,6 +128,74 @@ class ProfileController extends GetxController {
     } finally {
       update();
       isSimpleProfileLoading(false);
+    }
+  }
+
+  Future<void> fetchOrganization() async {
+    try {
+      isOrganizationLoading(true);
+      List<OrganizationModel> organisation =
+          await OrganizationService.getOrganization();
+
+      if (organisation.isNotEmpty) {
+        organizationList.value = organisation;
+      }
+    } catch (e) {
+      print(e);
+    } finally {
+      isOrganizationLoading(false);
+    }
+  }
+
+  Future<void> editOrganization(
+    String name,
+    String licenseNumber,
+    String bankName,
+    String accountNumber,
+    String ifsc,
+    String taxNumber,
+    String address,
+    String location,
+  ) async {
+    try {
+      editOrganizationLoading(true);
+
+      var result = await OrganizationService.editOrganization(
+        name,
+        licenseNumber,
+        bankName,
+        accountNumber,
+        ifsc,
+        taxNumber,
+        address,
+        location,
+      );
+
+      if (result == null) {
+        onInit();
+        Get.snackbar(
+          'Success',
+          'Organization updated successfully',
+          backgroundColor: Appcolors.forestGreen,
+          colorText: Appcolors.pureWhite,
+        );
+      } else {
+        Get.snackbar(
+          'Error',
+          'failed to update Organization',
+          backgroundColor: Appcolors.red,
+          colorText: Appcolors.white,
+        );
+      }
+    } catch (e) {
+      Get.snackbar(
+        'Error',
+        'failed to update Organization',
+        backgroundColor: Appcolors.red,
+        colorText: Appcolors.white,
+      );
+    } finally {
+      editOrganizationLoading(false);
     }
   }
 }

@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Controller/CartController.dart';
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/Screens/OrderFlow/payment_screen.dart';
 import 'package:bricksnmix/Screens/splash.dart';
@@ -46,9 +47,12 @@ Future<void> main() async {
   await SessionServices.initializeCartBox();
 
   Get.put(LoginController());
+  Get.put(AccessController());
   Get.put(CartController());
   final CartController cartController = Get.find();
+  final AccessController accessController = Get.find();
   cartController.loadCartCount();
+  accessController.checkUserType();
 
   // WebSocketService.webSocket();
 
@@ -88,7 +92,7 @@ class MyApp extends StatelessWidget {
         fontFamily: GoogleFonts.poppins().fontFamily,
         useMaterial3: true,
       ),
-      //home: const Splash(),
+      // home: const Splash(),
     );
   }
 }

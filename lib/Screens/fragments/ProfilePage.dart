@@ -1,16 +1,16 @@
-import 'package:bricksnmix/Bindings/profile_binding.dart';
 import 'package:bricksnmix/Controller/ProfileController.dart';
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/logout_popup.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/coming_soon_snackbar.dart';
 import 'package:bricksnmix/Screens/address/select_address.dart';
-import 'package:bricksnmix/Screens/auth/user_auth/EditProfile.dart';
-import 'package:bricksnmix/Screens/auth/user_auth/edit_profile.dart';
+import 'package:bricksnmix/Screens/auth/edit_profile/editProfile.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/sign_up/Create_Profile.dart';
 import 'package:bricksnmix/Screens/profile/about_screen.dart';
 import 'package:bricksnmix/Screens/profile/rate_us_popup.dart';
 import 'package:bricksnmix/generated/appColors.dart';
+import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get/get.dart';
@@ -26,7 +26,7 @@ class ProfilePage extends StatefulWidget {
 class _ProfilePageState extends State<ProfilePage> {
   final FlutterSecureStorage storage = const FlutterSecureStorage();
   final ProfileController profileController = Get.put(ProfileController());
-  bool isLoggedIn = false;
+  bool? loginStatus;
 
   @override
   void initState() {
@@ -34,18 +34,18 @@ class _ProfilePageState extends State<ProfilePage> {
     checkLoginStatus();
   }
 
-  Future<void> checkLoginStatus() async {
-    String? token = await storage.read(key: 'jwt_token');
+  void checkLoginStatus() async {
+    bool status = await getLoginStatus();
     setState(() {
-      isLoggedIn = token != null;
+      loginStatus = status;
     });
   }
 
   @override
   Widget build(BuildContext context) {
     Get.lazyPut(() => LoginController());
-    LoginController loginController = Get.put(LoginController());
     ProfileController profileController = Get.put(ProfileController());
+    AccessController accessController = Get.put(AccessController());
 
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
@@ -63,37 +63,41 @@ class _ProfilePageState extends State<ProfilePage> {
           children: [
             Column(
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
-                      "Complete Your Registration !",
-                      style: TextStyle(
-                        fontSize: 12,
-                      ),
-                    ),
-                    InkWell(
-                      onTap: () => Get.to(() => const CreateProfile()),
-                      child: const Text(
-                        "Click Here",
-                        style: TextStyle(
-                          color: Appcolors.forestGreen,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 12,
+                Obx(
+                  () => accessController.isCustomer.isTrue
+                      ? const SizedBox()
+                      : Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            const Text(
+                              "Complete Your Registration !",
+                              style: TextStyle(
+                                fontSize: 12,
+                              ),
+                            ),
+                            InkWell(
+                              onTap: () => Get.to(() => const CreateProfile()),
+                              child: const Text(
+                                "Click Here",
+                                style: TextStyle(
+                                  color: Appcolors.forestGreen,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 12,
+                                ),
+                              ),
+                            )
+                          ],
                         ),
-                      ),
-                    )
-                  ],
                 ),
+
                 SizedBox(height: height * 0.01),
                 Obx(
                   () {
-                    if (profileController.hiveEmailId.isNotEmpty ||
-                        profileController.hiveMobileNumber.isNotEmpty) {
+                    if (profileController.simpleUserList.isNotEmpty) {
                       return Column(
                         children: [
                           Text(
-                            profileController.hiveEmailId.toString(),
+                            profileController.simpleUserList[0].name.toString(),
                             style: TextStyle(
                               fontSize: width * 0.05,
                               fontWeight: FontWeight.bold,
@@ -101,7 +105,17 @@ class _ProfilePageState extends State<ProfilePage> {
                             ),
                           ),
                           Text(
-                            profileController.hiveMobileNumber.toString(),
+                            profileController.simpleUserList[0].mobileNumber
+                                .toString(),
+                            style: TextStyle(
+                              fontSize: width * 0.04,
+                              color: Appcolors.black,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          Text(
+                            profileController.simpleUserList[0].country
+                                .toString(),
                             style: TextStyle(
                               fontSize: width * 0.04,
                               color: Appcolors.black,
@@ -294,21 +308,13 @@ class _ProfilePageState extends State<ProfilePage> {
                 //   context: context,
                 //   targetPage: const AboutScreen(),
                 // ),
-                Obx(
-                  () {
-                    final LoginController controller =
-                        Get.find<LoginController>();
-                    return buildListTile(
-                      iconData: Icons.logout,
-                      title: controller.checkingIsLoggedIn.value
-                          ? 'Logout'
-                          : 'Login',
-                      color: Appcolors.pinkrose,
-                      context: context,
-                      targetPage: const Login(),
-                      fieldName: 'auth',
-                    );
-                  },
+                buildListTile(
+                  iconData: Icons.logout,
+                  title: loginStatus == true ? 'Logout' : 'Login',
+                  color: Appcolors.pinkrose,
+                  context: context,
+                  targetPage: const Login(),
+                  fieldName: 'auth',
                 ),
                 Obx(() {
                   return Padding(
@@ -346,7 +352,7 @@ class _ProfilePageState extends State<ProfilePage> {
     required Widget targetPage,
     String? fieldName,
   }) {
-    final LoginController controller = Get.find<LoginController>();
+    final AccessController controller = Get.find<AccessController>();
     return ListTile(
       leading: CircleAvatar(
         backgroundColor: color.withOpacity(0.2),
@@ -377,7 +383,7 @@ class _ProfilePageState extends State<ProfilePage> {
       ),
       onTap: () async {
         if (fieldName == 'auth') {
-          if (controller.checkingIsLoggedIn.value) {
+          if (loginStatus == true) {
             showLogoutDialog(
               context,
               onConfirmLogout: () {
@@ -399,6 +405,7 @@ class _ProfilePageState extends State<ProfilePage> {
           final Uri url = Uri.parse('https://bricksnmix-100b2.web.app/');
           await _launchUrl(url);
         } else if (fieldName == 'edit_profile') {
+          profileController.getUserProfile();
           Get.to(
             () => const EditProfileScreen(),
           );

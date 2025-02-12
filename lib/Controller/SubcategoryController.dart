@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/services/subcategory_services.dart';
@@ -9,6 +10,7 @@ class ProductController extends GetxController {
   var isLoading = true.obs;
   final LoginController loginController = Get.find<LoginController>();
   final ScrollController scrollController = ScrollController();
+  final AccessController accessController = Get.find<AccessController>();
 
   @override
   void onInit() {
@@ -19,7 +21,7 @@ class ProductController extends GetxController {
   Future<void> fetchProducts() async {
     try {
       isLoading(true);
-      var products = await ProductService.getProductsList(loginController);
+      var products = await ProductService.getProductsList(accessController);
       if (products.isNotEmpty) {
         productList.assignAll(products);
       } else {

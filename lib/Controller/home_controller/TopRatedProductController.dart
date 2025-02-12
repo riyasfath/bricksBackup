@@ -1,13 +1,14 @@
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/services/home_services.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class TopRatedController extends GetxController {
   RxBool isLoading = false.obs;
   var productList = <ProductModel>[].obs;
   final LoginController loginController = Get.find();
+  final AccessController accessController = Get.find<AccessController>();
 
   @override
   void onInit() {
@@ -18,7 +19,7 @@ class TopRatedController extends GetxController {
   void getAllProducts() async {
     try {
       isLoading(true);
-      final products = await HomeServices.getTopRatedProducts(loginController);
+      final products = await HomeServices.getTopRatedProducts(accessController);
       if (products.isNotEmpty) {
         productList.assignAll(products);
       }
