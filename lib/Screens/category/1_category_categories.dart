@@ -227,6 +227,7 @@
 
 // Vertically
 import 'package:bricksnmix/Controller/HomeCategoryController.dart';
+import 'package:bricksnmix/Screens/category/Category_ID/category.dart';
 import 'package:bricksnmix/Screens/shopping_page/shopping_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -293,12 +294,11 @@ class CategorySectionItems extends StatelessWidget {
                 return GestureDetector(
                   onTap: () {
                     homeCategoryController.getSingleCategory(category.id);
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const ShoppingPage(),
-                      ),
-                    );
+                    homeCategoryController.selectedIndex(index);
+
+                    Get.to(() => Category(
+                          index: index,
+                        ));
                   },
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,

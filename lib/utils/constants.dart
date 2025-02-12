@@ -51,8 +51,10 @@ class ApiConstants {
       '$SERVER_URL/categories/subcategories/';
   static String getProductBySubCategoryEndpoint(int categoryId) =>
       '$SERVER_URL/categories/subcategories/$categoryId/product/';
+
   static String getSubCategoryWithCategoryId(int categoryId) =>
       '$SERVER_URL/categories/$categoryId/subcategory/';
+
   static String getProductwithSubCategoryId(int categoryId) =>
       '$SERVER_URL/categories/subcategories/$categoryId/product/';
 
