@@ -53,8 +53,10 @@ class UserService {
         final String username = data['user_name'];
         final String userType = data['user_type'];
         final int cartCount = data['total_items'];
+        bool isProfileCompleted = data['is_profile_completed'];
 
         await storeToken(accessToken);
+        await storeProfileCompletedStatus(isProfileCompleted);
         await storeUserType(userType);
         await accessController.checkUserType();
         await storeLoginStatus(true);
@@ -374,45 +376,67 @@ class UserService {
     final dioInstance = dio.Dio();
     final dio.Response response;
 
-    if (accessController.checkingIsLoggedIn.value) {
-      final token = await getToken();
+    final token = await getToken();
 
-      if (token == null) {
-        print('No token foundd');
-        return [];
-      }
+    print("----------- user token ==> $token");
 
-      final options = Options(
-        headers: {
-          'Authorization': 'JWT $token',
-        },
-      );
-
-      response = await dioInstance.get(
-        ApiConstants.userSimpleProfileEndpoint,
-        options: options,
-      );
-    } else {
-      print("---------- user is not logged in ===>");
-      final sessionId = await getStoredSessionId();
-      print("session idd ==>");
-      print(sessionId);
-      if (sessionId == null) {
-        print("No session id found for this user");
-        return [];
-      }
-
-      final options = Options(
-        headers: {
-          'Cookie': 'sessionid=$sessionId',
-        },
-      );
-
-      response = await dioInstance.get(
-        ApiConstants.userSimpleProfileEndpoint,
-        options: options,
-      );
+    if (token == null) {
+      print('No token foundd');
+      return [];
     }
+
+    final options = Options(
+      headers: {
+        'Authorization': 'JWT $token',
+      },
+    );
+
+    response = await dioInstance.get(
+      ApiConstants.userSimpleProfileEndpoint,
+      options: options,
+    );
+
+    // if (accessController.checkingIsLoggedIn.value) {
+    //   final token = await getToken();
+
+    //   print("----------- user token ==> $token");
+
+    //   if (token == null) {
+    //     print('No token foundd');
+    //     return [];
+    //   }
+
+    //   final options = Options(
+    //     headers: {
+    //       'Authorization': 'JWT $token',
+    //     },
+    //   );
+
+    //   response = await dioInstance.get(
+    //     ApiConstants.userSimpleProfileEndpoint,
+    //     options: options,
+    //   );
+    // } else {
+    //   print("---------- user is not logged in ===>");
+    //   final sessionId = await getStoredSessionId();
+    //   print("session idd ==>");
+    //   print(sessionId);
+    //   if (sessionId == null) {
+    //     print("No session id found for this user");
+    //     return [];
+    //   }
+
+    //   final options = Options(
+    //     headers: {
+    //       'Cookie': 'sessionid=$sessionId',
+    //     },
+    //   );
+
+    //   response = await dioInstance.get(
+    //     ApiConstants.userSimpleProfileEndpoint,
+    //     options: options,
+    //   );
+    // }
 
     if (response.statusCode == 200) {
       Map<String, dynamic> jsonData = response.data;
@@ -665,6 +689,7 @@ class UserService {
   ) async {
     final dio = Dio();
     try {
+      print("--------------------------- started  -------------------- > ");
       var data = {'email': pEmailId, 'otp': pOtp};
 
       final response = await dio.post(
@@ -673,8 +698,17 @@ class UserService {
       );
 
       if (response.statusCode == 200) {
-        String name = (response.data["name"] ?? "").trim();
-        String userType = (response.data["name"]);
+        print("--------------------------- true -------------------- > ");
+        final data = response.data['Data'];
+        String name = (data["name"] ?? "").trim();
+        String userType = (data["name"]);
+        final String accessToken = data['access'];
+        bool isProfileCompleted = data['is_profile_completed'];
+
+        print("accessToken ==> $accessToken");
+
+        await storeToken(accessToken);
+        await storeProfileCompletedStatus(isProfileCompleted);
         await storeUserType(userType);
         await storeLoginStatus(true);
         await accessController.checkUserType();

@@ -19,7 +19,6 @@ class LoginController extends GetxController {
   var errorMessage = ''.obs;
   String username = '';
   RxBool loading = false.obs;
-  RxBool isLoggedIn = false.obs;
   RxBool isLoading = false.obs;
   RxInt cartCount = 0.obs;
   RxBool isCartProductAvailable = false.obs;
@@ -53,10 +52,8 @@ class LoginController extends GetxController {
 
       if (res != null) {
         accessController.isLogin();
-        isLoggedIn(true);
         Get.offAll(() => const HomeScreen());
       } else {
-        isLoggedIn(false);
         Get.snackbar(
           'Error',
           'Login failed',
@@ -65,7 +62,6 @@ class LoginController extends GetxController {
         );
       }
     } catch (e) {
-      isLoggedIn(false);
       Get.snackbar(
         'Error',
         'Login failed',
@@ -86,7 +82,6 @@ class LoginController extends GetxController {
     final result = await UserService.logout();
 
     if (result == null) {
-      isLoggedIn(false);
       cartController.clearCart();
       cartCount.value = 0;
       cartController.makeCartCountZero();

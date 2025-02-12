@@ -112,7 +112,7 @@ class _DashboardState extends State<Dashboard> {
                 children: [
                   const SizedBox(height: 5),
                   Obx(
-                    () => accessController.isCustomer.isTrue
+                    () => accessController.profileCompletionStatus.isTrue
                         ? const SizedBox()
                         : const Align(
                             alignment: Alignment.topRight,

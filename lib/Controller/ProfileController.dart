@@ -29,7 +29,7 @@ class ProfileController extends GetxController {
 
   @override
   void onInit() {
-    // getSimpleUserProfile();
+    getSimpleUserProfile();
     // getTemporaryUserFromHive();
     getAppVersion();
     super.onInit();
@@ -116,6 +116,8 @@ class ProfileController extends GetxController {
   void getSimpleUserProfile() async {
     try {
       isSimpleProfileLoading(true);
+
+      print("----------- simple profile api called -->");
 
       List<SimpleProfileModel> simpleUser =
           await UserService.getUserSimpleProfile(accessController);

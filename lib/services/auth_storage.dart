@@ -54,3 +54,15 @@ Future<String?> getUserType() async {
 Future<void> deleteUserType() async {
   await storage.delete(key: 'user_type');
 }
+
+Future<void> storeProfileCompletedStatus(bool status) async {
+  await storage.write(
+    key: 'is_profile_completed',
+    value: status.toString(),
+  );
+}
+
+Future<bool> getProfileCompletedStatus() async {
+  String? status = await storage.read(key: 'is_profile_completed');
+  return status == 'true';
+}
