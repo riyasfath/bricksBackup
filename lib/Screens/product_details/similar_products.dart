@@ -343,66 +343,66 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                                     const SizedBox(
                                                       width: 14,
                                                     ),
-                                                    // InkWell(
-                                                    //   onTap: () {
-                                                    //     productDetailsController
-                                                    //         .getMinimumQuantity(
-                                                    //             controller
-                                                    //                 .productList[
-                                                    //                     i]
-                                                    //                 .id);
-                                                    //     showAddToCartFromHomeBottomSheet(
-                                                    //       context,
-                                                    //       controller
-                                                    //           .productList[i]
-                                                    //           .productImages[0]
-                                                    //           .imageUrl,
-                                                    //       controller
-                                                    //           .productList[i]
-                                                    //           .name,
-                                                    //       controller
-                                                    //           .productList[i]
-                                                    //           .price,
-                                                    //       controller
-                                                    //           .productList[i]
-                                                    //           .id,
-                                                    //       controller
-                                                    //           .productList[i]
-                                                    //           .minOrderQuantity,
-                                                    //       controller
-                                                    //           .productList[i]
-                                                    //           .productRating
-                                                    //           .toString(),
-                                                    //     );
-                                                    //   },
-                                                    //   child: Container(
-                                                    //     height: 15,
-                                                    //     width: 35,
-                                                    //     decoration:
-                                                    //         BoxDecoration(
-                                                    //       color: Appcolors
-                                                    //           .forestGreen,
-                                                    //       borderRadius:
-                                                    //           BorderRadius
-                                                    //               .circular(
-                                                    //         2,
-                                                    //       ),
-                                                    //     ),
-                                                    //     child: const Center(
-                                                    //       child: Text(
-                                                    //         "Add",
-                                                    //         style: TextStyle(
-                                                    //           color: Appcolors
-                                                    //               .pureWhite,
-                                                    //           fontSize: 10,
-                                                    //           fontWeight:
-                                                    //               FontWeight
-                                                    //                   .bold,
-                                                    //         ),
-                                                    //       ),
-                                                    //     ),
-                                                    //   ),
-                                                    // ),
+                                                    InkWell(
+                                                      onTap: () {
+                                                        productDetailsController
+                                                            .getMinimumQuantity(
+                                                                controller
+                                                                    .productList[
+                                                                        i]
+                                                                    .id);
+                                                        showAddToCartFromHomeBottomSheet(
+                                                          context,
+                                                          controller
+                                                              .productList[i]
+                                                              .productImages[0]
+                                                              .imageUrl,
+                                                          controller
+                                                              .productList[i]
+                                                              .name,
+                                                          controller
+                                                              .productList[i]
+                                                              .price,
+                                                          controller
+                                                              .productList[i]
+                                                              .id,
+                                                          controller
+                                                              .productList[i]
+                                                              .minOrderQuantity,
+                                                          controller
+                                                              .productList[i]
+                                                              .productRating
+                                                              .toString(),
+                                                        );
+                                                      },
+                                                      child: Container(
+                                                        height: 15,
+                                                        width: 35,
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          color: Appcolors
+                                                              .forestGreen,
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(
+                                                            2,
+                                                          ),
+                                                        ),
+                                                        child: const Center(
+                                                          child: Text(
+                                                            "Add",
+                                                            style: TextStyle(
+                                                              color: Appcolors
+                                                                  .pureWhite,
+                                                              fontSize: 10,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .bold,
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
                                                   ],
                                                 ),
                                               ],
