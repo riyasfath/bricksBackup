@@ -702,7 +702,7 @@ class UserService {
         final data = response.data['Data'];
         String name = (data["name"] ?? "").trim();
         String userType = (data["name"]);
-        final String accessToken = data['access'];
+        final String accessToken = response.data['access'];
         bool isProfileCompleted = data['is_profile_completed'];
 
         print("accessToken ==> $accessToken");
