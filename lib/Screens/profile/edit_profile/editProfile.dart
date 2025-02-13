@@ -1,7 +1,5 @@
 import 'package:bricksnmix/Controller/ProfileController.dart';
-import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
-import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
-import 'package:bricksnmix/Screens/auth/edit_profile/editOrganization.dart';
+import 'package:bricksnmix/Screens/profile/edit_profile/editOrganization.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

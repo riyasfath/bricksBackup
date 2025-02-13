@@ -1,4 +1,4 @@
-import 'package:bricksnmix/Screens/change_password/otp_verification_page.dart';
+import 'package:bricksnmix/Screens/profile/change_password/otp_verification_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -70,12 +70,7 @@ class _EmailEntryPageState extends State<EmailEntryPage> {
                       height: 40,
                       child: ElevatedButton(
                         onPressed: () async {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) =>
-                                    const OtpverificationPage()),
-                          );
+                          Get.to(() => const OtpverificationPage());
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Appcolors.forestGreen,

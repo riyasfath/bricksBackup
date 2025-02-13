@@ -175,8 +175,9 @@ class _OtpverificationPageState extends State<OtpverificationPage> {
                               Radius.circular(6),
                             ),
                             borderSide: BorderSide(
-                                color: Appcolors.green,
-                                width: 2), // Green border when focused
+                              color: Appcolors.green,
+                              width: 2,
+                            ),
                           ),
                           filled: true,
                           fillColor: Appcolors.pureWhite,
