@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Screens/profile/change_password/new_password.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -65,15 +66,24 @@ class _OtpverificationPageState extends State<OtpverificationPage> {
                   children: [
                     const Center(
                       child: Text(
-                        "OTP sent to your registered Email",
+                        "Change Password ?",
                         style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          color: Appcolors.textGrey,
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                          color: Appcolors.black,
                         ),
                       ),
                     ),
                     const SizedBox(height: 40),
+                    const Text(
+                      "Enter One-Time OTP",
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        color: Appcolors.textGrey,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -175,9 +185,8 @@ class _OtpverificationPageState extends State<OtpverificationPage> {
                               Radius.circular(6),
                             ),
                             borderSide: BorderSide(
-                              color: Appcolors.green,
-                              width: 2,
-                            ),
+                                color: Appcolors.green,
+                                width: 2), // Green border when focused
                           ),
                           filled: true,
                           fillColor: Appcolors.pureWhite,
@@ -277,7 +286,12 @@ class _OtpverificationPageState extends State<OtpverificationPage> {
                       width: double.infinity,
                       height: 40,
                       child: ElevatedButton(
-                        onPressed: () async {},
+                        onPressed: () async {
+                          Get.to(NewPasswordPage(
+                            enteredEmailId: '',
+                            otp: '',
+                          ));
+                        },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Appcolors.forestGreen,
                           foregroundColor: Appcolors.white,
@@ -287,7 +301,7 @@ class _OtpverificationPageState extends State<OtpverificationPage> {
                           ),
                         ),
                         child: const Text(
-                          'Change Password',
+                          'Verify',
                           style: TextStyle(
                             fontSize: 15,
                             color: Appcolors.pureWhite,

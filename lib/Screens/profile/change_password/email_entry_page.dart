@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Controller/ChangePasswordController.dart';
 import 'package:bricksnmix/Screens/profile/change_password/otp_verification_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
@@ -11,8 +12,8 @@ class EmailEntryPage extends StatefulWidget {
 }
 
 class _EmailEntryPageState extends State<EmailEntryPage> {
-  final _formKey = GlobalKey<FormState>();
-
+  final ChangepasswordController changepasswordcontroller =
+      Get.put(ChangepasswordController());
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -52,7 +53,6 @@ class _EmailEntryPageState extends State<EmailEntryPage> {
               const SizedBox(height: 15),
               const SizedBox(height: 100),
               Form(
-                key: _formKey,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [

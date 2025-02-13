@@ -1,5 +1,5 @@
 import 'package:bricksnmix/Controller/HomeCategoryController.dart';
-import 'package:bricksnmix/Screens/shopping_page/shopping_page.dart';
+import 'package:bricksnmix/Screens/category/Category_ID/category.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -7,11 +7,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class CategoryId extends StatelessWidget {
-  final int index;
+  final int selectedIndex;
   final HomeCategoryController homeCategoryController =
       Get.put(HomeCategoryController());
 
-  CategoryId({super.key, required this.index});
+  CategoryId({super.key, required this.selectedIndex});
 
   @override
   Widget build(BuildContext context) {
@@ -65,14 +65,12 @@ class CategoryId extends StatelessWidget {
 
                 return GestureDetector(
                   onTap: () {
-                    homeCategoryController.selectedIndex.value = index;
-                    homeCategoryController.getSingleCategory(category.id);
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const ShoppingPage(),
-                      ),
-                    );
+                    homeCategoryController.fetchCategories();
+                    homeCategoryController.selectedIndex(index);
+
+                    Get.to(() => Category(
+                          index: index,
+                        ));
                   },
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,
@@ -83,6 +81,7 @@ class CategoryId extends StatelessWidget {
                         child: Stack(
                           alignment: Alignment.center,
                           children: [
+                            // Outer Circle
                             Container(
                               width:
                                   (ResponsiveInfo.isMobile(context) ? 50 : 70) +

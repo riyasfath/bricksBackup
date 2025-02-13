@@ -4,6 +4,7 @@ import 'package:bricksnmix/Screens/category/2_sub_categorySection.dart';
 import 'package:bricksnmix/Screens/search/category_search_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class CategoriesScreen extends StatefulWidget {
   const CategoriesScreen({super.key});
@@ -67,12 +68,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                           ),
                         ),
                         onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const CategorySearchPage(),
-                            ),
-                          );
+                          Get.to(() => const CategorySearchPage());
                         },
                       ),
                     ),

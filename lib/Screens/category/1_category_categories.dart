@@ -228,7 +228,6 @@
 // Vertically
 import 'package:bricksnmix/Controller/HomeCategoryController.dart';
 import 'package:bricksnmix/Screens/category/Category_ID/category.dart';
-import 'package:bricksnmix/Screens/shopping_page/shopping_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -293,7 +292,7 @@ class CategorySectionItems extends StatelessWidget {
 
                 return GestureDetector(
                   onTap: () {
-                    homeCategoryController.getSingleCategory(category.id);
+                    homeCategoryController.fetchCategories();
                     homeCategoryController.selectedIndex(index);
 
                     Get.to(() => Category(

@@ -18,6 +18,8 @@ class HomeCategoryController extends GetxController {
   var productList = <ProductModel>[].obs;
   var subCategoriesProductList = <ProductModel>[].obs;
   final LoginController loginController = Get.find();
+  var singleCategoryList = <HomeCategoryModel>[].obs;
+  var isSingleCategoryLoading = false.obs;
 
   var selectedIndex = (-1).obs;
 
@@ -82,6 +84,7 @@ class HomeCategoryController extends GetxController {
 
   Future<void> getSingleCategory(categoryId) async {
     try {
+      print("------------ get single category api called --->");
       isProductLoading(true);
 
       List<ProductModel> products =

@@ -80,12 +80,12 @@ class _CategoryState extends State<Category> {
                 height: height * 0.01,
               ),
               CategoryId(
-                index: widget.index,
+                selectedIndex: widget.index,
               ),
               // CategoryIdSubcategory(),
-              CategoryIdSubcategory(categoryId: widget.index),
+              // CategoryIdSubcategory(categoryId: widget.index),
 
-              const CategoryIdProduct(),
+              // const CategoryIdProduct(),
             ],
           ),
         ),

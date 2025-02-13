@@ -168,7 +168,9 @@ class CategoryService {
   }
 
   static Future<List<ProductModel>> getSingleCategory(
-      int categoryId, loginController) async {
+    int categoryId,
+    loginController,
+  ) async {
     final dioInstance = dio.Dio();
     final dio.Response response;
 

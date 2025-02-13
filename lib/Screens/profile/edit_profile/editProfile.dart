@@ -218,7 +218,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             color: Appcolors.forestGreen,
           ),
           onPressed: () {
-             profileController.fetchOrganization();
+            profileController.fetchOrganization();
             Get.to(
               () => const EditOrganisation(),
             );
