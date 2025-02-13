@@ -353,7 +353,7 @@ class UserService {
       };
 
       final response = await dio.post(
-        ApiConstants.userTempRegisterEndpoint,
+        ApiConstants.firstNameCreateEndpoint,
         options: options,
         data: data,
       );
@@ -689,7 +689,6 @@ class UserService {
   ) async {
     final dio = Dio();
     try {
-      print("--------------------------- started  -------------------- > ");
       var data = {'email': pEmailId, 'otp': pOtp};
 
       final response = await dio.post(
@@ -698,22 +697,19 @@ class UserService {
       );
 
       if (response.statusCode == 200) {
-        print("--------------------------- true -------------------- > ");
         final data = response.data['Data'];
-        String name = (data["name"] ?? "").trim();
-        String userType = (data["name"]);
-        final String accessToken = response.data['access'];
+        final String accessToken = data['access'];
+        final String firstName = data['first_name'] ?? '';
         bool isProfileCompleted = data['is_profile_completed'];
 
-        print("accessToken ==> $accessToken");
+        print("isProfileCompleted $isProfileCompleted");
 
         await storeToken(accessToken);
         await storeProfileCompletedStatus(isProfileCompleted);
-        await storeUserType(userType);
         await storeLoginStatus(true);
         await accessController.checkUserType();
         await accessController.isLogin();
-        return name.isNotEmpty ? name : null;
+        return firstName.isNotEmpty ? firstName : null;
       } else {
         return "Error: ${formatErrorMessages(response.data)}";
       }
@@ -733,52 +729,27 @@ class UserService {
       final dioInstance = dio.Dio();
       final dio.Response response;
 
-      var data = {'email': emailId, 'name': firstName};
+      var data = {'first_name': firstName};
 
-      if (accessController.checkingIsLoggedIn.value) {
-        print("---------- user is === login ------");
-        final token = await getToken();
+      final token = await getToken();
 
-        if (token == null) {
-          return 'No Token Found';
-        }
+      print("token ==> $token");
 
-        final options = Options(
-          headers: {
-            'Authorization': 'JWT $token',
-          },
-        );
-
-        response = await dioInstance.post(
-          ApiConstants.userTempRegisterEndpoint,
-          options: options,
-          data: data,
-        );
-      } else {
-        print("---------- user is not login ------");
-        final sessionId = await getStoredSessionId();
-
-        if (sessionId == null) {
-          print("---------- session id is null ------");
-          response = await dioInstance.post(
-            ApiConstants.userTempRegisterEndpoint,
-            data: data,
-          );
-        } else {
-          print("---------- session id is not null ------");
-          final options = Options(
-            headers: {
-              'Cookie': 'sessionid=$sessionId',
-            },
-          );
-
-          response = await dioInstance.post(
-            ApiConstants.userTempRegisterEndpoint,
-            options: options,
-            data: data,
-          );
-        }
+      if (token == null) {
+        return 'No Token Found';
       }
+
+      final options = Options(
+        headers: {
+          'Authorization': 'JWT $token',
+        },
+      );
+
+      response = await dioInstance.post(
+        ApiConstants.firstNameCreateEndpoint,
+        options: options,
+        data: data,
+      );
 
       if (response.statusCode == 200) {
         return null;

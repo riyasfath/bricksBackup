@@ -97,7 +97,7 @@ class _ProfilePageState extends State<ProfilePage> {
                       return Column(
                         children: [
                           Text(
-                            profileController.simpleUserList[0].name.toString(),
+                            "Welcome ${profileController.simpleUserList[0].name.toString()}",
                             style: TextStyle(
                               fontSize: width * 0.05,
                               fontWeight: FontWeight.bold,

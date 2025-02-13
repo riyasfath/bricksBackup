@@ -29,6 +29,7 @@ class ProfileController extends GetxController {
 
   @override
   void onInit() {
+    print("---------- profile controller on init called ----");
     getSimpleUserProfile();
     // getTemporaryUserFromHive();
     getAppVersion();

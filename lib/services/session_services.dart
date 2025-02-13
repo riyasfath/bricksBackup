@@ -31,7 +31,7 @@ class SessionServices {
     LoginController loginController,
   ) async {
     final dioInstance = dio.Dio();
-    dio.Response? response; // Make response nullable
+    dio.Response? response; 
 
     await _ensureCartBoxInitialized();
 

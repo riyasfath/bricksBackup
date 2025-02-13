@@ -30,7 +30,7 @@ class Wishlist extends StatelessWidget {
               ),
             ),
             Obx(
-              () => accessController.isCustomer.isTrue
+              () => accessController.profileCompletionStatus.isTrue
                   ? const SizedBox()
                   : const Text(
                       "Complete Your Profile !",

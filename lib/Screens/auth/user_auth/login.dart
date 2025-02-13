@@ -1,8 +1,10 @@
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/Screens/auth/forgot_password/email.dart';
+import 'package:bricksnmix/Screens/auth/otp_login/Email_Screen.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/sign_up/Create_Profile.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -208,7 +210,9 @@ class _LoginState extends State<Login> {
                             hintText: "Enter Password",
                             errorStyle: const TextStyle(height: 0.1),
                             hintStyle: const TextStyle(
-                                fontSize: 13, color: Appcolors.textcolor),
+                              fontSize: 13,
+                              color: Appcolors.textcolor,
+                            ),
                             suffixIcon: IconButton(
                               icon: Icon(
                                 passwordVisible
@@ -356,7 +360,38 @@ class _LoginState extends State<Login> {
                       ),
 
                       const SizedBox(
-                        height: 50,
+                        height: 25,
+                      ),
+
+                      Align(
+                        alignment: Alignment.bottomCenter,
+                        child: RichText(
+                          text: TextSpan(
+                            text: "click here ",
+                            style: const TextStyle(
+                              fontSize: 16,
+                              color: Appcolors.yellowOrange,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () {
+                                Get.to(() => const EmailScreen());
+                              },
+                            children: const [
+                              TextSpan(
+                                text: " to login with otp",
+                                style: TextStyle(
+                                  color: Appcolors.pureWhite,
+                                  fontSize: 15,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+
+                      const SizedBox(
+                        height: 40,
                       ),
 
                       SizedBox(
