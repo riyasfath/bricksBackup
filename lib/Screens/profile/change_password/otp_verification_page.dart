@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Screens/profile/change_password/new_password.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -65,15 +66,24 @@ class _OtpverificationPageState extends State<OtpverificationPage> {
                   children: [
                     const Center(
                       child: Text(
-                        "OTP sent to your registered Email",
+                        "Change Password ?",
                         style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          color: Appcolors.textGrey,
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                          color: Appcolors.black,
                         ),
                       ),
                     ),
                     const SizedBox(height: 40),
+                    const Text(
+                      "Enter One-Time OTP",
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        color: Appcolors.textGrey,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -124,159 +134,17 @@ class _OtpverificationPageState extends State<OtpverificationPage> {
                         );
                       }),
                     ),
-                    const SizedBox(height: 30),
-                    const Text(
-                      "Enter new password",
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w400,
-                        color: Appcolors.black,
-                      ),
-                    ),
-                    const SizedBox(
-                      height: 5,
-                    ),
-                    SizedBox(
-                      width: double.infinity,
-                      height: 40,
-                      child: TextFormField(
-                        obscureText: passwordVisible,
-                        controller: passwordController,
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'required';
-                          }
-
-                          if (value.length < 8) {
-                            return 'minimum 8 digits required';
-                          }
-
-                          if (RegExp(r'^[0-9]+$').hasMatch(value)) {
-                            return 'password cannot contain only numeric values';
-                          }
-                          if (!RegExp(r'[!@#$%^&*(),.?":{}|<>]')
-                              .hasMatch(value)) {
-                            return 'Password must contain at least one special character';
-                          }
-
-                          return null;
-                        },
-                        decoration: InputDecoration(
-                          contentPadding: const EdgeInsets.symmetric(
-                              vertical: 16.0, horizontal: 10.0),
-                          border: const OutlineInputBorder(
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(6),
-                            ),
-                            borderSide: BorderSide(color: Appcolors.grey),
-                          ),
-                          focusedBorder: const OutlineInputBorder(
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(6),
-                            ),
-                            borderSide: BorderSide(
-                                color: Appcolors.green,
-                                width: 2), // Green border when focused
-                          ),
-                          filled: true,
-                          fillColor: Appcolors.pureWhite,
-                          hintText: "Enter New Password",
-                          hintStyle: const TextStyle(fontSize: 13),
-                          errorStyle: const TextStyle(height: 0.2),
-                          suffixIcon: IconButton(
-                            icon: Icon(
-                              passwordVisible
-                                  ? Icons.visibility_off
-                                  : Icons.visibility,
-                            ),
-                            onPressed: () {
-                              setState(() {
-                                passwordVisible = !passwordVisible;
-                              });
-                            },
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(
-                      height: 15,
-                    ),
-                    const Row(
-                      children: [
-                        Text(
-                          "Confirm Password",
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: Appcolors.black,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(
-                      height: 5,
-                    ),
-                    SizedBox(
-                      width: double.infinity,
-                      height: 40,
-                      child: TextFormField(
-                        obscureText: confirmPasswordVisible,
-                        controller: confirmPasswordController,
-                        onChanged: (value) {
-                          confirmPasswordController.text = value;
-                        },
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'required';
-                          }
-                          if (value != passwordController.text) {
-                            return 'Confirm password not matching';
-                          }
-
-                          return null;
-                        },
-                        decoration: InputDecoration(
-                          contentPadding: const EdgeInsets.symmetric(
-                              vertical: 16.0, horizontal: 10.0),
-                          border: const OutlineInputBorder(
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(10),
-                            ),
-                            borderSide: BorderSide(color: Appcolors.grey),
-                          ),
-                          focusedBorder: const OutlineInputBorder(
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(6),
-                            ),
-                            borderSide:
-                                BorderSide(color: Appcolors.green, width: 2),
-                          ),
-                          filled: true,
-                          fillColor: Appcolors.pureWhite,
-                          hintText: "Enter Confirm Password",
-                          hintStyle: const TextStyle(fontSize: 13),
-                          errorStyle: const TextStyle(height: 0.2),
-                          suffixIcon: IconButton(
-                            icon: Icon(
-                              confirmPasswordVisible
-                                  ? Icons.visibility_off
-                                  : Icons.visibility,
-                            ),
-                            onPressed: () {
-                              setState(() {
-                                confirmPasswordVisible =
-                                    !confirmPasswordVisible;
-                              });
-                            },
-                          ),
-                        ),
-                      ),
-                    ),
                     const SizedBox(height: 45),
                     SizedBox(
                       width: double.infinity,
                       height: 40,
                       child: ElevatedButton(
-                        onPressed: () async {},
+                        onPressed: () async {
+                          Get.to(NewPasswordPage(
+                            enteredEmailId: '',
+                            otp: '',
+                          ));
+                        },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Appcolors.forestGreen,
                           foregroundColor: Appcolors.white,
@@ -286,7 +154,7 @@ class _OtpverificationPageState extends State<OtpverificationPage> {
                           ),
                         ),
                         child: const Text(
-                          'Change Password',
+                          'Verify',
                           style: TextStyle(
                             fontSize: 15,
                             color: Appcolors.pureWhite,
