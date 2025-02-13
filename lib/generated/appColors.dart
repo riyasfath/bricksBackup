@@ -7,11 +7,25 @@ class Appcolors {
   static const lightgreen = Colors.lightGreen;
   static const yellowaccent = Colors.yellowAccent;
   static const blueAccent = Colors.blueAccent;
+  static const brightBlue = Color(0xFF2A78D4);
+
+  // Profile
+  static const peach = Color(0xFFEB9773);
+  static const tealblue = Color(0xFF19BBDC);
+  static const darkBlue = Color(0xFF253E87);
+  static const redOrange = Color(0xFFE04E2C);
+  static const greenishBlue = Color(0xFF07E098);
+  static const pinkishRed = Color(0xFF9F616A);
+  static const greenish = Color(0xFF05BF02);
+  static const coral = Color(0xFFFA6565);
+  static const yellowish = Color(0xFFF8C40E);
+  static const legal = Color(0xFF606060);
+  static const dark = Color(0xFF1C1B1F);
+  static const magenta = Color(0xFFF200FF);
+
   static const green = Colors.green;
   static const lightBlueAccent = Colors.lightBlueAccent;
   static const purple = Colors.purple;
-  static const pinkrose = Color.fromARGB(255, 234, 50, 212);
-  static const legal = Color(0xFFDAD6C7);
 
   static const usertextfield = Color.fromARGB(255, 225, 225, 225);
   static const searchColor = Color(0x801E1E1E);
