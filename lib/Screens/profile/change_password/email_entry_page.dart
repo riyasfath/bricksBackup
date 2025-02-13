@@ -1,4 +1,4 @@
-import 'package:bricksnmix/Screens/change_password/otp_verification_page.dart';
+import 'package:bricksnmix/Screens/profile/change_password/otp_verification_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
