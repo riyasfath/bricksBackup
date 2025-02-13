@@ -7,6 +7,8 @@ import 'package:bricksnmix/Screens/address/select_address.dart';
 import 'package:bricksnmix/Screens/auth/edit_profile/editProfile.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/sign_up/Create_Profile.dart';
+import 'package:bricksnmix/Screens/change_password/email_entry_page.dart';
+import 'package:bricksnmix/Screens/fragments/user_orders.dart';
 import 'package:bricksnmix/Screens/profile/about_screen.dart';
 import 'package:bricksnmix/Screens/profile/rate_us_popup.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -197,78 +199,98 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
               child: Column(
                 children: [
-                  // buildListTile(
-                  //   iconData: Icons.edit_document,
-                  //   title: 'Edit Profile',
-                  //   subtitle: 'Edit User Profile',
-                  //   color: Appcolors.red,
-                  //   context: context,
-                  //   targetPage: const EditProfile(),
-                  //   fieldName: 'edit_profile',
-                  // ),
                   buildListTile(
-                    iconData: Icons.edit_document,
+                    iconData: Icons.payment,
+                    title: 'Payments',
+                    subtitle: 'Transaction history',
+                    color: Appcolors.peach,
+                    context: context,
+                    targetPage: const PaymentsPage(),
+                    fieldName: 'payments',
+                  ),
+
+                  buildListTile(
+                    iconData: Icons.wifi_off,
+                    title: 'Offline policies',
+                    subtitle: 'Access your policies without internet',
+                    color: Appcolors.tealblue,
+                    context: context,
+                    targetPage: const OfflinePoliciesPage(),
+                    fieldName: 'offline_policies',
+                  ),
+                  buildListTile(
+                    iconData: Icons.manage_accounts,
                     title: 'Edit Profile',
                     subtitle: 'Edit User Profile',
-                    color: Appcolors.red,
+                    color: Appcolors.darkBlue,
                     context: context,
                     targetPage: const EditProfileScreen(),
                     fieldName: 'edit_profile',
                   ),
-                  // buildListTile(
-                  //   iconData: Icons.payment,
-                  //   title: 'Payments',
-                  //   subtitle: 'Transaction history',
-                  //   color: Appcolors.orange,
-                  //   context: context,
-                  //   targetPage: const PaymentsPage(),
-                  //   fieldName: 'payments',
-                  // ),
-                  // buildListTile(
-                  //   iconData: Icons.wifi_off,
-                  //   title: 'Offline policies',
-                  //   subtitle: 'Access your policies without internet',
-                  //   color: Appcolors.lightBlueAccent,
-                  //   context: context,
-                  //   targetPage: const OfflinePoliciesPage(),
-                  //   fieldName: 'offline_policies',
-                  // ),
-                  // buildListTile(
-                  //   iconData: Icons.person_add,
-                  //   title: 'Add address',
-                  //   subtitle: 'Add your address',
-                  //   color: Appcolors.green,
-                  //   context: context,
-                  //   targetPage: const AddAddressPage(),
-                  //   fieldName: 'address',
-                  // ),
-                  // buildListTile(
-                  //   iconData: Icons.message,
-                  //   title: 'Communication preferences',
-                  //   subtitle: 'Choose how we communicate with you',
-                  //   color: Appcolors.blueAccent,
-                  //   context: context,
-                  //   targetPage: const CommunicationPreferencesPage(),
-                  //   fieldName: 'communication_preferences',
-                  // ),
                   buildListTile(
-                    iconData: Icons.web_stories,
-                    title: 'Sell on bricksnmix',
-                    subtitle: 'Website',
-                    color: Appcolors.purple,
+                    iconData: Icons.key_outlined,
+                    title: 'Change Password',
+                    subtitle: 'Change Password',
+                    color: Appcolors.redOrange,
                     context: context,
-                    targetPage: const Sellonbricksnmix(),
-                    fieldName: 'sell_on_bricksnmix',
+                    targetPage: const EmailEntryPage(),
+                    fieldName: 'change_password',
                   ),
                   buildListTile(
-                    iconData: Icons.info_outline,
-                    title: 'Privacy Policy',
-                    subtitle: 'Privacy Policy of Bricksnmix',
-                    color: Appcolors.amber,
+                    iconData: Icons.inventory,
+                    title: 'My Orders',
+                    subtitle: 'Orders',
+                    color: Appcolors.greenishBlue,
                     context: context,
-                    targetPage: const LegalInfoPage(),
-                    fieldName: 'privacy_policy',
+                    targetPage: const UserOrders(),
+                    fieldName: 'my_orders',
                   ),
+
+                  buildListTile(
+                    iconData: Icons.person_add_alt,
+                    title: 'Add address',
+                    subtitle: 'Add your address',
+                    color: Appcolors.greenish,
+                    context: context,
+                    targetPage: const AddAddressPage(),
+                    fieldName: 'address',
+                  ),
+                  buildListTile(
+                    iconData: Icons.credit_card,
+                    title: 'Coupons',
+                    subtitle: 'Coupons',
+                    color: Appcolors.pinkishRed,
+                    context: context,
+                    targetPage: const CouponPage(),
+                    fieldName: 'coupons',
+                  ),
+                  buildListTile(
+                    iconData: Icons.comment,
+                    title: 'Communication preferences',
+                    subtitle: 'Choose how we communicate with you',
+                    color: Appcolors.brightBlue,
+                    context: context,
+                    targetPage: const CommunicationPreferencesPage(),
+                    fieldName: 'communication_preferences',
+                  ),
+                  // buildListTile(
+                  //   iconData: Icons.web_stories,
+                  //   title: 'Sell on bricksnmix',
+                  //   subtitle: 'Website',
+                  //   color: Appcolors.purple,
+                  //   context: context,
+                  //   targetPage: const Sellonbricksnmix(),
+                  //   fieldName: 'sell_on_bricksnmix',
+                  // ),
+                  // buildListTile(
+                  //   iconData: Icons.info_outline,
+                  //   title: 'Privacy Policy',
+                  //   subtitle: 'Privacy Policy of Bricksnmix',
+                  //   color: Appcolors.amber,
+                  //   context: context,
+                  //   targetPage: const LegalInfoPage(),
+                  //   fieldName: 'privacy_policy',
+                  // ),
                   // buildListTile(
                   //   iconData: Icons.language,
                   //   title: 'Visit our website',
@@ -278,15 +300,24 @@ class _ProfilePageState extends State<ProfilePage> {
                   //   targetPage: const VisitWebsitePage(),
                   //   fieldName: 'visit_out_website',
                   // ),
-                  // buildListTile(
-                  //   iconData: Icons.star_rate_outlined,
-                  //   title: 'Rate us',
-                  //   subtitle: 'How did you like Bricksnmix app',
-                  //   color: Appcolors.amber,
-                  //   context: context,
-                  //   targetPage: const RateUsPage(),
-                  //   fieldName: 'rate_us',
-                  // ),
+                  buildListTile(
+                    iconData: Icons.supervisor_account_outlined,
+                    title: 'Register as a seller',
+                    subtitle: 'Seller',
+                    color: Appcolors.coral,
+                    context: context,
+                    targetPage: const Registerseller(),
+                    fieldName: 'seller',
+                  ),
+                  buildListTile(
+                    iconData: Icons.star_rate_outlined,
+                    title: 'Rate us',
+                    subtitle: 'How did you like Bricksnmix app',
+                    color: Appcolors.yellowish,
+                    context: context,
+                    targetPage: const RateUsPage(),
+                    fieldName: 'rate_us',
+                  ),
                 ],
               ),
             ),
@@ -301,17 +332,25 @@ class _ProfilePageState extends State<ProfilePage> {
                 //   targetPage: const LegalInfoPage(),
                 //   fieldName: 'privacy_policy',
                 // ),
-                // buildListTile(
-                //   iconData: Icons.person_search_rounded,
-                //   title: 'About',
-                //   color: Appcolors.black,
-                //   context: context,
-                //   targetPage: const AboutScreen(),
-                // ),
+                buildListTile(
+                  iconData: Icons.psychology_alt_outlined,
+                  title: 'Legal info',
+                  color: Appcolors.legal,
+                  context: context,
+                  targetPage: const LegalInfoPage(),
+                  fieldName: 'Legal_info',
+                ),
+                buildListTile(
+                  iconData: Icons.person_search,
+                  title: 'About',
+                  color: Appcolors.dark,
+                  context: context,
+                  targetPage: const AboutScreen(),
+                ),
                 buildListTile(
                   iconData: Icons.logout,
                   title: loginStatus == true ? 'Logout' : 'Login',
-                  color: Appcolors.pinkrose,
+                  color: Appcolors.magenta,
                   context: context,
                   targetPage: const Login(),
                   fieldName: 'auth',
@@ -394,38 +433,48 @@ class _ProfilePageState extends State<ProfilePage> {
             Get.to(() => const Login());
           }
         } else if (fieldName == 'payments') {
-          showComingSoonMessage(context);
+          showComingSoonMessage(context); // payment
         } else if (fieldName == 'offline_policies') {
-          showComingSoonMessage(context);
-        } else if (fieldName == 'communication_preferences') {
-          showComingSoonMessage(context);
-        } else if (fieldName == 'visit_out_website') {
-          showComingSoonMessage(context);
-        } else if (fieldName == 'privacy_policy') {
-          final Uri url = Uri.parse('https://bricksnmix-100b2.web.app/');
-          await _launchUrl(url);
+          showComingSoonMessage(context); // offline_policies
         } else if (fieldName == 'edit_profile') {
           profileController.getUserProfile();
           Get.to(
-            () => const EditProfileScreen(),
+            () => const EditProfileScreen(), //edit profile
           );
-          // } else if (fieldName == 'edit_profile') {
-          //   Get.to(
-          //     () => const EditProfile(),
-          //     binding: ProfileBinding(),
-          //   );
-        } else if (fieldName == 'address') {
+        } else if (fieldName == 'change_password') {
+          Get.to(() => const EmailEntryPage()); //change_password'
+        } else if (fieldName == 'my_orders') {
           if (controller.checkingIsLoggedIn.isTrue) {
-            Get.to(() => const SelectAddress());
+            Get.to(() => const UserOrders()); // my order
           } else {
             Get.to(() => const Login());
           }
-        } else if (title == 'Sell on bricksnmix') {
-          final Uri url = Uri.parse('https://www.bricksnmix.com/seller');
-          await _launchUrl(url);
-        } else if (title == 'Visit our website') {
-          final Uri url = Uri.parse('https://flutter.dev');
-          await _launchUrl(url);
+        } else if (fieldName == 'address') {
+          if (controller.checkingIsLoggedIn.isTrue) {
+            Get.to(() => const SelectAddress()); // address
+          } else {
+            Get.to(() => const Login());
+          }
+        } else if (fieldName == 'coupons') {
+          showComingSoonMessage(context); // coupon
+        } else if (fieldName == 'communication_preferences') {
+          showComingSoonMessage(context); //communication_preferences
+        }
+        // else if (fieldName == 'visit_out_website') {
+        //   showComingSoonMessage(context);
+        // }
+        // else if (fieldName == 'privacy_policy') {
+        //   final Uri url = Uri.parse('https://bricksnmix-100b2.web.app/');
+        //   await _launchUrl(url);
+        // } else if (title == 'Sell on bricksnmix') {
+        //   final Uri url = Uri.parse('https://www.bricksnmix.com/seller');
+        //   await _launchUrl(url);
+        // } else if (title == 'Visit our website') {
+        //   final Uri url = Uri.parse('https://flutter.dev');
+        //   await _launchUrl(url);
+        //}
+        else if (fieldName == 'seller') {
+          showComingSoonMessage(context); //seller
         } else if (fieldName == 'rate_us') {
           RateUsPopup(
             context,
@@ -433,6 +482,9 @@ class _ProfilePageState extends State<ProfilePage> {
               controller.isLogout();
             },
           );
+        } else if (fieldName == 'Legal info') {
+          final Uri url = Uri.parse('https://bricksnmix-100b2.web.app/');
+          await _launchUrl(url);
         } else if (title == 'About') {
           Get.to(() => const AboutScreen());
         }
@@ -488,6 +540,18 @@ class AddAddressPage extends StatelessWidget {
   }
 }
 
+class CouponPage extends StatelessWidget {
+  const CouponPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('coupon')),
+      body: const Center(child: Text('coupon Page')),
+    );
+  }
+}
+
 class CommunicationPreferencesPage extends StatelessWidget {
   const CommunicationPreferencesPage({super.key});
 
@@ -520,6 +584,18 @@ class VisitWebsitePage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Visit Website')),
       body: const Center(child: Text('Visit Website Page')),
+    );
+  }
+}
+
+class Registerseller extends StatelessWidget {
+  const Registerseller({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Register seller')),
+      body: const Center(child: Text('Register as a seller')),
     );
   }
 }

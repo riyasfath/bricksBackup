@@ -173,4 +173,8 @@ class ApiConstants {
 
   // organisation
   static String organizationEndpoint = '$SERVER_URL/accounts/organization/';
+
+  // change password
+  static String requestotpEndpoint =
+      '$SERVER_URL/accounts/set-password/request/';
 }
