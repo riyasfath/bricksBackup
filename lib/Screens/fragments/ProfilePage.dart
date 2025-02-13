@@ -4,6 +4,7 @@ import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/logout_popup.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/coming_soon_snackbar.dart';
 import 'package:bricksnmix/Screens/address/select_address.dart';
+import 'package:bricksnmix/Screens/profile/coupon/coupons_screen.dart';
 import 'package:bricksnmix/Screens/profile/edit_profile/editProfile.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/sign_up/Create_Profile.dart';
@@ -261,7 +262,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     subtitle: 'Coupons',
                     color: Appcolors.pinkishRed,
                     context: context,
-                    targetPage: const CouponPage(),
+                    targetPage: const CouponsScreen(),
                     fieldName: 'coupons',
                   ),
                   buildListTile(
@@ -456,7 +457,7 @@ class _ProfilePageState extends State<ProfilePage> {
             Get.to(() => const Login());
           }
         } else if (fieldName == 'coupons') {
-          showComingSoonMessage(context); // coupon
+          Get.to(() => const CouponsScreen());
         } else if (fieldName == 'communication_preferences') {
           showComingSoonMessage(context); //communication_preferences
         }
@@ -536,18 +537,6 @@ class AddAddressPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Add Address')),
       body: const Center(child: Text('Add Address Page')),
-    );
-  }
-}
-
-class CouponPage extends StatelessWidget {
-  const CouponPage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('coupon')),
-      body: const Center(child: Text('coupon Page')),
     );
   }
 }
