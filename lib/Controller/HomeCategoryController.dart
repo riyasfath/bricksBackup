@@ -1,4 +1,4 @@
-import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
+import 'package:bricksnmix/Controller/auth_controllers/AuthController.dart';
 import 'package:bricksnmix/domain/homeSubCategoryModel.dart';
 import 'package:bricksnmix/domain/productModel.dart';
 import 'package:bricksnmix/services/category_services.dart';
@@ -17,11 +17,13 @@ class HomeCategoryController extends GetxController {
   var errorMessage = ''.obs;
   var productList = <ProductModel>[].obs;
   var subCategoriesProductList = <ProductModel>[].obs;
-  final LoginController loginController = Get.find();
   var singleCategoryList = <HomeCategoryModel>[].obs;
   var isSingleCategoryLoading = false.obs;
+  var categoryProductList = <ProductModel>[].obs;
+  final AuthController authController = Get.put(AuthController());
 
   var selectedIndex = (-1).obs;
+  var selectedSubCatIndex = (-1).obs;
 
   @override
   void onInit() {
@@ -40,10 +42,9 @@ class HomeCategoryController extends GetxController {
         subCategorywithCategoryList.assignAll(fetchedSubCategories);
       } else {
         subCategorywithCategoryList.clear();
-        errorMessage('No sub categories found');
       }
     } catch (e) {
-      errorMessage('Error fetching sub categories: $e');
+      errorMessage('Error fetching sub categories with Category id: $e');
     } finally {
       isSubcategoryWithCategoryLoading(false);
     }
@@ -56,7 +57,7 @@ class HomeCategoryController extends GetxController {
       if (fetchedSubCategories.isNotEmpty) {
         subCategoriesList.assignAll(fetchedSubCategories);
       } else {
-        errorMessage('No sub categories found');
+        subCategoriesList.clear();
       }
     } catch (e) {
       errorMessage('Error fetching sub categories: $e');
@@ -73,7 +74,6 @@ class HomeCategoryController extends GetxController {
         categories.value = fetchedCategories;
       } else {
         categories.clear();
-        errorMessage('No categories found');
       }
     } catch (e) {
       errorMessage('Error fetching categories: $e');
@@ -85,11 +85,10 @@ class HomeCategoryController extends GetxController {
 
   Future<void> getSingleCategory(categoryId) async {
     try {
-      print("------------ get single category api called --->");
       isProductLoading(true);
 
       List<ProductModel> products =
-          await CategoryService.getSingleCategory(categoryId, loginController);
+          await CategoryService.getSingleCategory(categoryId, authController);
       if (products.isNotEmpty) {
         productList.value = products;
       } else {
@@ -151,7 +150,7 @@ class HomeCategoryController extends GetxController {
       List<ProductModel> products =
           await CategoryService.getSubCategoryProducts(
         subCategoryId,
-        loginController,
+        authController,
       );
       if (products.isNotEmpty) {
         productList.value = products;
@@ -171,7 +170,7 @@ class HomeCategoryController extends GetxController {
       isAllProductLoading(true);
 
       List<ProductModel> products =
-          await CategoryService.getAllProducts(loginController);
+          await CategoryService.getAllProducts(authController);
       if (products.isNotEmpty) {
         productList.value = products;
       } else {
@@ -181,6 +180,27 @@ class HomeCategoryController extends GetxController {
       print(e);
     } finally {
       isAllProductLoading(false);
+      update();
+    }
+  }
+
+  Future<void> getProductsUsingCategoryId(categoryId) async {
+    try {
+      isProductLoading(true);
+
+      List<ProductModel> products = await CategoryService.getCategoryProducts(
+        categoryId,
+        authController,
+      );
+      if (products.isNotEmpty) {
+        categoryProductList.value = products;
+      } else {
+        categoryProductList.clear();
+      }
+    } catch (e) {
+      print(e);
+    } finally {
+      isProductLoading(false);
       update();
     }
   }

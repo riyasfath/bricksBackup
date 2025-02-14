@@ -7,11 +7,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class CategoryDetailsCategory extends StatelessWidget {
-  final int selectedIndex;
   final HomeCategoryController homeCategoryController =
       Get.put(HomeCategoryController());
 
-  CategoryDetailsCategory({super.key, required this.selectedIndex});
+  CategoryDetailsCategory({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -63,14 +62,17 @@ class CategoryDetailsCategory extends StatelessWidget {
               itemBuilder: (context, index) {
                 var category = homeCategoryController.categories[index];
 
-                return GestureDetector(
+                return InkWell(
                   onTap: () {
                     homeCategoryController.fetchCategories();
                     homeCategoryController.selectedIndex(index);
 
-                    Get.to(() => CategoryDetailsMain(
-                          index: index,
-                        ));
+                    homeCategoryController
+                        .fetchSubCategoriesWithCategory(category.id);
+                    homeCategoryController
+                        .getProductsUsingCategoryId(category.id);
+
+                    Get.to(() => const CategoryDetailsMain());
                   },
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,

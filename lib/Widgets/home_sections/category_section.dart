@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Controller/HomeCategoryController.dart';
+import 'package:bricksnmix/Screens/category/CategoryDetails/CategoryDetailsMain.dart';
 import 'package:bricksnmix/Screens/shopping_page/shopping_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -89,14 +90,19 @@ class CategorySection extends StatelessWidget {
                                     return GestureDetector(
                                       onTap: () {
                                         homeCategoryController
-                                            .getSingleCategory(category.id);
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) =>
-                                                const ShoppingPage(),
-                                          ),
-                                        );
+                                            .fetchCategories();
+                                        homeCategoryController
+                                            .selectedIndex(index);
+
+                                        homeCategoryController
+                                            .fetchSubCategoriesWithCategory(
+                                                category.id);
+                                        homeCategoryController
+                                            .getProductsUsingCategoryId(
+                                                category.id);
+
+                                        Get.to(
+                                            () => const CategoryDetailsMain());
                                       },
                                       child: SizedBox(
                                         height: ResponsiveInfo.isMobile(context)

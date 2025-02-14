@@ -1,5 +1,4 @@
 import 'package:bricksnmix/Controller/HomeCategoryController.dart';
-import 'package:bricksnmix/Screens/shopping_page/shopping_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -7,26 +6,27 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class CategoryDetailsSub extends StatelessWidget {
-  final HomeCategoryController controller = Get.put(HomeCategoryController());
-
-  CategoryDetailsSub({super.key});
+  const CategoryDetailsSub({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final HomeCategoryController controller = Get.put(HomeCategoryController());
     return Obx(() {
-      if (controller.subCategoryLoading.isTrue) {
+      if (controller.isSubcategoryWithCategoryLoading.isTrue) {
         return const Center(child: CircularProgressIndicator());
       }
 
-      if (controller.subCategoriesList.isEmpty) {
-        return const Center(child: Text('No Subcategories Found'));
+      if (controller.subCategorywithCategoryList.isEmpty) {
+        return const Center(
+          child: Text('No Subcategories Available in the Category'),
+        );
       }
 
       const int columns = 4;
 
-      // Calculate the required height for the GridView
       double gridHeight =
-          (controller.subCategoriesList.length / columns).ceil() * 130;
+          (controller.subCategorywithCategoryList.length / columns).ceil() *
+              180;
 
       return Container(
         width: double.infinity,
@@ -64,19 +64,19 @@ class CategoryDetailsSub extends StatelessWidget {
                   crossAxisCount: columns,
                   childAspectRatio: 0.85,
                 ),
-                itemCount: controller.subCategoriesList.length,
+                itemCount: controller.subCategorywithCategoryList.length,
                 itemBuilder: (context, i) {
-                  var category = controller.subCategoriesList[i];
+                  var category = controller.subCategorywithCategoryList[i];
 
                   return GestureDetector(
                     onTap: () {
-                      controller.getSingleSubCategory(category.id);
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const ShoppingPage(),
-                        ),
-                      );
+                      // controller.getSingleSubCategory(category.id);
+                      // Navigator.push(
+                      //   context,
+                      //   MaterialPageRoute(
+                      //     builder: (context) => const ShoppingPage(),
+                      //   ),
+                      // );
                     },
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.start,

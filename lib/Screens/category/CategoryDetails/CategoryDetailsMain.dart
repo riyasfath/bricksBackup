@@ -1,12 +1,13 @@
 import 'package:bricksnmix/Screens/category/CategoryDetails/CategoryDetailsCategory.dart';
+import 'package:bricksnmix/Screens/category/CategoryDetails/CategoryDetailsProducts.dart';
+import 'package:bricksnmix/Screens/category/CategoryDetails/CategoryDetailsSub.dart';
 import 'package:bricksnmix/Screens/search/category_search_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class CategoryDetailsMain extends StatefulWidget {
-  final int index;
-  const CategoryDetailsMain({super.key, required this.index});
+  const CategoryDetailsMain({super.key});
 
   @override
   State<CategoryDetailsMain> createState() => _CategoryDetailsMainState();
@@ -73,12 +74,14 @@ class _CategoryDetailsMainState extends State<CategoryDetailsMain> {
               SizedBox(
                 height: height * 0.01,
               ),
-              CategoryDetailsCategory(
-                selectedIndex: widget.index,
+              CategoryDetailsCategory(),
+              const CategoryDetailsSub(),
+              SizedBox(
+                height: height * 0.01,
               ),
               // CategoryIdSubcategory(categoryId: widget.index),
 
-              // const CategoryIdProduct(),
+              // const CategoryDetailsProducts(),
             ],
           ),
         ),

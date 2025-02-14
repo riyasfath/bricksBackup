@@ -290,14 +290,18 @@ class CategorySectionItems extends StatelessWidget {
               itemBuilder: (context, index) {
                 var category = homeCategoryController.categories[index];
 
-                return GestureDetector(
+                return InkWell(
                   onTap: () {
                     homeCategoryController.fetchCategories();
                     homeCategoryController.selectedIndex(index);
+                    homeCategoryController.selectedIndex(-1);
 
-                    Get.to(() => CategoryDetailsMain(
-                          index: index,
-                        ));
+                    homeCategoryController
+                        .fetchSubCategoriesWithCategory(category.id);
+                    homeCategoryController
+                        .getProductsUsingCategoryId(category.id);
+
+                    Get.to(() => const CategoryDetailsMain());
                   },
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,

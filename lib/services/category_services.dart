@@ -107,12 +107,12 @@ class CategoryService {
 
   static Future<List<ProductModel>> getSubCategoryProducts(
     int subCategoryId,
-    loginController,
+    authController,
   ) async {
     final dioInstance = dio.Dio();
     final dio.Response response;
 
-    if (loginController.checkingIsLoggedIn.value) {
+    if (authController.checkingIsLoggedIn.value) {
       final token = await getToken();
 
       if (token == null) {
@@ -169,12 +169,12 @@ class CategoryService {
 
   static Future<List<ProductModel>> getSingleCategory(
     int categoryId,
-    loginController,
+    authController,
   ) async {
     final dioInstance = dio.Dio();
     final dio.Response response;
 
-    if (loginController.checkingIsLoggedIn.value) {
+    if (authController.checkingIsLoggedIn.value) {
       final token = await getToken();
 
       if (token == null) {
@@ -251,11 +251,11 @@ class CategoryService {
     }
   }
 
-  static Future<List<ProductModel>> getAllProducts(loginController) async {
+  static Future<List<ProductModel>> getAllProducts(authController) async {
     final dioInstance = dio.Dio();
     final dio.Response response;
 
-    if (loginController.checkingIsLoggedIn.value) {
+    if (authController.checkingIsLoggedIn.value) {
       final token = await getToken();
 
       if (token == null) {
@@ -289,6 +289,68 @@ class CategoryService {
 
       response = await dioInstance.get(
         ApiConstants.getAllProductEndPoint,
+        options: options,
+      );
+    }
+
+    if (response.statusCode == 200) {
+      final jsonResponse = response.data;
+
+      if (jsonResponse["Status"] == "1") {
+        List<ProductModel> productsList = (jsonResponse["Data"] as List)
+            .map((json) => ProductModel.fromJson(json))
+            .toList();
+
+        return productsList;
+      } else {
+        throw Exception('Error: ${jsonResponse["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load category');
+    }
+  }
+
+  static Future<List<ProductModel>> getCategoryProducts(
+    int categoryId,
+    authController,
+  ) async {
+    final dioInstance = dio.Dio();
+    final dio.Response response;
+
+    if (authController.checkingIsLoggedIn.value) {
+      final token = await getToken();
+
+      if (token == null) {
+        print("No token found for this user");
+        return [];
+      }
+
+      final options = Options(
+        headers: {
+          'Authorization': 'JWT $token',
+        },
+      );
+
+      response = await dioInstance.get(
+        ApiConstants.getProductwithCategoryId(categoryId),
+        options: options,
+      );
+    } else {
+      final sessionId = await getStoredSessionId();
+
+      if (sessionId == null) {
+        print("No session ID found for this user");
+        return [];
+      }
+
+      final options = Options(
+        headers: {
+          'Cookie': 'sessionid=$sessionId',
+        },
+      );
+
+      response = await dioInstance.get(
+        ApiConstants.getProductwithCategoryId(categoryId),
         options: options,
       );
     }

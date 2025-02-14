@@ -228,6 +228,7 @@
 
 // Vertically
 import 'package:bricksnmix/Controller/HomeCategoryController.dart';
+import 'package:bricksnmix/Screens/category/CategoryDetails/CategoryDetailsMain.dart';
 import 'package:bricksnmix/Screens/shopping_page/shopping_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -299,13 +300,21 @@ class CategorySubcategory extends StatelessWidget {
 
                   return GestureDetector(
                     onTap: () {
-                      controller.getSingleSubCategory(category.id);
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const ShoppingPage(),
-                        ),
-                      );
+                      // controller.getSingleSubCategory(category.id);
+                      // Navigator.push(
+                      //   context,
+                      //   MaterialPageRoute(
+                      //     builder: (context) => const ShoppingPage(),
+                      //   ),
+                      // );
+                      controller.fetchCategories();
+                      controller.fetchSubCategories();
+                      controller.selectedSubCatIndex(i);
+
+                      // controller.fetchSubCategoriesWithCategory(category.id);
+                      // controller.getProductsUsingCategoryId(category.id);
+
+                      Get.to(() => const CategoryDetailsMain());
                     },
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.start,
