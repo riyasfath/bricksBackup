@@ -9,7 +9,6 @@ import 'package:bricksnmix/Screens/auth/user_auth/sign_up/Create_Profile.dart';
 import 'package:bricksnmix/Screens/fragments/user_orders.dart';
 import 'package:bricksnmix/Screens/profile/about_screen.dart';
 import 'package:bricksnmix/Screens/profile/change_password/email_entry_page.dart';
-import 'package:bricksnmix/Screens/profile/change_password/otp_verification_page.dart';
 import 'package:bricksnmix/Screens/profile/coupon/coupons_screen.dart';
 import 'package:bricksnmix/Screens/profile/edit_profile/editProfile.dart';
 import 'package:bricksnmix/Screens/profile/rate_us_popup.dart';
@@ -68,29 +67,18 @@ class _ProfilePageState extends State<ProfilePage> {
             Column(
               children: [
                 Obx(
-                  () => accessController.isCustomer.isTrue
+                  () => accessController.profileCompletionStatus.isTrue
                       ? const SizedBox()
-                      : Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            const Text(
-                              "Complete Your Registration !",
-                              style: TextStyle(
-                                fontSize: 12,
-                              ),
+                      : const Align(
+                          alignment: Alignment.bottomRight,
+                          child: Text(
+                            "Complete Your Profile !",
+                            style: TextStyle(
+                              color: Appcolors.red,
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
                             ),
-                            InkWell(
-                              onTap: () => Get.to(() => const CreateProfile()),
-                              child: const Text(
-                                "Click Here",
-                                style: TextStyle(
-                                  color: Appcolors.forestGreen,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 12,
-                                ),
-                              ),
-                            )
-                          ],
+                          ),
                         ),
                 ),
 

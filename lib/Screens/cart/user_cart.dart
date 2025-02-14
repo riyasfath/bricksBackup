@@ -84,9 +84,29 @@ class _MyCartState extends State<MyCart> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'My Cart',
-          style: TextStyle(fontWeight: FontWeight.w600),
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            const Text(
+              'My Cart',
+              style: TextStyle(fontWeight: FontWeight.w600),
+            ),
+            Obx(
+              () => accessController.profileCompletionStatus.isTrue
+                  ? const SizedBox()
+                  : const Align(
+                      alignment: Alignment.bottomRight,
+                      child: Text(
+                        "Complete Your Profile !",
+                        style: TextStyle(
+                          color: Appcolors.red,
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+            ),
+          ],
         ),
         centerTitle: false,
       ),

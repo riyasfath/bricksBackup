@@ -300,24 +300,20 @@ class CategorySubcategory extends StatelessWidget {
 
                   return GestureDetector(
                     onTap: () {
-                      // controller.getSingleSubCategory(category.id);
-                      // Navigator.push(
-                      //   context,
-                      //   MaterialPageRoute(
-                      //     builder: (context) => const ShoppingPage(),
-                      //   ),
-                      // );
                       controller.fetchCategories();
-                      controller.fetchSubCategories();
+                      // controller.fetchSubCategories();
+                      
                       controller.selectedSubCatIndex(i);
-                      controller.getProductsUsingCategoryId(category.id);
+                      controller.selectedIndex(-1);
+                      // controller.getProductsUsingCategoryId(category.id);
 
                       // controller.fetchSubCategoriesWithCategory(category.id);
                       // controller.getProductsUsingCategoryId(category.id);
 
                       // Get.to(() => const CategoryDetailsMain());
                       Get.to(
-                          () => CategoryDetailsMain(categoryId: category.id));
+                        () => CategoryDetailsMain(categoryId: category.id),
+                      );
                     },
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.start,

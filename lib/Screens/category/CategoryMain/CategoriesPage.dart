@@ -294,7 +294,6 @@ class CategorySectionItems extends StatelessWidget {
                   onTap: () {
                     homeCategoryController.fetchCategories();
                     homeCategoryController.selectedIndex(index);
-                    // homeCategoryController.selectedIndex(-1);
 
                     homeCategoryController
                         .fetchSubCategoriesWithCategory(category.id);
