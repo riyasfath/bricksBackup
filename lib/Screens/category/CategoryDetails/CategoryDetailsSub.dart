@@ -1,34 +1,32 @@
 import 'package:bricksnmix/Controller/HomeCategoryController.dart';
+import 'package:bricksnmix/Screens/shopping_page/shopping_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class CategoryIdSubcategory extends StatelessWidget {
-  final int categoryId;
+class CategoryDetailsSub extends StatelessWidget {
   final HomeCategoryController controller = Get.put(HomeCategoryController());
-  CategoryIdSubcategory({super.key, required this.categoryId}) {
-    print("Fetching subcategories for categoryId: $categoryId"); // Debugging
-    controller.fetchSubCategoriesWithCategory(categoryId);
-  }
+
+  CategoryDetailsSub({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      if (controller.isSubcategoryWithCategoryLoading.isTrue) {
+      if (controller.subCategoryLoading.isTrue) {
         return const Center(child: CircularProgressIndicator());
       }
 
-      if (controller.subCategorywithCategoryList.isEmpty) {
+      if (controller.subCategoriesList.isEmpty) {
         return const Center(child: Text('No Subcategories Found'));
       }
 
       const int columns = 4;
 
+      // Calculate the required height for the GridView
       double gridHeight =
-          (controller.subCategorywithCategoryList.length / columns).ceil() *
-              130;
+          (controller.subCategoriesList.length / columns).ceil() * 130;
 
       return Container(
         width: double.infinity,
@@ -66,12 +64,20 @@ class CategoryIdSubcategory extends StatelessWidget {
                   crossAxisCount: columns,
                   childAspectRatio: 0.85,
                 ),
-                itemCount: controller.subCategorywithCategoryList.length,
+                itemCount: controller.subCategoriesList.length,
                 itemBuilder: (context, i) {
-                  var subCategory = controller.subCategorywithCategoryList[i];
+                  var category = controller.subCategoriesList[i];
 
                   return GestureDetector(
-                    onTap: () {},
+                    onTap: () {
+                      controller.getSingleSubCategory(category.id);
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const ShoppingPage(),
+                        ),
+                      );
+                    },
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.center,
@@ -85,14 +91,13 @@ class CategoryIdSubcategory extends StatelessWidget {
                             shape: BoxShape.circle,
                           ),
                           child: ClipOval(
-                            child: subCategory.image != null &&
-                                    subCategory.image!.isNotEmpty
+                            child: category.image != null &&
+                                    category.image!.isNotEmpty
                                 ? Image.network(
-                                    Uri.tryParse(subCategory.image!)
-                                                ?.isAbsolute ==
+                                    Uri.tryParse(category.image!)?.isAbsolute ==
                                             true
-                                        ? subCategory.image!
-                                        : Uri.parse(subCategory.image!
+                                        ? category.image!
+                                        : Uri.parse(category.image!
                                                 .replaceFirst(
                                                     RegExp(r'^/+'), ""))
                                             .toString(),
@@ -124,7 +129,7 @@ class CategoryIdSubcategory extends StatelessWidget {
                         const SizedBox(height: 5),
                         Expanded(
                           child: Text(
-                            subCategory.name,
+                            category.name,
                             maxLines: 2,
                             overflow: TextOverflow.visible,
                             softWrap: true,

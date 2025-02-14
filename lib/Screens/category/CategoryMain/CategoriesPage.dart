@@ -227,7 +227,7 @@
 
 // Vertically
 import 'package:bricksnmix/Controller/HomeCategoryController.dart';
-import 'package:bricksnmix/Screens/category/Category_ID/category.dart';
+import 'package:bricksnmix/Screens/category/CategoryDetails/CategoryDetailsMain.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -295,7 +295,7 @@ class CategorySectionItems extends StatelessWidget {
                     homeCategoryController.fetchCategories();
                     homeCategoryController.selectedIndex(index);
 
-                    Get.to(() => Category(
+                    Get.to(() => CategoryDetailsMain(
                           index: index,
                         ));
                   },
@@ -359,8 +359,9 @@ class CategorySectionItems extends StatelessWidget {
                                               return child;
                                             } else {
                                               return const Center(
-                                                  child:
-                                                      CircularProgressIndicator());
+                                                child:
+                                                    CircularProgressIndicator(),
+                                              );
                                             }
                                           },
                                           errorBuilder:

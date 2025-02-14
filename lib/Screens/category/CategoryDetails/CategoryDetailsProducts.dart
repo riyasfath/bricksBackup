@@ -9,14 +9,14 @@ import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class CategoryIdProduct extends StatefulWidget {
-  const CategoryIdProduct({super.key});
+class CategoryDetailsProducts extends StatefulWidget {
+  const CategoryDetailsProducts({super.key});
 
   @override
-  State<CategoryIdProduct> createState() => _CategoryIdProductState();
+  State<CategoryDetailsProducts> createState() => _CategoryDetailsProductsState();
 }
 
-class _CategoryIdProductState extends State<CategoryIdProduct> {
+class _CategoryDetailsProductsState extends State<CategoryDetailsProducts> {
   @override
   Widget build(BuildContext context) {
     final FastmovingItemsController fastmovingItemsController =

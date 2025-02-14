@@ -1,17 +1,17 @@
 import 'package:bricksnmix/Controller/HomeCategoryController.dart';
-import 'package:bricksnmix/Screens/category/Category_ID/category.dart';
+import 'package:bricksnmix/Screens/category/CategoryDetails/CategoryDetailsMain.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class CategoryId extends StatelessWidget {
+class CategoryDetailsCategory extends StatelessWidget {
   final int selectedIndex;
   final HomeCategoryController homeCategoryController =
       Get.put(HomeCategoryController());
 
-  CategoryId({super.key, required this.selectedIndex});
+  CategoryDetailsCategory({super.key, required this.selectedIndex});
 
   @override
   Widget build(BuildContext context) {
@@ -68,7 +68,7 @@ class CategoryId extends StatelessWidget {
                     homeCategoryController.fetchCategories();
                     homeCategoryController.selectedIndex(index);
 
-                    Get.to(() => Category(
+                    Get.to(() => CategoryDetailsMain(
                           index: index,
                         ));
                   },

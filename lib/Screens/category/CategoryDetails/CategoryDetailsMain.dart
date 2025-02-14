@@ -1,19 +1,18 @@
-import 'package:bricksnmix/Screens/category/Category_ID/categoryid.dart';
-import 'package:bricksnmix/Screens/category/Category_ID/categoryproductlist.dart';
-import 'package:bricksnmix/Screens/category/Category_ID/subcategory.dart';
+import 'package:bricksnmix/Screens/category/CategoryDetails/CategoryDetailsCategory.dart';
 import 'package:bricksnmix/Screens/search/category_search_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
-class Category extends StatefulWidget {
+class CategoryDetailsMain extends StatefulWidget {
   final int index;
-  const Category({super.key, required this.index});
+  const CategoryDetailsMain({super.key, required this.index});
 
   @override
-  State<Category> createState() => _CategoryState();
+  State<CategoryDetailsMain> createState() => _CategoryDetailsMainState();
 }
 
-class _CategoryState extends State<Category> {
+class _CategoryDetailsMainState extends State<CategoryDetailsMain> {
   @override
   Widget build(BuildContext context) {
     var screenSize = MediaQuery.of(context).size;
@@ -63,12 +62,7 @@ class _CategoryState extends State<Category> {
                           ),
                         ),
                         onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const CategorySearchPage(),
-                            ),
-                          );
+                          Get.to(() => const CategorySearchPage());
                         },
                       ),
                     ),
@@ -79,10 +73,9 @@ class _CategoryState extends State<Category> {
               SizedBox(
                 height: height * 0.01,
               ),
-              CategoryId(
+              CategoryDetailsCategory(
                 selectedIndex: widget.index,
               ),
-              // CategoryIdSubcategory(),
               // CategoryIdSubcategory(categoryId: widget.index),
 
               // const CategoryIdProduct(),

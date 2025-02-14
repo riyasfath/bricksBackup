@@ -30,7 +30,7 @@ class HomeCategoryController extends GetxController {
     fetchSubCategories();
   }
 
-  void fetchSubCategoriesWithCategory(int categoryId) async {
+  Future<void> fetchSubCategoriesWithCategory(int categoryId) async {
     try {
       isSubcategoryWithCategoryLoading(true);
       var fetchedSubCategories =
@@ -39,6 +39,7 @@ class HomeCategoryController extends GetxController {
       if (fetchedSubCategories.isNotEmpty) {
         subCategorywithCategoryList.assignAll(fetchedSubCategories);
       } else {
+        subCategorywithCategoryList.clear();
         errorMessage('No sub categories found');
       }
     } catch (e) {
