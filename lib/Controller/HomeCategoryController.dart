@@ -187,11 +187,9 @@ class HomeCategoryController extends GetxController {
   Future<void> getProductsUsingCategoryId(categoryId) async {
     try {
       isProductLoading(true);
+      List<ProductModel> products =
+          await CategoryService.getCategoryProducts(categoryId);
 
-      List<ProductModel> products = await CategoryService.getCategoryProducts(
-        categoryId,
-        authController,
-      );
       if (products.isNotEmpty) {
         categoryProductList.value = products;
       } else {
@@ -201,6 +199,7 @@ class HomeCategoryController extends GetxController {
       print(e);
     } finally {
       isProductLoading(false);
+      categoryProductList.refresh();
       update();
     }
   }

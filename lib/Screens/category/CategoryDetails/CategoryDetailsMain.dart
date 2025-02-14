@@ -7,7 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class CategoryDetailsMain extends StatefulWidget {
-  const CategoryDetailsMain({super.key});
+  final int categoryId;
+  const CategoryDetailsMain({super.key, required this.categoryId});
 
   @override
   State<CategoryDetailsMain> createState() => _CategoryDetailsMainState();
@@ -76,12 +77,8 @@ class _CategoryDetailsMainState extends State<CategoryDetailsMain> {
               ),
               CategoryDetailsCategory(),
               const CategoryDetailsSub(),
-              SizedBox(
-                height: height * 0.01,
-              ),
-              // CategoryIdSubcategory(categoryId: widget.index),
-
               // const CategoryDetailsProducts(),
+              CategoryDetailsProducts(categoryId: widget.categoryId),
             ],
           ),
         ),

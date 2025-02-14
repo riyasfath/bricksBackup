@@ -310,11 +310,14 @@ class CategorySubcategory extends StatelessWidget {
                       controller.fetchCategories();
                       controller.fetchSubCategories();
                       controller.selectedSubCatIndex(i);
+                      controller.getProductsUsingCategoryId(category.id);
 
                       // controller.fetchSubCategoriesWithCategory(category.id);
                       // controller.getProductsUsingCategoryId(category.id);
 
-                      Get.to(() => const CategoryDetailsMain());
+                      // Get.to(() => const CategoryDetailsMain());
+                      Get.to(
+                          () => CategoryDetailsMain(categoryId: category.id));
                     },
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.start,

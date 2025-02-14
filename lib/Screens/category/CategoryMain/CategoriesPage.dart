@@ -298,10 +298,11 @@ class CategorySectionItems extends StatelessWidget {
 
                     homeCategoryController
                         .fetchSubCategoriesWithCategory(category.id);
+
                     homeCategoryController
                         .getProductsUsingCategoryId(category.id);
 
-                    Get.to(() => const CategoryDetailsMain());
+                    Get.to(() => CategoryDetailsMain(categoryId: category.id));
                   },
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,

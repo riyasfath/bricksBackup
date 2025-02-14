@@ -101,8 +101,8 @@ class CategorySection extends StatelessWidget {
                                             .getProductsUsingCategoryId(
                                                 category.id);
 
-                                        Get.to(
-                                            () => const CategoryDetailsMain());
+                                        Get.to(() => CategoryDetailsMain(
+                                            categoryId: category.id));
                                       },
                                       child: SizedBox(
                                         height: ResponsiveInfo.isMobile(context)

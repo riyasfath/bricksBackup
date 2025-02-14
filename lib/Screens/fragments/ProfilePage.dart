@@ -267,6 +267,15 @@ class _ProfilePageState extends State<ProfilePage> {
                     fieldName: 'coupons',
                   ),
                   buildListTile(
+                    iconData: Icons.person_3_outlined,
+                    title: 'Agent Code',
+                    subtitle: 'Agent Code',
+                    color: Appcolors.orange,
+                    context: context,
+                    targetPage: const CouponsScreen(),
+                    fieldName: 'agentcode',
+                  ),
+                  buildListTile(
                     iconData: Icons.comment,
                     title: 'Communication preferences',
                     subtitle: 'Choose how we communicate with you',
@@ -459,6 +468,8 @@ class _ProfilePageState extends State<ProfilePage> {
           }
         } else if (fieldName == 'coupons') {
           Get.to(() => const CouponsScreen());
+        } else if (fieldName == 'agentcode') {
+          showComingSoonMessage(context); //communication_preferences
         } else if (fieldName == 'communication_preferences') {
           showComingSoonMessage(context); //communication_preferences
         }
