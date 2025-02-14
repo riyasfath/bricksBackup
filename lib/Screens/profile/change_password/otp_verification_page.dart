@@ -1,13 +1,11 @@
-import 'package:bricksnmix/Screens/profile/change_password/new_password.dart';
+import 'package:bricksnmix/Controller/ChangePasswordController.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 class OtpverificationPage extends StatefulWidget {
-  const OtpverificationPage({
-    super.key,
-  });
+  const OtpverificationPage({super.key});
 
   @override
   State<OtpverificationPage> createState() => _OtpverificationPageState();
@@ -16,11 +14,10 @@ class OtpverificationPage extends StatefulWidget {
 class _OtpverificationPageState extends State<OtpverificationPage> {
   bool passwordVisible = true;
   bool confirmPasswordVisible = true;
-  final TextEditingController passwordController = TextEditingController();
-  final TextEditingController confirmPasswordController =
-      TextEditingController();
   final _formKey = GlobalKey<FormState>();
   final List<String> otpValues = List.generate(6, (_) => '');
+  final ChangepasswordController changepasswordcontroller =
+      Get.put(ChangepasswordController());
 
   @override
   Widget build(BuildContext context) {
@@ -134,179 +131,45 @@ class _OtpverificationPageState extends State<OtpverificationPage> {
                         );
                       }),
                     ),
-                    const SizedBox(height: 30),
-                    const Text(
-                      "Enter new password",
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w400,
-                        color: Appcolors.black,
-                      ),
-                    ),
-                    const SizedBox(
-                      height: 5,
-                    ),
+                    const SizedBox(height: 40),
                     SizedBox(
                       width: double.infinity,
                       height: 40,
-                      child: TextFormField(
-                        obscureText: passwordVisible,
-                        controller: passwordController,
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'required';
-                          }
+                      child: Obx(
+                        () => ElevatedButton(
+                          onPressed: () async {
+                            if (_formKey.currentState!.validate()) {
+                              String otp = otpValues.join();
 
-                          if (value.length < 8) {
-                            return 'minimum 8 digits required';
-                          }
-
-                          if (RegExp(r'^[0-9]+$').hasMatch(value)) {
-                            return 'password cannot contain only numeric values';
-                          }
-                          if (!RegExp(r'[!@#$%^&*(),.?":{}|<>]')
-                              .hasMatch(value)) {
-                            return 'Password must contain at least one special character';
-                          }
-
-                          return null;
-                        },
-                        decoration: InputDecoration(
-                          contentPadding: const EdgeInsets.symmetric(
-                              vertical: 16.0, horizontal: 10.0),
-                          border: const OutlineInputBorder(
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(6),
+                              await changepasswordcontroller.verifyOtp(
+                                otp,
+                                context,
+                              );
+                            } else {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(content: Text("Invalid")),
+                              );
+                            }
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Appcolors.forestGreen,
+                            foregroundColor: Appcolors.white,
+                            minimumSize: const Size(100, 30),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
                             ),
-                            borderSide: BorderSide(color: Appcolors.grey),
                           ),
-                          focusedBorder: const OutlineInputBorder(
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(6),
-                            ),
-                            borderSide: BorderSide(
-                                color: Appcolors.green,
-                                width: 2), // Green border when focused
-                          ),
-                          filled: true,
-                          fillColor: Appcolors.pureWhite,
-                          hintText: "Enter New Password",
-                          hintStyle: const TextStyle(fontSize: 13),
-                          errorStyle: const TextStyle(height: 0.2),
-                          suffixIcon: IconButton(
-                            icon: Icon(
-                              passwordVisible
-                                  ? Icons.visibility_off
-                                  : Icons.visibility,
-                            ),
-                            onPressed: () {
-                              setState(() {
-                                passwordVisible = !passwordVisible;
-                              });
-                            },
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(
-                      height: 15,
-                    ),
-                    const Row(
-                      children: [
-                        Text(
-                          "Confirm Password",
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: Appcolors.black,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(
-                      height: 5,
-                    ),
-                    SizedBox(
-                      width: double.infinity,
-                      height: 40,
-                      child: TextFormField(
-                        obscureText: confirmPasswordVisible,
-                        controller: confirmPasswordController,
-                        onChanged: (value) {
-                          confirmPasswordController.text = value;
-                        },
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'required';
-                          }
-                          if (value != passwordController.text) {
-                            return 'Confirm password not matching';
-                          }
-
-                          return null;
-                        },
-                        decoration: InputDecoration(
-                          contentPadding: const EdgeInsets.symmetric(
-                              vertical: 16.0, horizontal: 10.0),
-                          border: const OutlineInputBorder(
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(10),
-                            ),
-                            borderSide: BorderSide(color: Appcolors.grey),
-                          ),
-                          focusedBorder: const OutlineInputBorder(
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(6),
-                            ),
-                            borderSide:
-                                BorderSide(color: Appcolors.green, width: 2),
-                          ),
-                          filled: true,
-                          fillColor: Appcolors.pureWhite,
-                          hintText: "Enter Confirm Password",
-                          hintStyle: const TextStyle(fontSize: 13),
-                          errorStyle: const TextStyle(height: 0.2),
-                          suffixIcon: IconButton(
-                            icon: Icon(
-                              confirmPasswordVisible
-                                  ? Icons.visibility_off
-                                  : Icons.visibility,
-                            ),
-                            onPressed: () {
-                              setState(() {
-                                confirmPasswordVisible =
-                                    !confirmPasswordVisible;
-                              });
-                            },
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 45),
-                    SizedBox(
-                      width: double.infinity,
-                      height: 40,
-                      child: ElevatedButton(
-                        onPressed: () async {
-                          Get.to(NewPasswordPage(
-                            enteredEmailId: '',
-                            otp: '',
-                          ));
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Appcolors.forestGreen,
-                          foregroundColor: Appcolors.white,
-                          minimumSize: const Size(100, 30),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                        ),
-                        child: const Text(
-                          'Verify',
-                          style: TextStyle(
-                            fontSize: 15,
-                            color: Appcolors.pureWhite,
-                            fontWeight: FontWeight.w600,
-                          ),
+                          child:
+                              changepasswordcontroller.verifyOtpLoading.isTrue
+                                  ? const CircularProgressIndicator()
+                                  : const Text(
+                                      'Verify',
+                                      style: TextStyle(
+                                        fontSize: 15,
+                                        color: Appcolors.pureWhite,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
                         ),
                       ),
                     ),

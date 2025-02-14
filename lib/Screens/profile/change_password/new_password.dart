@@ -1,14 +1,10 @@
-import 'package:bricksnmix/Controller/ForgotPasswordController.dart';
-import 'package:bricksnmix/Controller/GetStartedPageController.dart';
+import 'package:bricksnmix/Controller/ChangePasswordController.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class NewPasswordPage extends StatefulWidget {
-  final String enteredEmailId;
-  final String otp;
-  const NewPasswordPage(
-      {super.key, required this.enteredEmailId, required this.otp});
+  const NewPasswordPage({super.key});
 
   @override
   State<NewPasswordPage> createState() => _NewPasswordPageState();
@@ -17,6 +13,8 @@ class NewPasswordPage extends StatefulWidget {
 class _NewPasswordPageState extends State<NewPasswordPage> {
   bool passwordVisible = true;
   bool confirmPasswordVisible = true;
+  final ChangepasswordController changepasswordcontroller =
+      Get.put(ChangepasswordController());
 
   final TextEditingController passwordController = TextEditingController();
   final TextEditingController confirmPasswordController =
@@ -25,15 +23,22 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
 
   @override
   Widget build(BuildContext context) {
-    var screenSize = MediaQuery.of(context).size;
-    var width = screenSize.width;
-    var height = screenSize.height;
-
     return Scaffold(
       backgroundColor: Appcolors.pureWhite,
       appBar: AppBar(
+        title: const Text(
+          "Change Password",
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+            color: Appcolors.black,
+          ),
+        ),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Appcolors.pureWhite),
+          icon: const Icon(
+            Icons.arrow_back,
+            color: Appcolors.black,
+          ),
           onPressed: () {
             Get.back();
           },
@@ -46,7 +51,7 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
         child: Padding(
           padding: const EdgeInsets.only(
             left: 30,
-            top: 80,
+            top: 60,
             right: 30,
             bottom: 0,
           ),
@@ -122,9 +127,8 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
                             borderRadius: BorderRadius.all(
                               Radius.circular(6),
                             ),
-                            borderSide: BorderSide(
-                                color: Appcolors.green,
-                                width: 2), // Green border when focused
+                            borderSide:
+                                BorderSide(color: Appcolors.green, width: 2),
                           ),
                           filled: true,
                           fillColor: Appcolors.pureWhite,
@@ -222,30 +226,39 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
                     SizedBox(
                       width: double.infinity,
                       height: 40,
-                      child: ElevatedButton(
-                        onPressed: () async {
-                          if (_formKey.currentState!.validate()) {
-                          } else {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text("Invalid")),
-                            );
-                          }
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Appcolors.forestGreen,
-                          foregroundColor: Appcolors.pureWhite,
-                          minimumSize: const Size(100, 30),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
+                      child: Obx(
+                        () => ElevatedButton(
+                          onPressed: () async {
+                            if (_formKey.currentState!.validate()) {
+                              changepasswordcontroller.changePassword(
+                                passwordController.text,
+                                confirmPasswordController.text,
+                                context,
+                              );
+                            } else {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(content: Text("Invalid")),
+                              );
+                            }
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Appcolors.forestGreen,
+                            foregroundColor: Appcolors.pureWhite,
+                            minimumSize: const Size(100, 30),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
                           ),
-                        ),
-                        child: const Text(
-                          'Change Password',
-                          style: TextStyle(
-                            fontSize: 15,
-                            color: Appcolors.white,
-                            fontWeight: FontWeight.w600,
-                          ),
+                          child: changepasswordcontroller.changeLoading.isTrue
+                              ? const CircularProgressIndicator()
+                              : const Text(
+                                  'Change Password',
+                                  style: TextStyle(
+                                    fontSize: 15,
+                                    color: Appcolors.white,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
                         ),
                       ),
                     ),

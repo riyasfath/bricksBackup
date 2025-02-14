@@ -1,33 +1,29 @@
+import 'package:bricksnmix/Screens/Home.dart';
+import 'package:bricksnmix/Screens/profile/change_password/new_password.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/services/changepassword_service.dart';
-
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:bricksnmix/Screens/profile/change_password/otp_verification_page.dart';
 
 class ChangepasswordController extends GetxController {
-  var isLoading = false.obs;
-  var errorMessage = ''.obs;
+  var requestOtpLoading = false.obs;
+  var verifyOtpLoading = false.obs;
+  var changeLoading = false.obs;
 
-  /// Request OTP and navigate to OTP verification page
-  Future<void> requestOtp() async {
-    isLoading.value = true;
-    errorMessage.value = '';
-
+  Future<void> requestOtp(registeredEmailId) async {
+    requestOtpLoading(true);
     try {
       String? response = await ChangepasswordService.requestOtp();
-
       if (response == null) {
-        // OTP sent successfully, show success message
         Get.snackbar(
           'Success',
-          'OTP has been sent.',
+          'OTP has been sent to $registeredEmailId',
           backgroundColor: Appcolors.forestGreen,
           colorText: Appcolors.white,
         );
         Get.to(() => const OtpverificationPage());
       } else {
-        // Show error message
-        errorMessage.value = response;
         Get.snackbar(
           'Error',
           response,
@@ -43,7 +39,85 @@ class ChangepasswordController extends GetxController {
         colorText: Appcolors.white,
       );
     } finally {
-      isLoading.value = false;
+      requestOtpLoading(false);
+    }
+  }
+
+  Future<void> verifyOtp(
+    String otp,
+    BuildContext context,
+  ) async {
+    try {
+      verifyOtpLoading(true);
+      String? response = await ChangepasswordService.verifyOtp(otp);
+
+      if (response == null) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text("OTP verified successfully"),
+            ),
+          );
+        }
+        Get.to(() => const NewPasswordPage());
+      } else {
+        Get.snackbar(
+          'Error',
+          response,
+          backgroundColor: Appcolors.red,
+          colorText: Appcolors.white,
+        );
+      }
+    } catch (e) {
+      Get.snackbar(
+        'Error',
+        'OTP validation Failed',
+        backgroundColor: Appcolors.red,
+        colorText: Appcolors.white,
+      );
+    } finally {
+      verifyOtpLoading(false);
+    }
+  }
+
+  Future<void> changePassword(
+    newPassword,
+    confirmPassword,
+    BuildContext context,
+  ) async {
+    try {
+      changeLoading(true);
+      String? errorMessage = await ChangepasswordService.updatePassword(
+        newPassword,
+        confirmPassword,
+      );
+
+      if (errorMessage == null) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text("Password Changed successfully"),
+            ),
+          );
+        }
+        Get.to(() => const HomeScreen());
+      } else {
+        Get.snackbar(
+          'Error',
+          errorMessage,
+          backgroundColor: Appcolors.red,
+          colorText: Appcolors.white,
+        );
+      }
+    } catch (e) {
+      Get.snackbar(
+        'Error',
+        'OTP validation Failed',
+        backgroundColor: Appcolors.red,
+        colorText: Appcolors.white,
+      );
+    } finally {
+      changeLoading(false);
     }
   }
 }

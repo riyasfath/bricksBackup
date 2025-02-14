@@ -1,5 +1,5 @@
 import 'package:bricksnmix/Controller/ChangePasswordController.dart';
-import 'package:bricksnmix/Screens/profile/change_password/otp_verification_page.dart';
+import 'package:bricksnmix/Controller/ProfileController.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -14,6 +14,7 @@ class EmailEntryPage extends StatefulWidget {
 class _EmailEntryPageState extends State<EmailEntryPage> {
   final ChangepasswordController changepasswordcontroller =
       Get.put(ChangepasswordController());
+  final ProfileController profileController = Get.put(ProfileController());
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -68,51 +69,64 @@ class _EmailEntryPageState extends State<EmailEntryPage> {
                     SizedBox(
                       width: double.infinity,
                       height: 40,
-                      child: ElevatedButton(
-                        onPressed: () async {
-                          Get.to(() => const OtpverificationPage());
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Appcolors.forestGreen,
-                          foregroundColor: Appcolors.pureWhite,
-                          minimumSize: const Size(100, 30),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
+                      child: Obx(
+                        () => ElevatedButton(
+                          onPressed: changepasswordcontroller
+                                  .requestOtpLoading.isTrue
+                              ? null
+                              : () async {
+                                  changepasswordcontroller.requestOtp(
+                                    profileController.simpleUserList[0].emailId,
+                                  );
+                                },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Appcolors.forestGreen,
+                            foregroundColor: Appcolors.pureWhite,
+                            minimumSize: const Size(100, 30),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
                           ),
-                        ),
-                        child: const Text(
-                          'Request OTP',
-                          style: TextStyle(
-                            fontSize: 15,
-                            color: Appcolors.pureWhite,
-                            fontWeight: FontWeight.w600,
-                          ),
+                          child:
+                              changepasswordcontroller.requestOtpLoading.isTrue
+                                  ? const CircularProgressIndicator()
+                                  : const Text(
+                                      'Request OTP',
+                                      style: TextStyle(
+                                        fontSize: 15,
+                                        color: Appcolors.pureWhite,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
                         ),
                       ),
                     ),
                     const SizedBox(height: 20),
-                    Center(
-                      child: RichText(
-                        text: const TextSpan(
-                          text: "OTP will be sent to this ",
-                          style: TextStyle(
-                            color: Appcolors.grey,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w400,
-                          ),
-                          children: [
-                            TextSpan(
-                              text: "abcd@gmail.com",
-                              style: TextStyle(
-                                fontSize: 14,
-                                color: Appcolors.green,
-                                fontWeight: FontWeight.w400,
-                              ),
+                    Obx(() {
+                      return Center(
+                        child: RichText(
+                          text: TextSpan(
+                            text: "OTP will be sent to this ",
+                            style: const TextStyle(
+                              color: Appcolors.grey,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w400,
                             ),
-                          ],
+                            children: [
+                              TextSpan(
+                                text:
+                                    profileController.simpleUserList[0].emailId,
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                  color: Appcolors.green,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                    )
+                      );
+                    })
                   ],
                 ),
               ),

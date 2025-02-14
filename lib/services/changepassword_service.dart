@@ -16,7 +16,7 @@ class ChangepasswordService {
       }
 
       final response = await dio.post(
-        ApiConstants.requestotpEndpoint,
+        ApiConstants.changePasswordSendOtpEndpoint,
         options: Options(
           headers: {
             'Authorization': 'JWT $token',
@@ -25,6 +25,88 @@ class ChangepasswordService {
       );
 
       print("response.statusCode ${response.statusCode}");
+
+      if (response.statusCode == 200) {
+        return null;
+      } else {
+        return formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
+
+  static Future<String?> verifyOtp(String otp) async {
+    final dio = Dio();
+    try {
+      final token = await getToken();
+
+      if (token == null) {
+        print('No token found');
+        return 'Token is missing';
+      }
+
+      var data = {'otp': otp};
+
+      final options = Options(
+        headers: {
+          'Authorization': 'JWT $token',
+        },
+      );
+
+      final response = await dio.post(
+        ApiConstants.changePasswordVerifyOtpEndpoint,
+        data: data,
+        options: options,
+      );
+
+      print("response.statusCode ${response.statusCode}");
+
+      if (response.statusCode == 200) {
+        return null;
+      } else {
+        return "Error: ${formatErrorMessages(response.data)}";
+      }
+    } on DioException catch (e) {
+      return formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
+
+  static Future<String?> updatePassword(
+    String newPassword,
+    String confirmPassword,
+  ) async {
+    final dio = Dio();
+    try {
+      final token = await getToken();
+
+      if (token == null) {
+        print('No token found');
+        return 'Token is missing';
+      }
+
+      var data = {
+        'password': newPassword,
+        'confirm_password': confirmPassword,
+      };
+
+      final options = Options(
+        headers: {
+          'Authorization': 'JWT $token',
+        },
+      );
+
+      final response = await dio.post(
+        ApiConstants.changePasswordSetPasswordEndpoint,
+        data: data,
+        options: options,
+      );
+
+      print("----------- changePasword akkruzz ==> ");
 
       if (response.statusCode == 200) {
         return null;

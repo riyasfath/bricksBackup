@@ -9,6 +9,7 @@ import 'package:bricksnmix/Screens/auth/user_auth/sign_up/Create_Profile.dart';
 import 'package:bricksnmix/Screens/fragments/user_orders.dart';
 import 'package:bricksnmix/Screens/profile/about_screen.dart';
 import 'package:bricksnmix/Screens/profile/change_password/email_entry_page.dart';
+import 'package:bricksnmix/Screens/profile/change_password/otp_verification_page.dart';
 import 'package:bricksnmix/Screens/profile/coupon/coupons_screen.dart';
 import 'package:bricksnmix/Screens/profile/edit_profile/editProfile.dart';
 import 'package:bricksnmix/Screens/profile/rate_us_popup.dart';
@@ -443,7 +444,7 @@ class _ProfilePageState extends State<ProfilePage> {
             () => const EditProfileScreen(), //edit profile
           );
         } else if (fieldName == 'change_password') {
-          Get.to(() => const EmailEntryPage()); //change_password'
+          Get.to(() => const EmailEntryPage());
         } else if (fieldName == 'my_orders') {
           if (controller.checkingIsLoggedIn.isTrue) {
             Get.to(() => const UserOrders()); // my order

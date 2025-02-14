@@ -58,7 +58,7 @@ class ApiConstants {
   static String getProductwithSubCategoryId(int categoryId) =>
       '$SERVER_URL/categories/subcategories/$categoryId/product/';
 
-   static String getProductwithCategoryId(int categoryId) =>
+  static String getProductwithCategoryId(int categoryId) =>
       '$SERVER_URL/categories/$categoryId/products/';
 
   // Auth
@@ -178,6 +178,10 @@ class ApiConstants {
   static String organizationEndpoint = '$SERVER_URL/accounts/organization/';
 
   // change password
-  static String requestotpEndpoint =
-      '$SERVER_URL/accounts/set-password/request/';
+  static String changePasswordSendOtpEndpoint =
+      '$SERVER_URL/accounts/password/send-otp/';
+  static String changePasswordVerifyOtpEndpoint =
+      '$SERVER_URL/accounts/password/verify-otp/';
+  static String changePasswordSetPasswordEndpoint =
+      '$SERVER_URL/accounts/password/set/';
 }
