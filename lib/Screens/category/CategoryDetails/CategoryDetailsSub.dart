@@ -31,7 +31,7 @@ class CategoryDetailsSub extends StatelessWidget {
       return Container(
         width: double.infinity,
         height: gridHeight,
-        color: Appcolors.mintGreen,
+        color: Appcolors.pureWhite,
         child: Padding(
           padding: const EdgeInsets.all(5.0),
           child: Column(

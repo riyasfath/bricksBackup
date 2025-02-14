@@ -310,65 +310,93 @@ class CategoryService {
     }
   }
 
-  static Future<List<ProductModel>> getCategoryProducts(
-    int categoryId,
-    authController,
-  ) async {
-    final dioInstance = dio.Dio();
-    final dio.Response response;
+  // static Future<List<ProductModel>> getCategoryProducts(
+  //   int categoryId,
+  //   authController,
+  // ) async {
+  //   final dioInstance = dio.Dio();
+  //   final dio.Response response;
 
-    if (authController.checkingIsLoggedIn.value) {
-      final token = await getToken();
+  //   if (authController.checkingIsLoggedIn.value) {
+  //     final token = await getToken();
 
-      if (token == null) {
-        print("No token found for this user");
-        return [];
-      }
+  //     if (token == null) {
+  //       print("No token found for this user");
+  //       return [];
+  //     }
 
-      final options = Options(
-        headers: {
-          'Authorization': 'JWT $token',
-        },
-      );
+  //     final options = Options(
+  //       headers: {
+  //         'Authorization': 'JWT $token',
+  //       },
+  //     );
 
-      response = await dioInstance.get(
+  //     response = await dioInstance.get(
+  //       ApiConstants.getProductwithCategoryId(categoryId),
+  //       options: options,
+  //     );
+  //   } else {
+  //     final sessionId = await getStoredSessionId();
+
+  //     if (sessionId == null) {
+  //       print("No session ID found for this user");
+  //       return [];
+  //     }
+
+  //     final options = Options(
+  //       headers: {
+  //         'Cookie': 'sessionid=$sessionId',
+  //       },
+  //     );
+
+  //     response = await dioInstance.get(
+  //       ApiConstants.getProductwithCategoryId(categoryId),
+  //       options: options,
+  //     );
+  //   }
+
+  //   if (response.statusCode == 200) {
+  //     final jsonResponse = response.data;
+
+  //     if (jsonResponse["Status"] == "1") {
+  //       List<ProductModel> productsList = (jsonResponse["Data"] as List)
+  //           .map((json) => ProductModel.fromJson(json))
+  //           .toList();
+
+  //       return productsList;
+  //     } else {
+  //       throw Exception('Error: ${jsonResponse["message"]}');
+  //     }
+  //   } else {
+  //     throw Exception('Failed to load category');
+  //   }
+  // }
+  static Future<List<ProductModel>> getCategoryProducts(int categoryId) async {
+    try {
+      final dioInstance = dio.Dio();
+
+      final response = await dioInstance.get(
         ApiConstants.getProductwithCategoryId(categoryId),
-        options: options,
-      );
-    } else {
-      final sessionId = await getStoredSessionId();
-
-      if (sessionId == null) {
-        print("No session ID found for this user");
-        return [];
-      }
-
-      final options = Options(
-        headers: {
-          'Cookie': 'sessionid=$sessionId',
-        },
       );
 
-      response = await dioInstance.get(
-        ApiConstants.getProductwithCategoryId(categoryId),
-        options: options,
-      );
-    }
+      if (response.statusCode == 200) {
+        final jsonResponse = response.data;
 
-    if (response.statusCode == 200) {
-      final jsonResponse = response.data;
+        if (jsonResponse["Status"] == "1") {
+          List<ProductModel> productsList = (jsonResponse["Data"] as List)
+              .map((json) => ProductModel.fromJson(json))
+              .toList();
 
-      if (jsonResponse["Status"] == "1") {
-        List<ProductModel> productsList = (jsonResponse["Data"] as List)
-            .map((json) => ProductModel.fromJson(json))
-            .toList();
-
-        return productsList;
+          return productsList;
+        } else {
+          throw Exception('Error: ${jsonResponse["message"]}');
+        }
       } else {
-        throw Exception('Error: ${jsonResponse["message"]}');
+        throw Exception('Failed to load category');
       }
-    } else {
-      throw Exception('Failed to load category');
+    } catch (e) {
+      print("Error fetching products: $e");
+      return [];
     }
   }
 }

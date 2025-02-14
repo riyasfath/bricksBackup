@@ -294,14 +294,13 @@ class CategorySectionItems extends StatelessWidget {
                   onTap: () {
                     homeCategoryController.fetchCategories();
                     homeCategoryController.selectedIndex(index);
-                    homeCategoryController.selectedIndex(-1);
-
                     homeCategoryController
                         .fetchSubCategoriesWithCategory(category.id);
+
                     homeCategoryController
                         .getProductsUsingCategoryId(category.id);
 
-                    Get.to(() => const CategoryDetailsMain());
+                    Get.to(() => CategoryDetailsMain(categoryId: category.id));
                   },
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,
