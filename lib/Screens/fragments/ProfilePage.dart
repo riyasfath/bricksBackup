@@ -8,6 +8,7 @@ import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/sign_up/Create_Profile.dart';
 import 'package:bricksnmix/Screens/fragments/user_orders.dart';
 import 'package:bricksnmix/Screens/profile/about_screen.dart';
+import 'package:bricksnmix/Screens/profile/agent_code.dart';
 import 'package:bricksnmix/Screens/profile/change_password/email_entry_page.dart';
 import 'package:bricksnmix/Screens/profile/coupon/coupons_screen.dart';
 import 'package:bricksnmix/Screens/profile/edit_profile/editProfile.dart';
@@ -260,7 +261,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     subtitle: 'Agent Code',
                     color: Appcolors.orange,
                     context: context,
-                    targetPage: const CouponsScreen(),
+                    targetPage: const AgentCodeScreen(),
                     fieldName: 'agentcode',
                   ),
                   buildListTile(
@@ -457,7 +458,7 @@ class _ProfilePageState extends State<ProfilePage> {
         } else if (fieldName == 'coupons') {
           Get.to(() => const CouponsScreen());
         } else if (fieldName == 'agentcode') {
-          showComingSoonMessage(context); //communication_preferences
+          Get.to(() => const AgentCodeScreen());
         } else if (fieldName == 'communication_preferences') {
           showComingSoonMessage(context); //communication_preferences
         }
