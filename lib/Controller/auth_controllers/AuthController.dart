@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/Screens/auth/otp_login/Name_Screen.dart';
@@ -54,12 +55,14 @@ class AuthController extends GetxController {
     BuildContext context,
   ) async {
     final AccessController accessController = Get.find<AccessController>();
+    final CartController cartController = Get.find<CartController>();
     try {
       isOtpLoading(true);
       String? response = await UserService.sendOtpForLogin(
         pEmailId,
         pOtp,
         accessController,
+        cartController,
       );
 
       if (response == null) {

@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/domain/loginModel.dart';
 import 'package:bricksnmix/domain/simpleProfileModel.dart';
@@ -180,58 +181,6 @@ class UserService {
     }
   }
 
-//========= old edit profile =============
-
-  // static Future<String?> editUserProfile(
-  //   String pPhoneNumber,
-  //   String pAddress,
-  //   String pPincode,
-  //   String pCity,
-  //   String pState,
-  //   String pCountry,
-  // ) async {
-  //   final dio = Dio();
-
-  //   try {
-  //     final token = await getToken();
-
-  //     if (token == null) {
-  //       print('No token found');
-  //       return null;
-  //     }
-
-  //     final options = Options(
-  //       headers: {
-  //         'Authorization': 'JWT $token',
-  //       },
-  //     );
-
-  //     var data = {
-  //       'phone': pPhoneNumber,
-  //       'address': pAddress,
-  //       'city': pCity,
-  //       'post_code': pPincode,
-  //       'country': pCountry,
-  //       'state': pState,
-  //     };
-
-  //     final response = await dio.patch(
-  //       ApiConstants.userProfileEndpoint,
-  //       options: options,
-  //       data: data,
-  //     );
-
-  //     if (response.statusCode == 200) {
-  //       return null;
-  //     } else {
-  //       return formatErrorMessages(response.data);
-  //     }
-  //   } on DioException catch (e) {
-  //     return formatErrorMessages(e.response?.data);
-  //   } catch (e) {
-  //     return 'An unexpected error occurred';
-  //   }
-  // }
   static Future<String?> editUserProfile(
     String pFirstname,
     String pLastname,
@@ -685,6 +634,7 @@ class UserService {
     String pEmailId,
     String pOtp,
     AccessController accessController,
+    CartController cartController,
   ) async {
     final dio = Dio();
     try {
@@ -700,12 +650,14 @@ class UserService {
         final String accessToken = data['access'];
         final String firstName = data['first_name'] ?? '';
         bool isProfileCompleted = data['is_profile_completed'];
+        int cartCount = data['total_items'];
 
         await storeToken(accessToken);
         await storeProfileCompletedStatus(isProfileCompleted);
         await storeLoginStatus(true);
         await accessController.getProfileCompletionStatus();
         await accessController.isLogin();
+        cartController.updateCartCount(cartCount);
         return firstName.isNotEmpty ? firstName : null;
       } else {
         return "Error: ${formatErrorMessages(response.data)}";

@@ -11,6 +11,7 @@ class UserModel {
   String city;
   String state;
   String country;
+  bool isProfileCompleted;
 
   UserModel({
     required this.firstName,
@@ -23,6 +24,7 @@ class UserModel {
     required this.city,
     required this.state,
     required this.country,
+    required this.isProfileCompleted,
   });
 
   factory UserModel.fromRawJson(String str) =>
@@ -41,6 +43,7 @@ class UserModel {
         city: json['city'] ?? '',
         state: json['state'] ?? '',
         country: json['country'] ?? '',
+        isProfileCompleted: json['is_profile_completed'] ?? true,
       );
 
   Map<String, dynamic> toJson() => {
@@ -54,5 +57,6 @@ class UserModel {
         "city": city,
         "state": state,
         "country": country,
+        "is_profile_completed": isProfileCompleted,
       };
 }

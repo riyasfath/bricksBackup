@@ -4,6 +4,7 @@ import 'package:bricksnmix/domain/organisationModel.dart';
 import 'package:bricksnmix/domain/simpleProfileModel.dart';
 import 'package:bricksnmix/domain/userModel.dart';
 import 'package:bricksnmix/generated/appColors.dart';
+import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/services/organisation_services.dart';
 import 'package:bricksnmix/services/user_services.dart';
 import 'package:get/get.dart';
@@ -29,7 +30,6 @@ class ProfileController extends GetxController {
 
   @override
   void onInit() {
-    print("---------- profile controller on init called ----");
     getSimpleUserProfile();
     // getTemporaryUserFromHive();
     getAppVersion();
@@ -54,6 +54,9 @@ class ProfileController extends GetxController {
 
       if (user.isNotEmpty) {
         userList.value = user;
+        bool isProfileCompleted = userList[0].isProfileCompleted;
+        await storeProfileCompletedStatus(isProfileCompleted);
+        await accessController.getProfileCompletionStatus();
       }
     } catch (e) {
       print(e);
@@ -87,7 +90,7 @@ class ProfileController extends GetxController {
       );
 
       if (result == null) {
-        onInit();
+        getUserProfile();
         Get.snackbar(
           'Success',
           'Profile updated successfully',
@@ -117,8 +120,6 @@ class ProfileController extends GetxController {
   void getSimpleUserProfile() async {
     try {
       isSimpleProfileLoading(true);
-
-      print("----------- simple profile api called -->");
 
       List<SimpleProfileModel> simpleUser =
           await UserService.getUserSimpleProfile(accessController);

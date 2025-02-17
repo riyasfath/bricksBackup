@@ -31,7 +31,7 @@ class SessionServices {
     LoginController loginController,
   ) async {
     final dioInstance = dio.Dio();
-    dio.Response? response; 
+    dio.Response? response;
 
     await _ensureCartBoxInitialized();
 
@@ -70,13 +70,14 @@ class SessionServices {
     print("response = ${response.statusCode}");
 
     if (response.statusCode == 200) {
-      print("---------------------- WWWWWxxxx");
       final cookies = response.headers['set-cookie'];
 
       int dataValue = response.data['Data'];
+      print("$dataValue ---------------------- WWWWWxxxx");
 
       final CartController cartController = Get.find<CartController>();
       cartController.hiveCartCount.value = dataValue;
+      cartController.updateCartCount(dataValue);
 
       await cartBox.put(
         'cartCountKey',

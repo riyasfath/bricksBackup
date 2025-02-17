@@ -21,7 +21,6 @@ class LoginController extends GetxController {
   RxBool loading = false.obs;
   RxBool isLoading = false.obs;
   RxInt cartCount = 0.obs;
-  RxBool isCartProductAvailable = false.obs;
 
   void postLogin(pEmailId, pPassword, context) async {
     final CartController cartController = Get.find<CartController>();
@@ -40,11 +39,8 @@ class LoginController extends GetxController {
         // sendDeviceToken();
         // WebSocketService.webSocket();
         username = res.username;
-        res.cartCount != null ? cartCount.value = res.cartCount : 0;
+        cartCount.value = res.cartCount;
         cartController.updateCartCount(cartCount.value);
-        cartCount.value == 0
-            ? isCartProductAvailable(false)
-            : isCartProductAvailable(true);
       } else {
         username = 'hellowwwww';
       }
