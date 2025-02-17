@@ -8,6 +8,7 @@ class Appcolors {
   static const yellowaccent = Colors.yellowAccent;
   static const blueAccent = Colors.blueAccent;
   static const brightBlue = Color(0xFF2A78D4);
+  static const customColor = Color.fromARGB(0, 240, 97, 35);
 
   // Profile
   static const peach = Color(0xFFEB9773);

@@ -77,7 +77,6 @@ class _CategoryDetailsMainState extends State<CategoryDetailsMain> {
               ),
               CategoryDetailsCategory(),
               const CategoryDetailsSub(),
-              // const CategoryDetailsProducts(),
               CategoryDetailsProducts(categoryId: widget.categoryId),
             ],
           ),

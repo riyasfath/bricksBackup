@@ -2,6 +2,7 @@ import 'package:bricksnmix/Controller/HomeCategoryController.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
+import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -11,6 +12,7 @@ class CategoryDetailsSub extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final HomeCategoryController controller = Get.put(HomeCategoryController());
+    String SERVER_URL = ApiConfig.baseUrl;
     return Obx(() {
       if (controller.isSubcategoryWithCategoryLoading.isTrue) {
         return const Center(child: CircularProgressIndicator());
@@ -92,30 +94,46 @@ class CategoryDetailsSub extends StatelessWidget {
                           child: ClipOval(
                             child: category.image != null &&
                                     category.image!.isNotEmpty
-                                ? Image.network(
-                                    Uri.tryParse(category.image!)?.isAbsolute ==
-                                            true
-                                        ? category.image!
-                                        : Uri.parse(category.image!
-                                                .replaceFirst(
-                                                    RegExp(r'^/+'), ""))
-                                            .toString(),
-                                    width: double.infinity,
-                                    height: double.infinity,
-                                    fit: BoxFit.cover,
-                                    loadingBuilder:
-                                        (context, child, loadingProgress) {
-                                      if (loadingProgress == null) {
-                                        return child;
-                                      } else {
-                                        return const Center(
-                                            child: CircularProgressIndicator());
-                                      }
-                                    },
-                                    errorBuilder: (context, error, stackTrace) {
-                                      return Image.asset(
-                                        Assets.noImageAvailable,
+                                ? Builder(
+                                    builder: (context) {
+                                      final rawImageUrl = category.image!;
+                                      final parsedUrl =
+                                          Uri.tryParse(rawImageUrl);
+
+                                      // Check if the URL is absolute, otherwise prepend SERVER_URL
+                                      final fixedUrl = parsedUrl?.isAbsolute ==
+                                              true
+                                          ? rawImageUrl
+                                          : '$SERVER_URL/${rawImageUrl.replaceFirst(RegExp(r'^/+'), '')}';
+
+                                      print('Raw Image URL: $rawImageUrl');
+                                      print(
+                                          'Is Absolute URL: ${parsedUrl?.isAbsolute}');
+                                      print('Final Image URL: $fixedUrl');
+
+                                      return Image.network(
+                                        fixedUrl,
+                                        width: double.infinity,
+                                        height: double.infinity,
                                         fit: BoxFit.cover,
+                                        loadingBuilder:
+                                            (context, child, loadingProgress) {
+                                          if (loadingProgress == null) {
+                                            return child;
+                                          } else {
+                                            return const Center(
+                                                child:
+                                                    CircularProgressIndicator());
+                                          }
+                                        },
+                                        errorBuilder:
+                                            (context, error, stackTrace) {
+                                          print('Error loading image: $error');
+                                          return Image.asset(
+                                            Assets.noImageAvailable,
+                                            fit: BoxFit.cover,
+                                          );
+                                        },
                                       );
                                     },
                                   )
@@ -124,6 +142,41 @@ class CategoryDetailsSub extends StatelessWidget {
                                     fit: BoxFit.cover,
                                   ),
                           ),
+                          // ClipOval(
+                          //   child: category.image != null &&
+                          //           category.image!.isNotEmpty
+                          //       ? Image.network(
+                          //           Uri.tryParse(category.image!)?.isAbsolute ==
+                          //                   true
+                          //               ? category.image!
+                          //               : Uri.parse(category.image!
+                          //                       .replaceFirst(
+                          //                           RegExp(r'^/+'), ""))
+                          //                   .toString(),
+                          //           width: double.infinity,
+                          //           height: double.infinity,
+                          //           fit: BoxFit.cover,
+                          //           loadingBuilder:
+                          //               (context, child, loadingProgress) {
+                          //             if (loadingProgress == null) {
+                          //               return child;
+                          //             } else {
+                          //               return const Center(
+                          //                   child: CircularProgressIndicator());
+                          //             }
+                          //           },
+                          //           errorBuilder: (context, error, stackTrace) {
+                          //             return Image.asset(
+                          //               Assets.noImageAvailable,
+                          //               fit: BoxFit.cover,
+                          //             );
+                          //           },
+                          //         )
+                          //       : Image.asset(
+                          //           Assets.noImageAvailable,
+                          //           fit: BoxFit.cover,
+                          //         ),
+                          // ),
                         ),
                         const SizedBox(height: 5),
                         Expanded(
