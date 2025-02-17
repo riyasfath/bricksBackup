@@ -1,20 +1,20 @@
-import 'package:bricksnmix/Screens/category/CategoryDetails/CategoryDetailsCategory.dart';
-import 'package:bricksnmix/Screens/category/CategoryDetails/CategoryDetailsProducts.dart';
-import 'package:bricksnmix/Screens/category/CategoryDetails/CategoryDetailsSub.dart';
+import 'package:bricksnmix/Screens/category/CategoryDetails/SubCategory/SubcategoryDetailsProducts.dart';
+import 'package:bricksnmix/Screens/category/CategoryDetails/SubCategory/SubcategoryDetailsSub.dart';
+import 'package:bricksnmix/Screens/category/CategoryDetails/SubCategory/SubcategoryDetailsCategory.dart';
 import 'package:bricksnmix/Screens/search/category_search_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class CategoryDetailsMain extends StatefulWidget {
-  final int categoryId;
-  const CategoryDetailsMain({super.key, required this.categoryId});
+class SubcategoryDetailsMain extends StatefulWidget {
+  final int subcategoryId;
+  const SubcategoryDetailsMain({super.key, required this.subcategoryId});
 
   @override
-  State<CategoryDetailsMain> createState() => _CategoryDetailsMainState();
+  State<SubcategoryDetailsMain> createState() => _SubcategoryDetailsMainState();
 }
 
-class _CategoryDetailsMainState extends State<CategoryDetailsMain> {
+class _SubcategoryDetailsMainState extends State<SubcategoryDetailsMain> {
   @override
   Widget build(BuildContext context) {
     var screenSize = MediaQuery.of(context).size;
@@ -75,10 +75,9 @@ class _CategoryDetailsMainState extends State<CategoryDetailsMain> {
               SizedBox(
                 height: height * 0.01,
               ),
-              CategoryDetailsCategory(),
-              const CategoryDetailsSub(),
-              // const CategoryDetailsProducts(),
-              CategoryDetailsProducts(categoryId: widget.categoryId),
+              SubcategoryDetailsCategory(),
+              SubcategoryDetailsSub(),
+              SubcategoryDetailsProducts(subcategoryId: widget.subcategoryId),
             ],
           ),
         ),

@@ -50,7 +50,7 @@ class _CategoryDetailsProductsState extends State<CategoryDetailsProducts> {
                   );
                 }
 
-                if (controller.categoryProductList.isEmpty) {
+                if (controller.subCategoriesProductList.isEmpty) {
                   return const SizedBox(
                     height: 100,
                     child: Center(
@@ -87,9 +87,10 @@ class _CategoryDetailsProductsState extends State<CategoryDetailsProducts> {
                             childAspectRatio:
                                 (constraints.maxWidth / crossAxisCount) / 270,
                           ),
-                          itemCount: controller.categoryProductList.length,
+                          itemCount: controller.subCategoriesProductList.length,
                           itemBuilder: (context, i) {
-                            final product = controller.categoryProductList[i];
+                            final product =
+                                controller.subCategoriesProductList[i];
                             return GestureDetector(
                               onTap: () {
                                 productDetailsController

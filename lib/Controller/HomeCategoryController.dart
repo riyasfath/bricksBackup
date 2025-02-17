@@ -145,22 +145,20 @@ class HomeCategoryController extends GetxController {
 
   Future<void> getProductsUsingSubcategoryId(subCategoryId) async {
     try {
-      isProductLoading(true);
-
+      isAllProductLoading(true);
       List<ProductModel> products =
-          await CategoryService.getSubCategoryProducts(
-        subCategoryId,
-        authController,
-      );
+          await CategoryService.getSubCategoryProducts(subCategoryId);
+
       if (products.isNotEmpty) {
-        productList.value = products;
+        subCategoriesProductList.value = products;
       } else {
-        productList.clear();
+        categoryProductList.clear();
       }
     } catch (e) {
       print(e);
     } finally {
-      isProductLoading(false);
+      isAllProductLoading(false);
+      subCategoriesProductList.refresh();
       update();
     }
   }
