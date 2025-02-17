@@ -57,9 +57,8 @@ class UserService {
 
         await storeToken(accessToken);
         await storeProfileCompletedStatus(isProfileCompleted);
-        await storeUserType(userType);
-        await accessController.checkUserType();
         await storeLoginStatus(true);
+        await accessController.getProfileCompletionStatus();
         await accessController.isLogin();
 
         return UserSignInResponse(
@@ -702,12 +701,10 @@ class UserService {
         final String firstName = data['first_name'] ?? '';
         bool isProfileCompleted = data['is_profile_completed'];
 
-        print("isProfileCompleted $isProfileCompleted");
-
         await storeToken(accessToken);
         await storeProfileCompletedStatus(isProfileCompleted);
         await storeLoginStatus(true);
-        await accessController.checkUserType();
+        await accessController.getProfileCompletionStatus();
         await accessController.isLogin();
         return firstName.isNotEmpty ? firstName : null;
       } else {
@@ -821,12 +818,13 @@ class UserService {
       if (response.statusCode == 200) {
         final data = response.data['Data'];
         final String accessToken = data['access'];
-        final String userType = data['user_type'];
-        await storeLoginStatus(true);
+        bool isProfileCompleted = data['is_profile_completed'];
 
         await storeToken(accessToken);
-        await storeUserType(userType);
-        await accessController.checkUserType();
+        await storeProfileCompletedStatus(isProfileCompleted);
+        await storeLoginStatus(true);
+        await accessController.getProfileCompletionStatus();
+        await accessController.isLogin();
         return null;
       } else {
         return formatErrorMessages(response.data);

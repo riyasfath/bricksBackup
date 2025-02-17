@@ -10,11 +10,13 @@ import 'package:bricksnmix/Screens/cart/delete_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/cart/empty_cart.dart';
 import 'package:bricksnmix/Screens/cart/update_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
+import 'package:bricksnmix/Screens/profile/edit_profile/editProfile.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/utils/config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 
 class MyCart extends StatefulWidget {
@@ -420,7 +422,8 @@ class _MyCartState extends State<MyCart> {
       // bottom
       bottomNavigationBar: Obx(
         () {
-          final isUserLoggedIn = accessController.checkingIsLoggedIn.isTrue;
+          final isUserLoggedIn =
+              accessController.profileCompletionStatus.isTrue;
 
           final isCartEmpty = cartController.cartList.isEmpty;
 
@@ -436,7 +439,17 @@ class _MyCartState extends State<MyCart> {
                           onPressed: () {
                             isUserLoggedIn
                                 ? Get.to(() => const OrderSummary())
-                                : Get.to(() => const Login());
+                                : Fluttertoast.showToast(
+                                    msg:
+                                        "Please complete your profile before placing an order.",
+                                    toastLength: Toast.LENGTH_SHORT,
+                                    gravity: ToastGravity.CENTER,
+                                    backgroundColor: Colors.red,
+                                    textColor: Colors.white,
+                                  );
+                            Future.delayed(const Duration(seconds: 2), () {
+                              Get.to(() => const EditProfileScreen());
+                            });
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Appcolors.forestGreen,

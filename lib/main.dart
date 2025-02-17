@@ -52,7 +52,7 @@ Future<void> main() async {
   final CartController cartController = Get.find();
   final AccessController accessController = Get.find();
   cartController.loadCartCount();
-  accessController.checkUserType();
+  accessController.getProfileCompletionStatus();
 
   // WebSocketService.webSocket();
 
