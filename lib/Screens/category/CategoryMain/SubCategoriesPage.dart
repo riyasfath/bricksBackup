@@ -228,8 +228,7 @@
 
 // Vertically
 import 'package:bricksnmix/Controller/HomeCategoryController.dart';
-import 'package:bricksnmix/Screens/category/CategoryDetails/CategoryDetailsMain.dart';
-import 'package:bricksnmix/Screens/shopping_page/shopping_page.dart';
+import 'package:bricksnmix/Screens/category/CategoryDetails/SubCategory/SubcategoryDetailsMain.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -253,8 +252,6 @@ class CategorySubcategory extends StatelessWidget {
       }
 
       const int columns = 4;
-
-      // Calculate the required height for the GridView
       double gridHeight =
           (controller.subCategoriesList.length / columns).ceil() * 130;
 
@@ -304,16 +301,9 @@ class CategorySubcategory extends StatelessWidget {
                       // controller.fetchSubCategories();
                       
                       controller.selectedSubCatIndex(i);
-                      controller.selectedIndex(-1);
-                      // controller.getProductsUsingCategoryId(category.id);
-
-                      // controller.fetchSubCategoriesWithCategory(category.id);
-                      // controller.getProductsUsingCategoryId(category.id);
-
-                      // Get.to(() => const CategoryDetailsMain());
-                      Get.to(
-                        () => CategoryDetailsMain(categoryId: category.id),
-                      );
+                      controller.getProductsUsingSubcategoryId(category.id);
+                      Get.to(() =>
+                          SubcategoryDetailsMain(subcategoryId: category.id));
                     },
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.start,

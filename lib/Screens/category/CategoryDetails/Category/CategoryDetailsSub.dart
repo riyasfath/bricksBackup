@@ -23,7 +23,6 @@ class CategoryDetailsSub extends StatelessWidget {
       }
 
       const int columns = 4;
-
       double gridHeight =
           (controller.subCategorywithCategoryList.length / columns).ceil() *
               180;
