@@ -290,7 +290,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                             child: Text(
                                               "${controller.productList[0].name} (${controller.productList[0].brand})",
                                               style: const TextStyle(
-                                                fontSize: 20,
+                                                fontSize: 18,
                                                 fontWeight: FontWeight.bold,
                                               ),
                                               maxLines: 2,
@@ -314,7 +314,6 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                         ],
                                       ),
                                       SizedBox(height: height * 0.001),
-                                      // RATING STAR & REVIEW COUNT
                                       Row(
                                         children: [
                                           RatingBar.builder(
@@ -341,7 +340,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                           Text(
                                             '(${controller.productList[0].productReviewCount} Reviews)',
                                             style: const TextStyle(
-                                              fontSize: 16,
+                                              fontSize: 14,
                                               color: Appcolors.textGrey,
                                               fontWeight: FontWeight.bold,
                                             ),
@@ -354,7 +353,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                           Text(
                                             " ₹${controller.productList[0].actualPrice.toString()}",
                                             style: const TextStyle(
-                                              fontSize: 18,
+                                              fontSize: 16,
                                               color: Appcolors.textGrey,
                                               fontWeight: FontWeight.bold,
                                               decoration:
@@ -365,7 +364,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                           Text(
                                             ' ₹${controller.productList[0].price.toString()}',
                                             style: const TextStyle(
-                                              fontSize: 24,
+                                              fontSize: 20,
                                               fontWeight: FontWeight.bold,
                                               color: Appcolors.black,
                                             ),
@@ -386,8 +385,10 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                                   BorderRadius.circular(4),
                                             ),
                                             child: Text(
-                                              "${controller.productList[0].offerPercent} %",
+                                              "-${controller.productList[0].offerPercent} %",
                                               style: const TextStyle(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w500,
                                                 color: Appcolors.pureWhite,
                                               ),
                                             ),
@@ -405,13 +406,13 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                         ],
                                       ),
                                       SizedBox(height: height * 0.01),
-                                      const Text(
-                                        'Description',
-                                        style: TextStyle(
-                                            fontSize: 18,
-                                            fontWeight: FontWeight.bold,
-                                            color: Appcolors.black),
-                                      ),
+                                      // const Text(
+                                      //   'Description',
+                                      //   style: TextStyle(
+                                      //       fontSize: 18,
+                                      //       fontWeight: FontWeight.bold,
+                                      //       color: Appcolors.black),
+                                      // ),
                                       SizedBox(height: height * 0.01),
                                       Container(
                                         padding: EdgeInsets.all(width * 0.02),
@@ -420,13 +421,34 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                           borderRadius:
                                               BorderRadius.circular(8),
                                         ),
-                                        child: Text(
-                                          controller.productList[0].description,
-                                          style: const TextStyle(
-                                            fontSize: 16,
-                                            color: Appcolors.black,
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(8.0),
+                                          child: Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.start,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              const Text(
+                                                'Description',
+                                                style: TextStyle(
+                                                    fontSize: 16,
+                                                    fontWeight: FontWeight.bold,
+                                                    color: Appcolors.black),
+                                                textAlign: TextAlign.start,
+                                              ),
+                                              SizedBox(height: height * 0.01),
+                                              Text(
+                                                controller
+                                                    .productList[0].description,
+                                                style: const TextStyle(
+                                                  fontSize: 14,
+                                                  color: Appcolors.black,
+                                                ),
+                                                textAlign: TextAlign.justify,
+                                              ),
+                                            ],
                                           ),
-                                          textAlign: TextAlign.justify,
                                         ),
                                       ),
                                       SizedBox(height: height * 0.01),

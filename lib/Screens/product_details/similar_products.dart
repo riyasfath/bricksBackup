@@ -300,24 +300,24 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                                 ),
                                                 // RATING
 
-                                                // RatingBar.builder(
-                                                //   initialRating:
-                                                //       product.productRating ??
-                                                //           0.0,
-                                                //   minRating: 1,
-                                                //   direction: Axis.horizontal,
-                                                //   allowHalfRating: true,
-                                                //   itemCount: 5,
-                                                //   ignoreGestures: true,
-                                                //   itemSize: 15,
-                                                //   itemBuilder: (context, _) =>
-                                                //       const Icon(
-                                                //     Icons.star,
-                                                //     color:
-                                                //         Appcolors.forestGreen,
-                                                //   ),
-                                                //   onRatingUpdate: (rating) {},
-                                                // ),
+                                                RatingBar.builder(
+                                                  initialRating:
+                                                      product.productRating ??
+                                                          0.0,
+                                                  minRating: 1,
+                                                  direction: Axis.horizontal,
+                                                  allowHalfRating: true,
+                                                  itemCount: 5,
+                                                  ignoreGestures: true,
+                                                  itemSize: 15,
+                                                  itemBuilder: (context, _) =>
+                                                      const Icon(
+                                                    Icons.star,
+                                                    color:
+                                                        Appcolors.forestGreen,
+                                                  ),
+                                                  onRatingUpdate: (rating) {},
+                                                ),
                                                 Row(
                                                   mainAxisAlignment:
                                                       MainAxisAlignment.start,
