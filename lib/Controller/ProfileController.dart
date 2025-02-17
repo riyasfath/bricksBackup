@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
+import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/domain/organisationModel.dart';
 import 'package:bricksnmix/domain/simpleProfileModel.dart';
 import 'package:bricksnmix/domain/userModel.dart';
@@ -7,6 +8,8 @@ import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/services/organisation_services.dart';
 import 'package:bricksnmix/services/user_services.dart';
+import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -19,6 +22,7 @@ class ProfileController extends GetxController {
   RxBool editLoading = false.obs;
   RxBool isOrganizationLoading = false.obs;
   RxBool editOrganizationLoading = false.obs;
+  RxBool isAgentLoading = false.obs;
   var userList = <UserModel>[].obs;
   RxBool isLoggedIn = false.obs;
   RxBool isSimpleProfileLoading = false.obs;
@@ -200,6 +204,42 @@ class ProfileController extends GetxController {
       );
     } finally {
       editOrganizationLoading(false);
+    }
+  }
+
+  Future<void> addAgentCode(agentCode, BuildContext context) async {
+    try {
+      isAgentLoading(true);
+      String? errorMessage = await UserService.addAgentCode(agentCode);
+
+      if (errorMessage == null) {
+        if (context.mounted) {
+          Fluttertoast.showToast(
+            msg: "Agent Code Successfully Added",
+            toastLength: Toast.LENGTH_SHORT,
+            gravity: ToastGravity.CENTER,
+            backgroundColor: Appcolors.forestGreen,
+            textColor: Appcolors.pureWhite,
+          );
+        }
+        Get.to(() => const HomeScreen());
+      } else {
+        Get.snackbar(
+          'Error',
+          errorMessage,
+          backgroundColor: Appcolors.red,
+          colorText: Appcolors.white,
+        );
+      }
+    } catch (e) {
+      Get.snackbar(
+        'Error',
+        'email validation failed',
+        backgroundColor: Appcolors.red,
+        colorText: Appcolors.white,
+      );
+    } finally {
+      isAgentLoading(false);
     }
   }
 }

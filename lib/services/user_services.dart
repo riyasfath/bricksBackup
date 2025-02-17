@@ -787,4 +787,41 @@ class UserService {
       return 'An unexpected error occurred';
     }
   }
+
+  static Future<String?> addAgentCode(String agentCode) async {
+    final dio = Dio();
+    try {
+      var data = {'agent_code': agentCode};
+
+      final token = await getToken();
+
+      print("token ==> $token");
+
+      if (token == null) {
+        return 'No Token Found';
+      }
+
+      final options = Options(
+        headers: {
+          'Authorization': 'JWT $token',
+        },
+      );
+
+      final response = await dio.post(
+        ApiConstants.requestEmailLoginEndpoint,
+        options: options,
+        data: data,
+      );
+
+      if (response.statusCode == 200) {
+        return null;
+      } else {
+        return formatErrorMessages(response.data);
+      }
+    } on DioException catch (e) {
+      return formatErrorMessages(e.response?.data);
+    } catch (e) {
+      return 'An unexpected error occurred';
+    }
+  }
 }

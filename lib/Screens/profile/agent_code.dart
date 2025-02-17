@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Controller/ProfileController.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -11,6 +12,7 @@ class AgentCodeScreen extends StatefulWidget {
 
 class _AgentCodeScreenState extends State<AgentCodeScreen> {
   final TextEditingController _controller = TextEditingController();
+  final ProfileController profileController = Get.put(ProfileController());
 
   @override
   Widget build(BuildContext context) {
@@ -91,7 +93,9 @@ class _AgentCodeScreenState extends State<AgentCodeScreen> {
               width: double.infinity,
               height: 40,
               child: ElevatedButton(
-                onPressed: () async {},
+                onPressed: () async {
+                  profileController.addAgentCode(_controller.text, context);
+                },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Appcolors.forestGreen,
                   foregroundColor: Appcolors.pureWhite,
