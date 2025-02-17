@@ -79,6 +79,7 @@ class ChangepasswordService {
   static Future<String?> updatePassword(
     String newPassword,
     String confirmPassword,
+    String otp,
   ) async {
     final dio = Dio();
     try {
@@ -90,6 +91,7 @@ class ChangepasswordService {
       }
 
       var data = {
+        'otp': otp,
         'password': newPassword,
         'confirm_password': confirmPassword,
       };
@@ -105,8 +107,6 @@ class ChangepasswordService {
         data: data,
         options: options,
       );
-
-      print("----------- changePasword akkruzz ==> ");
 
       if (response.statusCode == 200) {
         return null;
