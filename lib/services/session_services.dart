@@ -37,6 +37,8 @@ class SessionServices {
 
     final token = await getToken();
 
+    print("token ===> $token");
+
     if (token == null) {
       final sessionId = await getStoredSessionId();
       if (sessionId == null) {
@@ -108,6 +110,27 @@ class SessionServices {
       return "success";
     } else {
       return "failure";
+    }
+  }
+
+  static Future<void> getFastMovingProducts() async {
+    final dioInstance = dio.Dio();
+    final dio.Response response;
+
+    response = await dioInstance.get(
+      "https://test-app.hashcotechnologies.com/api/categories/",
+    );
+
+    if (response.statusCode == 200) {
+      final jsonResponse = response.data;
+
+      if (jsonResponse["status"] == "1") {
+        print(jsonResponse["data"][0]);
+      } else {
+        throw Exception('Error: ${jsonResponse["message"]}');
+      }
+    } else {
+      throw Exception('Failed to load products');
     }
   }
 }

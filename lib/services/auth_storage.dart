@@ -28,6 +28,10 @@ Future<String?> getStoredSessionId() async {
   return await storage.read(key: 'sessionid');
 }
 
+Future<void> deleteSessionId() async {
+  await storage.delete(key: 'sessionid');
+}
+
 Future<void> storeLoginStatus(bool status) async {
   await storage.write(
     key: 'login_status',

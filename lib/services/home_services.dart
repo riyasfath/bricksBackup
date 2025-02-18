@@ -275,7 +275,7 @@ class HomeServices {
           'Cookie': 'sessionid=$sessionId',
         },
       );
-
+      
       response = await dioInstance.get(
         ApiConstants.fastMovingProductsEndpoint,
         options: options,

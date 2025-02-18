@@ -638,6 +638,10 @@ class UserService {
   ) async {
     final dio = Dio();
     try {
+
+      print("email ===> $pEmailId");
+      print("otp --> $pOtp");
+      
       var data = {'email': pEmailId, 'otp': pOtp};
 
       final response = await dio.post(
@@ -645,24 +649,48 @@ class UserService {
         data: data,
       );
 
+      print("------------------------ sendOtpForLogin function called ----->");
+
+      print("respone.status code ==> ${response.statusCode}");
+
       if (response.statusCode == 200) {
         final data = response.data['Data'];
-        final String accessToken = data['access'];
-        final String firstName = data['first_name'] ?? '';
-        bool isProfileCompleted = data['is_profile_completed'];
-        int cartCount = data['total_items'];
 
-        await storeToken(accessToken);
-        await storeProfileCompletedStatus(isProfileCompleted);
-        await storeLoginStatus(true);
-        await accessController.getProfileCompletionStatus();
-        await accessController.isLogin();
-        cartController.updateCartCount(cartCount);
-        return firstName.isNotEmpty ? firstName : null;
+        if (data != null) {
+          final String accessToken = data['access'] ?? '';
+          final String firstName = data['first_name'] ?? '';
+          final bool isProfileCompleted = data['is_profile_completed'] ?? false;
+          final int cartCount = data['total_items'] ?? 0;
+
+          print("Access Token: $accessToken");
+          print("First Name: $firstName");
+          print("Is Profile Completed: $isProfileCompleted");
+          print("Cart Count: $cartCount");
+
+          // Storing values securely
+          await storeToken(accessToken);
+          await storeProfileCompletedStatus(isProfileCompleted);
+          await storeLoginStatus(true);
+
+          // Updating controller values
+          await accessController.getProfileCompletionStatus();
+          await accessController.isLogin();
+          cartController.updateCartCount(cartCount);
+
+          return firstName.isNotEmpty == true ? firstName : null;
+        } else {
+          print("Error: 'Data' field is missing in the response.");
+          return 'Error: ';
+        }
       } else {
+        print("error --> 2222222222222222222222222222222222222222222222");
         return "Error: ${formatErrorMessages(response.data)}";
       }
     } on DioException catch (e) {
+      print(
+          "------------------------ sendOtpForLogin function in catch block ----->");
+          print(e);
+
       return formatErrorMessages(e.response?.data);
     } catch (e) {
       return 'An unexpected error occurred';
