@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class NewPasswordPage extends StatefulWidget {
-  const NewPasswordPage({super.key});
+  final String enteredOtp;
+  const NewPasswordPage({super.key, required this.enteredOtp});
 
   @override
   State<NewPasswordPage> createState() => _NewPasswordPageState();
@@ -233,6 +234,7 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
                               changepasswordcontroller.changePassword(
                                 passwordController.text,
                                 confirmPasswordController.text,
+                                widget.enteredOtp,
                                 context,
                               );
                             } else {

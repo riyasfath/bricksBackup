@@ -59,7 +59,7 @@ class ChangepasswordController extends GetxController {
             ),
           );
         }
-        Get.to(() => const NewPasswordPage());
+        Get.to(() => NewPasswordPage(enteredOtp: otp));
       } else {
         Get.snackbar(
           'Error',
@@ -83,6 +83,7 @@ class ChangepasswordController extends GetxController {
   Future<void> changePassword(
     newPassword,
     confirmPassword,
+    otp,
     BuildContext context,
   ) async {
     try {
@@ -90,6 +91,7 @@ class ChangepasswordController extends GetxController {
       String? errorMessage = await ChangepasswordService.updatePassword(
         newPassword,
         confirmPassword,
+        otp,
       );
 
       if (errorMessage == null) {
