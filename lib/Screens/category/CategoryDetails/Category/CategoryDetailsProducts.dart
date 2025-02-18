@@ -276,47 +276,47 @@ class _CategoryDetailsProductsState extends State<CategoryDetailsProducts> {
                                                   fontWeight: FontWeight.bold,
                                                 ),
                                               ),
-                                              InkWell(
-                                                onTap: () {
-                                                  productDetailsController
-                                                      .getMinimumQuantity(
-                                                          product.id);
-                                                  showAddToCartFromHomeBottomSheet(
-                                                    context,
-                                                    product.productImages.first
-                                                        .imageUrl,
-                                                    product.name,
-                                                    product.price,
-                                                    product.id,
-                                                    product.minOrderQuantity,
-                                                    product.productRating
-                                                        .toString(),
-                                                  );
-                                                },
-                                                child: Container(
-                                                  height: 15,
-                                                  width: 35,
-                                                  decoration: BoxDecoration(
-                                                    color:
-                                                        Appcolors.forestGreen,
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            2),
-                                                  ),
-                                                  child: const Center(
-                                                    child: Text(
-                                                      "Add",
-                                                      style: TextStyle(
-                                                        color:
-                                                            Appcolors.pureWhite,
-                                                        fontSize: 10,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
+                                              // InkWell(
+                                              //   onTap: () {
+                                              //     productDetailsController
+                                              //         .getMinimumQuantity(
+                                              //             product.id);
+                                              //     showAddToCartFromHomeBottomSheet(
+                                              //       context,
+                                              //       product.productImages.first
+                                              //           .imageUrl,
+                                              //       product.name,
+                                              //       product.price,
+                                              //       product.id,
+                                              //       product.minOrderQuantity,
+                                              //       product.productRating
+                                              //           .toString(),
+                                              //     );
+                                              //   },
+                                              //   child: Container(
+                                              //     height: 15,
+                                              //     width: 35,
+                                              //     decoration: BoxDecoration(
+                                              //       color:
+                                              //           Appcolors.forestGreen,
+                                              //       borderRadius:
+                                              //           BorderRadius.circular(
+                                              //               2),
+                                              //     ),
+                                              //     child: const Center(
+                                              //       child: Text(
+                                              //         "Add",
+                                              //         style: TextStyle(
+                                              //           color:
+                                              //               Appcolors.pureWhite,
+                                              //           fontSize: 10,
+                                              //           fontWeight:
+                                              //               FontWeight.bold,
+                                              //         ),
+                                              //       ),
+                                              //     ),
+                                              //   ),
+                                              // ),
                                             ],
                                           ),
                                         ],

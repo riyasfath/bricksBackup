@@ -95,16 +95,16 @@ class _EditOrganisationState extends State<EditOrganisation> {
                   _buildLabel("License Number"),
                   _buildTextField(licenseNumberController, "License Number",
                       keyboardType: TextInputType.number),
-                  _buildLabel("Bank Name"),
-                  _buildTextField(bankNameController, "Bank Name"),
-                  _buildLabel("Account Number"),
-                  _buildTextField(
-                    accountNumberController,
-                    "Account Number",
-                    keyboardType: TextInputType.number,
-                  ),
-                  _buildLabel("IFSC Code"),
-                  _buildTextField(ifscCodeController, "IFSC Number"),
+                  // _buildLabel("Bank Name"),
+                  // _buildTextField(bankNameController, "Bank Name"),
+                  // _buildLabel("Account Number"),
+                  // _buildTextField(
+                  //   accountNumberController,
+                  //   "Account Number",
+                  //   keyboardType: TextInputType.number,
+                  // ),
+                  // _buildLabel("IFSC Code"),
+                  //_buildTextField(ifscCodeController, "IFSC Number"),
                   _buildLabel("Tax Number"),
                   _buildTextField(taxNumberController, "Tax Number"),
                   _buildLabel("Organization Address"),
@@ -180,9 +180,12 @@ class _EditOrganisationState extends State<EditOrganisation> {
                   profileController.editOrganization(
                     orgNameController.text,
                     licenseNumberController.text,
-                    bankNameController.text,
-                    accountNumberController.text,
-                    ifscCodeController.text,
+                    // bankNameController.text,
+                    // accountNumberController.text,
+                    // ifscCodeController.text,
+                    "Dummy Bank", // Dummy bank name
+                    "1234567890", // Dummy account number
+                    "DUMMY000123", // Dummy IFSC code
                     taxNumberController.text,
                     orgAddressController.text,
                     orgLocationController.text,

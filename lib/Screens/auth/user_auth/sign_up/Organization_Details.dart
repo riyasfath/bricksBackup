@@ -157,54 +157,54 @@ class _OrganizationDetailsState extends State<OrganizationDetails> {
                   },
                 ),
                 const SizedBox(height: 5),
-                buildInputField(
-                  "Bank Name",
-                  "Bank Name",
-                  bankNameController,
-                  (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Bank Name is required';
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 5),
-                buildInputField(
-                  "Account Number",
-                  "Account Number",
-                  accountNumberController,
-                  (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Account Number is required';
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 5),
-                buildInputField(
-                  "IFSC Code",
-                  "IFSC Code",
-                  ifscController,
-                  (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'IFSC Code is required';
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 5),
-                buildInputField(
-                  "Tax Number",
-                  "Tax",
-                  taxNumberController,
-                  (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Tax Number is required';
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 5),
+                // buildInputField(
+                //   "Bank Name",
+                //   "Bank Name",
+                //   bankNameController,
+                //   (value) {
+                //     if (value == null || value.isEmpty) {
+                //       return 'Bank Name is required';
+                //     }
+                //     return null;
+                //   },
+                // ),
+                // const SizedBox(height: 5),
+                // buildInputField(
+                //   "Account Number",
+                //   "Account Number",
+                //   accountNumberController,
+                //   (value) {
+                //     if (value == null || value.isEmpty) {
+                //       return 'Account Number is required';
+                //     }
+                //     return null;
+                //   },
+                // ),
+                // const SizedBox(height: 5),
+                // buildInputField(
+                //   "IFSC Code",
+                //   "IFSC Code",
+                //   ifscController,
+                //   (value) {
+                //     if (value == null || value.isEmpty) {
+                //       return 'IFSC Code is required';
+                //     }
+                //     return null;
+                //   },
+                // ),
+                // const SizedBox(height: 5),
+                // buildInputField(
+                //   "Tax Number",
+                //   "Tax",
+                //   taxNumberController,
+                //   (value) {
+                //     if (value == null || value.isEmpty) {
+                //       return 'Tax Number is required';
+                //     }
+                //     return null;
+                //   },
+                // ),
+                // const SizedBox(height: 5),
                 buildInputField(
                   "Organization Address",
                   "Address",
@@ -254,10 +254,16 @@ class _OrganizationDetailsState extends State<OrganizationDetails> {
                                         organizationNameController.text,
                                     licenseNumberController:
                                         licenseController.text,
-                                    bankNameController: bankNameController.text,
+                                    // bankNameController: bankNameController.text,
+                                    // accountNumberController:
+                                    //     accountNumberController.text,
+                                    // ifscCodeController: ifscController.text,
+                                    bankNameController:
+                                        "Dummy Bank", // Dummy bank name
                                     accountNumberController:
-                                        accountNumberController.text,
-                                    ifscCodeController: ifscController.text,
+                                        "1234567890", // Dummy account number
+                                    ifscCodeController:
+                                        "DUMMY000123", // Dummy IFSC code
                                     taxNumberController:
                                         taxNumberController.text,
                                     organizationAddressController:
