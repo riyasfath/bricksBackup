@@ -59,21 +59,44 @@ class _AppBarWidgetState extends State<AppBarWidget> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        InkWell(
-          onTap: () {},
-          child: CircleAvatar(
-            backgroundColor: Appcolors.darkSpringGreen,
-            child: Transform.scale(
-              scale: 0.8,
-              child: Image.asset(
-                Assets.assetsYellowlogo,
-                fit: BoxFit.cover,
+        Row(
+          children: [
+            InkWell(
+              onTap: () {},
+              child: CircleAvatar(
+                backgroundColor: Appcolors.darkSpringGreen,
+                child: Transform.scale(
+                  scale: 0.8,
+                  child: Image.asset(
+                    Assets.assetsYellowlogo,
+                    fit: BoxFit.cover,
+                  ),
+                ),
               ),
             ),
-          ),
+            SizedBox(width: width * 0.03,),
+            Row(
+              children: [
+                Image.asset(
+                  Assets.indianFlag,
+                  height: 20,
+                  width: 20,
+                ),
+                const SizedBox(
+                  width: 4,
+                ),
+                const Text(
+                  "Welcome, Nowshad",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+          ],
         ),
         SizedBox(
-          width: width * 0.4,
+          width: width * 0.26,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -88,8 +111,22 @@ class _AppBarWidgetState extends State<AppBarWidget> {
                 },
                 child: Image.asset(
                   Assets.notificationIconGrey,
-                  height: 20,
-                  width: 20,
+                  height: 18,
+                  width: 18,
+                ),
+              ),
+              InkWell(
+                onTap: () {
+                  if (accessController.checkingIsLoggedIn.isTrue) {
+                    Get.to(() => const NotificationScreen());
+                  } else {
+                    Get.to(() => const Login());
+                  }
+                },
+                child: Image.asset(
+                  Assets.whatsappImg,
+                  height: 25,
+                  width: 25,
                 ),
               ),
               // Call Button
@@ -97,8 +134,8 @@ class _AppBarWidgetState extends State<AppBarWidget> {
                 onTap: toggleContainer,
                 child: Image.asset(
                   Assets.homeCallIconGrey,
-                  height: 20,
-                  width: 20,
+                  height: 18,
+                  width: 18,
                 ),
               ),
 
@@ -120,40 +157,12 @@ class _AppBarWidgetState extends State<AppBarWidget> {
                     );
                   }
                 },
-                child: Container(
-                  height: height * 0.04,
-                  width: width * 0.24,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      width: 2,
-                      color:
-                          loginStatus == true ? Appcolors.red : Appcolors.grey,
-                      style: BorderStyle.solid,
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      Icon(
-                        loginStatus == true ? Icons.logout : Icons.person_add,
-                        size: 16,
-                        color: loginStatus == true
-                            ? Appcolors.red
-                            : Appcolors.grey,
-                      ),
-                      Text(
-                        loginStatus == true ? "SIGN OUT" : "SIGN IN",
-                        style: TextStyle(
-                          color: loginStatus == true
-                              ? Appcolors.red
-                              : Appcolors.grey,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ],
-                  ),
+                child: Icon(
+                  loginStatus == true
+                      ? Icons.person_add_alt_1
+                      : Icons.person_add_alt_1,
+                  size: 22,
+                  color: loginStatus == true ? Appcolors.red : Appcolors.grey,
                 ),
               ),
             ],
