@@ -45,7 +45,7 @@ class _LoginState extends State<Login> {
       backgroundColor: Appcolors.darkSpringGreen,
       body: Container(
         margin: const EdgeInsets.only(
-          top: 30,
+          top: 40,
           left: 15,
           right: 15,
           bottom: 30,
@@ -135,7 +135,9 @@ class _LoginState extends State<Login> {
                             },
                             decoration: InputDecoration(
                               contentPadding: const EdgeInsets.symmetric(
-                                  vertical: 16.0, horizontal: 10.0),
+                                vertical: 16.0,
+                                horizontal: 10.0,
+                              ),
                               filled: true,
                               fillColor: Appcolors.white,
                               border: const OutlineInputBorder(
