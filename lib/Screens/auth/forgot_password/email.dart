@@ -146,18 +146,16 @@ class _EmailScreenSectionState extends State<EmailScreenSection> {
                             child: Obx(
                               () => ElevatedButton(
                                 onPressed: () async {
-                                  Get.to(() => OtpScreen(
-                                      enteredEmailId: _emailController.text));
-                                  // if (_formKey.currentState!.validate()) {
-                                  //   forgotPasswordController.postRequestOtp(
-                                  //     _emailController.text,
-                                  //     context,
-                                  //   );
-                                  // } else {
-                                  //   ScaffoldMessenger.of(context).showSnackBar(
-                                  //     const SnackBar(content: Text("Invalid")),
-                                  //   );
-                                  // }
+                                  if (_formKey.currentState!.validate()) {
+                                    forgotPasswordController.postRequestOtp(
+                                      _emailController.text,
+                                      context,
+                                    );
+                                  } else {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      const SnackBar(content: Text("Invalid")),
+                                    );
+                                  }
                                 },
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: Appcolors.yellowOrange,

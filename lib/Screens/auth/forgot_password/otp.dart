@@ -151,10 +151,6 @@ class _OtpScreenState extends State<OtpScreen> {
                             child: Obx(
                               () => ElevatedButton(
                                 onPressed: () async {
-                                  // String otp = otpValues.join();
-                                  // Get.to(() => VerificationScreen(
-                                  //     enteredEmailId: widget.enteredEmailId,
-                                  //     otp: otp));
                                   if (_formKey.currentState!.validate()) {
                                     String otp = otpValues.join();
 
