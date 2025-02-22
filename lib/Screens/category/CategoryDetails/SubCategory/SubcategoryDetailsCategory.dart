@@ -27,7 +27,7 @@ class SubcategoryDetailsCategory extends StatelessWidget {
         return const Center(child: Text('No categories found'));
       }
 
-      const int columns = 5;
+      const int columns = 4;
       int rows = (homeCategoryController.categories.length <= columns) ? 1 : 2;
 
       return SizedBox(
@@ -73,6 +73,8 @@ class SubcategoryDetailsCategory extends StatelessWidget {
                                     const SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: columns,
                                   childAspectRatio: 0.40,
+                                  mainAxisSpacing: 1,
+                                  crossAxisSpacing: 2,
                                 ),
                                 itemCount: columns,
                                 itemBuilder: (context, index) {
@@ -123,13 +125,13 @@ class SubcategoryDetailsCategory extends StatelessWidget {
                                                     width: (ResponsiveInfo
                                                                 .isMobile(
                                                                     context)
-                                                            ? 50
+                                                            ? 70
                                                             : 70) +
                                                         10,
                                                     height: (ResponsiveInfo
                                                                 .isMobile(
                                                                     context)
-                                                            ? 50
+                                                            ? 70
                                                             : 70) +
                                                         10,
                                                     decoration: BoxDecoration(
@@ -147,12 +149,12 @@ class SubcategoryDetailsCategory extends StatelessWidget {
                                                     width:
                                                         ResponsiveInfo.isMobile(
                                                                 context)
-                                                            ? 50
+                                                            ? 70
                                                             : 70,
                                                     height:
                                                         ResponsiveInfo.isMobile(
                                                                 context)
-                                                            ? 50
+                                                            ? 70
                                                             : 70,
                                                     decoration: BoxDecoration(
                                                       border: Border.all(

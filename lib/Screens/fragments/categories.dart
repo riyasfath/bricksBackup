@@ -81,6 +81,9 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
               ),
               CategorySectionItems(),
               CategorySubcategory(),
+              SizedBox(
+                height: height * 0.01,
+              ),
               const CategoryFastMoving(),
             ],
           ),

@@ -285,6 +285,8 @@ class CategorySectionItems extends StatelessWidget {
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 4,
                 childAspectRatio: 0.8,
+                mainAxisSpacing: 1,
+                crossAxisSpacing: 2,
               ),
               itemCount: homeCategoryController.categories.length,
               itemBuilder: (context, index) {
@@ -308,17 +310,17 @@ class CategorySectionItems extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Padding(
-                        padding: const EdgeInsets.all(8.0),
+                        padding: const EdgeInsets.all(4.0),
                         child: Stack(
                           alignment: Alignment.center,
                           children: [
                             // Outer Circle
                             Container(
                               width:
-                                  (ResponsiveInfo.isMobile(context) ? 50 : 70) +
+                                  (ResponsiveInfo.isMobile(context) ? 70 : 70) +
                                       10,
                               height:
-                                  (ResponsiveInfo.isMobile(context) ? 50 : 70) +
+                                  (ResponsiveInfo.isMobile(context) ? 70 : 70) +
                                       10,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
@@ -331,9 +333,9 @@ class CategorySectionItems extends StatelessWidget {
 
                             // Inner Circle (Existing Code)
                             Container(
-                              width: ResponsiveInfo.isMobile(context) ? 50 : 70,
+                              width: ResponsiveInfo.isMobile(context) ? 70 : 70,
                               height:
-                                  ResponsiveInfo.isMobile(context) ? 50 : 70,
+                                  ResponsiveInfo.isMobile(context) ? 70 : 70,
                               decoration: BoxDecoration(
                                 border: Border.all(
                                   color: Appcolors.grey,

@@ -1,6 +1,5 @@
 import 'package:bricksnmix/Controller/HomeCategoryController.dart';
 import 'package:bricksnmix/Screens/category/CategoryDetails/Category/CategoryDetailsMain.dart';
-import 'package:bricksnmix/Screens/shopping_page/shopping_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -28,7 +27,7 @@ class CategorySection extends StatelessWidget {
         return const Center(child: Text('No categories found'));
       }
 
-      const int columns = 5;
+      const int columns = 4;
       int rows = (homeCategoryController.categories.length <= columns) ? 1 : 2;
 
       return SizedBox(
@@ -75,6 +74,8 @@ class CategorySection extends StatelessWidget {
                                     const SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: columns,
                                   childAspectRatio: 0.40,
+                                  mainAxisSpacing: 1,
+                                  crossAxisSpacing: 2,
                                 ),
                                 itemCount: columns,
                                 itemBuilder: (context, index) {
@@ -116,7 +117,7 @@ class CategorySection extends StatelessWidget {
                                           children: [
                                             Padding(
                                               padding:
-                                                  const EdgeInsets.all(8.0),
+                                                  const EdgeInsets.all(4.0),
                                               child: Stack(
                                                 alignment: Alignment.center,
                                                 children: [
@@ -125,13 +126,13 @@ class CategorySection extends StatelessWidget {
                                                     width: (ResponsiveInfo
                                                                 .isMobile(
                                                                     context)
-                                                            ? 50
+                                                            ? 70
                                                             : 70) +
                                                         10,
                                                     height: (ResponsiveInfo
                                                                 .isMobile(
                                                                     context)
-                                                            ? 50
+                                                            ? 70
                                                             : 70) +
                                                         10,
                                                     decoration: BoxDecoration(
@@ -149,12 +150,12 @@ class CategorySection extends StatelessWidget {
                                                     width:
                                                         ResponsiveInfo.isMobile(
                                                                 context)
-                                                            ? 50
+                                                            ? 70
                                                             : 70,
                                                     height:
                                                         ResponsiveInfo.isMobile(
                                                                 context)
-                                                            ? 50
+                                                            ? 70
                                                             : 70,
                                                     decoration: BoxDecoration(
                                                       border: Border.all(

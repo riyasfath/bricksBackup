@@ -2,13 +2,11 @@ import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/RatingController.dart';
 import 'package:bricksnmix/Controller/home_controller/FastMovingItemsController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
-import 'package:bricksnmix/Screens/cart/add_to_cart_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/product_details/product_details_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
 
 class CategoryFastMoving extends StatefulWidget {
@@ -32,7 +30,9 @@ class _CategoryFastMovingState extends State<CategoryFastMoving> {
     return Container(
       width: double.infinity,
       height: MediaQuery.of(context).size.width / 1.50,
-      color: Appcolors.pureWhite,
+      decoration: BoxDecoration(
+          color: Appcolors.pureWhite,
+          border: Border.all(color: Appcolors.grey)),
       child: Column(
         children: [
           Row(
