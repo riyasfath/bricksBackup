@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Controller/ForgotPasswordController.dart';
 import 'package:bricksnmix/Controller/GetStartedPageController.dart';
+import 'package:bricksnmix/Screens/auth/forgot_password/otp.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
@@ -54,8 +55,10 @@ class _EmailScreenSectionState extends State<EmailScreenSection> {
                 child: Padding(
                   padding: const EdgeInsets.only(left: 8.0),
                   child: IconButton(
-                    icon: const Icon(Icons.arrow_back,
-                        color: Appcolors.pureWhite),
+                    icon: const Icon(
+                      Icons.arrow_back,
+                      color: Appcolors.pureWhite,
+                    ),
                     onPressed: () {
                       Get.back();
                     },
@@ -143,16 +146,18 @@ class _EmailScreenSectionState extends State<EmailScreenSection> {
                             child: Obx(
                               () => ElevatedButton(
                                 onPressed: () async {
-                                  if (_formKey.currentState!.validate()) {
-                                    forgotPasswordController.postRequestOtp(
-                                      _emailController.text,
-                                      context,
-                                    );
-                                  } else {
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      const SnackBar(content: Text("Invalid")),
-                                    );
-                                  }
+                                  Get.to(() => OtpScreen(
+                                      enteredEmailId: _emailController.text));
+                                  // if (_formKey.currentState!.validate()) {
+                                  //   forgotPasswordController.postRequestOtp(
+                                  //     _emailController.text,
+                                  //     context,
+                                  //   );
+                                  // } else {
+                                  //   ScaffoldMessenger.of(context).showSnackBar(
+                                  //     const SnackBar(content: Text("Invalid")),
+                                  //   );
+                                  // }
                                 },
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: Appcolors.yellowOrange,
@@ -168,7 +173,7 @@ class _EmailScreenSectionState extends State<EmailScreenSection> {
                                         'Confirm',
                                         style: TextStyle(
                                           fontSize: 15,
-                                          color: Appcolors.pureWhite,
+                                          color: Appcolors.black,
                                           fontWeight: FontWeight.w600,
                                         ),
                                       ),
