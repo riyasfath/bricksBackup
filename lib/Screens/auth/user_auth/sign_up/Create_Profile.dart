@@ -3,7 +3,6 @@ import 'package:bricksnmix/Custom_Widget/customButtons/back_button.dart';
 import 'package:bricksnmix/Custom_Widget/customButtons/colored_button.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/sign_up/Organization_Details.dart';
 import 'package:bricksnmix/generated/appColors.dart';
-import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

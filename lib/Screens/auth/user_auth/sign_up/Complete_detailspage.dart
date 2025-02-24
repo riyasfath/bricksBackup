@@ -78,10 +78,14 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
 
   @override
   Widget build(BuildContext context) {
+    print("-------- organization name ==>");
+    print(widget.organizationNameController);
+    print(widget.firstnameController);
     UsersignupController usersignupController =
         Get.put(UsersignupController());
 
     return Scaffold(
+      
       backgroundColor: Appcolors.darkSpringGreen,
       body: Padding(
         padding: const EdgeInsets.all(25),
