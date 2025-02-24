@@ -1,4 +1,6 @@
 import 'package:bricksnmix/Controller/CreateProfileController.dart';
+import 'package:bricksnmix/Custom_Widget/customButtons/back_button.dart';
+import 'package:bricksnmix/Custom_Widget/customButtons/colored_button.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/sign_up/Organization_Details.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -37,157 +39,133 @@ class _CreateProfileState extends State<CreateProfile> {
 
     return Scaffold(
       backgroundColor: Appcolors.darkSpringGreen,
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 8),
-        child: SingleChildScrollView(
-          child: Form(
-            key: formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(height: 150),
-                const Text(
-                  "Complete your profile",
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.w600,
-                    color: Appcolors.pureWhite,
-                  ),
-                ),
-                const SizedBox(height: 30),
-
-                // First Name Field
-                _buildTextField(
-                  label: "First Name",
-                  controller: firstnameController,
-                  hintText: "Enter First Name",
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'First Name is required';
-                    }
-                    return null;
-                  },
-                ),
-
-                const SizedBox(
-                  height: 7,
-                ),
-
-                // Last Name Field
-                _buildTextField(
-                  label: "Last Name",
-                  controller: lastnameController,
-                  hintText: "Enter Last Name",
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Last Name is required';
-                    }
-                    return null;
-                  },
-                ),
-
-                const SizedBox(
-                  height: 7,
-                ),
-                // Email Field
-                _buildTextField(
-                  label: "Email ID",
-                  controller: emailController,
-                  hintText: "Enter Email",
-                  validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
-                      return 'Please enter your email';
-                    }
-                    if (!RegExp(r'^[a-zA-Z0-9_.+-]+@gmail\.com$')
-                        .hasMatch(value.trim())) {
-                      return 'Please enter a valid email with @gmail.com';
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(
-                  height: 7,
-                ),
-                // Email Field
-                _buildTextField(
-                  label: "Mobile Number",
-                  controller: mobileController,
-                  hintText: "Enter Mobile Number",
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Please enter your phone number';
-                    }
-                    if (value.length != 10 ||
-                        !RegExp(r'^[0-9]+$').hasMatch(value)) {
-                      return 'Please enter a valid 10-digit phone number';
-                    }
-                    return null;
-                  },
-                ),
-
-                const SizedBox(height: 20),
-                Obx(() {
-                  return SizedBox(
-                    width: double.infinity,
-                    height: 40,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Appcolors.yellowOrange,
-                        foregroundColor: Appcolors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                      ),
-                      onPressed: completesignupController.isLoading.isTrue
-                          ? null
-                          : () async {
-                              {
-                                if (formKey.currentState!.validate()) {
-                                  Get.to(() => OrganizationDetails(
-                                        firstnameController:
-                                            firstnameController.text,
-                                        lastnameController:
-                                            lastnameController.text,
-                                        emailIdController: emailController.text,
-                                        mobileController: mobileController.text,
-                                      ));
-                                }
-                              }
-                            },
-                      child: completesignupController.isLoading.isTrue
-                          ? const CircularProgressIndicator()
-                          : const Text(
-                              'Next',
-                              style: TextStyle(
-                                fontSize: 15,
-                                color: Appcolors.black,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
+      body: Container(
+        height: double.infinity,
+        margin: const EdgeInsets.only(
+          top: 40,
+          left: 15,
+          right: 15,
+          bottom: 30,
+        ),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: Appcolors.pureWhite,
+            width: 2.0,
+          ),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+          child: SingleChildScrollView(
+            child: Form(
+              key: formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 100),
+                  const Text(
+                    "Complete your profile",
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.w600,
+                      color: Appcolors.pureWhite,
                     ),
-                  );
-                }),
-                const SizedBox(height: 10),
-                // Row(
-                //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                //   children: [
-                //     const Text("Have an account?",
-                //         style: TextStyle(color: Appcolors.pureWhite)),
-                //     TextButton(
-                //       onPressed: () => Get.offAll(() => const Login()),
-                //       child: const Text("SIGN IN",
-                //           style: TextStyle(
-                //               color: Appcolors.yellowOrange,
-                //               fontWeight: FontWeight.bold)),
-                //     ),
-                //   ],
-                // ),
-                const SizedBox(height: 50),
-                SizedBox(
-                  height: 50,
-                  child: Center(child: Image.asset(Assets.bricksNewLogo)),
-                ),
-              ],
+                  ),
+                  const SizedBox(height: 20),
+
+                  // First Name Field
+                  _buildTextField(
+                    label: "First Name",
+                    controller: firstnameController,
+                    hintText: "Enter First Name",
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'First Name is required';
+                      }
+                      return null;
+                    },
+                  ),
+
+                  const SizedBox(
+                    height: 5,
+                  ),
+
+                  // Last Name Field
+                  _buildTextField(
+                    label: "Last Name",
+                    controller: lastnameController,
+                    hintText: "Enter Last Name",
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Last Name is required';
+                      }
+                      return null;
+                    },
+                  ),
+
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  // Email Field
+                  _buildTextField(
+                    label: "Email ID",
+                    controller: emailController,
+                    hintText: "Enter Email",
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return 'Please enter your email';
+                      }
+                      if (!RegExp(r'^[a-zA-Z0-9_.+-]+@gmail\.com$')
+                          .hasMatch(value.trim())) {
+                        return 'Please enter a valid email with @gmail.com';
+                      }
+                      return null;
+                    },
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  // Email Field
+                  _buildTextField(
+                    label: "Mobile Number",
+                    controller: mobileController,
+                    hintText: "Enter Mobile Number",
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Please enter your phone number';
+                      }
+                      if (value.length != 10 ||
+                          !RegExp(r'^[0-9]+$').hasMatch(value)) {
+                        return 'Please enter a valid 10-digit phone number';
+                      }
+                      return null;
+                    },
+                  ),
+
+                  const SizedBox(height: 50),
+
+                  ColoredButton(
+                    text: "Next",
+                    onPressed: () {
+                      Get.to(() => OrganizationDetails(
+                            firstnameController: firstnameController.text,
+                            lastnameController: lastnameController.text,
+                            emailIdController: emailController.text,
+                            mobileController: mobileController.text,
+                          ));
+                    },
+                    loading: completesignupController.isLoading.isTrue,
+                    formKey: formKey,
+                  ),
+
+                  const SizedBox(height: 15),
+
+                  CustomBackButton(
+                    text: "Back",
+                    onPressed: () => Get.back(),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
