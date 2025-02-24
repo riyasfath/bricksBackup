@@ -638,10 +638,9 @@ class UserService {
   ) async {
     final dio = Dio();
     try {
-
       print("email ===> $pEmailId");
       print("otp --> $pOtp");
-      
+
       var data = {'email': pEmailId, 'otp': pOtp};
 
       final response = await dio.post(
@@ -689,7 +688,7 @@ class UserService {
     } on DioException catch (e) {
       print(
           "------------------------ sendOtpForLogin function in catch block ----->");
-          print(e);
+      print(e);
 
       return formatErrorMessages(e.response?.data);
     } catch (e) {
@@ -798,10 +797,8 @@ class UserService {
       if (response.statusCode == 200) {
         final data = response.data['Data'];
         final String accessToken = data['access'];
-        bool isProfileCompleted = data['is_profile_completed'];
 
         await storeToken(accessToken);
-        await storeProfileCompletedStatus(isProfileCompleted);
         await storeLoginStatus(true);
         await accessController.getProfileCompletionStatus();
         await accessController.isLogin();
