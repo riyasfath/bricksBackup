@@ -79,17 +79,17 @@ class CategoryDetailsCategory extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Padding(
-                        padding: const EdgeInsets.all(8.0),
+                        padding: const EdgeInsets.all(4.0),
                         child: Stack(
                           alignment: Alignment.center,
                           children: [
                             // Outer Circle
                             Container(
                               width:
-                                  (ResponsiveInfo.isMobile(context) ? 50 : 70) +
+                                  (ResponsiveInfo.isMobile(context) ? 70 : 70) +
                                       10,
                               height:
-                                  (ResponsiveInfo.isMobile(context) ? 50 : 70) +
+                                  (ResponsiveInfo.isMobile(context) ? 70 : 70) +
                                       10,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
@@ -106,9 +106,9 @@ class CategoryDetailsCategory extends StatelessWidget {
 
                             // Inner Circle (Existing Code)
                             Container(
-                              width: ResponsiveInfo.isMobile(context) ? 50 : 70,
+                              width: ResponsiveInfo.isMobile(context) ? 70 : 70,
                               height:
-                                  ResponsiveInfo.isMobile(context) ? 50 : 70,
+                                  ResponsiveInfo.isMobile(context) ? 70 : 70,
                               decoration: BoxDecoration(
                                 border: Border.all(
                                   color: Appcolors.grey,
