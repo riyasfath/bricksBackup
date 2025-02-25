@@ -326,8 +326,6 @@ class UserService {
 
     final token = await getToken();
 
-    print("----------- user token ==> $token");
-
     if (token == null) {
       print('No token foundd');
       return [];

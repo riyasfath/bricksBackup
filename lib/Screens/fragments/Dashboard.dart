@@ -88,6 +88,7 @@ class _DashboardState extends State<Dashboard> {
       fastmovingItemsController.getAllProducts();
     });
     searchController = Get.put(HomeSearchController());
+    profileController.getSimpleUserProfile();
   }
 
   @override
@@ -112,7 +113,7 @@ class _DashboardState extends State<Dashboard> {
               ),
               child: Column(
                 children: [
-                  const SizedBox(height: 5),
+                  // const SizedBox(height: 5),
                   // Obx(
                   //   () => accessController.profileCompletionStatus.isTrue
                   //       ? const SizedBox()

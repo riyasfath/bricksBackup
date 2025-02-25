@@ -47,7 +47,7 @@ class _SemiLoginState extends State<SemiLogin> {
           child: Padding(
             padding: const EdgeInsets.only(
               left: 30,
-              top: 150,
+              top: 130,
               right: 30,
             ),
             child: Center(
@@ -57,7 +57,7 @@ class _SemiLoginState extends State<SemiLogin> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const SizedBox(
-                      height: 80,
+                      height: 60,
                     ),
                     const Text(
                       "Sign In",
@@ -91,10 +91,10 @@ class _SemiLoginState extends State<SemiLogin> {
                                 ),
                               ),
                               child: const Text(
-                                'Login with OTP',
+                                'Login with otp',
                                 style: TextStyle(
                                   color: Appcolors.black,
-                                  fontSize: 12,
+                                  fontSize: 11,
                                   fontWeight: FontWeight.w900,
                                 ),
                               ),
@@ -114,7 +114,7 @@ class _SemiLoginState extends State<SemiLogin> {
                               softWrap: false,
                               style: TextStyle(
                                 color: Appcolors.black,
-                                fontSize: 12,
+                                fontSize: 11,
                                 fontWeight: FontWeight.w900,
                               ),
                             ),
@@ -258,7 +258,7 @@ class _SemiLoginState extends State<SemiLogin> {
                       ],
                     ),
                     const SizedBox(
-                      height: 90,
+                      height: 70,
                     ),
                     SizedBox(
                       height: 60,

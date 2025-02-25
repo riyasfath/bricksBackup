@@ -1,8 +1,6 @@
 import 'dart:async';
-import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/Screens/Home.dart';
-import 'package:bricksnmix/Screens/auth/otp_login/Email_Screen.dart';
 import 'package:bricksnmix/Screens/auth/user_info_screens/getStartedPage.dart';
 import 'package:bricksnmix/Screens/auth/user_login/sign_in.dart';
 import 'package:bricksnmix/Widgets/no_internet_screen.dart';

@@ -35,7 +35,6 @@ class ProfileController extends GetxController {
   @override
   void onInit() {
     getSimpleUserProfile();
-    // getTemporaryUserFromHive();
     getAppVersion();
     super.onInit();
   }

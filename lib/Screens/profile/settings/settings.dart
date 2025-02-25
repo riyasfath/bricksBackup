@@ -81,7 +81,7 @@ class SettingsPage extends StatelessWidget {
             ),
       onTap: () {
         if (title == "Delete Account") {
-          Get.to(() => DeleteAccountScreen());
+          Get.to(() => const DeleteAccountScreen());
         }
       },
     );

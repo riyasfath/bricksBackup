@@ -4,6 +4,7 @@ import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/home_controller/ConnectOptionController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/logout_popup.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
+import 'package:bricksnmix/Screens/auth/user_login/sign_in.dart';
 import 'package:bricksnmix/Widgets/home_sections/notification_screen.dart';
 import 'package:bricksnmix/domain/connect_option_model.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
@@ -84,36 +85,38 @@ class _AppBarWidgetState extends State<AppBarWidget> {
             SizedBox(
               width: width * 0.03,
             ),
-            Row(
-              children: [
-                Image.asset(
-                  Assets.indianFlag,
-                  height: 20,
-                  width: 20,
-                ),
-                const SizedBox(
-                  width: 4,
-                ),
-                const Text(
-                  "Welcome, ",
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                Obx(() {
-                  if (profileController.simpleUserList.isNotEmpty) {
-                    return Text(
-                      profileController.simpleUserList[0].name.toString(),
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
+            loginStatus == true
+                ? Row(
+                    children: [
+                      Image.asset(
+                        Assets.indianFlag,
+                        height: 20,
+                        width: 20,
                       ),
-                    );
-                  } else {
-                    return const SizedBox();
-                  }
-                })
-              ],
-            ),
+                      const SizedBox(
+                        width: 4,
+                      ),
+                      const Text(
+                        "Welcome, ",
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Obx(() {
+                        if (profileController.simpleUserList.isNotEmpty) {
+                          return Text(
+                            profileController.simpleUserList[0].name.toString(),
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                            ),
+                          );
+                        } else {
+                          return const SizedBox();
+                        }
+                      })
+                    ],
+                  )
+                : const SizedBox()
           ],
         ),
         SizedBox(
@@ -176,7 +179,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => const Login(),
+                        builder: (context) => const SemiLogin(),
                       ),
                     );
                   }

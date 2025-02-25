@@ -42,9 +42,9 @@ class _SemiOTPState extends State<SemiOTP> {
         child: SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.only(
-              left: 30,
+              left: 20,
               top: 150,
-              right: 30,
+              right: 20,
             ),
             child: Column(
               children: [
@@ -120,26 +120,23 @@ class _SemiOTPState extends State<SemiOTP> {
                         ),
                       ),
                       const SizedBox(height: 15),
-                      const Row(
+                      Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(
+                          const Icon(
                             Icons.email,
                             color: Appcolors.yellowOrange,
                             size: 24,
                           ),
-                          SizedBox(width: 8),
-                          // Obx(() => Text(
-                          //       profileController.simpleUserList.isNotEmpty
-                          //           ? profileController
-                          //               .simpleUserList[0].emailId
-                          //           : "No Email",
-                          //       style: const TextStyle(
-                          //         color: Appcolors.white,
-                          //         fontSize: 12,
-                          //         fontWeight: FontWeight.bold,
-                          //       ),
-                          //     )),
+                          const SizedBox(width: 8),
+                          Text(
+                            widget.enteredEmailId,
+                            style: const TextStyle(
+                              color: Appcolors.white,
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          )
                         ],
                       ),
                       const SizedBox(height: 15),
@@ -195,28 +192,28 @@ class _SemiOTPState extends State<SemiOTP> {
                           );
                         }),
                       ),
-                      const SizedBox(height: 15),
-                      const Center(
-                        child: Text(
-                          'Didn’t get the OTP?',
-                          style: TextStyle(
-                            color: Appcolors.white,
-                            fontSize: 12,
-                            fontWeight: FontWeight.normal,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 25),
-                      const Center(
-                        child: Text(
-                          'Resend OTP via email',
-                          style: TextStyle(
-                            color: Appcolors.white,
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
+                      // const SizedBox(height: 15),
+                      // const Center(
+                      //   child: Text(
+                      //     'Didn’t get the OTP?',
+                      //     style: TextStyle(
+                      //       color: Appcolors.white,
+                      //       fontSize: 12,
+                      //       fontWeight: FontWeight.normal,
+                      //     ),
+                      //   ),
+                      // ),
+                      // const SizedBox(height: 25),
+                      // const Center(
+                      //   child: Text(
+                      //     'Resend OTP via email',
+                      //     style: TextStyle(
+                      //       color: Appcolors.white,
+                      //       fontSize: 12,
+                      //       fontWeight: FontWeight.bold,
+                      //     ),
+                      //   ),
+                      // ),
                       const SizedBox(height: 30),
                       SizedBox(
                         width: double.infinity,
