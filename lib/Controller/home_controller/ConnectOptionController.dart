@@ -22,8 +22,6 @@ class ConnectOptionController extends GetxController {
 
       if (connectDataItems.isNotEmpty) {
         connectDataList.value = connectDataItems;
-
-        print(connectDataList);
       } else {
         connectDataList.clear();
       }

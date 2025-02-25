@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Controller/HomeController.dart';
+import 'package:bricksnmix/Controller/ProfileController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/home_controller/BannerController.dart';
 import 'package:bricksnmix/Controller/home_controller/BrandController.dart';
@@ -48,6 +49,7 @@ class _DashboardState extends State<Dashboard> {
   NearestSuppliersController nearestSuppliersController =
       Get.put(NearestSuppliersController());
   AccessController accessController = Get.put(AccessController());
+  ProfileController profileController = Get.put(ProfileController());
 
   Future<List<String>> fetchPhoneNumbers() async {
     // Simulate an API call
@@ -111,22 +113,22 @@ class _DashboardState extends State<Dashboard> {
               child: Column(
                 children: [
                   const SizedBox(height: 5),
-                  Obx(
-                    () => accessController.profileCompletionStatus.isTrue
-                        ? const SizedBox()
-                        : const Align(
-                            alignment: Alignment.topRight,
-                            child: Text(
-                              "Complete Your Profile!",
-                              style: TextStyle(
-                                color: Appcolors.red,
-                                fontSize: 10,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                  ),
-                  const SizedBox(height: 3),
+                  // Obx(
+                  //   () => accessController.profileCompletionStatus.isTrue
+                  //       ? const SizedBox()
+                  //       : const Align(
+                  //           alignment: Alignment.topRight,
+                  //           child: Text(
+                  //             "Complete Your Profile!",
+                  //             style: TextStyle(
+                  //               color: Appcolors.red,
+                  //               fontSize: 10,
+                  //               fontWeight: FontWeight.bold,
+                  //             ),
+                  //           ),
+                  //         ),
+                  // ),
+                  // const SizedBox(height: 3),
                   AppBarWidget(onExpandToggle: toggleExpandedContainer),
                   Expanded(
                     flex: 6,

@@ -1,5 +1,4 @@
 import 'package:bricksnmix/Controller/auth_controllers/AuthController.dart';
-import 'package:bricksnmix/Screens/auth/otp_login/Name_Screen.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';

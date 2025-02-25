@@ -1,9 +1,13 @@
+import 'package:bricksnmix/Bindings/profile_binding.dart';
+import 'package:bricksnmix/Controller/ProfileController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
-import 'package:bricksnmix/Controller/home_controller/FastMovingItemsController.dart';
+import 'package:bricksnmix/Controller/home_controller/ConnectOptionController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/logout_popup.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
 import 'package:bricksnmix/Widgets/home_sections/notification_screen.dart';
+import 'package:bricksnmix/domain/connect_option_model.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
+import 'package:bricksnmix/utils/call_and_message/whatsapp_service.dart';
 import 'package:flutter/material.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -20,11 +24,13 @@ class AppBarWidget extends StatefulWidget {
 }
 
 class _AppBarWidgetState extends State<AppBarWidget> {
+  final connectOptionController = Get.put(ConnectOptionController());
   bool? loginStatus;
   @override
   void initState() {
     super.initState();
     checkLoginStatus();
+    connectOptionController.getContactDetails();
   }
 
   void checkLoginStatus() async {
@@ -52,9 +58,10 @@ class _AppBarWidgetState extends State<AppBarWidget> {
   Widget build(BuildContext context) {
     // LocationController locationController = Get.put(LocationController());
     final AccessController accessController = Get.find<AccessController>();
+    final connectOptionController = Get.put(ConnectOptionController());
+    ProfileController profileController = Get.put(ProfileController());
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
-    var height = screenSize.height;
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -74,7 +81,9 @@ class _AppBarWidgetState extends State<AppBarWidget> {
                 ),
               ),
             ),
-            SizedBox(width: width * 0.03,),
+            SizedBox(
+              width: width * 0.03,
+            ),
             Row(
               children: [
                 Image.asset(
@@ -86,11 +95,23 @@ class _AppBarWidgetState extends State<AppBarWidget> {
                   width: 4,
                 ),
                 const Text(
-                  "Welcome, Nowshad",
+                  "Welcome, ",
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                   ),
                 ),
+                Obx(() {
+                  if (profileController.simpleUserList.isNotEmpty) {
+                    return Text(
+                      profileController.simpleUserList[0].name.toString(),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    );
+                  } else {
+                    return const SizedBox();
+                  }
+                })
               ],
             ),
           ],
@@ -117,10 +138,13 @@ class _AppBarWidgetState extends State<AppBarWidget> {
               ),
               InkWell(
                 onTap: () {
-                  if (accessController.checkingIsLoggedIn.isTrue) {
-                    Get.to(() => const NotificationScreen());
+                  ContactModel contact = connectOptionController.connectDataList
+                      .firstWhere((element) => element.purpose == "whatsapp");
+
+                  if (contact != null) {
+                    whatsapp(contact.phoneNumber);
                   } else {
-                    Get.to(() => const Login());
+                    print("No contact found for the given purpose.");
                   }
                 },
                 child: Image.asset(
