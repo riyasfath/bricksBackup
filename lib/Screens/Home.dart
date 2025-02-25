@@ -131,7 +131,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           height: ResponsiveInfo.isMobile(context) ? 30 : 40,
                         ),
                       ),
-                      label: 'Profile',
+                      label: 'Account',
                     ),
 
                     // BottomNavigationBarItem(

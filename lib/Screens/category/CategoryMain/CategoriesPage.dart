@@ -227,6 +227,7 @@
 
 // Vertically
 import 'package:bricksnmix/Controller/HomeCategoryController.dart';
+import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/Screens/category/CategoryDetails/Category/CategoryDetailsMain.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -260,6 +261,20 @@ class CategorySectionItems extends StatelessWidget {
         children: [
           Row(
             children: [
+              InkWell(
+                onTap: () {
+                  Get.offAll(() => const HomeScreen());
+                },
+                child: const CircleAvatar(
+                  radius: 9,
+                  backgroundColor: Appcolors.forestGreen,
+                  child: Icon(
+                    Icons.chevron_left,
+                    color: Appcolors.pureWhite,
+                    size: 16,
+                  ),
+                ),
+              ),
               const SizedBox(
                 width: 5,
               ),
