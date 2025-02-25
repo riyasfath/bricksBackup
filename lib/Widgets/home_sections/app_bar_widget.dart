@@ -1,4 +1,3 @@
-import 'package:bricksnmix/Bindings/profile_binding.dart';
 import 'package:bricksnmix/Controller/ProfileController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/home_controller/ConnectOptionController.dart';
