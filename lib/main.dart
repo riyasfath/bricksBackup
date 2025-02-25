@@ -11,7 +11,6 @@ import 'package:bricksnmix/services/firebase_services.dart';
 import 'package:bricksnmix/services/session_services.dart';
 import 'package:bricksnmix/utils/internet_checker/internet_checker_app.dart';
 import 'package:bricksnmix/utils/notifications/notification.dart';
-import 'package:bricksnmix/utils/web_socket.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';

@@ -23,6 +23,7 @@ class Appcolors {
   static const legal = Color(0xFF606060);
   static const dark = Color(0xFF1C1B1F);
   static const magenta = Color(0xFFF200FF);
+  static const setting = Color(0xFF1C1B1F);
 
   static const green = Colors.green;
   static const lightBlueAccent = Colors.lightBlueAccent;

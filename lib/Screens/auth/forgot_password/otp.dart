@@ -1,6 +1,5 @@
 import 'package:bricksnmix/Controller/ForgotPasswordController.dart';
 import 'package:bricksnmix/Controller/GetStartedPageController.dart';
-import 'package:bricksnmix/Screens/auth/forgot_password/verification.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';

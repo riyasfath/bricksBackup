@@ -12,6 +12,7 @@ import 'package:bricksnmix/Screens/profile/change_password/email_entry_page.dart
 import 'package:bricksnmix/Screens/profile/coupon/coupons_screen.dart';
 import 'package:bricksnmix/Screens/profile/edit_profile/editProfile.dart';
 import 'package:bricksnmix/Screens/profile/rate_us_popup.dart';
+import 'package:bricksnmix/Screens/profile/settings/settings.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:flutter/material.dart';
@@ -263,6 +264,15 @@ class _ProfilePageState extends State<ProfilePage> {
                   //   targetPage: const AgentCodeScreen(),
                   //   fieldName: 'agentcode',
                   // ),
+                  buildListTile(
+                    iconData: Icons.settings,
+                    title: 'Settings',
+                    subtitle: 'Settings',
+                    color: Appcolors.setting,
+                    context: context,
+                    targetPage: const SettingsPage(),
+                    fieldName: 'setting',
+                  ),
                   // buildListTile(
                   //   iconData: Icons.comment,
                   //   title: 'Communication preferences',
@@ -458,6 +468,8 @@ class _ProfilePageState extends State<ProfilePage> {
           Get.to(() => const CouponsScreen());
         } else if (fieldName == 'agentcode') {
           Get.to(() => const AgentCodeScreen());
+        } else if (fieldName == 'setting') {
+          Get.to(() => const SettingsPage());
         } else if (fieldName == 'communication_preferences') {
           showComingSoonMessage(context); //communication_preferences
         }
