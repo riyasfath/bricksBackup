@@ -185,6 +185,9 @@ class ApiConstants {
   static String changePasswordSetPasswordEndpoint =
       '$SERVER_URL/accounts/password/set/';
 
-  // organisation
+  // delete account
   static String deleteAccountEndpoint = '$SERVER_URL/accounts/delete-account/';
+
+  // agent code
+  static String addAgentCodeEndpoint = '$SERVER_URL/accounts/agent/';
 }

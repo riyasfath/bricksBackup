@@ -32,12 +32,26 @@ class Wishlist extends StatelessWidget {
             Obx(
               () => accessController.profileCompletionStatus.isTrue
                   ? const SizedBox()
-                  : const Text(
-                      "Complete Your Profile !",
-                      style: TextStyle(
-                        color: Appcolors.red,
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
+                  : Container(
+                      height: 20,
+                      width: 160,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(8.0),
+                        border: Border.all(
+                          width: 1,
+                          color: Appcolors.red,
+                          style: BorderStyle.solid,
+                        ),
+                      ),
+                      child: const Center(
+                        child: Text(
+                          "Complete Your Profile !",
+                          style: TextStyle(
+                            color: Appcolors.red,
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                       ),
                     ),
             ),
@@ -64,7 +78,7 @@ class Wishlist extends StatelessWidget {
                         return const Center(child: CircularProgressIndicator());
                       }
                       if (controller.wishlistList.isEmpty) {
-                        controller.onInit();
+                        // controller.onInit();
                         return const EmptyWishlist();
                       } else {
                         return ListView.separated(

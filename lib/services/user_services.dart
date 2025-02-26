@@ -831,7 +831,7 @@ class UserService {
       );
 
       final response = await dio.post(
-        ApiConstants.requestEmailLoginEndpoint,
+        ApiConstants.addAgentCodeEndpoint,
         options: options,
         data: data,
       );

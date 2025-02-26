@@ -10,38 +10,34 @@ class EmptyWishlist extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // appBar: AppBar(
-      //   title: const Text("My Cart"),
-      //   centerTitle: true,
-      //   leading: IconButton(
-      //     icon: const Icon(Icons.arrow_back),
-      //     onPressed: () {
-      //       FocusScope.of(context).unfocus();
-
-      //       Future.delayed(const Duration(milliseconds: 300), () {
-      //         Get.back();
-      //       });
-      //     },
-      //   ),
-      // ),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          // crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Image.asset(Assets.emptyCartImg),
+            Image.asset(Assets.emptyListImg),
             const SizedBox(
               height: 20,
             ),
             const Text(
               "Your wishlist is empty!",
               style: TextStyle(
-                fontSize: 25,
+                fontSize: 20,
                 fontWeight: FontWeight.bold,
+                color: Appcolors.grey,
               ),
             ),
             const SizedBox(
-              height: 20,
+              height: 15,
+            ),
+            const Text(
+              "Well, Not Anymore",
+              style: TextStyle(
+                fontSize: 15,
+                color: Appcolors.grey,
+              ),
+            ),
+            const SizedBox(
+              height: 25,
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
@@ -51,7 +47,7 @@ class EmptyWishlist extends StatelessWidget {
                 Get.to(() => const HomeScreen());
               },
               child: const Text(
-                'Shop Now',
+                'Explore Bricksnmix',
                 style: TextStyle(
                   color: Appcolors.pureWhite,
                   fontSize: 18,
