@@ -46,9 +46,9 @@ class _SemiLoginState extends State<SemiLogin> {
         child: SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.only(
-              left: 30,
+              left: 15,
               top: 130,
-              right: 30,
+              right: 15,
             ),
             child: Center(
               child: Form(
@@ -78,14 +78,14 @@ class _SemiLoginState extends State<SemiLogin> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Expanded(
+                          SizedBox(
+                            width: 150,
                             child: ElevatedButton(
                               onPressed: () {
                                 // Get.to(() => LoginWithOTPPage());
                               },
                               style: ElevatedButton.styleFrom(
-                                backgroundColor:
-                                    Appcolors.pureWhite, // White button
+                                backgroundColor: Appcolors.pureWhite,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8),
                                 ),
@@ -94,7 +94,7 @@ class _SemiLoginState extends State<SemiLogin> {
                                 'Login with otp',
                                 style: TextStyle(
                                   color: Appcolors.black,
-                                  fontSize: 11,
+                                  fontSize: 12,
                                   fontWeight: FontWeight.w900,
                                 ),
                               ),
@@ -114,7 +114,7 @@ class _SemiLoginState extends State<SemiLogin> {
                               softWrap: false,
                               style: TextStyle(
                                 color: Appcolors.black,
-                                fontSize: 11,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w900,
                               ),
                             ),

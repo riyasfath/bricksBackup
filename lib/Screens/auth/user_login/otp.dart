@@ -26,6 +26,7 @@ class _SemiOTPState extends State<SemiOTP> {
     return Scaffold(
       backgroundColor: Appcolors.darkSpringGreen,
       body: Container(
+        height: double.infinity,
         margin: const EdgeInsets.only(
           top: 40,
           left: 15,
@@ -40,16 +41,30 @@ class _SemiOTPState extends State<SemiOTP> {
           ),
         ),
         child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.only(
-              left: 20,
-              top: 150,
-              right: 20,
-            ),
-            child: Column(
-              children: [
-                const SizedBox(height: 100),
-                Form(
+          child: Column(
+            children: [
+              Align(
+                alignment: Alignment.bottomLeft,
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 8.0),
+                  child: IconButton(
+                    icon: const Icon(
+                      Icons.arrow_back,
+                      color: Appcolors.pureWhite,
+                    ),
+                    onPressed: () {
+                      Get.back();
+                    },
+                  ),
+                ),
+              ),
+              const SizedBox(height: 180),
+              Padding(
+                padding: const EdgeInsets.only(
+                  left: 15,
+                  right: 15,
+                ),
+                child: Form(
                   key: _formKey,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -64,14 +79,14 @@ class _SemiOTPState extends State<SemiOTP> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Expanded(
+                            SizedBox(
+                              width: 150,
                               child: ElevatedButton(
                                 onPressed: () {
                                   // Get.to(() => LoginWithOTPPage());
                                 },
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor:
-                                      Appcolors.pureWhite, // White button
+                                  backgroundColor: Appcolors.pureWhite,
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(8),
                                   ),
@@ -268,8 +283,8 @@ class _SemiOTPState extends State<SemiOTP> {
                     ],
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
