@@ -1,5 +1,5 @@
 import 'package:bricksnmix/Controller/HomeController.dart';
-import 'package:bricksnmix/Controller/ProfileController.dart';
+import 'package:bricksnmix/Controller/profile_controller/ProfileController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/home_controller/BannerController.dart';
 import 'package:bricksnmix/Controller/home_controller/BrandController.dart';

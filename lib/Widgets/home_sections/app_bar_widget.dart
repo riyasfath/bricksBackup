@@ -1,4 +1,4 @@
-import 'package:bricksnmix/Controller/ProfileController.dart';
+import 'package:bricksnmix/Controller/profile_controller/ProfileController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/home_controller/ConnectOptionController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/logout_popup.dart';

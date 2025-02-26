@@ -1,4 +1,4 @@
-import 'package:bricksnmix/Controller/ProfileController.dart';
+import 'package:bricksnmix/Controller/profile_controller/ProfileController.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Screens/profile/settings/deleteAccount.dart';
 import 'package:bricksnmix/generated/appColors.dart';
+import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -83,6 +84,9 @@ class SettingsPage extends StatelessWidget {
         if (title == "Delete Account") {
           Get.to(() => const DeleteAccountScreen());
         }
+        if (title == "Country") {
+          showCountryDropdown();
+        }
       },
     );
   }
@@ -90,4 +94,58 @@ class SettingsPage extends StatelessWidget {
 
 Widget _buildDivider() {
   return const Divider(height: 1, thickness: 1, indent: 16, endIndent: 16);
+}
+
+void showCountryDropdown() {
+  final List<String> countryFlags = [
+    Assets.indianFlag,
+    Assets.whatsappIconSmall, // Replace with actual country flag asset
+  ];
+
+  String selectedFlag = countryFlags.first; // Default selection
+
+  Get.bottomSheet(
+    StatefulBuilder(
+      builder: (context, setState) {
+        return Container(
+          padding: const EdgeInsets.all(16),
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(
+                "Select Country",
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 10),
+              DropdownButton<String>(
+                isExpanded: true,
+                value: selectedFlag,
+                onChanged: (String? newValue) {
+                  if (newValue != null) {
+                    setState(() {
+                      selectedFlag = newValue;
+                    });
+                    print("Selected Country Flag: $newValue");
+                    Get.back(); 
+                  }
+                },
+                items: countryFlags
+                    .map<DropdownMenuItem<String>>(
+                      (String flag) => DropdownMenuItem<String>(
+                        value: flag,
+                        child: Image.asset(flag, width: 40, height: 30),
+                      ),
+                    )
+                    .toList(),
+              ),
+            ],
+          ),
+        );
+      },
+    ),
+  );
 }

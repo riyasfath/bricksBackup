@@ -1,4 +1,4 @@
-import 'package:bricksnmix/Controller/ChangePasswordController.dart';
+import 'package:bricksnmix/Controller/profile_controller/ChangePasswordController.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
