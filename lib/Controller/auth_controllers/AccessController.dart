@@ -12,6 +12,7 @@ class AccessController extends GetxController {
 
   @override
   void onInit() {
+    deleteFlagFromHive();
     getProfileCompletionStatus();
     loadFlag();
     super.onInit();
@@ -50,5 +51,11 @@ class AccessController extends GetxController {
   Future<void> loadFlag() async {
     var box = await Hive.openBox('userBox');
     selectedFlag.value = box.get('country_flag') ?? Assets.indianFlag;
+  }
+
+  Future<void> deleteFlagFromHive() async {
+    var box = await Hive.openBox('userBox');
+    await box.delete('country_flag'); // Remove the flag from Hive
+    selectedFlag.value = Assets.indianFlag; // Reset to default flag
   }
 }

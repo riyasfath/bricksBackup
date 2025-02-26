@@ -103,8 +103,8 @@ void showCountryDropdown() {
   final AccessController accessController = Get.put(AccessController());
   final List<String> countryFlags = [
     Assets.indianFlag,
-    Assets.qatarFlag,
-    Assets.brazilFlag,
+    Assets.uaeFlag,
+    Assets.saudiFlag,
   ];
 
   String selectedFlag = countryFlags.first; // Default selection

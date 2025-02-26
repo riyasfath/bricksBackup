@@ -171,6 +171,6 @@ class Assets {
   static const String authIcon = 'assets/images/auth_icon.png';
   static const String indianFlag = 'assets/images/indian_flag.png';
   static const String newLogo = 'assets/images/new_logo.png';
-  static const String brazilFlag = 'assets/images/brazil_flag.png';
-  static const String qatarFlag = 'assets/images/qatar_flag.png';
+  static const String saudiFlag = 'assets/images/saudi_flag.png';
+  static const String uaeFlag = 'assets/images/uae_flag.png';
 }

@@ -59,8 +59,8 @@ class _DashboardState extends State<Dashboard> {
   }
 
   List<String> titles = [
-    'Looking to buy new policy? call at',
     'Need help? Call at',
+    'Looking to buy new policy? call at',
     'Looking for bank products? Call at',
     'Connect on Whatsapp',
   ];
@@ -270,7 +270,7 @@ class _DashboardState extends State<Dashboard> {
                               clipBehavior: Clip.antiAlias,
                               child: Container(
                                 width: width * 0.5,
-                                height: 350,
+                                height: 100,
                                 decoration: const BoxDecoration(
                                   border: Border(
                                     top: BorderSide(
@@ -301,15 +301,15 @@ class _DashboardState extends State<Dashboard> {
                                       itemBuilder: (context, index) {
                                         ContactModel contact =
                                             connectOptionController
-                                                .connectDataList[index];
+                                                .connectDataList[1];
                                         return GestureDetector(
                                           onTap: () {
-                                            // Handle onClick functionality here
-                                            if (index != 3) {
-                                              launchDialer(contact.phoneNumber);
-                                            } else {
-                                              whatsapp(contact.phoneNumber);
-                                            }
+                                            launchDialer(contact.phoneNumber);
+                                            // if (index != 3) {
+                                            //   launchDialer(contact.phoneNumber);
+                                            // } else {
+                                            //   whatsapp(contact.phoneNumber);
+                                            // }
                                           },
                                           child: Container(
                                             padding: const EdgeInsets.all(8.0),
@@ -319,7 +319,7 @@ class _DashboardState extends State<Dashboard> {
                                               children: [
                                                 // Image
                                                 Image.asset(
-                                                  images[index],
+                                                  images[0],
                                                   height: 50,
                                                   width: 50,
                                                 ),
@@ -335,7 +335,7 @@ class _DashboardState extends State<Dashboard> {
                                                     children: [
                                                       Flexible(
                                                         child: Text(
-                                                          titles[index],
+                                                          titles[0],
                                                           style:
                                                               const TextStyle(
                                                             color:
@@ -372,8 +372,7 @@ class _DashboardState extends State<Dashboard> {
                                           color: Colors.grey,
                                         ),
                                       ),
-                                      itemCount: connectOptionController
-                                          .connectDataList.length,
+                                      itemCount: 1,
                                     );
                                   }
                                 }),
