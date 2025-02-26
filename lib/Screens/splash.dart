@@ -43,9 +43,9 @@ class _SplashState extends State<Splash> {
         () => Get.to(() => const ScreenNoInternet()),
       );
     } else {
-      SessionServices.getSessionId(
-        loginController,
-      );
+      // SessionServices.getSessionId(
+      //   loginController,
+      // );
 
       Timer(
         const Duration(seconds: 3),

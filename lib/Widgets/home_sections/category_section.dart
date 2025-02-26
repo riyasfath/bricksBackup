@@ -88,12 +88,12 @@ class CategorySection extends StatelessWidget {
                                     var category = homeCategoryController
                                         .categories[categoryIndex];
 
-                                    return GestureDetector(
+                                    return InkWell(
                                       onTap: () {
                                         homeCategoryController
                                             .fetchCategories();
                                         homeCategoryController
-                                            .selectedIndex(index);
+                                            .selectedIndex(categoryIndex);
 
                                         homeCategoryController
                                             .fetchSubCategoriesWithCategory(
