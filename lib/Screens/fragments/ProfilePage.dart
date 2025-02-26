@@ -487,7 +487,8 @@ class _ProfilePageState extends State<ProfilePage> {
         //   await _launchUrl(url);
         //}
         else if (fieldName == 'seller') {
-          showComingSoonMessage(context); //seller
+          final Uri url = Uri.parse('https://www.bricksnmix.com/seller/info');
+          await _launchUrl(url);
         } else if (fieldName == 'rate_us') {
           RateUsPopup(
             context,

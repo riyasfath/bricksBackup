@@ -184,4 +184,7 @@ class ApiConstants {
       '$SERVER_URL/accounts/password/verify-otp/';
   static String changePasswordSetPasswordEndpoint =
       '$SERVER_URL/accounts/password/set/';
+
+  // organisation
+  static String deleteAccountEndpoint = '$SERVER_URL/accounts/delete-account/';
 }

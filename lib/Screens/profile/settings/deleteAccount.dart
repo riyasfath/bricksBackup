@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Controller/profile_controller/SettingsController.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -7,6 +8,9 @@ class DeleteAccountScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final formKey = GlobalKey<FormState>();
+    final SettingsController settingsController = Get.put(SettingsController());
+    final TextEditingController reasonController = TextEditingController();
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -93,10 +97,20 @@ class DeleteAccountScreen extends StatelessWidget {
               const SizedBox(height: 8),
               buildBulletPoint("Other (please specify)."),
               const SizedBox(height: 8),
-              const TextField(
-                maxLines: 5,
-                decoration: InputDecoration(
-                  border: OutlineInputBorder(),
+              Form(
+                key: formKey,
+                child: TextFormField(
+                  controller: reasonController,
+                  maxLines: 5,
+                  decoration: const InputDecoration(
+                    border: OutlineInputBorder(),
+                  ),
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Please fill your reason';
+                    }
+                    return null;
+                  },
                 ),
               ),
               const SizedBox(height: 12),
@@ -119,22 +133,34 @@ class DeleteAccountScreen extends StatelessWidget {
               const SizedBox(height: 8),
               SizedBox(
                 width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: () {},
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    side: const BorderSide(color: Appcolors.red),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
+                child: Obx(
+                  () => ElevatedButton(
+                    onPressed: () {
+                      if (formKey.currentState!.validate()) {
+                        settingsController.DeleteAccount(
+                          reasonController.text,
+                          context,
+                        );
+                      }
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      side: const BorderSide(color: Appcolors.red),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      padding: const EdgeInsets.symmetric(vertical: 10),
                     ),
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                  ),
-                  child: const Text(
-                    'Delete Account',
-                    style: TextStyle(
-                        color: Appcolors.red,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w900),
+                    child: settingsController.deleteAccountLoading.isTrue
+                        ? const CircularProgressIndicator()
+                        : const Text(
+                            'Delete Account',
+                            style: TextStyle(
+                              color: Appcolors.red,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
                   ),
                 ),
               ),
@@ -146,15 +172,18 @@ class DeleteAccountScreen extends StatelessWidget {
   }
 
   Widget buildBulletPoint(String text) {
-  return Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      const Icon(Icons.arrow_right, color: Colors.black, size: 20),
-      const SizedBox(width: 8),
-      Expanded(
-        child: Text(text, style: const TextStyle(fontSize: 14, color: Appcolors.textGrey),),
-      ),
-    ],
-  );
-}
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Icon(Icons.arrow_right, color: Colors.black, size: 20),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            text,
+            style: const TextStyle(fontSize: 14, color: Appcolors.textGrey),
+          ),
+        ),
+      ],
+    );
+  }
 }
