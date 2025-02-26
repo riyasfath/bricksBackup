@@ -1,3 +1,5 @@
+import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
+import 'package:bricksnmix/Controller/profile_controller/SettingsController.dart';
 import 'package:bricksnmix/Screens/profile/settings/deleteAccount.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -97,9 +99,12 @@ Widget _buildDivider() {
 }
 
 void showCountryDropdown() {
+  final SettingsController settingsController = Get.put(SettingsController());
+  final AccessController accessController = Get.put(AccessController());
   final List<String> countryFlags = [
     Assets.indianFlag,
-    Assets.whatsappIconSmall, // Replace with actual country flag asset
+    Assets.qatarFlag,
+    Assets.brazilFlag,
   ];
 
   String selectedFlag = countryFlags.first; // Default selection
@@ -129,8 +134,9 @@ void showCountryDropdown() {
                     setState(() {
                       selectedFlag = newValue;
                     });
-                    print("Selected Country Flag: $newValue");
-                    Get.back(); 
+                    settingsController.saveFlagToHive(newValue);
+                    accessController.loadFlag();
+                    Get.back();
                   }
                 },
                 items: countryFlags

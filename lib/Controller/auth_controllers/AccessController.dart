@@ -1,15 +1,19 @@
+import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
+import 'package:hive/hive.dart';
 
 class AccessController extends GetxController {
   RxBool checkingIsLoggedIn = false.obs;
   RxBool isCustomer = false.obs;
   RxBool profileCompletionStatus = true.obs;
+  var selectedFlag = "".obs;
 
   @override
   void onInit() {
     getProfileCompletionStatus();
+    loadFlag();
     super.onInit();
   }
 
@@ -36,5 +40,15 @@ class AccessController extends GetxController {
   Future<void> checkUserType() async {
     String? userType = (await storage.read(key: 'user_type'))?.trim();
     isCustomer.value = userType == "customer";
+  }
+
+  Future<String?> getFlagFromHive() async {
+    var box = await Hive.openBox('userBox');
+    return box.get('country_flag');
+  }
+
+  Future<void> loadFlag() async {
+    var box = await Hive.openBox('userBox');
+    selectedFlag.value = box.get('country_flag') ?? Assets.indianFlag;
   }
 }

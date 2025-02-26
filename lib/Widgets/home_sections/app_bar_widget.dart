@@ -87,11 +87,13 @@ class _AppBarWidgetState extends State<AppBarWidget> {
             loginStatus == true
                 ? Row(
                     children: [
-                      Image.asset(
-                        Assets.indianFlag,
-                        height: 20,
-                        width: 20,
-                      ),
+                      Obx(() {
+                        return Image.asset(
+                          accessController.selectedFlag.toString(),
+                          height: 20,
+                          width: 20,
+                        );
+                      }),
                       const SizedBox(
                         width: 4,
                       ),
