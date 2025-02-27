@@ -70,14 +70,33 @@ class _ProfilePageState extends State<ProfilePage> {
                 Obx(
                   () => accessController.profileCompletionStatus.isTrue
                       ? const SizedBox()
-                      : const Align(
-                          alignment: Alignment.bottomRight,
-                          child: Text(
-                            "Complete Your Profile !",
-                            style: TextStyle(
-                              color: Appcolors.red,
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
+                      : InkWell(
+                          onTap: () {
+                            Get.to(() => const EditProfileScreen());
+                          },
+                          child: Align(
+                            alignment: Alignment.bottomRight,
+                            child: Container(
+                              height: 20,
+                              width: 160,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(8.0),
+                                border: Border.all(
+                                  width: 1,
+                                  color: Appcolors.red,
+                                  style: BorderStyle.solid,
+                                ),
+                              ),
+                              child: const Center(
+                                child: Text(
+                                  "Complete Your Profile !",
+                                  style: TextStyle(
+                                    color: Appcolors.red,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
                             ),
                           ),
                         ),
@@ -190,25 +209,25 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
               child: Column(
                 children: [
-                  // buildListTile(
-                  //   iconData: Icons.payment,
-                  //   title: 'Payments',
-                  //   subtitle: 'Transaction history',
-                  //   color: Appcolors.peach,
-                  //   context: context,
-                  //   targetPage: const PaymentsPage(),
-                  //   fieldName: 'payments',
-                  // ),
+                  buildListTile(
+                    iconData: Icons.payment,
+                    title: 'Payments',
+                    subtitle: 'Transaction history',
+                    color: Appcolors.peach,
+                    context: context,
+                    targetPage: const PaymentsPage(),
+                    fieldName: 'payments',
+                  ),
 
-                  // buildListTile(
-                  //   iconData: Icons.wifi_off,
-                  //   title: 'Offline policies',
-                  //   subtitle: 'Access your policies without internet',
-                  //   color: Appcolors.tealblue,
-                  //   context: context,
-                  //   targetPage: const OfflinePoliciesPage(),
-                  //   fieldName: 'offline_policies',
-                  // ),
+                  buildListTile(
+                    iconData: Icons.wifi_off,
+                    title: 'Offline policies',
+                    subtitle: 'Access your policies without internet',
+                    color: Appcolors.tealblue,
+                    context: context,
+                    targetPage: const OfflinePoliciesPage(),
+                    fieldName: 'offline_policies',
+                  ),
                   buildListTile(
                     iconData: Icons.manage_accounts,
                     title: 'Edit Profile',
@@ -227,15 +246,15 @@ class _ProfilePageState extends State<ProfilePage> {
                     targetPage: const EmailEntryPage(),
                     fieldName: 'change_password',
                   ),
-                  // buildListTile(
-                  //   iconData: Icons.inventory,
-                  //   title: 'My Orders',
-                  //   subtitle: 'Orders',
-                  //   color: Appcolors.greenishBlue,
-                  //   context: context,
-                  //   targetPage: const UserOrders(),
-                  //   fieldName: 'my_orders',
-                  // ),
+                  buildListTile(
+                    iconData: Icons.inventory,
+                    title: 'My Orders',
+                    subtitle: 'Orders',
+                    color: Appcolors.greenishBlue,
+                    context: context,
+                    targetPage: const UserOrders(),
+                    fieldName: 'my_orders',
+                  ),
 
                   buildListTile(
                     iconData: Icons.person_add_alt,
@@ -246,15 +265,15 @@ class _ProfilePageState extends State<ProfilePage> {
                     targetPage: const AddAddressPage(),
                     fieldName: 'address',
                   ),
-                  // buildListTile(
-                  //   iconData: Icons.credit_card,
-                  //   title: 'Coupons',
-                  //   subtitle: 'Coupons',
-                  //   color: Appcolors.pinkishRed,
-                  //   context: context,
-                  //   targetPage: const CouponsScreen(),
-                  //   fieldName: 'coupons',
-                  // ),
+                  buildListTile(
+                    iconData: Icons.credit_card,
+                    title: 'Coupons',
+                    subtitle: 'Coupons',
+                    color: Appcolors.pinkishRed,
+                    context: context,
+                    targetPage: const CouponsScreen(),
+                    fieldName: 'coupons',
+                  ),
                   buildListTile(
                     iconData: Icons.person_3_outlined,
                     title: 'Agent Code',
@@ -273,15 +292,15 @@ class _ProfilePageState extends State<ProfilePage> {
                     targetPage: const SettingsPage(),
                     fieldName: 'setting',
                   ),
-                  // buildListTile(
-                  //   iconData: Icons.comment,
-                  //   title: 'Communication preferences',
-                  //   subtitle: 'Choose how we communicate with you',
-                  //   color: Appcolors.brightBlue,
-                  //   context: context,
-                  //   targetPage: const CommunicationPreferencesPage(),
-                  //   fieldName: 'communication_preferences',
-                  // ),
+                  buildListTile(
+                    iconData: Icons.comment,
+                    title: 'Communication preferences',
+                    subtitle: 'Choose how we communicate with you',
+                    color: Appcolors.brightBlue,
+                    context: context,
+                    targetPage: const CommunicationPreferencesPage(),
+                    fieldName: 'communication_preferences',
+                  ),
                   // buildListTile(
                   //   iconData: Icons.web_stories,
                   //   title: 'Sell on bricksnmix',
@@ -318,15 +337,15 @@ class _ProfilePageState extends State<ProfilePage> {
                     targetPage: const Registerseller(),
                     fieldName: 'seller',
                   ),
-                  // buildListTile(
-                  //   iconData: Icons.star_rate_outlined,
-                  //   title: 'Rate us',
-                  //   subtitle: 'How did you like Bricksnmix app',
-                  //   color: Appcolors.yellowish,
-                  //   context: context,
-                  //   targetPage: const RateUsPage(),
-                  //   fieldName: 'rate_us',
-                  // ),
+                  buildListTile(
+                    iconData: Icons.star_rate_outlined,
+                    title: 'Rate us',
+                    subtitle: 'How did you like Bricksnmix app',
+                    color: Appcolors.yellowish,
+                    context: context,
+                    targetPage: const RateUsPage(),
+                    fieldName: 'rate_us',
+                  ),
                 ],
               ),
             ),
@@ -349,13 +368,13 @@ class _ProfilePageState extends State<ProfilePage> {
                   targetPage: const LegalInfoPage(),
                   fieldName: 'Legal_info',
                 ),
-                // buildListTile(
-                //   iconData: Icons.person_search,
-                //   title: 'About',
-                //   color: Appcolors.dark,
-                //   context: context,
-                //   targetPage: const AboutScreen(),
-                // ),
+                buildListTile(
+                  iconData: Icons.person_search,
+                  title: 'About',
+                  color: Appcolors.dark,
+                  context: context,
+                  targetPage: const AboutScreen(),
+                ),
                 buildListTile(
                   iconData: Icons.logout,
                   title: loginStatus == true ? 'Logout' : 'Login',

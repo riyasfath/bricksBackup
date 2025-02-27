@@ -96,9 +96,9 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
               removeTop: false,
               child: SizedBox(
                 width: double.infinity,
-                // height: ResponsiveInfo.isMobile(context) ? 200 : 200,
+                height: ResponsiveInfo.isMobile(context) ? 200 : 200,
                 // height: ResponsiveInfo.isMobile(context) ? 170 : 170,
-                height: height * 0.22,
+                // height: height * 0.22,
                 child: ListView.builder(
                   controller: trendingproductscontroller.scrollController,
                   scrollDirection: Axis.horizontal,
@@ -172,9 +172,11 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
                                         ),
                                         child: Text(
                                           trendingproductscontroller
-                                                  .productList[i].offerPercent
-                                                  ?.toString() ??
-                                              '0',
+                                                      .productList[i]
+                                                      .offerPercent !=
+                                                  null
+                                              ? "-${trendingproductscontroller.productList[i].offerPercent}%"
+                                              : "0%",
                                           textAlign: TextAlign.center,
                                           style: TextStyle(
                                             fontSize:
@@ -275,29 +277,29 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
                                               .scale(1.0),
                                         ),
                                       ),
-                                      // RatingBar.builder(
-                                      //   initialRating:
-                                      //       product.productRating ?? 0.0,
-                                      //   minRating: 1,
-                                      //   direction: Axis.horizontal,
-                                      //   allowHalfRating: true,
-                                      //   itemCount: 5,
-                                      //   ignoreGestures: true,
-                                      //   itemSize: 14,
-                                      //   itemBuilder: (context, _) => const Icon(
-                                      //     Icons.star,
-                                      //     color: Appcolors.forestGreen,
-                                      //   ),
-                                      //   onRatingUpdate: (rating) {},
-                                      // ),
-                                      // Text(
-                                      //   '(${product.productReviewCount} Reviews)',
-                                      //   style: const TextStyle(
-                                      //     fontSize: 10,
-                                      //     color: Appcolors.textGrey,
-                                      //     fontWeight: FontWeight.bold,
-                                      //   ),
-                                      // ),
+                                      RatingBar.builder(
+                                        initialRating:
+                                            product.productRating ?? 0.0,
+                                        minRating: 1,
+                                        direction: Axis.horizontal,
+                                        allowHalfRating: true,
+                                        itemCount: 5,
+                                        ignoreGestures: true,
+                                        itemSize: 14,
+                                        itemBuilder: (context, _) => const Icon(
+                                          Icons.star,
+                                          color: Appcolors.forestGreen,
+                                        ),
+                                        onRatingUpdate: (rating) {},
+                                      ),
+                                      Text(
+                                        '(${product.productReviewCount} Reviews)',
+                                        style: const TextStyle(
+                                          fontSize: 10,
+                                          color: Appcolors.textGrey,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
                                       Row(
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
@@ -318,45 +320,45 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
                                           ),
                                           // add to cart
 
-                                          // InkWell(
-                                          //   onTap: () {
-                                          //     productDetailsController
-                                          //         .getMinimumQuantity(
-                                          //             product.id);
-                                          //     showAddToCartFromHomeBottomSheet(
-                                          //       context,
-                                          //       product
-                                          //           .productImages[0].imageUrl,
-                                          //       product.name,
-                                          //       product.price,
-                                          //       product.id,
-                                          //       product.minOrderQuantity,
-                                          //       product.productRating
-                                          //           .toString(),
-                                          //     );
-                                          //   },
-                                          //   child: Container(
-                                          //     height: 15,
-                                          //     width: 35,
-                                          //     decoration: BoxDecoration(
-                                          //       color: Appcolors.forestGreen,
-                                          //       borderRadius:
-                                          //           BorderRadius.circular(
-                                          //         2,
-                                          //       ),
-                                          //     ),
-                                          //     child: const Center(
-                                          //       child: Text(
-                                          //         "Add",
-                                          //         style: TextStyle(
-                                          //           color: Appcolors.pureWhite,
-                                          //           fontSize: 10,
-                                          //           fontWeight: FontWeight.bold,
-                                          //         ),
-                                          //       ),
-                                          //     ),
-                                          //   ),
-                                          // ),
+                                          InkWell(
+                                            onTap: () {
+                                              productDetailsController
+                                                  .getMinimumQuantity(
+                                                      product.id);
+                                              showAddToCartFromHomeBottomSheet(
+                                                context,
+                                                product
+                                                    .productImages[0].imageUrl,
+                                                product.name,
+                                                product.price,
+                                                product.id,
+                                                product.minOrderQuantity,
+                                                product.productRating
+                                                    .toString(),
+                                              );
+                                            },
+                                            child: Container(
+                                              height: 15,
+                                              width: 35,
+                                              decoration: BoxDecoration(
+                                                color: Appcolors.forestGreen,
+                                                borderRadius:
+                                                    BorderRadius.circular(
+                                                  2,
+                                                ),
+                                              ),
+                                              child: const Center(
+                                                child: Text(
+                                                  "Add",
+                                                  style: TextStyle(
+                                                    color: Appcolors.pureWhite,
+                                                    fontSize: 10,
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
                                         ],
                                       ),
                                       const Spacer(),

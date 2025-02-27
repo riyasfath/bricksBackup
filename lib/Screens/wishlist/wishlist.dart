@@ -1,5 +1,7 @@
 import 'package:bricksnmix/Controller/WishlistController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
+import 'package:bricksnmix/Screens/auth/user_auth/edit_profile.dart';
+import 'package:bricksnmix/Screens/profile/edit_profile/editProfile.dart';
 import 'package:bricksnmix/Screens/wishlist/empty_wishlist.dart';
 import 'package:bricksnmix/Screens/wishlist/wishlist_card.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -32,24 +34,29 @@ class Wishlist extends StatelessWidget {
             Obx(
               () => accessController.profileCompletionStatus.isTrue
                   ? const SizedBox()
-                  : Container(
-                      height: 20,
-                      width: 160,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8.0),
-                        border: Border.all(
-                          width: 1,
-                          color: Appcolors.red,
-                          style: BorderStyle.solid,
-                        ),
-                      ),
-                      child: const Center(
-                        child: Text(
-                          "Complete Your Profile !",
-                          style: TextStyle(
+                  : InkWell(
+                      onTap: () {
+                        Get.to(() => const EditProfileScreen());
+                      },
+                      child: Container(
+                        height: 20,
+                        width: 160,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(8.0),
+                          border: Border.all(
+                            width: 1,
                             color: Appcolors.red,
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
+                            style: BorderStyle.solid,
+                          ),
+                        ),
+                        child: const Center(
+                          child: Text(
+                            "Complete Your Profile !",
+                            style: TextStyle(
+                              color: Appcolors.red,
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ),
                       ),
