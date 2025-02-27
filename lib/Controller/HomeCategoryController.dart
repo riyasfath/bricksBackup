@@ -168,7 +168,7 @@ class HomeCategoryController extends GetxController {
       isAllProductLoading(true);
 
       List<ProductModel> products =
-          await CategoryService.getAllProducts(authController);
+          await CategoryService.getAllProducts();
       if (products.isNotEmpty) {
         productList.value = products;
       } else {

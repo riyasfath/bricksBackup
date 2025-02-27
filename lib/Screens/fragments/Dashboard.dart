@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Controller/HomeController.dart';
+import 'package:bricksnmix/Controller/home_controller/SponsorController.dart';
 import 'package:bricksnmix/Controller/profile_controller/ProfileController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/home_controller/BannerController.dart';
@@ -13,10 +14,12 @@ import 'package:bricksnmix/Screens/banner/banner_screen.dart';
 import 'package:bricksnmix/Screens/banner/sponserd_screen.dart';
 import 'package:bricksnmix/Widgets/brands_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/app_bar_widget.dart';
+import 'package:bricksnmix/Widgets/home_sections/banner_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/category_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/fast_moving_items.dart';
 import 'package:bricksnmix/Widgets/home_sections/home_img_section/trust_poster.dart';
 import 'package:bricksnmix/Widgets/home_sections/search_bar_widget.dart';
+import 'package:bricksnmix/Widgets/home_sections/sponsored_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/subCategory.dart';
 import 'package:bricksnmix/Widgets/home_sections/offer_product_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/top_rated_product.dart';
@@ -166,27 +169,32 @@ class _DashboardState extends State<Dashboard> {
                               //       : const NearestSuppliers();
                               // }),
                               SizedBox(height: height * 0.01),
-                              // GetBuilder(
-                              //   init: BannerController(),
-                              //   builder: (controller) {
-                              //     return Obx(
-                              //       () => controller.isLoading.isTrue
-                              //           ? const SizedBox(
-                              //               height: 130,
-                              //               width: double.infinity,
-                              //               child: Center(
-                              //                 child: CircularProgressIndicator(
-                              //                   color: Appcolors
-                              //                       .circularprogressindicator,
-                              //                 ),
-                              //               ),
-                              //             )
-                              //           : BannerSection(
-                              //               productList: controller.productList,
-                              //             ),
-                              //     );
-                              //   },
-                              //),
+
+                              // should need to command when add to playstore
+                              GetBuilder(
+                                init: BannerController(),
+                                builder: (controller) {
+                                  return Obx(
+                                    () => controller.isLoading.isTrue
+                                        ? const SizedBox(
+                                            height: 130,
+                                            width: double.infinity,
+                                            child: Center(
+                                              child: CircularProgressIndicator(
+                                                color: Appcolors
+                                                    .circularprogressindicator,
+                                              ),
+                                            ),
+                                          )
+                                        : controller.productList.isEmpty
+                                            ? const SizedBox()
+                                            : BannerSection(
+                                                productList:
+                                                    controller.productList,
+                                              ),
+                                  );
+                                },
+                              ),
                               const BannerScreen(),
                               SizedBox(height: height * 0.001),
                               CategorySection(),
@@ -218,28 +226,32 @@ class _DashboardState extends State<Dashboard> {
                               ),
                               const TrendingProductsSections(),
                               SizedBox(height: height * 0.015),
-                              // GetBuilder(
-                              //   init: SponsorController(),
-                              //   builder: (controller) {
-                              //     return Obx(
-                              //       () => controller.isLoading.isTrue
-                              //           ? const SizedBox(
-                              //               height: 130,
-                              //               width: double.infinity,
-                              //               child: Center(
-                              //                 child: CircularProgressIndicator(
-                              //                   color: Appcolors
-                              //                       .circularprogressindicator,
-                              //                 ),
-                              //               ),
-                              //             )
-                              //           : SponsoredSectionPage(
-                              //               productList:
-                              //                   controller.sponsorListList,
-                              //             ),
-                              //     );
-                              //   },
-                              // ),
+
+                              // should need to command when add to playstore
+                              GetBuilder(
+                                init: SponsorController(),
+                                builder: (controller) {
+                                  return Obx(
+                                    () => controller.isLoading.isTrue
+                                        ? const SizedBox(
+                                            height: 130,
+                                            width: double.infinity,
+                                            child: Center(
+                                              child: CircularProgressIndicator(
+                                                color: Appcolors
+                                                    .circularprogressindicator,
+                                              ),
+                                            ),
+                                          )
+                                        : controller.sponsorListList.isEmpty
+                                            ? const SizedBox()
+                                            : SponsoredSectionPage(
+                                                productList:
+                                                    controller.sponsorListList,
+                                              ),
+                                  );
+                                },
+                              ),
                               const SponseredScreen(),
                               SizedBox(height: height * 0.015),
                               const OfferProductSection(),

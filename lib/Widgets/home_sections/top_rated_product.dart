@@ -48,7 +48,7 @@ class _TopRatedProductSectionState extends State<TopRatedProductSection> {
         width: double.infinity,
         //height: MediaQuery.of(context).size.width / 1.50,
         //height: MediaQuery.of(context).size.width / 1.60,
-        height: height * 0.29,
+        height: height * 0.33,
         color: Appcolors.forestGreenDisableColor,
         child: Column(
           children: [

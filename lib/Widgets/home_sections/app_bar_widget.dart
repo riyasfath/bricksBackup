@@ -2,7 +2,6 @@ import 'package:bricksnmix/Controller/profile_controller/ProfileController.dart'
 import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/home_controller/ConnectOptionController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/logout_popup.dart';
-import 'package:bricksnmix/Screens/auth/otp_login/Name_Screen.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
 import 'package:bricksnmix/Screens/auth/user_login/sign_in.dart';
 import 'package:bricksnmix/Widgets/home_sections/notification_screen.dart';
@@ -132,7 +131,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
                   if (accessController.checkingIsLoggedIn.isTrue) {
                     Get.to(() => const NotificationScreen());
                   } else {
-                    Get.to(() => const Login());
+                    Get.to(() => const SemiLogin());
                   }
                 },
                 child: Image.asset(
@@ -178,12 +177,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
                       },
                     );
                   } else {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const SemiLogin(),
-                      ),
-                    );
+                    Get.offAll(() => const SemiLogin());
                   }
                 },
                 child: Icon(

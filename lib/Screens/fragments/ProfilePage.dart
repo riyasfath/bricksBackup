@@ -472,17 +472,9 @@ class _ProfilePageState extends State<ProfilePage> {
         } else if (fieldName == 'change_password') {
           Get.to(() => const EmailEntryPage());
         } else if (fieldName == 'my_orders') {
-          if (controller.checkingIsLoggedIn.isTrue) {
-            Get.to(() => const UserOrders()); // my order
-          } else {
-            Get.to(() => const Login());
-          }
+          Get.to(() => const UserOrders());
         } else if (fieldName == 'address') {
-          if (controller.checkingIsLoggedIn.isTrue) {
-            Get.to(() => const SelectAddress()); // address
-          } else {
-            Get.to(() => const Login());
-          }
+          Get.to(() => const SelectAddress());
         } else if (fieldName == 'coupons') {
           Get.to(() => const CouponsScreen());
         } else if (fieldName == 'agentcode') {
@@ -490,22 +482,8 @@ class _ProfilePageState extends State<ProfilePage> {
         } else if (fieldName == 'setting') {
           Get.to(() => const SettingsPage());
         } else if (fieldName == 'communication_preferences') {
-          showComingSoonMessage(context); //communication_preferences
-        }
-        // else if (fieldName == 'visit_out_website') {
-        //   showComingSoonMessage(context);
-        // }
-        // else if (fieldName == 'privacy_policy') {
-        //   final Uri url = Uri.parse('https://bricksnmix-100b2.web.app/');
-        //   await _launchUrl(url);
-        // } else if (title == 'Sell on bricksnmix') {
-        //   final Uri url = Uri.parse('https://www.bricksnmix.com/seller');
-        //   await _launchUrl(url);
-        // } else if (title == 'Visit our website') {
-        //   final Uri url = Uri.parse('https://flutter.dev');
-        //   await _launchUrl(url);
-        //}
-        else if (fieldName == 'seller') {
+          showComingSoonMessage(context);
+        } else if (fieldName == 'seller') {
           final Uri url = Uri.parse('https://www.bricksnmix.com/seller/info');
           await _launchUrl(url);
         } else if (fieldName == 'rate_us') {

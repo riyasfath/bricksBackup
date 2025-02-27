@@ -25,7 +25,7 @@ class BannerController extends GetxController {
 
       if (products.isNotEmpty) {
         productList.value = products;
-      }
+      } 
     } catch (e) {
       print(e);
     } finally {

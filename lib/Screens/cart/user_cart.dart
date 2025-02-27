@@ -456,19 +456,21 @@ class _MyCartState extends State<MyCart> {
                       Expanded(
                         child: ElevatedButton(
                           onPressed: () {
-                            isUserLoggedIn
-                                ? Get.to(() => const OrderSummary())
-                                : Fluttertoast.showToast(
-                                    msg:
-                                        "Please complete your profile before placing an order.",
-                                    toastLength: Toast.LENGTH_SHORT,
-                                    gravity: ToastGravity.CENTER,
-                                    backgroundColor: Colors.red,
-                                    textColor: Colors.white,
-                                  );
-                            Future.delayed(const Duration(seconds: 2), () {
-                              Get.to(() => const EditProfileScreen());
-                            });
+                            if (isUserLoggedIn) {
+                              Get.to(() => const OrderSummary());
+                            } else {
+                              Fluttertoast.showToast(
+                                msg:
+                                    "Please complete your profile before placing an order.",
+                                toastLength: Toast.LENGTH_SHORT,
+                                gravity: ToastGravity.CENTER,
+                                backgroundColor: Colors.red,
+                                textColor: Colors.white,
+                              );
+                              Future.delayed(const Duration(seconds: 2), () {
+                                Get.to(() => const EditProfileScreen());
+                              });
+                            }
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Appcolors.forestGreen,

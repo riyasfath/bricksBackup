@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Controller/HomeCategoryController.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
+import 'package:bricksnmix/Screens/auth/user_login/sign_in.dart';
 import 'package:bricksnmix/Screens/shopping_page/shopping_page.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:carousel_slider/carousel_slider.dart';
@@ -33,33 +34,22 @@ class _BannerScreenState extends State<BannerScreen> {
     switch (index) {
       case 0:
         homeCategoryController.getAllProducts();
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => const ShoppingPage()),
-        );
+        Get.to(() => const ShoppingPage());
         break;
       case 1:
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => const Login()),
-        );
+        Get.to(() => const SemiLogin());
         break;
       case 2:
-        _launchURL('https://www.bricksnmix.com/seller/login');
+        _launchURL('https://www.bricksnmix.com/seller/info');
         break;
       case 3:
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => const ShoppingPage()),
-        );
+        homeCategoryController.getAllProducts();
+        Get.to(() => const ShoppingPage());
         break;
       case 4:
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => const ShoppingPage()),
-        );
+        homeCategoryController.getAllProducts();
+        Get.to(() => const ShoppingPage());
         break;
-
       default:
         break;
     }
