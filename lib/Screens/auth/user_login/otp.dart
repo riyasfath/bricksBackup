@@ -20,6 +20,15 @@ class _SemiOTPState extends State<SemiOTP> {
   final _formKey = GlobalKey<FormState>();
   final List<String> otpValues = List.generate(6, (_) => '');
   final ProfileController profileController = Get.put(ProfileController());
+  List<FocusNode> otpFocusNodes = List.generate(6, (_) => FocusNode());
+
+  @override
+  void dispose() {
+    for (var node in otpFocusNodes) {
+      node.dispose();
+    }
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -164,16 +173,22 @@ class _SemiOTPState extends State<SemiOTP> {
                             height: 45,
                             child: Center(
                               child: TextFormField(
+                                focusNode: otpFocusNodes[index],
                                 maxLength: 1,
                                 textAlign: TextAlign.center,
                                 keyboardType: TextInputType.number,
+                                textInputAction: index < 5
+                                    ? TextInputAction.next
+                                    : TextInputAction.done,
+                                autocorrect: false,
+                                enableSuggestions: false,
                                 style: const TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w500,
                                   color: Appcolors.black,
                                 ),
                                 inputFormatters: [
-                                  FilteringTextInputFormatter.digitsOnly
+                                  FilteringTextInputFormatter.digitsOnly,
                                 ],
                                 decoration: InputDecoration(
                                   filled: true,
@@ -197,9 +212,18 @@ class _SemiOTPState extends State<SemiOTP> {
                                     setState(() {
                                       otpValues[index] = value;
                                     });
-                                    FocusScope.of(context).nextFocus();
+                                    if (index < 5) {
+                                      otpFocusNodes[index + 1]
+                                          .requestFocus(); // Move to next field
+                                    } else {
+                                      otpFocusNodes[index]
+                                          .unfocus(); // Hide keyboard after last input
+                                    }
                                   } else {
-                                    FocusScope.of(context).previousFocus();
+                                    if (index > 0) {
+                                      otpFocusNodes[index - 1]
+                                          .requestFocus(); // Move to previous field on delete
+                                    }
                                   }
                                 },
                               ),
