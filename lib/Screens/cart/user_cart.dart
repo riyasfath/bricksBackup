@@ -96,14 +96,33 @@ class _MyCartState extends State<MyCart> {
             Obx(
               () => accessController.profileCompletionStatus.isTrue
                   ? const SizedBox()
-                  : const Align(
-                      alignment: Alignment.bottomRight,
-                      child: Text(
-                        "Complete Your Profile !",
-                        style: TextStyle(
-                          color: Appcolors.red,
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
+                  : InkWell(
+                      onTap: () {
+                        Get.to(() => const EditProfileScreen());
+                      },
+                      child: Align(
+                        alignment: Alignment.bottomRight,
+                        child: Container(
+                          height: 20,
+                          width: 160,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(8.0),
+                            border: Border.all(
+                              width: 1,
+                              color: Appcolors.red,
+                              style: BorderStyle.solid,
+                            ),
+                          ),
+                          child: const Center(
+                            child: Text(
+                              "Complete Your Profile !",
+                              style: TextStyle(
+                                color: Appcolors.red,
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
                         ),
                       ),
                     ),

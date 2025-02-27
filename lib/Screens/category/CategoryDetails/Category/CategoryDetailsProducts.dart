@@ -89,7 +89,7 @@ class _CategoryDetailsProductsState extends State<CategoryDetailsProducts> {
                       0,
                     ),
                     child: SizedBox(
-                      height: ResponsiveInfo.isMobile(context) ? 350 : 350,
+                      height: ResponsiveInfo.isMobile(context) ? 390 : 400,
                       child: LayoutBuilder(
                         builder: (context, constraints) {
                           int crossAxisCount = constraints.maxWidth ~/ 200;
@@ -175,9 +175,7 @@ class _CategoryDetailsProductsState extends State<CategoryDetailsProducts> {
                                                             5),
                                                   ),
                                                   child: Text(
-                                                    product.offerPercent
-                                                            ?.toString() ??
-                                                        '0',
+                                                    "-${product.offerPercent?.toString() ?? '0'}%",
                                                     textAlign: TextAlign.center,
                                                     style: TextStyle(
                                                       fontSize: ResponsiveInfo
@@ -263,6 +261,14 @@ class _CategoryDetailsProductsState extends State<CategoryDetailsProducts> {
                                             ),
                                             onRatingUpdate: (rating) {},
                                           ),
+                                          Text(
+                                            '(${product.productReviewCount} Reviews)',
+                                            style: const TextStyle(
+                                              fontSize: 10,
+                                              color: Appcolors.textGrey,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
                                           Row(
                                             mainAxisAlignment:
                                                 MainAxisAlignment.spaceBetween,
@@ -276,47 +282,47 @@ class _CategoryDetailsProductsState extends State<CategoryDetailsProducts> {
                                                   fontWeight: FontWeight.bold,
                                                 ),
                                               ),
-                                              // InkWell(
-                                              //   onTap: () {
-                                              //     productDetailsController
-                                              //         .getMinimumQuantity(
-                                              //             product.id);
-                                              //     showAddToCartFromHomeBottomSheet(
-                                              //       context,
-                                              //       product.productImages.first
-                                              //           .imageUrl,
-                                              //       product.name,
-                                              //       product.price,
-                                              //       product.id,
-                                              //       product.minOrderQuantity,
-                                              //       product.productRating
-                                              //           .toString(),
-                                              //     );
-                                              //   },
-                                              //   child: Container(
-                                              //     height: 15,
-                                              //     width: 35,
-                                              //     decoration: BoxDecoration(
-                                              //       color:
-                                              //           Appcolors.forestGreen,
-                                              //       borderRadius:
-                                              //           BorderRadius.circular(
-                                              //               2),
-                                              //     ),
-                                              //     child: const Center(
-                                              //       child: Text(
-                                              //         "Add",
-                                              //         style: TextStyle(
-                                              //           color:
-                                              //               Appcolors.pureWhite,
-                                              //           fontSize: 10,
-                                              //           fontWeight:
-                                              //               FontWeight.bold,
-                                              //         ),
-                                              //       ),
-                                              //     ),
-                                              //   ),
-                                              // ),
+                                              InkWell(
+                                                onTap: () {
+                                                  productDetailsController
+                                                      .getMinimumQuantity(
+                                                          product.id);
+                                                  showAddToCartFromHomeBottomSheet(
+                                                    context,
+                                                    product.productImages.first
+                                                        .imageUrl,
+                                                    product.name,
+                                                    product.price,
+                                                    product.id,
+                                                    product.minOrderQuantity,
+                                                    product.productRating
+                                                        .toString(),
+                                                  );
+                                                },
+                                                child: Container(
+                                                  height: 15,
+                                                  width: 35,
+                                                  decoration: BoxDecoration(
+                                                    color:
+                                                        Appcolors.forestGreen,
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            2),
+                                                  ),
+                                                  child: const Center(
+                                                    child: Text(
+                                                      "Add",
+                                                      style: TextStyle(
+                                                        color:
+                                                            Appcolors.pureWhite,
+                                                        fontSize: 10,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
                                             ],
                                           ),
                                         ],
