@@ -636,19 +636,12 @@ class UserService {
   ) async {
     final dio = Dio();
     try {
-      print("email ===> $pEmailId");
-      print("otp --> $pOtp");
-
       var data = {'email': pEmailId, 'otp': pOtp};
 
       final response = await dio.post(
         ApiConstants.otpVerifyEndpoint,
         data: data,
       );
-
-      print("------------------------ sendOtpForLogin function called ----->");
-
-      print("respone.status code ==> ${response.statusCode}");
 
       if (response.statusCode == 200) {
         final data = response.data['Data'];
@@ -676,21 +669,15 @@ class UserService {
 
           return firstName.isNotEmpty == true ? firstName : null;
         } else {
-          print("Error: 'Data' field is missing in the response.");
           return 'Error: ';
         }
       } else {
-        print("error --> 2222222222222222222222222222222222222222222222");
         return "Error: ${formatErrorMessages(response.data)}";
       }
     } on DioException catch (e) {
-      print(
-          "------------------------ sendOtpForLogin function in catch block ----->");
-      print(e);
-
-      return formatErrorMessages(e.response?.data);
+      return "Error: ${formatErrorMessages(e.response?.data)}";
     } catch (e) {
-      return 'An unexpected error occurred';
+      return 'Error: An unexpected error occurred';
     }
   }
 
