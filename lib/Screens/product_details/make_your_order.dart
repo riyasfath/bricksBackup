@@ -36,7 +36,8 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
 
     return Container(
       width: double.infinity,
-      height: MediaQuery.of(context).size.width / 1.45,
+      // height: MediaQuery.of(context).size.width / 1.45,
+      height: MediaQuery.of(context).size.width / 1.50,
       color: Appcolors.pureWhite,
       child: Column(
         children: [
@@ -312,6 +313,7 @@ class _MakeYourOrderSectionState extends State<MakeYourOrderSection> {
                                                   ),
                                                   onRatingUpdate: (rating) {},
                                                 ),
+
                                                 Row(
                                                   mainAxisAlignment:
                                                       MainAxisAlignment.start,

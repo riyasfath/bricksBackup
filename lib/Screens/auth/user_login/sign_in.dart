@@ -76,14 +76,12 @@ class _SemiLoginState extends State<SemiLogin> {
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           SizedBox(
-                            width: 150,
+                            width: 140,
                             child: ElevatedButton(
-                              onPressed: () {
-                                // Get.to(() => LoginWithOTPPage());
-                              },
+                              onPressed: () {},
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: Appcolors.pureWhite,
                                 shape: RoundedRectangleBorder(
@@ -91,7 +89,7 @@ class _SemiLoginState extends State<SemiLogin> {
                                 ),
                               ),
                               child: const Text(
-                                'Login with otp',
+                                'Login with OTP',
                                 style: TextStyle(
                                   color: Appcolors.black,
                                   fontSize: 12,
@@ -100,18 +98,13 @@ class _SemiLoginState extends State<SemiLogin> {
                               ),
                             ),
                           ),
-                          ElevatedButton(
-                            onPressed: () {
+                          const SizedBox(width: 8),
+                          InkWell(
+                            onTap: () {
                               Get.to(() => const Login());
                             },
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.transparent,
-                              shadowColor: Colors.transparent,
-                            ),
                             child: const Text(
                               'Login with Password',
-                              overflow: TextOverflow.ellipsis,
-                              softWrap: false,
                               style: TextStyle(
                                 color: Appcolors.black,
                                 fontSize: 12,

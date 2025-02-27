@@ -47,8 +47,8 @@ class _OfferProductSectionState extends State<OfferProductSection> {
 
       return Container(
         width: double.infinity,
-        // height: MediaQuery.of(context).size.width / 1.50,
-        height: MediaQuery.of(context).size.width / 1.60,
+        height: MediaQuery.of(context).size.width / 1.40,
+        //height: MediaQuery.of(context).size.width / 1.60,
         color: Appcolors.forestGreenDisableColor,
         child: Column(
           children: [
@@ -59,11 +59,11 @@ class _OfferProductSectionState extends State<OfferProductSection> {
                 Padding(
                   padding:
                       EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 8 : 12),
-                  child: Text(
+                  child: const Text(
                     "Offer Products",
                     maxLines: 1,
                     style: TextStyle(
-                      fontSize: ResponsiveInfo.isMobile(context) ? 17 : 20,
+                      fontSize: 15,
                       fontWeight: FontWeight.bold,
                       color: Appcolors.black,
                     ),

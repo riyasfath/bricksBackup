@@ -39,10 +39,10 @@ class CategorySection extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "Categories",
+                " Categories",
                 style: const TextStyle(
                   color: Appcolors.black,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: FontWeight.bold,
                   fontSize: 15,
                 ),
                 textScaler: TextScaler.linear(
