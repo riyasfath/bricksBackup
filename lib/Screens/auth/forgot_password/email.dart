@@ -83,7 +83,7 @@ class _EmailScreenSectionState extends State<EmailScreenSection> {
                           const Text(
                             "Forgot Password ?",
                             style: TextStyle(
-                              fontSize: 32,
+                              fontSize: 25,
                               fontWeight: FontWeight.bold,
                               color: Appcolors.pureWhite,
                             ),

@@ -4,6 +4,7 @@ import 'package:bricksnmix/Controller/home_controller/ConnectOptionController.da
 import 'package:bricksnmix/Custom_Widget/popups/logout_popup.dart';
 import 'package:bricksnmix/Screens/auth/otp_login/Name_Screen.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
+import 'package:bricksnmix/Screens/auth/user_login/Animated_Login.dart';
 import 'package:bricksnmix/Screens/auth/user_login/sign_in.dart';
 import 'package:bricksnmix/Widgets/home_sections/notification_screen.dart';
 import 'package:bricksnmix/domain/connect_option_model.dart';
@@ -181,7 +182,8 @@ class _AppBarWidgetState extends State<AppBarWidget> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => const SemiLogin(),
+                        builder: (context) => const AnimatedSemiLogin(),
+                        // const SemiLogin(),
                       ),
                     );
                   }

@@ -1,6 +1,5 @@
 import 'package:bricksnmix/Controller/GetStartedPageController.dart';
-import 'package:bricksnmix/Screens/auth/otp_login/Email_Screen.dart';
-import 'package:bricksnmix/Screens/auth/user_login/sign_in.dart';
+import 'package:bricksnmix/Screens/auth/user_login/Animated_Login.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -106,7 +105,8 @@ class GetStartedPage extends StatelessWidget {
                                     box.put('getStartedStatus',
                                         "getStarted Clicked");
                                     // Get.to(() => const EmailScreen());
-                                    Get.to(() => const SemiLogin());
+                                    // Get.to(() => const SemiLogin());
+                                    Get.to(() => const AnimatedSemiLogin());
                                   },
                                   child: Container(
                                     height: 40,
