@@ -32,7 +32,7 @@ class BrandSection extends StatelessWidget {
               style: const TextStyle(
                 color: Appcolors.black,
                 fontSize: 15,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.bold,
               ),
               textAlign: TextAlign.start,
               textScaler: TextScaler.linear(

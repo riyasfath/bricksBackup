@@ -34,7 +34,7 @@ class SubCategorySection extends StatelessWidget {
                   "Sub Categories",
                   style: const TextStyle(
                     fontSize: 15,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.bold,
                     color: Appcolors.black,
                   ),
                   textAlign: TextAlign.center,
