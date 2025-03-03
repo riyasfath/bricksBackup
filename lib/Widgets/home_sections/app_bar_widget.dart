@@ -3,6 +3,7 @@ import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/home_controller/ConnectOptionController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/logout_popup.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
+import 'package:bricksnmix/Screens/auth/user_login/Animated_Login.dart';
 import 'package:bricksnmix/Screens/auth/user_login/sign_in.dart';
 import 'package:bricksnmix/Widgets/home_sections/notification_screen.dart';
 import 'package:bricksnmix/domain/connect_option_model.dart';
@@ -177,7 +178,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
                       },
                     );
                   } else {
-                    Get.offAll(() => const SemiLogin());
+                   Get.offAll(() => const SemiLogin());
                   }
                 },
                 child: Icon(

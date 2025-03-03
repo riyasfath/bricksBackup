@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/Screens/auth/user_info_screens/getStartedPage.dart';
+import 'package:bricksnmix/Screens/auth/user_login/Animated_Login.dart';
 import 'package:bricksnmix/Screens/auth/user_login/sign_in.dart';
 import 'package:bricksnmix/Widgets/no_internet_screen.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -57,6 +58,8 @@ class _SplashState extends State<Splash> {
             loginStatus
                 ? Get.offAll(() => const HomeScreen())
                 : Get.offAll(() => const SemiLogin());
+
+            // Get.offAll(() => const SemiLogin());
             // Get.to(() => const HomeScreen());
           }
         },

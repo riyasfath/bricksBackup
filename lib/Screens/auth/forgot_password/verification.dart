@@ -79,7 +79,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
                           const Text(
                             "Forgot Password ?",
                             style: TextStyle(
-                              fontSize: 30,
+                              fontSize: 25,
                               fontWeight: FontWeight.w600,
                               color: Appcolors.pureWhite,
                             ),
