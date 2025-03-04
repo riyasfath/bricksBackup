@@ -51,12 +51,20 @@ class _EditOrganisationState extends State<EditOrganisation> {
     final ProfileController profileController = Get.find<ProfileController>();
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         title: const Text(
           'Edit Organization Details',
           style: TextStyle(
             fontWeight: FontWeight.bold,
-            color: Appcolors.forestGreen,
+            color: Appcolors.black,
+            fontSize: 17,
           ),
+        ),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Appcolors.black),
+          onPressed: () {
+            Get.back(); // Navigate back
+          },
         ),
       ),
       body: Padding(

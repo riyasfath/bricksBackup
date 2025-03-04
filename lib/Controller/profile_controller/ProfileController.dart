@@ -36,6 +36,7 @@ class ProfileController extends GetxController {
   void onInit() {
     getSimpleUserProfile();
     getAppVersion();
+    getUserProfile();
     super.onInit();
   }
 
