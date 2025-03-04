@@ -42,13 +42,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       pincodeController.text = user.postCode;
       stateController.text = user.state;
       countryController.text = user.country;
-      print("country ${user.country}");
-
       countryStateController.selectedCountry.value = user.country;
       countryStateController.selectedState.value = user.state;
-
-
-      // Fetch states for the saved country
       countryStateController.fetchStates(user.country);
     }
   }

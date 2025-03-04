@@ -16,31 +16,28 @@ class EditAddressController extends GetxController {
   Future<void> getAddressById(int addressId) async {
     try {
       getAddressLoading(true);
+      addressList.clear();
       List<AddressModel> addressItems =
           await AddressServices.getAddressById(addressId);
-      if (addressItems.isNotEmpty) {
-        addressList.value = addressItems;
-      } else {
-        addressList.clear();
-      }
+      addressList.assignAll(addressItems);
     } catch (e) {
-      print(e);
+      print("Error fetching address: $e");
     } finally {
       getAddressLoading(false);
       update();
     }
   }
 
-  Future<void> updateAddress({
-    required int addressId,
-    required String name,
-    required String mobileNumber,
-    required String houseName,
-    required int pincode,
-    required String city,
-    required String landmark,
-    required String state,
-  }) async {
+  Future<void> updateAddress(
+      {required int addressId,
+      required String name,
+      required String mobileNumber,
+      required String houseName,
+      required int pincode,
+      required String city,
+      required String landmark,
+      required String state,
+      required String country}) async {
     try {
       isLoading(true);
 
@@ -53,12 +50,13 @@ class EditAddressController extends GetxController {
         pincode,
         landmark,
         state,
+        country,
       );
 
       if (errorMessage == null) {
         addresscontroller.onInit();
         showCustomSnackbar('Address Updated Successfully');
-        Get.off(() =>  const SelectAddress());
+        Get.off(() => const SelectAddress());
         // Get.to(() => const SelectAddress());
       } else {
         showFailureSnackbar('Error', errorMessage);

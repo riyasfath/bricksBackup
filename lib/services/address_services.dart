@@ -16,6 +16,7 @@ class AddressServices {
     int pPincode,
     String pLandmark,
     String pState,
+    String pCountry,
   ) async {
     try {
       final dio = Dio();
@@ -39,6 +40,7 @@ class AddressServices {
         'pincode': pPincode,
         'landmark': pLandmark,
         'state': pState,
+        'country': pCountry,
       };
 
       final response = await dio.post(
@@ -188,36 +190,43 @@ class AddressServices {
 
       if (response.statusCode == 200) {
         Map<String, dynamic> jsonData = response.data;
-        List<dynamic> addressJson = jsonData["data"];
 
         if (jsonData["Status"] == "1") {
-          List<AddressModel> addressList =
-              addressJson.map((json) => AddressModel.fromJson(json)).toList();
+          var addressData = jsonData["data"];
 
-          return addressList;
+          if (addressData is List) {
+            return addressData
+                .map((json) => AddressModel.fromJson(json))
+                .toList();
+          } else if (addressData is Map<String, dynamic>) {
+            return [AddressModel.fromJson(addressData)];
+          } else {
+            throw Exception(
+                "Unexpected data format: ${addressData.runtimeType}");
+          }
         } else {
           throw Exception('Error: ${jsonData["message"]}');
         }
       } else {
         throw Exception('Failed to load Address');
       }
-    } on DioException {
-      throw Exception('Failed to load Address');
+    } on DioException catch (e) {
+      throw Exception('DioException: ${e.message}');
     } catch (e) {
-      throw Exception(e);
+      throw Exception('Unexpected error: $e');
     }
   }
 
   static Future<String?> updateAddress(
-    int pAddressId,
-    String pName,
-    String pMobileNumber,
-    String pHouseName,
-    String pPlace,
-    int pPincode,
-    String pLandmark,
-    String pState,
-  ) async {
+      int pAddressId,
+      String pName,
+      String pMobileNumber,
+      String pHouseName,
+      String pPlace,
+      int pPincode,
+      String pLandmark,
+      String pState,
+      String pCountry) async {
     try {
       final dio = Dio();
       final token = await getToken();
@@ -240,6 +249,7 @@ class AddressServices {
         'pincode': pPincode,
         'landmark': pLandmark,
         'state': pState,
+        'country': pCountry,
       };
 
       final response = await dio.patch(
