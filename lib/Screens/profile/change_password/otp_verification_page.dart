@@ -5,7 +5,11 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 class OtpverificationPage extends StatefulWidget {
-  const OtpverificationPage({super.key});
+  final String registeredEmailId;
+  const OtpverificationPage({
+    super.key,
+    required this.registeredEmailId,
+  });
 
   @override
   State<OtpverificationPage> createState() => _OtpverificationPageState();
@@ -131,7 +135,36 @@ class _OtpverificationPageState extends State<OtpverificationPage> {
                         );
                       }),
                     ),
-                    const SizedBox(height: 40),
+                    const SizedBox(height: 30),
+                    const Center(
+                      child: Text(
+                        'Didn’t get the OTP?',
+                        style: TextStyle(
+                          color: Appcolors.black,
+                          fontSize: 12,
+                          fontWeight: FontWeight.normal,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 25),
+                    Center(
+                      child: InkWell(
+                        onTap: () {
+                          changepasswordcontroller.requestOtp(
+                            widget.registeredEmailId,
+                          );
+                        },
+                        child: const Text(
+                          'Resend OTP via email',
+                          style: TextStyle(
+                            color: Appcolors.black,
+                            fontSize: 13,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 25),
                     SizedBox(
                       width: double.infinity,
                       height: 40,

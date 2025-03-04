@@ -22,7 +22,7 @@ class ChangepasswordController extends GetxController {
           backgroundColor: Appcolors.forestGreen,
           colorText: Appcolors.white,
         );
-        Get.to(() => const OtpverificationPage());
+        Get.to(() => OtpverificationPage(registeredEmailId: registeredEmailId));
       } else {
         Get.snackbar(
           'Error',
