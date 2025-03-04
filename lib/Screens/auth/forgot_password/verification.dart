@@ -16,6 +16,7 @@ class VerificationScreen extends StatefulWidget {
 }
 
 class _VerificationScreenState extends State<VerificationScreen> {
+  bool passwordVisible = true;
   final Getstartedpagecontroller getstartedpagecontroller =
       Get.put(Getstartedpagecontroller());
   final ForgotPasswordController forgotPasswordController =
@@ -99,6 +100,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
                             height: 40,
                             child: TextFormField(
                               controller: _passwordController,
+                              obscureText: passwordVisible,
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
                                   return 'Password is required *';
@@ -106,22 +108,34 @@ class _VerificationScreenState extends State<VerificationScreen> {
 
                                 return null;
                               },
-                              decoration: const InputDecoration(
-                                contentPadding: EdgeInsets.symmetric(
+                              decoration: InputDecoration(
+                                contentPadding: const EdgeInsets.symmetric(
                                     vertical: 16.0, horizontal: 10.0),
                                 filled: true,
                                 fillColor: Appcolors.white,
-                                border: OutlineInputBorder(
+                                border: const OutlineInputBorder(
                                   borderRadius: BorderRadius.all(
                                     Radius.circular(10),
                                   ),
                                   borderSide: BorderSide.none,
                                 ),
                                 hintText: "Enter New Password",
-                                errorStyle: TextStyle(height: 0.1),
-                                hintStyle: TextStyle(
+                                errorStyle: const TextStyle(height: 0.1),
+                                hintStyle: const TextStyle(
                                   fontSize: 13,
                                   color: Appcolors.textcolor,
+                                ),
+                                suffixIcon: IconButton(
+                                  icon: Icon(
+                                    passwordVisible
+                                        ? Icons.visibility_off
+                                        : Icons.visibility,
+                                  ),
+                                  onPressed: () {
+                                    setState(() {
+                                      passwordVisible = !passwordVisible;
+                                    });
+                                  },
                                 ),
                               ),
                             ),

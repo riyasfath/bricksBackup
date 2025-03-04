@@ -186,7 +186,37 @@ class _OtpScreenState extends State<OtpScreen> {
                               ),
                             ),
                           ),
-                          const SizedBox(height: 80),
+                          const SizedBox(height: 15),
+                          const Center(
+                            child: Text(
+                              'Didn’t get the OTP?',
+                              style: TextStyle(
+                                color: Appcolors.white,
+                                fontSize: 12,
+                                fontWeight: FontWeight.normal,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 25),
+                          Center(
+                            child: InkWell(
+                              onTap: () {
+                                forgotPasswordController.postRequestOtp(
+                                  widget.enteredEmailId,
+                                  context,
+                                );
+                              },
+                              child: const Text(
+                                'Resend OTP via email',
+                                style: TextStyle(
+                                  color: Appcolors.white,
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 50),
                           SizedBox(
                             height: 50,
                             child: Center(
