@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Controller/AddressController.dart';
+import 'package:bricksnmix/Controller/dropdown_controller/countrystateController.dart';
 import 'package:bricksnmix/Custom_Widget/AddressTextformfield.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
@@ -13,13 +14,16 @@ class AddAddress extends StatefulWidget {
 }
 
 class _AddAddressState extends State<AddAddress> {
+  final CountryStateController countryStateController =
+      Get.put(CountryStateController());
+
   TextEditingController? nameController;
   TextEditingController? phoneController;
   TextEditingController? houseNameController;
   TextEditingController? pincodeController;
   TextEditingController? placeController;
-  TextEditingController? stateController;
-  TextEditingController? countryController;
+  // TextEditingController? stateController;
+  // TextEditingController? countryController;
   TextEditingController? landmarkController;
   final GlobalKey<FormState> anFormKey = GlobalKey<FormState>();
 
@@ -30,8 +34,8 @@ class _AddAddressState extends State<AddAddress> {
     houseNameController = TextEditingController();
     pincodeController = TextEditingController();
     placeController = TextEditingController();
-    stateController = TextEditingController();
-    countryController = TextEditingController();
+    // stateController = TextEditingController();
+    // countryController = TextEditingController();
     landmarkController = TextEditingController();
     super.initState();
   }
@@ -44,8 +48,8 @@ class _AddAddressState extends State<AddAddress> {
     houseNameController?.dispose();
     pincodeController?.dispose();
     placeController?.dispose();
-    stateController?.dispose();
-    countryController?.dispose();
+    // stateController?.dispose();
+    // countryController?.dispose();
     landmarkController?.dispose();
   }
 
@@ -158,22 +162,94 @@ class _AddAddressState extends State<AddAddress> {
                     ),
                   ],
                 ),
-                const SizedBox(
-                  height: 15,
-                ),
-                AddressTextFormField(
-                  controller: stateController!,
-                  hintText: 'State(Required) *',
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'State is required';
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(
-                  height: 15,
-                ),
+                Obx(() => DropdownButtonFormField<String>(
+                      value: countryStateController
+                              .selectedCountry.value.isNotEmpty
+                          ? countryStateController.selectedCountry.value
+                          : null, // Ensure it stays prefilled
+                      decoration: const InputDecoration(
+                        border: OutlineInputBorder(
+                          borderSide: BorderSide(color: Appcolors.grey),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderSide: BorderSide(color: Appcolors.grey),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderSide:
+                              BorderSide(color: Appcolors.green, width: 2),
+                        ),
+                        hintText: 'Select Country *',
+                        hintStyle: TextStyle(
+                          fontSize: 13,
+                        ),
+                      ),
+                      style: const TextStyle(
+                        color: Appcolors.green,
+                      ),
+                      items: countryStateController.countryList
+                          .map((country) => DropdownMenuItem(
+                                value: country.name,
+                                child: Text(
+                                  country.name,
+                                  style: const TextStyle(
+                                    color: Appcolors.black,
+                                  ),
+                                ),
+                              ))
+                          .toList(),
+                      onChanged: (value) {
+                        countryStateController.selectCountry(value!);
+                        countryStateController.selectedState.value =
+                            ''; // Reset state when country changes
+                      },
+                      validator: (value) => value == null || value.isEmpty
+                          ? 'Country is required'
+                          : null,
+                    )),
+                const SizedBox(height: 15),
+                Obx(() => DropdownButtonFormField<String>(
+                      value:
+                          countryStateController.selectedState.value.isNotEmpty
+                              ? countryStateController.selectedState.value
+                              : null, // Ensure it stays prefilled
+                      decoration: const InputDecoration(
+                        border: OutlineInputBorder(
+                          borderSide: BorderSide(color: Appcolors.grey),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderSide: BorderSide(color: Appcolors.grey),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderSide:
+                              BorderSide(color: Appcolors.green, width: 2),
+                        ),
+                        hintText: 'Select State *',
+                        hintStyle: TextStyle(
+                          fontSize: 13,
+                        ),
+                      ),
+                      style: const TextStyle(
+                        color: Appcolors.green,
+                      ),
+                      items: countryStateController.stateList
+                          .map((state) => DropdownMenuItem(
+                                value: state.name,
+                                child: Text(
+                                  state.name,
+                                  style: const TextStyle(
+                                    color: Appcolors.black,
+                                  ),
+                                ),
+                              ))
+                          .toList(),
+                      onChanged: (value) {
+                        countryStateController.selectState(value!);
+                      },
+                      validator: (value) => value == null || value.isEmpty
+                          ? 'State is required'
+                          : null,
+                    )),
+                const SizedBox(height: 15),
                 AddressTextFormField(
                   controller: landmarkController!,
                   hintText: 'Landmark(Required) *',
@@ -202,7 +278,8 @@ class _AddAddressState extends State<AddAddress> {
                                   int.parse(pincodeController?.text ?? '0'),
                                   placeController?.text,
                                   landmarkController?.text,
-                                  stateController?.text,
+                                  countryStateController.selectedState.value,
+                                  countryStateController.selectedCountry.value,
                                 );
                               }
                             },

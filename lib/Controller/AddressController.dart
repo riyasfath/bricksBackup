@@ -35,6 +35,7 @@ class Addresscontroller extends GetxController {
     pPlace,
     pLandmark,
     pState,
+    pCountry,
   ) async {
     try {
       isLoading(true);
@@ -47,12 +48,13 @@ class Addresscontroller extends GetxController {
         pPincode,
         pLandmark,
         pState,
+        pCountry,
       );
 
       if (errorMessage == null) {
         showCustomSnackbar('New Address Created');
 
-        Get.to(() =>  const SelectAddress());
+        Get.to(() => const SelectAddress());
         getAddresses();
       } else {
         showFailureSnackbar('Error', errorMessage);

@@ -5,6 +5,7 @@ class AddressModel {
   String name;
   String mobile;
   String houseName;
+  String country;
   String state;
   String city;
   String landmark;
@@ -19,6 +20,7 @@ class AddressModel {
     required this.city,
     required this.landmark,
     required this.pincode,
+    required this.country,
   });
 
   factory AddressModel.fromRawJson(String str) =>
@@ -31,6 +33,7 @@ class AddressModel {
         name: json["name"] ?? '',
         mobile: json["mobile"] ?? '',
         houseName: json["housename"] ?? '',
+        country: json["country"] ?? '',
         state: json["state"] ?? '',
         city: json["city"] ?? '',
         landmark: json["landmark"] ?? '',
@@ -42,6 +45,7 @@ class AddressModel {
         "name": name,
         "mobile": mobile,
         "housename": houseName,
+        "country": country,
         "state": state,
         "city": city,
         "landmark": landmark,

@@ -178,8 +178,14 @@ class SelectAddress extends StatelessWidget {
                                           fontSize: 14,
                                         ),
                                       ),
+                                      // Text(
+                                      //   "${controller.addressList[index].state},",
+                                      //   style: const TextStyle(
+                                      //     fontSize: 14,
+                                      //   ),
+                                      // ),
                                       Text(
-                                        "${controller.addressList[index].state}, - ${controller.addressList[index].pincode},",
+                                        "${controller.addressList[index].state}, ${controller.addressList[index].country}, ${controller.addressList[index].pincode},",
                                         style: const TextStyle(
                                           fontSize: 14,
                                         ),
@@ -211,7 +217,7 @@ class SelectAddress extends StatelessWidget {
                                         Icons.more_vert,
                                       ),
                                     ),
-                                    onSelected: (value) {
+                                    onSelected: (value) async {
                                       if (value == "edit") {
                                         editAddressController.getAddressById(
                                             controller
