@@ -85,7 +85,7 @@ class AuthController extends GetxController {
             ),
           );
         }
-        Get.to(() => const HomeScreen());
+        Get.offAll(() => const HomeScreen());
       } else {
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -130,7 +130,7 @@ class AuthController extends GetxController {
             ),
           );
         }
-        Get.to(() => const HomeScreen());
+        Get.offAll(() => const HomeScreen());
       } else {
         Get.snackbar(
           'Error',
