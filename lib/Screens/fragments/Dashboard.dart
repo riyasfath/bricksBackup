@@ -171,30 +171,30 @@ class _DashboardState extends State<Dashboard> {
                               SizedBox(height: height * 0.01),
 
                               // should need to command when add to playstore
-                              GetBuilder(
-                                init: BannerController(),
-                                builder: (controller) {
-                                  return Obx(
-                                    () => controller.isLoading.isTrue
-                                        ? const SizedBox(
-                                            height: 130,
-                                            width: double.infinity,
-                                            child: Center(
-                                              child: CircularProgressIndicator(
-                                                color: Appcolors
-                                                    .circularprogressindicator,
-                                              ),
-                                            ),
-                                          )
-                                        : controller.productList.isEmpty
-                                            ? const SizedBox()
-                                            : BannerSection(
-                                                productList:
-                                                    controller.productList,
-                                              ),
-                                  );
-                                },
-                              ),
+                              // GetBuilder(
+                              //   init: BannerController(),
+                              //   builder: (controller) {
+                              //     return Obx(
+                              //       () => controller.isLoading.isTrue
+                              //           ? const SizedBox(
+                              //               height: 130,
+                              //               width: double.infinity,
+                              //               child: Center(
+                              //                 child: CircularProgressIndicator(
+                              //                   color: Appcolors
+                              //                       .circularprogressindicator,
+                              //                 ),
+                              //               ),
+                              //             )
+                              //           : controller.productList.isEmpty
+                              //               ? const SizedBox()
+                              //               : BannerSection(
+                              //                   productList:
+                              //                       controller.productList,
+                              //                 ),
+                              //     );
+                              //   },
+                              // ),
                               const BannerScreen(),
                               SizedBox(height: height * 0.001),
                               CategorySection(),

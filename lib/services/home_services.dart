@@ -194,32 +194,13 @@ class HomeServices {
     int productId,
     AccessController accessController,
   ) async {
-    print("get single product PRODUCTID ==> $productId");
     final dioInstance = dio.Dio();
     final dio.Response response;
 
-    if (accessController.checkingIsLoggedIn.value) {
-      print("----- login success -->");
-      final token = await getToken();
+    final token = await getToken();
 
-      if (token == null) {
-        print("No token found for this user");
-        return [];
-      }
-
-      final options = Options(
-        headers: {
-          'Authorization': 'JWT $token',
-        },
-      );
-      response = await dioInstance.get(
-        ApiConstants.getSingleProductEndpoint(productId),
-        options: options,
-      );
-    } else {
-      print("-- login failed---");
+    if (token == null) {
       final sessionId = await getStoredSessionId();
-
       if (sessionId == null) {
         print("No session id found for this user");
         return [];
@@ -228,6 +209,17 @@ class HomeServices {
       final options = Options(
         headers: {
           'Cookie': 'sessionid=$sessionId',
+        },
+      );
+
+      response = await dioInstance.get(
+        ApiConstants.getSingleProductEndpoint(productId),
+        options: options,
+      );
+    } else {
+      final options = Options(
+        headers: {
+          'Authorization': 'JWT $token',
         },
       );
 
@@ -275,7 +267,7 @@ class HomeServices {
           'Cookie': 'sessionid=$sessionId',
         },
       );
-      
+
       response = await dioInstance.get(
         ApiConstants.fastMovingProductsEndpoint,
         options: options,
@@ -507,11 +499,13 @@ class HomeServices {
     final dioInstance = dio.Dio();
     final dio.Response response;
 
-    if (accessController.checkingIsLoggedIn.value) {
-      final token = await getToken();
+    final token = await getToken();
 
-      if (token == null) {
-        print("No token found for this user");
+    if (token == null) {
+      final sessionId = await getStoredSessionId();
+
+      if (sessionId == null) {
+        print("No session id found for this user");
         return [];
       }
 
@@ -522,19 +516,13 @@ class HomeServices {
       );
 
       response = await dioInstance.get(
-          '${ApiConstants.getSimilarProductEndpoint}$productId',
-          options: options);
+        '${ApiConstants.getSimilarProductEndpoint}$productId',
+        options: options,
+      );
     } else {
-      final sessionId = await getStoredSessionId();
-
-      if (sessionId == null) {
-        print("No session id found for this user");
-        return [];
-      }
-
       final options = Options(
         headers: {
-          'Cookie': 'sessionid=$sessionId',
+          'Authorization': 'JWT $token',
         },
       );
 

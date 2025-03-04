@@ -138,3 +138,59 @@ class ProductDetailsController extends GetxController {
     }
   }
 }
+
+
+
+// static Future<List<OfferProductModel>> getOfferProducts() async {
+//     final dioInstance = dio.Dio();
+//     final dio.Response response;
+//     final token = await getToken();
+
+//     if (token == null) {
+//       final sessionId = await getStoredSessionId();
+
+//       if (sessionId == null) {
+//         print("No session id found for this user");
+//         return [];
+//       }
+
+//       final options = Options(
+//         headers: {
+//           'Cookie': 'sessionid=$sessionId',
+//         },
+//       );
+
+//       response = await dioInstance.get(
+//         ApiConstants.offerProductsEndpoint,
+//         options: options,
+//       );
+//     } else {
+//       final options = Options(
+//         headers: {
+//           'Authorization': 'JWT $token',
+//         },
+//       );
+
+//       response = await dioInstance.get(
+//         ApiConstants.offerProductsEndpoint,
+//         options: options,
+//       );
+//     }
+
+//     if (response.statusCode == 200) {
+//       final jsonResponse = response.data;
+
+//       if (jsonResponse["Status"] == "1") {
+//         List<OfferProductModel> specialOfferProducts =
+//             (jsonResponse["Data"] as List)
+//                 .map((json) => OfferProductModel.fromJson(json))
+//                 .toList();
+
+//         return specialOfferProducts;
+//       } else {
+//         throw Exception('Error: ${jsonResponse["message"]}');
+//       }
+//     } else {
+//       throw Exception('Failed to load products');
+//     }
+//   }

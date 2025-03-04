@@ -2,7 +2,6 @@ import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
-import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
 import 'package:bricksnmix/Screens/cart/user_cart.dart';
 import 'package:bricksnmix/Screens/product_details/add_to_cart_bottom_sheet.dart';
 import 'package:bricksnmix/Screens/product_details/make_your_order.dart';
@@ -44,7 +43,6 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
     ProductDetailsController productDetailsController =
         Get.put(ProductDetailsController());
     CartController cartController = Get.put(CartController());
-    LoginController loginController = Get.put(LoginController());
     Trendingproductscontroller trendingProductsController =
         Get.put(Trendingproductscontroller());
     Get.put(Trendingproductscontroller());
@@ -445,7 +443,16 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                         ),
                                       ),
                                       SizedBox(height: height * 0.01),
-                                      const MakeYourOrderSection(),
+
+                                      Obx(() {
+                                        return trendingProductsController
+                                                .isLoading.isTrue
+                                            ? const CircularProgressIndicator()
+                                            : trendingProductsController
+                                                    .productList.isEmpty
+                                                ? const SizedBox()
+                                                : const MakeYourOrderSection();
+                                      }),
 
                                       const SimilarProductSection(),
                                       SizedBox(height: height * 0.01),
