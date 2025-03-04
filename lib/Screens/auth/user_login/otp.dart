@@ -231,28 +231,36 @@ class _SemiOTPState extends State<SemiOTP> {
                           );
                         }),
                       ),
-                      // const SizedBox(height: 15),
-                      // const Center(
-                      //   child: Text(
-                      //     'Didn’t get the OTP?',
-                      //     style: TextStyle(
-                      //       color: Appcolors.white,
-                      //       fontSize: 12,
-                      //       fontWeight: FontWeight.normal,
-                      //     ),
-                      //   ),
-                      // ),
-                      // const SizedBox(height: 25),
-                      // const Center(
-                      //   child: Text(
-                      //     'Resend OTP via email',
-                      //     style: TextStyle(
-                      //       color: Appcolors.white,
-                      //       fontSize: 12,
-                      //       fontWeight: FontWeight.bold,
-                      //     ),
-                      //   ),
-                      // ),
+                      const SizedBox(height: 15),
+                      const Center(
+                        child: Text(
+                          'Didn’t get the OTP?',
+                          style: TextStyle(
+                            color: Appcolors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.normal,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 25),
+                      Center(
+                        child: InkWell(
+                          onTap: () {
+                            authController.postEmailLogin(
+                              widget.enteredEmailId,
+                              context,
+                            );
+                          },
+                          child: const Text(
+                            'Resend OTP via email',
+                            style: TextStyle(
+                              color: Appcolors.white,
+                              fontSize: 13,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ),
                       const SizedBox(height: 30),
                       SizedBox(
                         width: double.infinity,
