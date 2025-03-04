@@ -1,3 +1,4 @@
+import 'package:bricksnmix/Controller/dropdown_controller/countrystateController.dart';
 import 'package:bricksnmix/Controller/profile_controller/ProfileController.dart';
 import 'package:bricksnmix/Screens/profile/edit_profile/editOrganization.dart';
 import 'package:bricksnmix/generated/appColors.dart';
@@ -21,20 +22,33 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   TextEditingController stateController = TextEditingController();
   TextEditingController countryController = TextEditingController();
 
+  final CountryStateController countryStateController =
+      Get.put(CountryStateController());
+
   @override
   void initState() {
     super.initState();
-    firstNameController = TextEditingController();
-    lastNameController = TextEditingController();
-    mobileController = TextEditingController();
-    addressController = TextEditingController();
-    cityController = TextEditingController();
-    pincodeController = TextEditingController();
-    stateController = TextEditingController();
-    countryController = TextEditingController();
     final ProfileController profileController = Get.put(ProfileController());
-
     profileController.onInit();
+
+    if (profileController.userList.isNotEmpty) {
+      final user = profileController.userList[0];
+
+      firstNameController.text = user.firstName;
+      lastNameController.text = user.lastName;
+      mobileController.text = user.mobileNumber;
+      addressController.text = user.address;
+      cityController.text = user.city;
+      pincodeController.text = user.postCode;
+      stateController.text = user.state;
+      countryController.text = user.country;
+
+      countryStateController.selectedCountry.value = user.country;
+      countryStateController.selectedState.value = user.state;
+
+      // Fetch states for the saved country
+      countryStateController.fetchStates(user.country);
+    }
   }
 
   @override
@@ -53,6 +67,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final ProfileController profileController = Get.find<ProfileController>();
+
     return Scaffold(
       appBar: AppBar(
         title: const Text(
@@ -67,24 +82,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         padding: const EdgeInsets.only(left: 16.0, right: 16.0, bottom: 16.0),
         child: Obx(() {
           if (profileController.isLoading.isTrue) {
-            return SizedBox(
-              height: MediaQuery.of(context).size.height,
-              width: MediaQuery.of(context).size.width,
-              child: const Center(child: CircularProgressIndicator()),
-            );
-          } else {
-            if (profileController.userList.isNotEmpty) {
-              final user = profileController.userList[0];
-              firstNameController.text = user.firstName;
-              lastNameController.text = user.lastName;
-              mobileController.text = user.mobileNumber;
-              addressController.text = user.address;
-              cityController.text = user.city;
-              pincodeController.text = user.postCode;
-              stateController.text = user.state;
-              countryController.text = user.country;
-            }
+            return const Center(child: CircularProgressIndicator());
           }
+
           return SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -100,9 +100,40 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 _buildLabel("Address"),
                 _buildTextField(addressController, "Address", maxLines: 3),
                 _buildLabel("Country"),
-                _buildTextField(countryController, "Country"),
+                Obx(() => _buildTextField(
+                      null,
+                      "Select Country",
+                      dropdownItems: countryStateController.countryList
+                          .map((c) => c.name)
+                          .toList(),
+                      selectedValue: countryController.text,
+                      onChanged: (String? newValue) {
+                        if (newValue != null) {
+                          countryStateController.selectCountry(newValue);
+                          countryController.text = newValue;
+
+                          // Reset state when country changes
+                          stateController.text = "";
+                          countryStateController.selectedState.value = "";
+                          countryStateController.fetchStates(newValue);
+                        }
+                      },
+                    )),
                 _buildLabel("State"),
-                _buildTextField(stateController, "State"),
+                Obx(() => _buildTextField(
+                      null,
+                      "Select State",
+                      dropdownItems: countryStateController.stateList
+                          .map((s) => s.name)
+                          .toList(),
+                      selectedValue: stateController.text,
+                      onChanged: (String? newValue) {
+                        if (newValue != null) {
+                          countryStateController.selectState(newValue);
+                          stateController.text = newValue;
+                        }
+                      },
+                    )),
                 _buildLabel("City"),
                 _buildTextField(cityController, "City"),
                 _buildLabel("Pincode"),
@@ -120,46 +151,84 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     );
   }
 
-  Widget _buildLabel(String text, {bool isHeader = false}) {
+  Widget _buildLabel(String text) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5.0),
       child: Text(
         text,
-        style: TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.bold,
-          color: isHeader ? Colors.green : Colors.black,
-        ),
+        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
       ),
     );
   }
 
-  Widget _buildTextField(TextEditingController controller, String hint,
-      {TextInputType keyboardType = TextInputType.text, int maxLines = 1}) {
-    return TextField(
-      controller: controller,
-      keyboardType: keyboardType,
-      maxLines: maxLines,
-      decoration: InputDecoration(
-        hintText: hint,
-        hintStyle: const TextStyle(color: Appcolors.textGrey),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: Appcolors.grey, width: 1.5),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: Appcolors.grey),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide:
-              const BorderSide(color: Appcolors.forestGreen, width: 1.5),
-        ),
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      ),
-    );
+  Widget _buildTextField(
+    TextEditingController? controller,
+    String hint, {
+    TextInputType keyboardType = TextInputType.text,
+    int maxLines = 1,
+    List<String>? dropdownItems,
+    String? selectedValue,
+    Function(String?)? onChanged,
+  }) {
+    return dropdownItems == null
+        ? TextField(
+            controller: controller,
+            keyboardType: keyboardType,
+            maxLines: maxLines,
+            style: const TextStyle(color: Appcolors.black),
+            cursorColor: Appcolors.black,
+            decoration: InputDecoration(
+              hintText: hint,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(color: Appcolors.grey, width: 1.5),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(color: Appcolors.grey),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(color: Appcolors.green, width: 2),
+              ),
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            ),
+          )
+        : DropdownButtonFormField<String>(
+            value: selectedValue?.isEmpty ?? true ? null : selectedValue,
+            hint: Text(hint, style: const TextStyle(color: Colors.grey)),
+            items: dropdownItems.map((item) {
+              return DropdownMenuItem<String>(
+                value: item,
+                child: Text(
+                  item,
+                  style: const TextStyle(color: Colors.black, fontSize: 14),
+                ),
+              );
+            }).toList(),
+            onChanged: onChanged,
+            decoration: InputDecoration(
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(
+                    color: Colors.green, width: 1.5), // ✅ Green border
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(
+                    color: Appcolors.grey), // ✅ Grey when not selected
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(
+                    color: Colors.green, width: 2), // ✅ Green when selected
+              ),
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            ),
+            dropdownColor: Colors.white, // ✅ Dropdown background color
+          );
   }
 
   Widget _buildConfirmButton(ProfileController profileController) {
@@ -208,20 +277,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Text(
-          "Edit & Add your organization",
-          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
-        ),
+        const Text("Edit & Add your organization",
+            style: TextStyle(fontSize: 14)),
         IconButton(
-          icon: const Icon(
-            Icons.add,
-            color: Appcolors.forestGreen,
-          ),
+          icon: const Icon(Icons.add, color: Appcolors.forestGreen),
           onPressed: () {
             profileController.fetchOrganization();
-            Get.to(
-              () => const EditOrganisation(),
-            );
+            Get.to(() => const EditOrganisation());
           },
         ),
       ],
