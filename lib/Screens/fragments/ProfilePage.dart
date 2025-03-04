@@ -101,7 +101,6 @@ class _ProfilePageState extends State<ProfilePage> {
                           ),
                         ),
                 ),
-
                 SizedBox(height: height * 0.01),
                 Obx(
                   () {
@@ -147,46 +146,6 @@ class _ProfilePageState extends State<ProfilePage> {
                     }
                   },
                 ),
-
-                // GetBuilder(
-                //   init: ProfileController(),
-                //   builder: (controller) {
-                //     if (controller.isSimpleProfileLoading.value) {
-                //       return const CircularProgressIndicator();
-                //     } else if (controller.simpleUserList.isNotEmpty) {
-                //       return Column(
-                //         children: [
-                //           Text(
-                //             loginController.checkingIsLoggedIn.value
-                //                 ? controller.simpleUserList[0].username
-                //                 : controller.simpleUserList[0].email,
-                //             style: TextStyle(
-                //               fontSize: width * 0.05,
-                //               fontWeight: FontWeight.bold,
-                //               color: Colors.black,
-                //             ),
-                //           ),
-                //           Text(
-                //             controller.simpleUserList[0].mobile,
-                //             style: TextStyle(
-                //               fontSize: width * 0.04,
-                //               color: Appcolors.black,
-                //               fontWeight: FontWeight.bold,
-                //             ),
-                //           ),
-                //         ],
-                //       );
-                //     } else {
-                //       return const Text(
-                //         'No profile information available',
-                //         style: TextStyle(
-                //           fontSize: 16,
-                //           color: Colors.grey,
-                //         ),
-                //       );
-                //     }
-                //   },
-                // ),
               ],
             ),
             SizedBox(height: height * 0.02),
@@ -208,6 +167,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 ],
               ),
               child: Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   buildListTile(
                     iconData: Icons.payment,
@@ -218,7 +178,6 @@ class _ProfilePageState extends State<ProfilePage> {
                     targetPage: const PaymentsPage(),
                     fieldName: 'payments',
                   ),
-
                   buildListTile(
                     iconData: Icons.wifi_off,
                     title: 'Offline policies',
@@ -255,7 +214,6 @@ class _ProfilePageState extends State<ProfilePage> {
                     targetPage: const UserOrders(),
                     fieldName: 'my_orders',
                   ),
-
                   buildListTile(
                     iconData: Icons.person_add_alt,
                     title: 'Add address',
@@ -301,33 +259,6 @@ class _ProfilePageState extends State<ProfilePage> {
                     targetPage: const CommunicationPreferencesPage(),
                     fieldName: 'communication_preferences',
                   ),
-                  // buildListTile(
-                  //   iconData: Icons.web_stories,
-                  //   title: 'Sell on bricksnmix',
-                  //   subtitle: 'Website',
-                  //   color: Appcolors.purple,
-                  //   context: context,
-                  //   targetPage: const Sellonbricksnmix(),
-                  //   fieldName: 'sell_on_bricksnmix',
-                  // ),
-                  // buildListTile(
-                  //   iconData: Icons.info_outline,
-                  //   title: 'Privacy Policy',
-                  //   subtitle: 'Privacy Policy of Bricksnmix',
-                  //   color: Appcolors.amber,
-                  //   context: context,
-                  //   targetPage: const LegalInfoPage(),
-                  //   fieldName: 'privacy_policy',
-                  // ),
-                  // buildListTile(
-                  //   iconData: Icons.language,
-                  //   title: 'Visit our website',
-                  //   subtitle: 'Website',
-                  //   color: Appcolors.red,
-                  //   context: context,
-                  //   targetPage: const VisitWebsitePage(),
-                  //   fieldName: 'visit_out_website',
-                  // ),
                   buildListTile(
                     iconData: Icons.supervisor_account_outlined,
                     title: 'Sign In as a seller',
@@ -352,14 +283,6 @@ class _ProfilePageState extends State<ProfilePage> {
             SizedBox(height: height * 0.02),
             Column(
               children: [
-                // buildListTile(
-                //   iconData: Icons.info_outline,
-                //   title: 'Privacy Policy',
-                //   color: Appcolors.legal,
-                //   context: context,
-                //   targetPage: const LegalInfoPage(),
-                //   fieldName: 'privacy_policy',
-                // ),
                 buildListTile(
                   iconData: Icons.psychology_alt_outlined,
                   title: 'Legal info',
@@ -421,6 +344,7 @@ class _ProfilePageState extends State<ProfilePage> {
   }) {
     final AccessController controller = Get.find<AccessController>();
     return ListTile(
+      dense: true,
       leading: CircleAvatar(
         backgroundColor: color.withOpacity(0.2),
         child: Icon(
@@ -499,9 +423,6 @@ class _ProfilePageState extends State<ProfilePage> {
         } else if (title == 'About') {
           Get.to(() => const AboutScreen());
         }
-        //else {
-        //   Get.to(targetPage);
-        // }
       },
     );
   }
