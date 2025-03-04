@@ -1,6 +1,8 @@
 import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
+import 'package:bricksnmix/Controller/dropdown_controller/countrystateController.dart';
+import 'package:bricksnmix/Controller/profile_controller/ProfileController.dart';
 import 'package:bricksnmix/Screens/OrderFlow/payment_screen.dart';
 import 'package:bricksnmix/Screens/splash.dart';
 import 'package:bricksnmix/domain/Hive/cartcount_items.dart';
@@ -48,6 +50,8 @@ Future<void> main() async {
   Get.put(LoginController());
   Get.put(AccessController());
   Get.put(CartController());
+  Get.put(ProfileController());
+  Get.put(CountryStateController());
   final CartController cartController = Get.find();
   final AccessController accessController = Get.find();
   cartController.loadCartCount();

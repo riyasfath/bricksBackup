@@ -24,6 +24,7 @@ class CountryStateController extends GetxController {
       List<CountriesModel> countries = await CountryService.getCountries();
       if (countries.isNotEmpty) {
         countryList.assignAll(countries);
+
       } else {
         print("No countries found.");
       }

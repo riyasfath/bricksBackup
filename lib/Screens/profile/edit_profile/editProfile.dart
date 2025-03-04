@@ -42,9 +42,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       pincodeController.text = user.postCode;
       stateController.text = user.state;
       countryController.text = user.country;
+      print("country ${user.country}");
 
       countryStateController.selectedCountry.value = user.country;
       countryStateController.selectedState.value = user.state;
+
 
       // Fetch states for the saved country
       countryStateController.fetchStates(user.country);
@@ -143,41 +145,39 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     keyboardType: TextInputType.phone),
                 _buildLabel("Address"),
                 _buildTextField(addressController, "Address", maxLines: 3),
-                // _buildLabel("Country"),
-                // Obx(() => _buildTextField(
-                //       null,
-                //       "Select Country",
-                //       dropdownItems: countryStateController.countryList
-                //           .map((c) => c.name)
-                //           .toList(),
-                //       selectedValue: countryController.text,
-                //       onChanged: (String? newValue) {
-                //         if (newValue != null) {
-                //           countryStateController.selectCountry(newValue);
-                //           countryController.text = newValue;
+                _buildLabel("Country"),
+                Obx(() => _buildTextField(
+                      null,
+                      "Select Country",
+                      
 
-                //           // Reset state when country changes
-                //           stateController.text = "";
-                //           countryStateController.selectedState.value = "";
-                //           countryStateController.fetchStates(newValue);
-                //         }
-                //       },
-                //     )),
-                // _buildLabel("State"),
-                // Obx(() => _buildTextField(
-                //       null,
-                //       "Select State",
-                //       dropdownItems: countryStateController.stateList
-                //           .map((s) => s.name)
-                //           .toList(),
-                //       selectedValue: stateController.text,
-                //       onChanged: (String? newValue) {
-                //         if (newValue != null) {
-                //           countryStateController.selectState(newValue);
-                //           stateController.text = newValue;
-                //         }
-                //       },
-                //     )),
+                      onChanged: (String? newValue) {
+                        if (newValue != null) {
+                          countryStateController.selectCountry(newValue);
+                          countryController.text = newValue;
+
+                          // Reset state when country changes
+                          stateController.text = "";
+                          countryStateController.selectedState.value = "";
+                          countryStateController.fetchStates(newValue);
+                        }
+                      },
+                    )),
+                _buildLabel("State"),
+                Obx(() => _buildTextField(
+                      null,
+                      "Select State",
+                      dropdownItems: countryStateController.stateList
+                          .map((s) => s.name)
+                          .toList(),
+                      selectedValue: stateController.text,
+                      onChanged: (String? newValue) {
+                        if (newValue != null) {
+                          countryStateController.selectState(newValue);
+                          stateController.text = newValue;
+                        }
+                      },
+                    )),
                 _buildLabel("City"),
                 _buildTextField(cityController, "City"),
                 _buildLabel("Pincode"),
@@ -312,23 +312,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           ),
         );
       },
-    );
-  }
-
-  Widget _buildAddOrganization(ProfileController profileController) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        const Text("Edit & Add your organization",
-            style: TextStyle(fontSize: 14)),
-        IconButton(
-          icon: const Icon(Icons.add, color: Appcolors.forestGreen),
-          onPressed: () {
-            profileController.fetchOrganization();
-            Get.to(() => const EditOrganisation());
-          },
-        ),
-      ],
     );
   }
 }
