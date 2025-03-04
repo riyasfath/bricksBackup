@@ -330,7 +330,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   // ),
                   buildListTile(
                     iconData: Icons.supervisor_account_outlined,
-                    title: 'Register as a seller',
+                    title: 'Sign In as a seller',
                     subtitle: 'Seller',
                     color: Appcolors.coral,
                     context: context,
