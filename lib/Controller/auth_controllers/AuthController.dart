@@ -28,12 +28,12 @@ class AuthController extends GetxController {
             ),
           );
         }
-        // Get.to(() => OTPScreen(
-        //       enteredEmailId: pEmailId,
-        //     ));
-        Get.to(() => AnimatedSemiOTP(
+        Get.to(() => OTPScreen(
               enteredEmailId: pEmailId,
             ));
+        // Get.to(() => AnimatedSemiOTP(
+        //       enteredEmailId: pEmailId,
+        //     ));
       } else {
         Get.snackbar(
           'Error',

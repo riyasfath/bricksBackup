@@ -614,8 +614,6 @@ class UserService {
         data: data,
       );
 
-      print("response.statusCode ${response.statusCode}");
-
       if (response.statusCode == 200) {
         return null;
       } else {
@@ -624,6 +622,7 @@ class UserService {
     } on DioException catch (e) {
       return formatErrorMessages(e.response?.data);
     } catch (e) {
+      print(e);
       return 'An unexpected error occurred';
     }
   }
