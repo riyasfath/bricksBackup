@@ -24,29 +24,30 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
   final CountryStateController countryStateController =
       Get.put(CountryStateController());
+  final ProfileController profileController = Get.put(ProfileController());
 
-  @override
-  void initState() {
-    super.initState();
-    final ProfileController profileController = Get.put(ProfileController());
-    profileController.onInit();
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   final ProfileController profileController = Get.put(ProfileController());
+  //   profileController.onInit();
 
-    if (profileController.userList.isNotEmpty) {
-      final user = profileController.userList[0];
+  //   if (profileController.userList.isNotEmpty) {
+  //     final user = profileController.userList[0];
 
-      firstNameController.text = user.firstName;
-      lastNameController.text = user.lastName;
-      mobileController.text = user.mobileNumber;
-      addressController.text = user.address;
-      cityController.text = user.city;
-      pincodeController.text = user.postCode;
-      stateController.text = user.state;
-      countryController.text = user.country;
-      countryStateController.selectedCountry.value = user.country;
-      countryStateController.selectedState.value = user.state;
-      countryStateController.fetchStates(user.country);
-    }
-  }
+  //     firstNameController.text = user.firstName;
+  //     lastNameController.text = user.lastName;
+  //     mobileController.text = user.mobileNumber;
+  //     addressController.text = user.address;
+  //     cityController.text = user.city;
+  //     pincodeController.text = user.postCode;
+  //     stateController.text = user.state;
+  //     countryController.text = user.country;
+  //     countryStateController.selectedCountry.value = user.country;
+  //     countryStateController.selectedState.value = user.state;
+  //     countryStateController.fetchStates(user.country);
+  //   }
+  // }
 
   @override
   void dispose() {
@@ -116,6 +117,22 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         child: Obx(() {
           if (profileController.isLoading.isTrue) {
             return const Center(child: CircularProgressIndicator());
+          }
+
+          if (profileController.userList.isNotEmpty) {
+            final user = profileController.userList[0];
+
+            firstNameController.text = user.firstName;
+            lastNameController.text = user.lastName;
+            mobileController.text = user.mobileNumber;
+            addressController.text = user.address;
+            cityController.text = user.city;
+            pincodeController.text = user.postCode;
+            stateController.text = user.state;
+            countryController.text = user.country;
+            countryStateController.selectedCountry.value = user.country;
+            countryStateController.selectedState.value = user.state;
+            countryStateController.fetchStates(user.country);
           }
 
           return SingleChildScrollView(
