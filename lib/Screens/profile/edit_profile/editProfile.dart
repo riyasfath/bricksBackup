@@ -168,10 +168,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 _buildTextField(pincodeController, "Pincode",
                     keyboardType: TextInputType.number),
                 const SizedBox(height: 20),
-                buildNextButton(profileController),
-                // _buildConfirmButton(profileController),
-                // const SizedBox(height: 10),
-                // _buildAddOrganization(profileController),
+                buildOrgButton(profileController),
+                const SizedBox(height: 10),
+                buildCancelButton(profileController),
+                const SizedBox(height: 10),
+                _buildConfirmButton(profileController),
               ],
             ),
           );
@@ -293,7 +294,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     style: TextStyle(
                       fontSize: 16,
                       color: Appcolors.pureWhite,
-                      fontWeight: FontWeight.w500,
+                      fontWeight: FontWeight.bold,
                     ),
                   ),
           ),
@@ -302,14 +303,46 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     );
   }
 
-  Widget buildNextButton(ProfileController profileController) {
+  Widget buildCancelButton(ProfileController profileController) {
     return Obx(
       () {
         return SizedBox(
           width: double.infinity,
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: Appcolors.forestGreen,
+              backgroundColor: Appcolors.red,
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+            ),
+            onPressed: () {
+              Get.back();
+            },
+            child: profileController.isOrganizationLoading.isTrue
+                ? const CircularProgressIndicator()
+                : const Text(
+                    "Cancel",
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Appcolors.pureWhite,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget buildOrgButton(ProfileController profileController) {
+    return Obx(
+      () {
+        return SizedBox(
+          width: double.infinity,
+          child: ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Appcolors.yellowOrange,
               padding: const EdgeInsets.symmetric(vertical: 14),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),
@@ -324,11 +357,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             child: profileController.isOrganizationLoading.isTrue
                 ? const CircularProgressIndicator()
                 : const Text(
-                    "Next",
+                    "Add & Edit Organization",
                     style: TextStyle(
                       fontSize: 16,
-                      color: Appcolors.pureWhite,
-                      fontWeight: FontWeight.w500,
+                      color: Appcolors.black,
+                      fontWeight: FontWeight.bold,
                     ),
                   ),
           ),
