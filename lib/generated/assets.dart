@@ -174,4 +174,10 @@ class Assets {
   static const String saudiFlag = 'assets/images/saudi_flag.png';
   static const String uaeFlag = 'assets/images/uae_flag.png';
   static const String emptyListImg = 'assets/images/empty_list_img.png';
+
+  // onboarding screen
+  static const String onboardImgOne = 'assets/onboard_img_1.png';
+  static const String onboardImgTwo = 'assets/onboard_img_2.png';
+  static const String onboardImgThree = 'assets/onboard_img_3.png';
+  static const String onboardImgFour = 'assets/onboard_img_4.png';
 }

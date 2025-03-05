@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/Screens/Home.dart';
+import 'package:bricksnmix/Screens/auth/splash_screen.dart';
 import 'package:bricksnmix/Screens/auth/user_info_screens/getStartedPage.dart';
 import 'package:bricksnmix/Screens/auth/user_login/Animated_Login.dart';
 import 'package:bricksnmix/Screens/auth/user_login/sign_in.dart';
@@ -12,6 +13,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class Splash extends StatefulWidget {
   const Splash({super.key});
@@ -35,7 +37,8 @@ class _SplashState extends State<Splash> {
     String? getStartedStatus = box.get('getStartedStatus');
     bool loginStatus = await getLoginStatus();
 
-    final LoginController loginController = Get.find();
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    bool hasSeenOnboarding = prefs.getBool('hasSeenOnboarding') ?? false;
 
     if (connectionResult == ConnectivityResult.none) {
       Timer(
@@ -50,16 +53,21 @@ class _SplashState extends State<Splash> {
       Timer(
         const Duration(seconds: 3),
         () {
-          Get.offAll(() => const HomeScreen());
-          if (getStartedStatus == null) {
-            Get.offAll(() => const GetStartedPage());
-          } else {
+          // Get.offAll(() => const HomeScreen());
+          // if (getStartedStatus == null) {
+          //   Get.offAll(() => const GetStartedPage());
+          // } else {
+          //   loginStatus
+          //       ? Get.offAll(() => const HomeScreen())
+          //       : Get.offAll(() => const SemiLogin());
+          // }
+
+          if (hasSeenOnboarding) {
             loginStatus
                 ? Get.offAll(() => const HomeScreen())
                 : Get.offAll(() => const SemiLogin());
-
-            // Get.offAll(() => const SemiLogin());
-            // Get.to(() => const HomeScreen());
+          } else {
+            Get.offAll(() => const SplashScreen());
           }
         },
       );
