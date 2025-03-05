@@ -11,6 +11,7 @@ class SettingsController extends GetxController {
   var deleteAccountLoading = false.obs;
 
   var countryList = ["india", "saudi", "uae"];
+  var selectedCountry = ''.obs; // Use RxString for reactivity
 
   void toggleCountryContainer() {
     isCountryExpanded.value = !isCountryExpanded.value;
@@ -20,6 +21,10 @@ class SettingsController extends GetxController {
     var box = await Hive.openBox('userBox');
     await box.put('country_flag', flagPath);
     print("Saved country flag path: $flagPath");
+  }
+
+  Future<void> updateSelectedCountry(String country) async {
+    selectedCountry.value = country; // Update the selected country
   }
 
   Future<void> DeleteAccount(

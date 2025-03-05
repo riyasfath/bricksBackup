@@ -11,6 +11,7 @@ class SettingsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final SettingsController settingsController = Get.put(SettingsController());
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -31,7 +32,14 @@ class SettingsPage extends StatelessWidget {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            _buildSettingsTile("Country", "India"),
+            // _buildSettingsTile("Country", "India"),
+            Obx(() {
+              return _buildSettingsTile(
+                  "Country",
+                  settingsController.selectedCountry.value.isEmpty
+                      ? "Select Country"
+                      : settingsController.selectedCountry.value);
+            }),
             _buildDivider(),
             _buildSettingsTile("Language", "English"),
             _buildDivider(),
@@ -101,13 +109,16 @@ Widget _buildDivider() {
 void showCountryDropdown() {
   final SettingsController settingsController = Get.put(SettingsController());
   final AccessController accessController = Get.put(AccessController());
-  final List<String> countryFlags = [
-    Assets.indianFlag,
-    Assets.uaeFlag,
-    Assets.saudiFlag,
-  ];
 
-  String selectedFlag = countryFlags.first; // Default selection
+  final Map<String, String> countries = {
+    "India": Assets.indiaFlag,
+    "Saudi Arabia": Assets.saudiArabiaFlag,
+    "United Arab Emirates(UAE)": Assets.unitedarabemiratesFlag,
+  };
+
+  String selectedCountry = settingsController.selectedCountry.value.isEmpty
+      ? countries.keys.first
+      : settingsController.selectedCountry.value;
 
   Get.bottomSheet(
     StatefulBuilder(
@@ -115,7 +126,7 @@ void showCountryDropdown() {
         return Container(
           padding: const EdgeInsets.all(16),
           decoration: const BoxDecoration(
-            color: Colors.white,
+            color: Appcolors.white,
             borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
           ),
           child: Column(
@@ -128,25 +139,34 @@ void showCountryDropdown() {
               const SizedBox(height: 10),
               DropdownButton<String>(
                 isExpanded: true,
-                value: selectedFlag,
+                value: selectedCountry,
                 onChanged: (String? newValue) {
                   if (newValue != null) {
                     setState(() {
-                      selectedFlag = newValue;
+                      selectedCountry = newValue;
                     });
-                    settingsController.saveFlagToHive(newValue);
-                    accessController.loadFlag();
+
+                    String selectedFlag = countries[newValue]!;
+
+                    settingsController.saveFlagToHive(selectedFlag);
+                    settingsController.updateSelectedCountry(newValue);
+                    accessController.selectedFlag.value = selectedFlag;
+
                     Get.back();
                   }
                 },
-                items: countryFlags
-                    .map<DropdownMenuItem<String>>(
-                      (String flag) => DropdownMenuItem<String>(
-                        value: flag,
-                        child: Image.asset(flag, width: 40, height: 30),
-                      ),
-                    )
-                    .toList(),
+                items: countries.entries.map((entry) {
+                  return DropdownMenuItem<String>(
+                    value: entry.key,
+                    child: Row(
+                      children: [
+                        Image.asset(entry.value, width: 40, height: 30),
+                        const SizedBox(width: 10),
+                        Text(entry.key),
+                      ],
+                    ),
+                  );
+                }).toList(),
               ),
             ],
           ),

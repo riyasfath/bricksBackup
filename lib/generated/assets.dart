@@ -174,4 +174,12 @@ class Assets {
   static const String saudiFlag = 'assets/images/saudi_flag.png';
   static const String uaeFlag = 'assets/images/uae_flag.png';
   static const String emptyListImg = 'assets/images/empty_list_img.png';
+
+  // Flags
+
+  static const String indiaFlag = 'assets/images/indianflag.png';
+  static const String ajmanFlag = 'assets/images/ajmanflag.png';
+  static const String saudiArabiaFlag = 'assets/images/saudiarabiaflag.png';
+  static const String quatarFlag = 'assets/images/qatarflag.png';
+  static const String unitedarabemiratesFlag = 'assets/images/uaeflag.png';
 }

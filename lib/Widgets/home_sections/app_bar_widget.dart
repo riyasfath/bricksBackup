@@ -89,11 +89,14 @@ class _AppBarWidgetState extends State<AppBarWidget> {
                 ? Row(
                     children: [
                       Obx(() {
-                        return Image.asset(
-                          accessController.selectedFlag.toString(),
-                          height: 20,
-                          width: 20,
-                        );
+                        return accessController.selectedFlag.value.isNotEmpty
+                            ? Image.asset(
+                                accessController.selectedFlag.value,
+                                height: 30,
+                                width: 40,
+                                fit: BoxFit.cover,
+                              )
+                            : const SizedBox(); // Hide if no flag selected
                       }),
                       const SizedBox(
                         width: 4,
@@ -178,7 +181,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
                       },
                     );
                   } else {
-                   Get.offAll(() => const SemiLogin());
+                    Get.offAll(() => const SemiLogin());
                   }
                 },
                 child: Icon(
