@@ -68,12 +68,13 @@ class _EditOrganisationState extends State<EditOrganisation> {
         ),
       ),
       body: Padding(
-          padding: const EdgeInsets.only(
-            left: 16.0,
-            right: 16.0,
-            top: 16.0,
-          ),
-          child: Obx(() {
+        padding: const EdgeInsets.only(
+          left: 16.0,
+          right: 16.0,
+          top: 16.0,
+        ),
+        child: Obx(
+          () {
             if (profileController.isOrganizationLoading.isTrue) {
               return SizedBox(
                 height: MediaQuery.of(context).size.height,
@@ -113,8 +114,8 @@ class _EditOrganisationState extends State<EditOrganisation> {
                   // ),
                   // _buildLabel("IFSC Code"),
                   //_buildTextField(ifscCodeController, "IFSC Number"),
-                  _buildLabel("Tax Number"),
-                  _buildTextField(taxNumberController, "Tax Number"),
+                  // _buildLabel("Tax Number"),
+                  // _buildTextField(taxNumberController, "Tax Number"),
                   _buildLabel("Organization Address"),
                   _buildTextField(orgAddressController, "Address", maxLines: 3),
                   _buildLabel("Organization Location"),
@@ -125,7 +126,9 @@ class _EditOrganisationState extends State<EditOrganisation> {
                 ],
               ),
             );
-          })),
+          },
+        ),
+      ),
     );
   }
 
@@ -214,60 +217,3 @@ class _EditOrganisationState extends State<EditOrganisation> {
     });
   }
 }
-
-
-
-
-// appBar: AppBar(
-//         automaticallyImplyLeading: false, // Removes the default back button
-//         title: Row(
-//           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//           children: [
-//             const Text(
-//               'Edit Profile',
-//               style: TextStyle(
-//                 fontWeight: FontWeight.bold,
-//                 color: Appcolors.black,
-//                 fontSize: 17,
-//               ),
-//             ),
-//             InkWell(
-//               onTap: () {
-//                 profileController.fetchOrganization();
-//                 Get.to(() => const EditOrganisation());
-//               },
-//               child: Align(
-//                 alignment: Alignment.bottomRight,
-//                 child: Container(
-//                   height: 30,
-//                   width: 180,
-//                   decoration: BoxDecoration(
-//                     borderRadius: BorderRadius.circular(8.0),
-//                     border: Border.all(
-//                       width: 1,
-//                       color: Appcolors.grey,
-//                       style: BorderStyle.solid,
-//                     ),
-//                   ),
-//                   child: const Center(
-//                     child: Text(
-//                       "Edit & Add your organization",
-//                       style: TextStyle(
-//                         color: Appcolors.black,
-//                         fontSize: 12,
-//                         fontWeight: FontWeight.w500,
-//                       ),
-//                     ),
-//                   ),
-//                 ),
-//               ),
-//             ),
-//           ],
-//         ),
-//         leading: IconButton(
-//           icon: const Icon(Icons.arrow_back, color: Appcolors.black),
-//           onPressed: () {
-//             Get.back(); // Navigate back
-//           },
-//         ),
-//       ),

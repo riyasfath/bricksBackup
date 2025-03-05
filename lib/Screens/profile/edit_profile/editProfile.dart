@@ -68,48 +68,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            const Text(
-              'Edit Profile',
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                color: Appcolors.black,
-                fontSize: 18,
-              ),
-            ),
-            InkWell(
-              onTap: () {
-                profileController.fetchOrganization();
-                Get.to(() => const EditOrganisation());
-              },
-              child: Align(
-                alignment: Alignment.bottomRight,
-                child: Container(
-                  height: 30,
-                  width: 180,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8.0),
-                    border: Border.all(
-                      width: 1,
-                      color: Appcolors.black,
-                      style: BorderStyle.solid,
-                    ),
-                  ),
-                  child: const Center(
-                    child: Text(
-                      "Edit & Add your organization",
-                      style: TextStyle(
-                        color: Appcolors.black,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
+        title: const Text(
+          'Edit Profile',
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: Appcolors.black,
+            fontSize: 17,
+          ),
         ),
       ),
       body: Padding(
@@ -203,7 +168,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 _buildTextField(pincodeController, "Pincode",
                     keyboardType: TextInputType.number),
                 const SizedBox(height: 20),
-                _buildConfirmButton(profileController),
+                buildNextButton(profileController),
+                // _buildConfirmButton(profileController),
                 // const SizedBox(height: 10),
                 // _buildAddOrganization(profileController),
               ],
@@ -336,20 +302,38 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     );
   }
 
-  Widget _buildAddOrganization(ProfileController profileController) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        const Text("Edit & Add your organization",
-            style: TextStyle(fontSize: 14)),
-        IconButton(
-          icon: const Icon(Icons.add, color: Appcolors.forestGreen),
-          onPressed: () {
-            profileController.fetchOrganization();
-            Get.to(() => const EditOrganisation());
-          },
-        ),
-      ],
+  Widget buildNextButton(ProfileController profileController) {
+    return Obx(
+      () {
+        return SizedBox(
+          width: double.infinity,
+          child: ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Appcolors.forestGreen,
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+            ),
+            onPressed: profileController.isOrganizationLoading.isTrue
+                ? null
+                : () async {
+                    profileController.fetchOrganization();
+                    Get.to(() => const EditOrganisation());
+                  },
+            child: profileController.isOrganizationLoading.isTrue
+                ? const CircularProgressIndicator()
+                : const Text(
+                    "Next",
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Appcolors.pureWhite,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+          ),
+        );
+      },
     );
   }
 }
