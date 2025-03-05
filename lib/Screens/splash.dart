@@ -8,7 +8,6 @@ import 'package:bricksnmix/Widgets/no_internet_screen.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
-import 'package:bricksnmix/services/session_services.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -71,7 +70,20 @@ class _SplashState extends State<Splash> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Appcolors.darkSpringGreen,
-      body: SafeArea(
+      body: Container(
+        margin: const EdgeInsets.only(
+          top: 40,
+          left: 15,
+          right: 15,
+          bottom: 30,
+        ),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: Appcolors.pureWhite,
+            width: 2.0,
+          ),
+        ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
