@@ -106,7 +106,7 @@ Widget _buildDivider() {
   return const Divider(height: 1, thickness: 1, indent: 16, endIndent: 16);
 }
 
-void showCountryDropdown() {
+void showCountryDropdown() async {
   final SettingsController settingsController = Get.put(SettingsController());
   final AccessController accessController = Get.put(AccessController());
 
@@ -115,10 +115,12 @@ void showCountryDropdown() {
     "Saudi Arabia": Assets.saudiArabiaFlag,
     "United Arab Emirates(UAE)": Assets.unitedarabemiratesFlag,
   };
-
+  
   String selectedCountry = settingsController.selectedCountry.value.isEmpty
       ? countries.keys.first
       : settingsController.selectedCountry.value;
+  // String selectedCountry =
+  //     storedCountry.isNotEmpty ? storedCountry : countries.keys.first;
 
   Get.bottomSheet(
     StatefulBuilder(

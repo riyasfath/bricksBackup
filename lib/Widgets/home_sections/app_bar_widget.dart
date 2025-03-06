@@ -5,6 +5,7 @@ import 'package:bricksnmix/Custom_Widget/popups/logout_popup.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
 import 'package:bricksnmix/Screens/auth/user_login/Animated_Login.dart';
 import 'package:bricksnmix/Screens/auth/user_login/sign_in.dart';
+import 'package:bricksnmix/Screens/profile/settings/settings.dart';
 import 'package:bricksnmix/Widgets/home_sections/notification_screen.dart';
 import 'package:bricksnmix/domain/connect_option_model.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
@@ -90,12 +91,17 @@ class _AppBarWidgetState extends State<AppBarWidget> {
                     children: [
                       Obx(() {
                         return accessController.selectedFlag.value.isNotEmpty
-                            ? Image.asset(
-                                accessController.selectedFlag.value,
-                                height: 25,
-                                width: 40,
-                                fit: BoxFit.cover,
-                              )
+                            ? InkWell(
+                              onTap: () {
+                                showCountryDropdown();
+                              },
+                              child: Image.asset(
+                                  accessController.selectedFlag.value,
+                                  height: 25,
+                                  width: 40,
+                                  fit: BoxFit.cover,
+                                ),
+                            )
                             : const SizedBox(); // Hide if no flag selected
                       }),
                       const SizedBox(
