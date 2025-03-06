@@ -12,7 +12,6 @@ class AccessController extends GetxController {
 
   @override
   void onInit() {
-    deleteFlagFromHive();
     getProfileCompletionStatus();
     loadFlag();
     super.onInit();

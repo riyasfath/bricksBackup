@@ -180,4 +180,11 @@ class Assets {
   static const String onboardImgTwo = 'assets/onboard_img_2.png';
   static const String onboardImgThree = 'assets/onboard_img_3.png';
   static const String onboardImgFour = 'assets/onboard_img_4.png';
+  // Flags
+
+  static const String indiaFlag = 'assets/images/indianflag.png';
+  static const String ajmanFlag = 'assets/images/ajmanflag.png';
+  static const String saudiArabiaFlag = 'assets/images/saudiarabiaflag.png';
+  static const String quatarFlag = 'assets/images/qatarflag.png';
+  static const String unitedarabemiratesFlag = 'assets/images/uaeflag.png';
 }
