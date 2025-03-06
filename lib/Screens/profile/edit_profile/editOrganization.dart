@@ -19,6 +19,7 @@ class _EditOrganisationState extends State<EditOrganisation> {
   TextEditingController taxNumberController = TextEditingController();
   TextEditingController orgAddressController = TextEditingController();
   TextEditingController orgLocationController = TextEditingController();
+  bool isOrganizationAvailable = false;
 
   @override
   void initState() {
@@ -52,14 +53,18 @@ class _EditOrganisationState extends State<EditOrganisation> {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        title: const Text(
-          'Edit Organization Details',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Appcolors.black,
-            fontSize: 17,
-          ),
-        ),
+        title: Obx(() {
+          return Text(
+            profileController.isOrganizationAvailable.isTrue
+                ? 'Edit Organization Details'
+                : 'Add Organization Details',
+            style: const TextStyle(
+              fontWeight: FontWeight.bold,
+              color: Appcolors.black,
+              fontSize: 17,
+            ),
+          );
+        }),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Appcolors.black),
           onPressed: () {
@@ -194,12 +199,13 @@ class _EditOrganisationState extends State<EditOrganisation> {
                     bankNameController.text,
                     accountNumberController.text,
                     ifscCodeController.text,
-                    // "Dummy Bank", 
-                    // "1234567890", 
-                    // "DUMMY000123", 
+                    // "Dummy Bank",
+                    // "1234567890",
+                    // "DUMMY000123",
                     taxNumberController.text,
                     orgAddressController.text,
                     orgLocationController.text,
+                    profileController.isOrganizationAvailable.value,
                   );
                 },
           child: profileController.editOrganizationLoading.isTrue

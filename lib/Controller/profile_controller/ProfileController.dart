@@ -31,6 +31,7 @@ class ProfileController extends GetxController {
   RxString hiveMobileNumber = ''.obs;
   var errorMessage = ''.obs;
   var organizationList = <OrganizationModel>[].obs;
+  RxBool isOrganizationAvailable = false.obs;
 
   @override
   void onInit() {
@@ -147,6 +148,10 @@ class ProfileController extends GetxController {
 
       if (organisation.isNotEmpty) {
         organizationList.value = organisation;
+        isOrganizationAvailable(true);
+      } else {
+        organizationList.clear();
+        isOrganizationAvailable(false);
       }
     } catch (e) {
       print(e);
@@ -164,6 +169,7 @@ class ProfileController extends GetxController {
     String taxNumber,
     String address,
     String location,
+    bool isOrganizationAvailable,
   ) async {
     try {
       editOrganizationLoading(true);
@@ -177,6 +183,7 @@ class ProfileController extends GetxController {
         taxNumber,
         address,
         location,
+        isOrganizationAvailable,
       );
 
       if (result == null) {

@@ -33,7 +33,10 @@ class OrganizationService {
       Map<String, dynamic> jsonData = response.data;
       List<dynamic> organizationJson = jsonData["data"];
 
-      if (jsonData["status"] == "success") {
+      if (jsonData["status"] == "success" || jsonData["status"] == "1") {
+        if (organizationJson.isEmpty) {
+          return [];
+        }
         return organizationJson
             .map((json) => OrganizationModel.fromJson(json))
             .toList();
@@ -55,9 +58,10 @@ class OrganizationService {
     String taxNumber,
     String address,
     String location,
+    bool isOrganizationAvailable,
   ) async {
-    final dio = Dio();
     try {
+      final dio = Dio();
       final token = await getToken();
 
       if (token == null) {
@@ -82,13 +86,25 @@ class OrganizationService {
         'location': location,
       };
 
-      final response = await dio.patch(
-        ApiConstants.organizationEndpoint,
-        options: options,
-        data: data,
-      );
+      Response response;
 
-      if (response.statusCode == 200) {
+      if (isOrganizationAvailable) {
+        print("patch pppppppppp");
+        response = await dio.patch(
+          ApiConstants.organizationEndpoint,
+          options: options,
+          data: data,
+        );
+      } else {
+        print("post popopopopop");
+        response = await dio.post(
+          ApiConstants.organizationEndpoint,
+          options: options,
+          data: data,
+        );
+      }
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
         return null;
       } else {
         return formatErrorMessages(response.data);

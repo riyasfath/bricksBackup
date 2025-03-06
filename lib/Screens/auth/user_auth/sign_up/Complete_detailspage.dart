@@ -7,7 +7,7 @@ import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class CompleteDetailsPage extends StatefulWidget {
+class CompleteDetailsPage extends StatefulWidget {  
   final String firstnameController;
   final String lastnameController;
   final String emailIdController;
@@ -20,6 +20,7 @@ class CompleteDetailsPage extends StatefulWidget {
   final String taxNumberController;
   final String organizationAddressController;
   final String locationController;
+  final bool isOrgAvailable;
   const CompleteDetailsPage({
     super.key,
     required this.firstnameController,
@@ -34,6 +35,7 @@ class CompleteDetailsPage extends StatefulWidget {
     required this.taxNumberController,
     required this.organizationAddressController,
     required this.locationController,
+    required this.isOrgAvailable,
   });
 
   @override
@@ -56,7 +58,6 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
 
   @override
   void dispose() {
-    countryStateController.dispose();
     stateController.dispose();
     cityController.dispose();
     addressController.dispose();
@@ -81,7 +82,7 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
   @override
   Widget build(BuildContext context) {
     print("-------- organization name ==>");
-    print(widget.organizationNameController);
+    print(widget.isOrgAvailable);
     print(widget.firstnameController);
     UsersignupController usersignupController = Get.put(UsersignupController());
 
@@ -457,6 +458,7 @@ class _CompleteDetailsPageState extends State<CompleteDetailsPage> {
                             pincodeController.text,
                             passwordController.text,
                             confirmpasswordController.text,
+                            widget.isOrgAvailable,
                           );
                         } else {
                           ScaffoldMessenger.of(context)

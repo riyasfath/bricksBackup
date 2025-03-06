@@ -744,34 +744,55 @@ class UserService {
     String password,
     String confirmPassword,
     AccessController accessController,
+    bool isOrgAvailable,
   ) async {
     final dio = Dio();
     try {
-      var data = {
-        'first_name': firstName,
-        'last_name': lastName,
-        'email': emailId,
-        'password': password,
-        'confirm_password': confirmPassword,
-        'profile': {
-          'mobile_number': mobileNumber,
-          'address': address,
-          'city': city,
-          'post_code': pincode,
-          'country': country,
-          'state': state
-        },
-        'organization': {
-          'name': organizationName,
-          'license_number': licenseNumber,
-          'bank_name': bankName,
-          'account_number': accountNumber,
-          'ifsc': ifscCode,
-          'tax_number': taxNumber,
-          'address': organizationAddress,
-          'location': location,
-        }
-      };
+      var data = {};
+
+      if (isOrgAvailable) {
+        data = {
+          'first_name': firstName,
+          'last_name': lastName,
+          'email': emailId,
+          'password': password,
+          'confirm_password': confirmPassword,
+          'profile': {
+            'mobile_number': mobileNumber,
+            'address': address,
+            'city': city,
+            'post_code': pincode,
+            'country': country,
+            'state': state
+          },
+          'organization': {
+            'name': organizationName,
+            'license_number': licenseNumber,
+            'bank_name': bankName,
+            'account_number': accountNumber,
+            'ifsc': ifscCode,
+            'tax_number': taxNumber,
+            'address': organizationAddress,
+            'location': location,
+          }
+        };
+      } else {
+        data = {
+          'first_name': firstName,
+          'last_name': lastName,
+          'email': emailId,
+          'password': password,
+          'confirm_password': confirmPassword,
+          'profile': {
+            'mobile_number': mobileNumber,
+            'address': address,
+            'city': city,
+            'post_code': pincode,
+            'country': country,
+            'state': state
+          }
+        };
+      }
 
       final response = await dio.post(
         ApiConstants.customerSignupEndpoint,

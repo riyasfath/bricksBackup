@@ -30,32 +30,36 @@ class UsersignupController extends GetxController {
     pincode,
     password,
     confirmPassword,
+    isOrgAvailable,
   ) async {
     try {
       isLoading(true);
       String? errorMessage = await UserService.createUserAccount(
-          firstName,
-          lastName,
-          emailId,
-          mobileNumber,
-          organizationName,
-          licenseNumber,
-          bankName,
-          accountNumber,
-          ifscCode,
-          taxNumber,
-          organizationAddress,
-          location,
-          country,
-          state,
-          city,
-          address,
-          pincode,
-          password,
-          confirmPassword,
-          accessController);
+        firstName,
+        lastName,
+        emailId,
+        mobileNumber,
+        organizationName,
+        licenseNumber,
+        bankName,
+        accountNumber,
+        ifscCode,
+        taxNumber,
+        organizationAddress,
+        location,
+        country,
+        state,
+        city,
+        address,
+        pincode,
+        password,
+        confirmPassword,
+        accessController,
+        isOrgAvailable,
+      );
 
       if (errorMessage == null) {
+        print("------------- sign up successfull =====>");
         Get.offAll(() => const SignupSuccessfullPage());
         accessController.isLogin();
       } else {

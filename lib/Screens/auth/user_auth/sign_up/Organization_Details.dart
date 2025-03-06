@@ -271,6 +271,7 @@ class _OrganizationDetailsState extends State<OrganizationDetails> {
                             organizationAddressController:
                                 organizationAddressController.text,
                             locationController: locationController.text,
+                            isOrgAvailable: is_checked,
                           ));
                     },
                     loading: completesignupController.isLoading.isTrue,
