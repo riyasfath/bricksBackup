@@ -92,7 +92,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
                         return accessController.selectedFlag.value.isNotEmpty
                             ? Image.asset(
                                 accessController.selectedFlag.value,
-                                height: 30,
+                                height: 25,
                                 width: 40,
                                 fit: BoxFit.cover,
                               )
