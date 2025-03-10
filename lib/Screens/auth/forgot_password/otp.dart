@@ -5,6 +5,7 @@ import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:pin_code_fields/pin_code_fields.dart';
 
 class OtpScreen extends StatefulWidget {
   final String enteredEmailId;
@@ -20,7 +21,7 @@ class _OtpScreenState extends State<OtpScreen> {
   final ForgotPasswordController forgotPasswordController =
       Get.put(ForgotPasswordController());
   final _formKey = GlobalKey<FormState>();
-  final List<String> otpValues = List.generate(6, (_) => '');
+  final TextEditingController otpController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -93,56 +94,113 @@ class _OtpScreenState extends State<OtpScreen> {
                             ),
                           ),
                           const SizedBox(height: 10),
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: List.generate(6, (index) {
-                              return SizedBox(
-                                width: 50,
-                                height: 50,
-                                child: Center(
-                                  child: TextField(
-                                    maxLength: 1,
-                                    textAlign: TextAlign.center,
-                                    keyboardType: TextInputType.number,
-                                    style: const TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w500,
-                                      color: Appcolors.black,
-                                    ),
-                                    inputFormatters: [
-                                      FilteringTextInputFormatter.digitsOnly
-                                    ],
-                                    decoration: InputDecoration(
-                                      filled: true,
-                                      fillColor: Appcolors.pureWhite,
-                                      counterText: '',
-                                      errorStyle: const TextStyle(height: 0.1),
-                                      border: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(8),
-                                      ),
-                                      focusedBorder: OutlineInputBorder(
-                                        borderSide: const BorderSide(
-                                          color: Appcolors.pureWhite,
-                                        ),
-                                        borderRadius: BorderRadius.circular(8),
-                                      ),
-                                    ),
-                                    onChanged: (value) {
-                                      if (value.isNotEmpty) {
-                                        setState(() {
-                                          otpValues[index] = value;
-                                        });
-                                        FocusScope.of(context).nextFocus();
-                                      } else {
-                                        FocusScope.of(context).previousFocus();
-                                      }
-                                    },
-                                  ),
-                                ),
-                              );
-                            }),
+                          // Row(
+                          //   crossAxisAlignment: CrossAxisAlignment.start,
+                          //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          //   children: List.generate(6, (index) {
+                          //     return SizedBox(
+                          //       width: 50,
+                          //       height: 50,
+                          //       child: Center(
+                          //         child: TextField(
+                          //           maxLength: 1,
+                          //           textAlign: TextAlign.center,
+                          //           keyboardType: TextInputType.number,
+                          //           style: const TextStyle(
+                          //             fontSize: 16,
+                          //             fontWeight: FontWeight.w500,
+                          //             color: Appcolors.black,
+                          //           ),
+                          //           inputFormatters: [
+                          //             FilteringTextInputFormatter.digitsOnly
+                          //           ],
+                          //           decoration: InputDecoration(
+                          //             filled: true,
+                          //             fillColor: Appcolors.pureWhite,
+                          //             counterText: '',
+                          //             errorStyle: const TextStyle(height: 0.1),
+                          //             border: OutlineInputBorder(
+                          //               borderRadius: BorderRadius.circular(8),
+                          //             ),
+                          //             focusedBorder: OutlineInputBorder(
+                          //               borderSide: const BorderSide(
+                          //                 color: Appcolors.pureWhite,
+                          //               ),
+                          //               borderRadius: BorderRadius.circular(8),
+                          //             ),
+                          //           ),
+                          //           onChanged: (value) {
+                          //             if (value.isNotEmpty) {
+                          //               setState(() {
+                          //                 otpValues[index] = value;
+                          //               });
+                          //               FocusScope.of(context).nextFocus();
+                          //             } else {
+                          //               FocusScope.of(context).previousFocus();
+                          //             }
+                          //           },
+                          //         ),
+                          //       ),
+                          //     );
+                          //   }),
+                          // ),
+
+                          // OTP Input Fields
+                          PinCodeTextField(
+                            appContext: context,
+                            length: 6,
+                            controller: otpController,
+                            keyboardType: TextInputType.number,
+                            animationType: AnimationType.fade,
+                            pinTheme: PinTheme(
+                              shape: PinCodeFieldShape.box,
+                              borderRadius: BorderRadius.circular(8),
+                              fieldHeight: 48,
+                              fieldWidth: 50,
+                              activeFillColor: Appcolors.pureWhite,
+                              inactiveFillColor: Appcolors.pureWhite,
+                              selectedFillColor: Appcolors.pureWhite,
+                              activeColor: Appcolors.yellowOrange,
+                              inactiveColor: Colors.grey,
+                              selectedColor: Appcolors.yellowOrange,
+                            ),
+                            animationDuration:
+                                const Duration(milliseconds: 300),
+                            enableActiveFill: true,
+                            onCompleted: (value) {},
+                            onChanged: (value) {},
                           ),
+                          const SizedBox(height: 15),
+                          const Center(
+                            child: Text(
+                              'Didn’t get the OTP?',
+                              style: TextStyle(
+                                color: Appcolors.white,
+                                fontSize: 12,
+                                fontWeight: FontWeight.normal,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 25),
+                          Center(
+                            child: InkWell(
+                              onTap: () {
+                                forgotPasswordController.postRequestOtp(
+                                  widget.enteredEmailId,
+                                  context,
+                                );
+                              },
+                              child: const Text(
+                                'Resend OTP via email',
+                                style: TextStyle(
+                                  color: Appcolors.white,
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ),
+
                           const SizedBox(height: 20),
                           SizedBox(
                             width: double.infinity,
@@ -150,8 +208,9 @@ class _OtpScreenState extends State<OtpScreen> {
                             child: Obx(
                               () => ElevatedButton(
                                 onPressed: () async {
-                                  if (_formKey.currentState!.validate()) {
-                                    String otp = otpValues.join();
+                                  if (_formKey.currentState!.validate() &&
+                                      otpController.text.length == 6) {
+                                    String otp = otpController.text;
 
                                     forgotPasswordController.postVerifyOtp(
                                       widget.enteredEmailId,
@@ -186,36 +245,7 @@ class _OtpScreenState extends State<OtpScreen> {
                               ),
                             ),
                           ),
-                          const SizedBox(height: 15),
-                          const Center(
-                            child: Text(
-                              'Didn’t get the OTP?',
-                              style: TextStyle(
-                                color: Appcolors.white,
-                                fontSize: 12,
-                                fontWeight: FontWeight.normal,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 25),
-                          Center(
-                            child: InkWell(
-                              onTap: () {
-                                forgotPasswordController.postRequestOtp(
-                                  widget.enteredEmailId,
-                                  context,
-                                );
-                              },
-                              child: const Text(
-                                'Resend OTP via email',
-                                style: TextStyle(
-                                  color: Appcolors.white,
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ),
-                          ),
+
                           const SizedBox(height: 50),
                           SizedBox(
                             height: 50,

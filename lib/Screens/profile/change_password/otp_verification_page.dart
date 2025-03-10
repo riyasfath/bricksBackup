@@ -3,6 +3,7 @@ import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:pin_code_fields/pin_code_fields.dart';
 
 class OtpverificationPage extends StatefulWidget {
   final String registeredEmailId;
@@ -19,7 +20,7 @@ class _OtpverificationPageState extends State<OtpverificationPage> {
   bool passwordVisible = true;
   bool confirmPasswordVisible = true;
   final _formKey = GlobalKey<FormState>();
-  final List<String> otpValues = List.generate(6, (_) => '');
+  final TextEditingController otpController = TextEditingController();
   final ChangepasswordController changepasswordcontroller =
       Get.put(ChangepasswordController());
 
@@ -85,55 +86,29 @@ class _OtpverificationPageState extends State<OtpverificationPage> {
                       ),
                     ),
                     const SizedBox(height: 10),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: List.generate(6, (index) {
-                        return SizedBox(
-                          width: 50,
-                          height: 50,
-                          child: Center(
-                            child: TextField(
-                              maxLength: 1,
-                              textAlign: TextAlign.center,
-                              keyboardType: TextInputType.number,
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500,
-                                color: Appcolors.textGrey,
-                              ),
-                              inputFormatters: [
-                                FilteringTextInputFormatter.digitsOnly
-                              ],
-                              decoration: InputDecoration(
-                                filled: true,
-                                fillColor: Appcolors.pureWhite,
-                                counterText: '',
-                                errorStyle: const TextStyle(height: 0.1),
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderSide: const BorderSide(
-                                    color: Appcolors.textGrey,
-                                  ),
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                              ),
-                              onChanged: (value) {
-                                if (value.isNotEmpty) {
-                                  setState(() {
-                                    otpValues[index] = value;
-                                  });
-                                  FocusScope.of(context).nextFocus();
-                                } else {
-                                  FocusScope.of(context).previousFocus();
-                                }
-                              },
-                            ),
-                          ),
-                        );
-                      }),
+                    // OTP Input Fields
+                    PinCodeTextField(
+                      appContext: context,
+                      length: 6,
+                      controller: otpController,
+                      keyboardType: TextInputType.number,
+                      animationType: AnimationType.fade,
+                      pinTheme: PinTheme(
+                        shape: PinCodeFieldShape.box,
+                        borderRadius: BorderRadius.circular(8),
+                        fieldHeight: 48,
+                        fieldWidth: 50,
+                        activeFillColor: Appcolors.pureWhite,
+                        inactiveFillColor: Appcolors.pureWhite,
+                        selectedFillColor: Appcolors.pureWhite,
+                        activeColor: Appcolors.forestGreen,
+                        inactiveColor: Colors.grey,
+                        selectedColor: Appcolors.forestGreen,
+                      ),
+                      animationDuration: const Duration(milliseconds: 300),
+                      enableActiveFill: true,
+                      onCompleted: (value) {},
+                      onChanged: (value) {},
                     ),
                     const SizedBox(height: 30),
                     const Center(
@@ -171,8 +146,9 @@ class _OtpverificationPageState extends State<OtpverificationPage> {
                       child: Obx(
                         () => ElevatedButton(
                           onPressed: () async {
-                            if (_formKey.currentState!.validate()) {
-                              String otp = otpValues.join();
+                            if (_formKey.currentState!.validate() &&
+                                otpController.text.length == 6) {
+                              String otp = otpController.text;
 
                               await changepasswordcontroller.verifyOtp(
                                 otp,
