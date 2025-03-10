@@ -78,7 +78,7 @@ class _UpiNumberInputScreenState extends State<UpiNumberInputScreen> {
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             SizedBox(
-                              width: 130,
+                              width: 140,
                               child: ElevatedButton(
                                 onPressed: () {},
                                 style: ElevatedButton.styleFrom(
@@ -157,8 +157,8 @@ class _UpiNumberInputScreenState extends State<UpiNumberInputScreen> {
                         pinTheme: PinTheme(
                           shape: PinCodeFieldShape.box,
                           borderRadius: BorderRadius.circular(8),
-                          fieldHeight: 50,
-                          fieldWidth: 40,
+                          fieldHeight: 48,
+                          fieldWidth: 50,
                           activeFillColor: Appcolors.pureWhite,
                           inactiveFillColor: Appcolors.pureWhite,
                           selectedFillColor: Appcolors.pureWhite,
