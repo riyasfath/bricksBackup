@@ -2,7 +2,8 @@ import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/Screens/auth/otp_login/Name_Screen.dart';
-import 'package:bricksnmix/Screens/auth/user_login/otp.dart';
+import 'package:bricksnmix/Screens/auth/user_login/OTP_verify.dart';
+
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/services/user_services.dart';
 import 'package:flutter/material.dart';
@@ -26,9 +27,12 @@ class AuthController extends GetxController {
             ),
           );
         }
-        Get.to(() => SemiOTP(
+        Get.to(() => UpiNumberInputScreen(
               enteredEmailId: pEmailId,
             ));
+        // Get.to(() => SemiOTP(
+        //       enteredEmailId: pEmailId,
+        //     ));
         // Get.to(() => AnimatedSemiOTP(
         //       enteredEmailId: pEmailId,
         //     ));
