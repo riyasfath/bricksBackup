@@ -158,7 +158,7 @@ class _MyCartState extends State<MyCart> {
 
                     return Container(
                       width: double.infinity,
-                      height: height * 0.16,
+                      height: height * 0.15,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(color: Appcolors.grey),
@@ -229,10 +229,14 @@ class _MyCartState extends State<MyCart> {
                                       );
                                     },
                                     child: Text(
-                                      cartItem.productName,
+                                      cartItem.productName.length > 22
+                                          ? '${cartItem.productName.substring(0, 22)}...'
+                                          : cartItem.productName,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                       style: const TextStyle(
-                                        fontSize: 14,
                                         fontWeight: FontWeight.bold,
+                                        fontSize: 14,
                                       ),
                                     ),
                                   ),
@@ -246,9 +250,7 @@ class _MyCartState extends State<MyCart> {
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
-                                  SizedBox(
-                                    height: height * 0.01,
-                                  ),
+                                  SizedBox(height: height * 0.008),
                                   // FREE SHIPPING AND DELIVERY CHARGE SECTION
                                   Obx(() {
                                     int enteredQuantity = int.tryParse(
@@ -396,9 +398,7 @@ class _MyCartState extends State<MyCart> {
                                 ],
                               ),
                             ),
-                            SizedBox(
-                              width: width * 0.09,
-                            ),
+                            SizedBox(width: width * 0.09),
                             SizedBox(
                               height: double.infinity,
                               width: width * 0.035,

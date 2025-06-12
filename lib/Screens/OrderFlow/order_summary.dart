@@ -2,6 +2,7 @@ import 'package:bricksnmix/Controller/OrderSummaryController.dart';
 import 'package:bricksnmix/Controller/PaymentController.dart';
 import 'package:bricksnmix/Custom_Widget/showEmptyAlert.dart';
 import 'package:bricksnmix/Screens/OrderFlow/order_requested_page.dart';
+import 'package:bricksnmix/Screens/OrderFlow/payment_screen.dart';
 import 'package:bricksnmix/Screens/address/add_address.dart';
 import 'package:bricksnmix/Screens/address/select_address.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
@@ -316,9 +317,7 @@ class _OrderSummaryState extends State<OrderSummary> {
                           },
                         ),
                         //-----end
-                        const SizedBox(
-                          height: 15,
-                        ),
+                        const SizedBox(height: 15),
                         //---start
                         Container(
                           width: double.infinity,
@@ -658,15 +657,15 @@ class _OrderSummaryState extends State<OrderSummary> {
                               showErrorDialog(context, "Please add address");
                             } else {
                               paymentController.placeOrder();
-                              Get.to(() => const OrderRequestedPage());
-                              // Navigator.push(
-                              //   context,
-                              //   MaterialPageRoute(
-                              //     builder: (context) => PaymentScreen(
-                              //         totalPrice: orderSummaryController
-                              //             .totalPrice.value),
-                              //   ),
-                              // );
+                              // Get.to(() => const OrderRequestedPage());
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => PaymentScreen(
+                                      totalPrice: orderSummaryController
+                                          .totalPrice.value),
+                                ),
+                              );
                             }
                             // setState(() {
                             //   isLoading = true;
