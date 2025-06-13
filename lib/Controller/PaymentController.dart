@@ -1,5 +1,4 @@
 import 'package:bricksnmix/Custom_Widget/snackbar/failure_snackbar.dart';
-import 'package:bricksnmix/Screens/OrderFlow/order_confirmation_page.dart';
 import 'package:bricksnmix/Screens/OrderFlow/order_requested_page.dart';
 import 'package:bricksnmix/services/place_order_services.dart';
 import 'package:get/get.dart';
@@ -8,11 +7,19 @@ class PaymentController extends GetxController {
   var selectedValue = 0.obs;
   var errorMessage = ''.obs;
   RxBool isLoading = false.obs;
+  RxBool isPaymentExpanded = true.obs;
 
   void updateRadioButton(value) {
-    print(value);
     selectedValue(value);
     errorMessage.value = '';
+  }
+
+  void makeisPaymentExpandedFalse() {
+    isPaymentExpanded.value = false;
+  }
+
+  void changePaymentExpanded() {
+    isPaymentExpanded.value = !isPaymentExpanded.value;
   }
 
   void setErrorMessage(String message) {

@@ -49,6 +49,9 @@ class OrderSummaryController extends GetxController {
       if (orderSummaryResponse.products.isNotEmpty) {
         orderSummaryList.value = orderSummaryResponse.products;
 
+        print("offer price = ${orderSummaryResponse.offerPrice}");
+        print("total price = ${orderSummaryResponse.totalPrice}");
+
         deliveryCharge.value = orderSummaryResponse.deliveryCharge;
         actualPrices.value = orderSummaryResponse.actualPrices;
         offerPrice.value = orderSummaryResponse.offerPrice;
