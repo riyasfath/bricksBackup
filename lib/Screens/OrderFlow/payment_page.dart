@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Controller/PaymentController.dart';
+import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
@@ -22,6 +23,8 @@ class PaymentPage extends StatefulWidget {
 }
 
 class _PaymentPageState extends State<PaymentPage> {
+  int _selectedValue = 1;
+
   @override
   Widget build(BuildContext context) {
     final PaymentController paymentController = Get.put(PaymentController());
@@ -41,7 +44,7 @@ class _PaymentPageState extends State<PaymentPage> {
           },
         ),
       ),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
         child: Column(
           children: [
@@ -122,6 +125,69 @@ class _PaymentPageState extends State<PaymentPage> {
                   ),
                 );
               },
+            ),
+            const SizedBox(height: 15),
+            RadioListTile(
+              title: const Text(
+                'Cash on Delivery',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+              subtitle: const Text('Pay at the time of delivery'),
+              secondary: Image.asset(Assets.codImg),
+              value: 1,
+              groupValue: _selectedValue,
+              onChanged: (value) {
+                setState(() {
+                  _selectedValue = value!;
+                });
+              },
+            ),
+            RadioListTile(
+              title: const Text(
+                'Pay Now',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+              subtitle: const Text('Cards, Upi, Wallets'),
+              secondary: Image.asset(Assets.netBankingImg),
+              value: 2,
+              groupValue: _selectedValue,
+              onChanged: (value) {
+                setState(() {
+                  _selectedValue = value!;
+                });
+              },
+            ),
+            const SizedBox(height: 15),
+            GestureDetector(
+              onTap: () {
+                print(_selectedValue);
+              },
+              child: Container(
+                width: double.infinity,
+                height: ResponsiveInfo.isMobile(context) ? 50 : 60,
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: Appcolors.forestGreen,
+                  ),
+                  borderRadius: const BorderRadius.all(Radius.circular(10)),
+                  color: Appcolors.forestGreen,
+                ),
+                child: Stack(
+                  children: [
+                    Align(
+                      alignment: FractionalOffset.center,
+                      child: Text(
+                        "Place Order",
+                        style: TextStyle(
+                          fontSize: ResponsiveInfo.isMobile(context) ? 17 : 17,
+                          color: Appcolors.pureWhite,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+              ),
             ),
           ],
         ),
