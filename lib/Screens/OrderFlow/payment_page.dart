@@ -24,12 +24,16 @@ class PaymentPage extends StatefulWidget {
 
 class _PaymentPageState extends State<PaymentPage> {
   int _selectedValue = 1;
+  final PaymentController paymentController = Get.put(PaymentController());
+
+  @override
+  void initState() {
+    super.initState();
+    paymentController.makeisPaymentExpandedFalse();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final PaymentController paymentController = Get.put(PaymentController());
-    paymentController.makeisPaymentExpandedFalse();
-
     return Scaffold(
       appBar: AppBar(
         title: const Text(
@@ -158,36 +162,43 @@ class _PaymentPageState extends State<PaymentPage> {
               },
             ),
             const SizedBox(height: 15),
-            GestureDetector(
-              onTap: () {
-                print(_selectedValue);
-              },
-              child: Container(
-                width: double.infinity,
-                height: ResponsiveInfo.isMobile(context) ? 50 : 60,
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    color: Appcolors.forestGreen,
-                  ),
-                  borderRadius: const BorderRadius.all(Radius.circular(10)),
-                  color: Appcolors.forestGreen,
-                ),
-                child: Stack(
-                  children: [
-                    Align(
-                      alignment: FractionalOffset.center,
-                      child: Text(
-                        "Place Order",
-                        style: TextStyle(
-                          fontSize: ResponsiveInfo.isMobile(context) ? 17 : 17,
-                          color: Appcolors.pureWhite,
-                          fontWeight: FontWeight.w600,
-                        ),
+            GetBuilder(
+              init: PaymentController(),
+              builder: (controller) {
+                return GestureDetector(
+                  onTap: () {
+                    if (_selectedValue == 2) {
+                      controller.razorpayInitiate();
+                    }
+                  },
+                  child: Container(
+                    width: double.infinity,
+                    height: 50,
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                        color: Appcolors.forestGreen,
                       ),
-                    )
-                  ],
-                ),
-              ),
+                      borderRadius: const BorderRadius.all(Radius.circular(10)),
+                      color: Appcolors.forestGreen,
+                    ),
+                    child: const Stack(
+                      children: [
+                        Align(
+                          alignment: FractionalOffset.center,
+                          child: Text(
+                            "Place Order",
+                            style: TextStyle(
+                              fontSize: 17,
+                              color: Appcolors.pureWhite,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        )
+                      ],
+                    ),
+                  ),
+                );
+              },
             ),
           ],
         ),
