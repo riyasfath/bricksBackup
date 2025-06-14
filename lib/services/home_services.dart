@@ -1,5 +1,4 @@
 import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
-import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/domain/bannerModel.dart';
 import 'package:bricksnmix/domain/bannerProductModel.dart';
 import 'package:bricksnmix/domain/brandModel.dart';
@@ -28,7 +27,6 @@ class HomeServices {
   ) async {
     final dioInstance = Dio();
     final dio.Response response;
-    final token = await getToken();
 
     if (accessController.checkingIsLoggedIn.value) {
       final token = await getToken();

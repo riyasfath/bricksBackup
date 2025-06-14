@@ -1,6 +1,5 @@
 import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/ProductDetailsController.dart';
-import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
 import 'package:bricksnmix/Controller/home_controller/TrendingProductsController.dart';
 import 'package:bricksnmix/Screens/cart/user_cart.dart';
 import 'package:bricksnmix/Screens/product_details/add_to_cart_bottom_sheet.dart';
