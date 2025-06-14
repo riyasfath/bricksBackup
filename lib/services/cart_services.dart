@@ -11,48 +11,27 @@ class CartServices {
   static String SERVER_URL = ApiConfig.baseUrl;
 
   static Future<List<CartModel>> getCart(
-    AccessController accessController
-  ) async {
+      AccessController accessController) async {
     final dioInstance = dio.Dio();
     final dio.Response response;
 
-    if (accessController.checkingIsLoggedIn.value) {
-      final token = await getToken();
+    final token = await getToken();
 
-      if (token == null) {
-        print('No token found');
-        return [];
-      }
-
-      final options = Options(
-        headers: {
-          'Authorization': 'JWT $token',
-        },
-      );
-
-      response = await dioInstance.get(
-        ApiConstants.getCartEndpoint,
-        options: options,
-      );
-    } else {
-      final sessionId = await getStoredSessionId();
-
-      if (sessionId == null) {
-        print("No session id found for this user");
-        return [];
-      }
-
-      final options = Options(
-        headers: {
-          'Cookie': 'sessionid=$sessionId',
-        },
-      );
-
-      response = await dioInstance.get(
-        ApiConstants.getCartEndpoint,
-        options: options,
-      );
+    if (token == null) {
+      print('No token found');
+      return [];
     }
+
+    final options = Options(
+      headers: {
+        'Authorization': 'JWT $token',
+      },
+    );
+
+    response = await dioInstance.get(
+      ApiConstants.getCartEndpoint,
+      options: options,
+    );
 
     if (response.statusCode == 200) {
       Map<String, dynamic> jsonData = response.data;
@@ -71,11 +50,8 @@ class CartServices {
     }
   }
 
-  static Future<String?> addToCart(
-    int pProductId,
-    int pSelectedQuantity,
-    AccessController accessController
-  ) async {
+  static Future<String?> addToCart(int pProductId, int pSelectedQuantity,
+      AccessController accessController) async {
     try {
       final dioInstance = dio.Dio();
       final dio.Response response;
@@ -162,9 +138,7 @@ class CartServices {
   }
 
   static Future<String?> deleteFromCart(
-    int pProductId,
-    AccessController accessController
-  ) async {
+      int pProductId, AccessController accessController) async {
     try {
       final dioInstance = dio.Dio();
       final dio.Response response;
@@ -225,10 +199,7 @@ class CartServices {
   }
 
   static Future<String?> updateCart(
-    int pProductId,
-    int pQuantity,
-    AccessController accessController
-  ) async {
+      int pProductId, int pQuantity, AccessController accessController) async {
     try {
       final dioInstance = dio.Dio();
       final dio.Response response;

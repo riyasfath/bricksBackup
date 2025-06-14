@@ -25,6 +25,12 @@ class PaymentController extends GetxController {
     super.onInit();
   }
 
+  @override
+  void dispose() {
+    _razorpay.clear();
+    super.dispose();
+  }
+
   initiateRazorPay() {
     _razorpay.on(Razorpay.EVENT_PAYMENT_SUCCESS, _handlePaymentSuccess);
     _razorpay.on(Razorpay.EVENT_PAYMENT_ERROR, _handlePaymentError);
@@ -32,8 +38,6 @@ class PaymentController extends GetxController {
   }
 
   void _handlePaymentSuccess(PaymentSuccessResponse response) async {
-    print("_handlePaymentSuccess =====================================>");
-
     String? result = await PaymentServices.confirmRazorpay(
       response.orderId!,
       response.paymentId!,
@@ -43,14 +47,30 @@ class PaymentController extends GetxController {
 
     if (result == null) {
       showCustomSnackbar('Payment Completed');
+      Get.to(() => const OrderRequestedPage());
     } else {
       showFailureSnackbar('Error', "Error Occured");
     }
   }
 
-  void _handlePaymentError(PaymentFailureResponse response) {}
+  void _handlePaymentError(PaymentFailureResponse response) {
+    // Log or handle specific error codes if needed
+    print('Payment failed: ${response.code} | ${response.message}');
 
-  void _handleExternalWallet(ExternalWalletResponse response) {}
+    showFailureSnackbar(
+      'Payment Failed',
+      response.message ?? 'An unknown error occurred during payment.',
+    );
+  }
+
+  void _handleExternalWallet(ExternalWalletResponse response) {
+    print('External Wallet Selected: ${response.walletName}');
+
+    showFailureSnackbar(
+      'External Wallet Selected',
+      'You selected ${response.walletName}. Please complete payment through it.',
+    );
+  }
 
   void updateRadioButton(value) {
     selectedValue(value);
@@ -76,8 +96,6 @@ class PaymentController extends GetxController {
       String? errorMessage = await PlaceOrderServices.placeOrder();
 
       if (errorMessage == null) {
-        // showCustomSnackbar('New Address Created');
-
         Get.to(() => const OrderRequestedPage());
       } else {
         showFailureSnackbar('Error', errorMessage);
@@ -91,7 +109,6 @@ class PaymentController extends GetxController {
 
   Future<void> razorpayInitiate() async {
     try {
-      print("razorpay initiate function called===");
       isRazorpayInitiateLoading(true);
 
       RazorpayInitiateResponse? response =
@@ -126,7 +143,8 @@ class PaymentController extends GetxController {
     var options = {
       'key': razorPayKey,
       'amount': amount,
-      'name': 'Company Name',
+      'name': 'Bricksnmix',
+      'image': 'assets/bricknmixlogo.png',
       'order_id': orderId,
       'description': 'Description for order',
       'timeout': 60,

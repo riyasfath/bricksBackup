@@ -191,4 +191,5 @@ class Assets {
   // Arrows
   static const String downArrow = 'assets/black_down_arrow.png';
   static const String upArrow = 'assets/black_up_arrow.png';
+  static const String razorpayBricksLogo = 'assets/bricknmixlogo.png';
 }

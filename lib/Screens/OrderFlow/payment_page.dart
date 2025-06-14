@@ -1,5 +1,4 @@
 import 'package:bricksnmix/Controller/PaymentController.dart';
-import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
@@ -169,6 +168,8 @@ class _PaymentPageState extends State<PaymentPage> {
                   onTap: () {
                     if (_selectedValue == 2) {
                       controller.razorpayInitiate();
+                    } else {
+                      controller.placeOrder();
                     }
                   },
                   child: Container(
@@ -181,20 +182,42 @@ class _PaymentPageState extends State<PaymentPage> {
                       borderRadius: const BorderRadius.all(Radius.circular(10)),
                       color: Appcolors.forestGreen,
                     ),
-                    child: const Stack(
-                      children: [
-                        Align(
-                          alignment: FractionalOffset.center,
-                          child: Text(
-                            "Place Order",
-                            style: TextStyle(
-                              fontSize: 17,
-                              color: Appcolors.pureWhite,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        )
-                      ],
+                    child: Center(
+                      child: Obx(() => _selectedValue == 2
+                          ? controller.isRazorpayInitiateLoading.value
+                              ? const SizedBox(
+                                  width: 22,
+                                  height: 22,
+                                  child: CircularProgressIndicator(
+                                    color: Appcolors.pureWhite,
+                                    strokeWidth: 2.5,
+                                  ),
+                                )
+                              : const Text(
+                                  "Place Order",
+                                  style: TextStyle(
+                                    fontSize: 17,
+                                    color: Appcolors.pureWhite,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                )
+                          : controller.isLoading.value
+                              ? const SizedBox(
+                                  width: 22,
+                                  height: 22,
+                                  child: CircularProgressIndicator(
+                                    color: Appcolors.pureWhite,
+                                    strokeWidth: 2.5,
+                                  ),
+                                )
+                              : const Text(
+                                  "Place Order",
+                                  style: TextStyle(
+                                    fontSize: 17,
+                                    color: Appcolors.pureWhite,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                )),
                     ),
                   ),
                 );

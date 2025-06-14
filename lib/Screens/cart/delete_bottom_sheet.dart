@@ -103,15 +103,15 @@ void showDeleteBottomSheet(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          productName,
+                          productName.length > 22
+                              ? '${productName.substring(0, 22)}...'
+                              : productName,
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 18,
                           ),
                         ),
-                        SizedBox(
-                          height: height * 0.01,
-                        ),
+                        SizedBox(height: height * 0.01),
                         Text(
                           " ₹ ${totalPrice.toStringAsFixed(2)}",
                           style: const TextStyle(
