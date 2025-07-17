@@ -64,6 +64,7 @@ class CartController extends GetxController {
     Future.microtask(() => getCartProduct());
     cartBox = Hive.box<CartCountItems>('cartCountBox');
     loadCartCount();
+    getCartProduct();
     super.onInit();
   }
 

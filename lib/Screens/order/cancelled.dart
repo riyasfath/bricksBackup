@@ -271,10 +271,14 @@ class _CancelledOrderState extends State<CancelledOrder> {
                                             CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            order.name,
+                                            order.name.length > 16
+                                                ? '${order.name.substring(0, 16)}...'
+                                                : order.name,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
                                             style: TextStyle(
-                                              fontSize: width * 0.04,
                                               fontWeight: FontWeight.bold,
+                                              fontSize: width * 0.04,
                                             ),
                                           ),
                                           SizedBox(height: height * 0.01),
@@ -319,7 +323,6 @@ class _CancelledOrderState extends State<CancelledOrder> {
                         ),
                       ),
                     ),
-                    
                   ],
                 ),
               );

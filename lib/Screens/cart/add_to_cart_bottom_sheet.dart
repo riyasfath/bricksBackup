@@ -29,7 +29,6 @@ void showAddToCartFromHomeBottomSheet(
   Get.lazyPut(() => WishlistController());
 
   final CartController cartController = Get.find<CartController>();
-  final WishlistController wishlistController = Get.find<WishlistController>();
   print("image url : $productImages");
   showModalBottomSheet<void>(
     context: context,
@@ -86,7 +85,7 @@ void showAddToCartFromHomeBottomSheet(
                       width: width * 0.33,
                       child: Uri.tryParse(productImages!)?.isAbsolute == true
                           ? Image.network(
-                              productImages!,
+                              productImages,
                               height: 100,
                               width: 100,
                               fit: BoxFit.cover,
@@ -119,7 +118,11 @@ void showAddToCartFromHomeBottomSheet(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          productName,
+                          productName.length > 20
+                              ? '${productName.substring(0, 20)}...'
+                              : productName,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 18,

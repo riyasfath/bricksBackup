@@ -190,4 +190,10 @@ class ApiConstants {
 
   // agent code
   static String addAgentCodeEndpoint = '$SERVER_URL/accounts/agent/';
+
+  // Payment Gateway
+  static String razorpayInitiateEndpoint =
+      '$SERVER_URL/orders/place-order/razorpay/initiate/';
+  static String razorpayConfirmEndpoint =
+      '$SERVER_URL/orders/place-order/razorpay/confirm/';
 }

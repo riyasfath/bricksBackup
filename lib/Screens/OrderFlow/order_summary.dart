@@ -1,7 +1,7 @@
 import 'package:bricksnmix/Controller/OrderSummaryController.dart';
 import 'package:bricksnmix/Controller/PaymentController.dart';
 import 'package:bricksnmix/Custom_Widget/showEmptyAlert.dart';
-import 'package:bricksnmix/Screens/OrderFlow/order_requested_page.dart';
+import 'package:bricksnmix/Screens/OrderFlow/payment_page.dart';
 import 'package:bricksnmix/Screens/address/add_address.dart';
 import 'package:bricksnmix/Screens/address/select_address.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
@@ -203,9 +203,7 @@ class _OrderSummaryState extends State<OrderSummary> {
                             );
                           },
                         ),
-                        const SizedBox(
-                          height: 10,
-                        ),
+                        const SizedBox(height: 10),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -316,9 +314,7 @@ class _OrderSummaryState extends State<OrderSummary> {
                           },
                         ),
                         //-----end
-                        const SizedBox(
-                          height: 15,
-                        ),
+                        const SizedBox(height: 15),
                         //---start
                         Container(
                           width: double.infinity,
@@ -640,87 +636,114 @@ class _OrderSummaryState extends State<OrderSummary> {
                           ),
                         ),
                         //---end
-                        const SizedBox(
-                          height: 15,
-                        ),
+                        const SizedBox(height: 15),
                         GestureDetector(
                           onTap: () {
-                            // Navigator.push(
-                            //   context,
-                            //   MaterialPageRoute(
-                            //     builder: (context) => PaymentScreen(
-                            //       totalPrice:
-                            //           orderSummaryController.totalPrice.value,
-                            //     ),
-                            //   ),
-                            // );
                             if (orderSummaryController.addressList.isEmpty) {
                               showErrorDialog(context, "Please add address");
                             } else {
-                              paymentController.placeOrder();
-                              Get.to(() => const OrderRequestedPage());
-                              // Navigator.push(
-                              //   context,
-                              //   MaterialPageRoute(
-                              //     builder: (context) => PaymentScreen(
-                              //         totalPrice: orderSummaryController
-                              //             .totalPrice.value),
-                              //   ),
-                              // );
+                              Get.to(() => PaymentPage(
+                                    price: orderSummaryController.offerPrice
+                                        .toString(),
+                                    quantity: orderSummaryController.quantity
+                                        .toString(),
+                                    deliveryCharge: orderSummaryController
+                                        .deliveryCharge
+                                        .toString(),
+                                    totalPrice: orderSummaryController
+                                        .totalPrice
+                                        .toString(),
+                                  ));
                             }
-                            // setState(() {
-                            //   isLoading = true;
-                            // });
-
-                            // Future.delayed(const Duration(seconds: 3), () {
-                            //   setState(() {
-                            //     isLoading = false;
-                            //   });
-
-                            //   Get.to(() => const OrderRequestedPage());
-                            // });
                           },
                           child: Container(
                             width: double.infinity,
                             height: ResponsiveInfo.isMobile(context) ? 50 : 60,
                             decoration: BoxDecoration(
                               border: Border.all(
-                                color: isLoading
-                                    ? Appcolors.buttonDisableColor
-                                    : Appcolors.forestGreen,
+                                color: Appcolors.forestGreen,
                               ),
                               borderRadius:
                                   const BorderRadius.all(Radius.circular(10)),
-                              color: isLoading
-                                  ? Appcolors.buttonDisableColor
-                                  : Appcolors.forestGreen,
+                              color: Appcolors.forestGreen,
                             ),
                             child: Stack(
                               children: [
                                 Align(
                                   alignment: FractionalOffset.center,
-                                  child: isLoading
-                                      ? const CircularProgressIndicator(
-                                          valueColor:
-                                              AlwaysStoppedAnimation<Color>(
-                                                  Appcolors.navyBlue),
-                                        )
-                                      : Text(
-                                          "Place Order",
-                                          style: TextStyle(
-                                            fontSize:
-                                                ResponsiveInfo.isMobile(context)
-                                                    ? 17
-                                                    : 17,
-                                            color: Appcolors.pureWhite,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
+                                  child: Text(
+                                    "Continue",
+                                    style: TextStyle(
+                                      fontSize: ResponsiveInfo.isMobile(context)
+                                          ? 17
+                                          : 17,
+                                      color: Appcolors.pureWhite,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
                                 )
                               ],
                             ),
                           ),
                         ),
+                        // GestureDetector(
+                        //   onTap: () {
+                        //     if (orderSummaryController.addressList.isEmpty) {
+                        //       showErrorDialog(context, "Please add address");
+                        //     } else {
+                        //       paymentController.placeOrder();
+                        //       // Get.to(() => const OrderRequestedPage());
+                        //       Navigator.push(
+                        //         context,
+                        //         MaterialPageRoute(
+                        //           builder: (context) => PaymentScreen(
+                        //               totalPrice: orderSummaryController
+                        //                   .totalPrice.value),
+                        //         ),
+                        //       );
+                        //     }
+                        //   },
+                        //   child: Container(
+                        //     width: double.infinity,
+                        //     height: ResponsiveInfo.isMobile(context) ? 50 : 60,
+                        //     decoration: BoxDecoration(
+                        //       border: Border.all(
+                        //         color: isLoading
+                        //             ? Appcolors.buttonDisableColor
+                        //             : Appcolors.forestGreen,
+                        //       ),
+                        //       borderRadius:
+                        //           const BorderRadius.all(Radius.circular(10)),
+                        //       color: isLoading
+                        //           ? Appcolors.buttonDisableColor
+                        //           : Appcolors.forestGreen,
+                        //     ),
+                        //     child: Stack(
+                        //       children: [
+                        //         Align(
+                        //           alignment: FractionalOffset.center,
+                        //           child: isLoading
+                        //               ? const CircularProgressIndicator(
+                        //                   valueColor:
+                        //                       AlwaysStoppedAnimation<Color>(
+                        //                           Appcolors.navyBlue),
+                        //                 )
+                        //               : Text(
+                        //                   "Place Order",
+                        //                   style: TextStyle(
+                        //                     fontSize:
+                        //                         ResponsiveInfo.isMobile(context)
+                        //                             ? 17
+                        //                             : 17,
+                        //                     color: Appcolors.pureWhite,
+                        //                     fontWeight: FontWeight.w600,
+                        //                   ),
+                        //                 ),
+                        //         )
+                        //       ],
+                        //     ),
+                        //   ),
+                        // ),
                       ],
                     ),
                   ),

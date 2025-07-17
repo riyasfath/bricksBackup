@@ -117,9 +117,15 @@ class OrderProductDetailsPage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    order.name,
+                    order.name.length > 22
+                        ? '${order.name.substring(0, 22)}...'
+                        : order.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                        fontSize: width * 0.04, fontWeight: FontWeight.bold),
+                      fontWeight: FontWeight.bold,
+                      fontSize: width * 0.04,
+                    ),
                   ),
                   Text(
                     "Quantity - ${order.quantity}",
