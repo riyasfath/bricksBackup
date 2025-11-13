@@ -9,6 +9,7 @@ class PaymentPage extends StatefulWidget {
   final String quantity;
   final String deliveryCharge;
   final String totalPrice;
+
   const PaymentPage({
     super.key,
     required this.price,
@@ -35,130 +36,117 @@ class _PaymentPageState extends State<PaymentPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Payments',
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+        title: Text(
+          'Payments'.tr,
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
         ),
         centerTitle: true,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-            Get.back();
-          },
+          onPressed: () => Get.back(),
         ),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
         child: Column(
           children: [
-            Obx(
-              () {
-                return GestureDetector(
-                  onTap: () {
-                    paymentController.changePaymentExpanded();
-                  },
-                  child: Container(
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      color: Appcolors.forestGreenLighterDisableColor,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Column(
-                      children: [
-                        const SizedBox(height: 5),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 10, vertical: 12),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              const Text(
-                                "Total Amount",
-                                style: TextStyle(
-                                  color: Appcolors.forestGreen,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 16,
-                                ),
-                              ),
-                              const SizedBox(width: 10),
-                              Image.asset(
-                                paymentController.isPaymentExpanded.value
-                                    ? Assets.upArrow
-                                    : Assets.downArrow,
+            Obx(() {
+              return GestureDetector(
+                onTap: paymentController.changePaymentExpanded,
+                child: Container(
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: Appcolors.forestGreenLighterDisableColor,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 5),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 12),
+                        child: Row(
+                          children: [
+                            Text(
+                              "Total Amount".tr,
+                              style: TextStyle(
                                 color: Appcolors.forestGreen,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 16,
                               ),
-                              const Spacer(),
-                              Text(
+                            ),
+                            const SizedBox(width: 10),
+                            Image.asset(
+                              paymentController.isPaymentExpanded.value
+                                  ? Assets.upArrow
+                                  : Assets.downArrow,
+                              color: Appcolors.forestGreen,
+                            ),
+                            const Spacer(),
+                            Text(
+                              "₹ ${widget.totalPrice}",
+                              style: const TextStyle(
+                                color: Appcolors.forestGreen,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 16,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 5),
+                      if (paymentController.isPaymentExpanded.value)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          child: Column(
+                            children: [
+                              rowWidgets("Price".tr, "₹ ${widget.price}"),
+                              const SizedBox(height: 4),
+                              rowWidgets("Quantity".tr, widget.quantity),
+                              const SizedBox(height: 4),
+                              rowWidgets(
+                                "Delivery Charge".tr,
+                                widget.deliveryCharge == "0.0"
+                                    ? "Free".tr
+                                    : "₹ ${widget.deliveryCharge}",
+                              ),
+                              const Divider(
+                                  color: Appcolors.forestGreen, thickness: 1),
+                              rowWidgets(
+                                "Grand Total".tr,
                                 "₹ ${widget.totalPrice}",
-                                style: const TextStyle(
-                                  color: Appcolors.forestGreen,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 16,
-                                ),
                               ),
+                              const SizedBox(height: 15),
                             ],
                           ),
                         ),
-                        const SizedBox(height: 5),
-                        if (paymentController.isPaymentExpanded.value)
-                          SizedBox(
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                              ),
-                              child: Column(
-                                children: [
-                                  rowWidgets("Price", "₹ ${widget.price}"),
-                                  const SizedBox(height: 4),
-                                  rowWidgets("Quantity", widget.quantity),
-                                  const SizedBox(height: 4),
-                                  rowWidgets(
-                                      "Delivery Charge",
-                                      widget.deliveryCharge == "0.0"
-                                          ? "Free"
-                                          : widget.deliveryCharge),
-                                  const SizedBox(height: 15),
-                                ],
-                              ),
-                            ),
-                          )
-                      ],
-                    ),
+                    ],
                   ),
-                );
-              },
-            ),
+                ),
+              );
+            }),
             const SizedBox(height: 15),
             RadioListTile(
-              title: const Text(
-                'Cash on Delivery',
-                style: TextStyle(fontWeight: FontWeight.bold),
+              title: Text(
+                'Cash on Delivery'.tr,
+                style: const TextStyle(fontWeight: FontWeight.bold),
               ),
-              subtitle: const Text('Pay at the time of delivery'),
+              subtitle: Text('Pay at the time of delivery'.tr),
               secondary: Image.asset(Assets.codImg),
               value: 1,
               groupValue: _selectedValue,
-              onChanged: (value) {
-                setState(() {
-                  _selectedValue = value!;
-                });
-              },
+              onChanged: (value) => setState(() => _selectedValue = value!),
             ),
             RadioListTile(
-              title: const Text(
-                'Pay Now',
-                style: TextStyle(fontWeight: FontWeight.bold),
+              title: Text(
+                'Pay Now'.tr,
+                style: const TextStyle(fontWeight: FontWeight.bold),
               ),
-              subtitle: const Text('Cards, Upi, Wallets'),
+              subtitle: Text('Cards, UPI, Wallets'.tr),
               secondary: Image.asset(Assets.netBankingImg),
               value: 2,
               groupValue: _selectedValue,
-              onChanged: (value) {
-                setState(() {
-                  _selectedValue = value!;
-                });
-              },
+              onChanged: (value) => setState(() => _selectedValue = value!),
             ),
             const SizedBox(height: 15),
             GetBuilder(
@@ -176,11 +164,8 @@ class _PaymentPageState extends State<PaymentPage> {
                     width: double.infinity,
                     height: 50,
                     decoration: BoxDecoration(
-                      border: Border.all(
-                        color: Appcolors.forestGreen,
-                      ),
-                      borderRadius: const BorderRadius.all(Radius.circular(10)),
                       color: Appcolors.forestGreen,
+                      borderRadius: BorderRadius.circular(10),
                     ),
                     child: Center(
                       child: Obx(() => _selectedValue == 2
@@ -230,7 +215,7 @@ class _PaymentPageState extends State<PaymentPage> {
   }
 }
 
-Widget rowWidgets(key, value) {
+Widget rowWidgets(String key, String value) {
   return Row(
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
     children: [
@@ -249,7 +234,7 @@ Widget rowWidgets(key, value) {
           fontWeight: FontWeight.w500,
           fontSize: 15,
         ),
-      )
+      ),
     ],
   );
 }

@@ -27,7 +27,7 @@ class BrandSection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "Brands",
+              "Brands".tr,
               maxLines: 1,
               style: const TextStyle(
                 color: Appcolors.black,

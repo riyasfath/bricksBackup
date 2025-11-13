@@ -1,11 +1,8 @@
 import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Screens/Home.dart';
-import 'package:bricksnmix/Screens/Seller/seller_home_page.dart';
 import 'package:bricksnmix/generated/appColors.dart';
-import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/services/user_services.dart';
-import 'package:bricksnmix/utils/web_socket.dart';
 import 'package:dio/dio.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';

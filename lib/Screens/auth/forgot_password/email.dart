@@ -98,45 +98,48 @@ class _EmailScreenSectionState extends State<EmailScreenSection> {
                             ),
                           ),
                           const SizedBox(height: 50),
-                          SizedBox(
-                            width: double.infinity,
-                            height: 40,
-                            child: TextFormField(
-                              cursorColor: Appcolors.black,
-                              controller: _emailController,
-                              decoration: const InputDecoration(
-                                hintText: "Enter Your Email Id",
-                                errorStyle: TextStyle(
-                                  height: 0.1,
-                                ),
-                                hintStyle: TextStyle(
-                                  fontSize: 13,
-                                  color: Appcolors.textcolor,
-                                ),
-                                filled: true,
-                                fillColor: Appcolors.pureWhite,
-                                contentPadding: EdgeInsets.symmetric(
-                                  vertical: 16.0,
-                                  horizontal: 10.0,
-                                ),
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.all(
-                                    Radius.circular(6),
-                                  ),
-                                  borderSide: BorderSide.none,
-                                ),
-                              ),
-                              validator: (value) {
-                                if (value == null || value.isEmpty) {
-                                  return 'Please enter your email';
-                                }
-                                if (!RegExp(r'^[^@]+@gmail\.com$')
-                                    .hasMatch(value)) {
-                                  return 'Please enter a valid email';
-                                }
-                                return null;
-                              },
+                          TextFormField(
+                            cursorColor: Appcolors.black,
+                            controller: _emailController,
+                            keyboardType: TextInputType.emailAddress,
+                            style: const TextStyle(
+                              color: Appcolors.black,
+                              fontSize: 14,
+                              height: 1.5, // ✅ fixes clipping
                             ),
+                            decoration: const InputDecoration(
+                              hintText: "abcd@gmail.com",
+                              errorStyle: TextStyle(height: 0.1),
+                              hintStyle: TextStyle(
+                                fontSize: 13,
+                                color: Appcolors.textcolor,
+                              ),
+                              filled: true,
+                              fillColor: Appcolors.pureWhite,
+                              isDense: false,
+                              contentPadding: EdgeInsets.symmetric(
+                                vertical: 14.0,
+                                horizontal: 12.0,
+                              ),
+                              border: OutlineInputBorder(
+                                borderRadius:
+                                    BorderRadius.all(Radius.circular(10)),
+                                borderSide: BorderSide.none,
+                              ),
+                            ),
+                            textAlignVertical: TextAlignVertical.center,
+                            validator: (value) {
+                              if (value == null || value.trim().isEmpty) {
+                                return 'Please enter your email';
+                              }
+                              final emailRegex = RegExp(
+                                r'^[a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
+                              );
+                              if (!emailRegex.hasMatch(value.trim())) {
+                                return 'Please enter a valid email';
+                              }
+                              return null;
+                            },
                           ),
                           const SizedBox(height: 25),
                           SizedBox(

@@ -17,7 +17,6 @@ class CategoryList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      // homeCategoryController.onInit();
       if (homeCategoryController.isLoading.value) {
         return const Center(child: CircularProgressIndicator());
       }
@@ -29,84 +28,96 @@ class CategoryList extends StatelessWidget {
       if (homeCategoryController.categories.isEmpty) {
         return const Center(child: Text('No categories found'));
       }
-      return ListView.builder(
+
+      return ListView.separated(
+        physics: const BouncingScrollPhysics(),
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
         itemCount: homeCategoryController.categories.length,
+        separatorBuilder: (context, index) => const SizedBox(height: 8),
         itemBuilder: (context, index) {
           var category = homeCategoryController.categories[index];
+
           return InkWell(
+            borderRadius: BorderRadius.circular(10),
             onTap: () {
-              homeCategoryController.fetchSubCategoriesWithCategory(category.id);
-              // Get.to(() => const ShoppingPage());
-              Get.to(() => SubCategoriesScreen(
-                    categoryName: category.name,
-                  ));
+              homeCategoryController
+                  .fetchSubCategoriesWithCategory(category.id);
+              Get.to(() => SubCategoriesScreen(categoryName: category.name));
             },
-            child: Padding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 8.0, vertical: 5.0),
-              child: Container(
-                height: 50,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: Appcolors.grey),
-                ),
-                child: Row(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: homeCategoryController.categories[index].image !=
-                                  null &&
-                              homeCategoryController
-                                  .categories[index].image!.isNotEmpty
-                          ? Image.network(
-                              Uri.tryParse(homeCategoryController
-                                              .categories[index].image!)
-                                          ?.isAbsolute ==
-                                      true
-                                  ? homeCategoryController
-                                      .categories[index].image!
-                                  : Uri.parse(homeCategoryController
-                                          .categories[index].image!
-                                          .replaceFirst(RegExp(r'^/+'), ""))
-                                      .toString(),
-                              height: 30,
-                              width: 30,
-                              fit: BoxFit.cover,
-                              loadingBuilder:
-                                  (context, child, loadingProgress) {
-                                if (loadingProgress == null) {
-                                  return child;
-                                } else {
-                                  return const Center(
-                                    child: CircularProgressIndicator(),
-                                  );
-                                }
-                              },
-                              errorBuilder: (context, error, stackTrace) {
-                                return Image.asset(Assets.noImageAvailable);
-                              },
-                            )
-                          : Image.asset(Assets.noImageAvailable),
-                    ),
-                    Expanded(
-                      child: Text(
-                        category.name,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                          color: Appcolors.black,
-                        ),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: Appcolors.grey.shade300),
+                color: Appcolors.pureWhite,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black12,
+                    blurRadius: 4,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: Row(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(6),
+                    child: category.image != null && category.image!.isNotEmpty
+                        ? Image.network(
+                            Uri.tryParse(category.image!)?.isAbsolute == true
+                                ? category.image!
+                                : Uri.parse(category.image!
+                                        .replaceFirst(RegExp(r'^/+'), ""))
+                                    .toString(),
+                            height: 40,
+                            width: 40,
+                            fit: BoxFit.cover,
+                            loadingBuilder: (context, child, progress) {
+                              if (progress == null) return child;
+                              return Container(
+                                height: 40,
+                                width: 40,
+                                alignment: Alignment.center,
+                                child: const SizedBox(
+                                  height: 18,
+                                  width: 18,
+                                  child:
+                                      CircularProgressIndicator(strokeWidth: 2),
+                                ),
+                              );
+                            },
+                            errorBuilder: (context, error, stackTrace) {
+                              return Image.asset(
+                                Assets.noImageAvailable,
+                                height: 40,
+                                width: 40,
+                                fit: BoxFit.cover,
+                              );
+                            },
+                          )
+                        : Image.asset(
+                            Assets.noImageAvailable,
+                            height: 40,
+                            width: 40,
+                            fit: BoxFit.cover,
+                          ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      category.name,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: Appcolors.black,
                       ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                    const Padding(
-                      padding: EdgeInsets.only(right: 8.0),
-                      child: Icon(
-                        Icons.arrow_forward_ios,
-                        size: 16,
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                  const Icon(Icons.arrow_forward_ios,
+                      size: 16, color: Appcolors.grey),
+                ],
               ),
             ),
           );

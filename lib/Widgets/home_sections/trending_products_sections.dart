@@ -60,7 +60,7 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
                   padding:
                       EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 8 : 12),
                   child: Text(
-                    "Trending Products",
+                    "Trending Products".tr,
                     maxLines: 1,
                     style: const TextStyle(
                       fontSize: 15,
@@ -347,9 +347,9 @@ class _TrendingProductsSectionsState extends State<TrendingProductsSections> {
                                                   2,
                                                 ),
                                               ),
-                                              child: const Center(
+                                              child: Center(
                                                 child: Text(
-                                                  "Add",
+                                                  "Add".tr,
                                                   style: TextStyle(
                                                     color: Appcolors.pureWhite,
                                                     fontSize: 10,

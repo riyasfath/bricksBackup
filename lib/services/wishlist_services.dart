@@ -256,19 +256,15 @@ class WishlistServices {
             orElse: () => "no session id found",
           );
 
-          if (sessionId != null) {
-            final sessionIdValue = sessionId
-                .split(';')
-                .firstWhere(
-                  (part) => part.contains('sessionid'),
-                )
-                .split('=')
-                .last;
+          final sessionIdValue = sessionId
+              .split(';')
+              .firstWhere(
+                (part) => part.contains('sessionid'),
+              )
+              .split('=')
+              .last;
 
-            await storeSessionId(sessionIdValue);
-          } else {
-            print('Session ID not found in cookies.');
-          }
+          await storeSessionId(sessionIdValue);
         } else {
           print('No cookies in response headers.');
         }

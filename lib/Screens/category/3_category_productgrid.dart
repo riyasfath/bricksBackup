@@ -246,9 +246,7 @@ class _CategoryProductGridSectionState
                                                       .spaceBetween,
                                               children: [
                                                 Text(
-                                                  product.price != null
-                                                      ? " ₹${product.price}"
-                                                      : " ₹0",
+                                                  " ₹${product.price}",
                                                   style: const TextStyle(
                                                     fontSize: 12,
                                                     fontWeight: FontWeight.bold,

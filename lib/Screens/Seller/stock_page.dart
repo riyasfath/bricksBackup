@@ -1,4 +1,3 @@
-import 'package:bricksnmix/Screens/Seller/add_product.dart';
 import 'package:bricksnmix/Screens/Seller/update_stock.dart';
 import 'package:bricksnmix/Widgets/Base_App_Bar.dart';
 import 'package:bricksnmix/generated/appColors.dart';

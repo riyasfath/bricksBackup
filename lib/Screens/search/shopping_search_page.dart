@@ -41,7 +41,7 @@ class _ShoppingSerachPageState extends State<ShoppingSerachPage> {
             shoppingsearchController.searchShoppingCategories(query);
           },
           decoration: InputDecoration(
-            hintText: 'Search ',
+            hintText: 'Search '.tr,
             prefixIcon: const Icon(Icons.search),
             filled: true,
             fillColor: Appcolors.pureWhite,
@@ -69,7 +69,7 @@ class _ShoppingSerachPageState extends State<ShoppingSerachPage> {
           return const Center(child: CircularProgressIndicator());
         }
         if (shoppingsearchController.categories.isEmpty) {
-          return const Center(child: Text('No products found'));
+          return Center(child: Text('No products found'.tr));
         } else {
           return ListView.builder(
             padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 5.0),

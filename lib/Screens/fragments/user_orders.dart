@@ -3,6 +3,7 @@ import 'package:bricksnmix/Screens/order/delivered.dart';
 import 'package:bricksnmix/Screens/order/pending.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class UserOrders extends StatefulWidget {
   const UserOrders({super.key});
@@ -18,26 +19,26 @@ class _UserOrdersState extends State<UserOrders> {
       length: 3,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text(
-            'Orders',
+          title: Text(
+            'Orders'.tr,
             style: TextStyle(fontWeight: FontWeight.w600),
           ),
           centerTitle: false,
-          bottom: const TabBar(
+          bottom: TabBar(
             labelColor: Appcolors.forestGreen,
             indicatorColor: Appcolors.forestGreen,
             tabs: [
               Tab(
                 icon: Icon(Icons.pending),
-                text: "Pending",
+                text: "Pending".tr,
               ),
               Tab(
                 icon: Icon(Icons.delivery_dining_sharp),
-                text: "Delivered",
+                text: "Delivered".tr,
               ),
               Tab(
                 icon: Icon(Icons.cancel_presentation_sharp),
-                text: "Cancelled",
+                text: "Cancelled".tr,
               ),
             ],
           ),

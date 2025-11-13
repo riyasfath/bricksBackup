@@ -1,4 +1,3 @@
-import 'package:bricksnmix/Custom_Widget/customButtons/back_button.dart';
 import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -38,7 +37,10 @@ class _SignupSuccessfullPageState extends State<SignupSuccessfullPage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Image.asset(Assets.successfullogo, height: 150,),
+                  Image.asset(
+                    Assets.successfullogo,
+                    height: 150,
+                  ),
                   const Text(
                     "Great!",
                     style: TextStyle(
@@ -86,10 +88,6 @@ class _SignupSuccessfullPageState extends State<SignupSuccessfullPage> {
                     ),
                   ),
                   const SizedBox(height: 15),
-                  CustomBackButton(
-                    text: "Back",
-                    onPressed: () => Get.back(),
-                  ),
                 ],
               ),
             ),

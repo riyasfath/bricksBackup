@@ -173,9 +173,6 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
                       child: TextFormField(
                         obscureText: confirmPasswordVisible,
                         controller: confirmPasswordController,
-                        onChanged: (value) {
-                          confirmPasswordController.text = value;
-                        },
                         validator: (value) {
                           if (value == null || value.isEmpty) {
                             return 'required';
@@ -183,7 +180,6 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
                           if (value != passwordController.text) {
                             return 'Confirm password not matching';
                           }
-
                           return null;
                         },
                         decoration: InputDecoration(

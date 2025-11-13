@@ -213,9 +213,7 @@ class _ProductGridSectionState extends State<ProductGridSection> {
                                               MainAxisAlignment.spaceBetween,
                                           children: [
                                             Text(
-                                              product.price != null
-                                                  ? "\$ ${product.price}"
-                                                  : "0",
+                                              "\$ ${product.price}",
                                               style: const TextStyle(
                                                 fontSize: 14,
                                                 fontWeight: FontWeight.bold,

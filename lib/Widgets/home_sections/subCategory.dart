@@ -1,6 +1,7 @@
 import 'package:bricksnmix/Controller/HomeCategoryController.dart';
 import 'package:bricksnmix/Controller/home_controller/OfferProductController.dart';
 import 'package:bricksnmix/Screens/category/CategoryDetails/SubCategory/SubcategoryDetailsMain.dart';
+import 'package:bricksnmix/Screens/shopping_page/shopping_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -31,7 +32,7 @@ class SubCategorySection extends StatelessWidget {
                   width: 5,
                 ),
                 Text(
-                  "Sub Categories",
+                  "Sub Categories".tr,
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
@@ -76,15 +77,15 @@ class SubCategorySection extends StatelessWidget {
                                 var category = controller.subCategoriesList[i];
                                 return GestureDetector(
                                   onTap: () {
-                                    // controller
-                                    //     .getSingleSubCategory(category.id);
-                                    // Navigator.push(
-                                    //   context,
-                                    //   MaterialPageRoute(
-                                    //     builder: (context) =>
-                                    //         const ShoppingPage(),
-                                    //   ),
-                                    // );
+                                    controller
+                                        .getSingleSubCategory(category.id);
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            const ShoppingPage(),
+                                      ),
+                                    );
                                     controller.fetchSubCategories();
                                     controller.selectedSubCatIndex(i);
                                     controller.getProductsUsingSubcategoryId(

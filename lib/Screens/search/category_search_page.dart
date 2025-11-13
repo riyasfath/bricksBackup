@@ -42,7 +42,7 @@ class _CategorySearchPageState extends State<CategorySearchPage> {
             categorysearchController.searchCategories(query);
           },
           decoration: InputDecoration(
-            hintText: 'Search for products',
+            hintText: 'Search for products'.tr,
             prefixIcon: const Icon(Icons.search),
             filled: true,
             fillColor: Appcolors.pureWhite,

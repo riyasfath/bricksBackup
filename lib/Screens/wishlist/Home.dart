@@ -2,7 +2,6 @@ import 'package:bricksnmix/Bindings/profile_binding.dart';
 import 'package:bricksnmix/Controller/CartController.dart';
 import 'package:bricksnmix/Controller/profile_controller/ProfileController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
-import 'package:bricksnmix/Controller/home_controller/LocationController.dart';
 import 'package:bricksnmix/Screens/cart/user_cart.dart';
 import 'package:bricksnmix/Screens/fragments/Dashboard.dart';
 import 'package:bricksnmix/Screens/fragments/ProfilePage.dart';
@@ -82,7 +81,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           height: ResponsiveInfo.isMobile(context) ? 30 : 40,
                         ),
                       ),
-                      label: 'Home',
+                      label: 'Home'.tr,
                     ),
                     BottomNavigationBarItem(
                       icon: ColorFiltered(
@@ -98,7 +97,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           height: ResponsiveInfo.isMobile(context) ? 30 : 40,
                         ),
                       ),
-                      label: 'Categories',
+                      label: 'Categories'.tr,
                     ),
                     //Newly added for wishlist and profile
                     // BottomNavigationBarItem(
@@ -179,7 +178,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ],
                       ),
-                      label: 'Cart',
+                      label: 'Cart'.tr,
                     ),
 
                     BottomNavigationBarItem(
@@ -196,7 +195,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           height: ResponsiveInfo.isMobile(context) ? 30 : 40,
                         ),
                       ),
-                      label: 'Orders',
+                      label: 'Orders'.tr,
                     ),
 
                     BottomNavigationBarItem(
@@ -213,7 +212,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           height: ResponsiveInfo.isMobile(context) ? 30 : 40,
                         ),
                       ),
-                      label: 'Wishlist',
+                      label: 'Wishlist'.tr,
                     ),
                     BottomNavigationBarItem(
                       icon: ColorFiltered(
@@ -229,7 +228,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           height: ResponsiveInfo.isMobile(context) ? 30 : 40,
                         ),
                       ),
-                      label: 'Account',
+                      label: 'Account'.tr,
                     )
                   ],
                   selectedLabelStyle: const TextStyle(

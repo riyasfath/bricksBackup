@@ -22,8 +22,8 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Categories',
+        title: Text(
+          'Categories'.tr,
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
       ),
@@ -34,16 +34,16 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Padding(
-                padding: const EdgeInsets.all(5.0),
+                padding: const EdgeInsets.all(6.0),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     SizedBox(
-                      width: width * 0.89,
+                      width: width * 0.85,
                       height: height * 0.05,
                       child: TextFormField(
                         decoration: InputDecoration(
-                          hintText: 'Search',
+                          hintText: 'Search'.tr,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(9.0),
                             borderSide: const BorderSide(

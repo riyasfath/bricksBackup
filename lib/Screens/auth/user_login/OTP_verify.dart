@@ -78,7 +78,7 @@ class _UpiNumberInputScreenState extends State<UpiNumberInputScreen> {
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             SizedBox(
-                              width: 140,
+                              width: 150,
                               child: ElevatedButton(
                                 onPressed: () {},
                                 style: ElevatedButton.styleFrom(

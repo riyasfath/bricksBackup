@@ -5,7 +5,6 @@ import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../utils/config.dart';
 
 class Pending extends StatefulWidget {
@@ -46,7 +45,7 @@ class _PendingState extends State<Pending> {
           }
 
           if (orderController.pendingOrderList.isEmpty) {
-            return const Center(child: Text("No Pending Orders"));
+            return Center(child: Text("No Pending Orders".tr));
           }
 
           return ListView.separated(
@@ -60,7 +59,7 @@ class _PendingState extends State<Pending> {
                       builder: (context) => OrderDetailScreen(
                         order: order,
                         isCancelRequired: true,
-                        orderStatus: "pending",
+                        orderStatus: "pending".tr,
                       ),
                     ),
                   );
@@ -75,6 +74,7 @@ class _PendingState extends State<Pending> {
                     padding: EdgeInsets.all(width * 0.03),
                     child: Column(
                       children: [
+                        /// 🧾 Order Header (ID + Status)
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -82,7 +82,7 @@ class _PendingState extends State<Pending> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  "Order ID",
+                                  "Order ID".tr,
                                   style: TextStyle(
                                     color: Appcolors.grey,
                                     fontSize: width * 0.03,
@@ -119,102 +119,68 @@ class _PendingState extends State<Pending> {
                             )
                           ],
                         ),
+
                         SizedBox(height: height * 0.01),
+
+                        /// 🚚 Delivery Info
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Container(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: width * 0.03,
-                                vertical: height * 0.01,
-                              ),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(20),
-                                border: Border.all(color: Appcolors.grey),
-                              ),
-                              child: Row(
-                                children: [
-                                  Icon(Icons.local_shipping,
-                                      size: width * 0.04),
-                                  SizedBox(width: width * 0.01),
-                                  Text(
-                                    // order.deliveryFrom,
-                                    order.deliveryFrom.length > 9
-                                        ? '${order.deliveryFrom.substring(0, 9)}...'
-                                        : order.deliveryFrom,
-                                    style: TextStyle(
-                                      fontSize: width * 0.03,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ],
-                              ),
+                            _buildLocationTag(
+                              width,
+                              height,
+                              Icons.local_shipping,
+                              order.deliveryFrom,
+                              9,
                             ),
-                            SizedBox(width: width * 0.01),
                             const DottedLineWithArrow(width: 60),
-                            SizedBox(width: width * 0.01),
-                            Container(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: width * 0.03,
-                                vertical: height * 0.01,
-                              ),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(20),
-                                border: Border.all(color: Appcolors.grey),
-                              ),
-                              child: Row(
-                                children: [
-                                  Icon(Icons.location_on, size: width * 0.04),
-                                  SizedBox(width: width * 0.02),
-                                  Text(
-                                    order.deliveryTo.length > 7
-                                        ? '${order.deliveryTo.substring(0, 7)}...'
-                                        : order.deliveryTo,
-                                    style: TextStyle(
-                                      fontSize: width * 0.03,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ],
-                              ),
+                            _buildLocationTag(
+                              width,
+                              height,
+                              Icons.location_on,
+                              order.deliveryTo,
+                              7,
                             ),
                           ],
                         ),
+
                         SizedBox(height: height * 0.01),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            Container(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: width * 0.03,
-                                vertical: height * 0.01,
-                              ),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(20),
-                                border: Border.all(color: Appcolors.grey),
-                              ),
-                              child: Row(
-                                children: [
-                                  Text(
-                                    'Estimated arrival: ',
-                                    style: TextStyle(fontSize: width * 0.03),
-                                  ),
-                                  Text(
-                                    order.deliveryDate,
-                                    style: TextStyle(
-                                      fontSize: width * 0.03,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ],
-                              ),
+
+                        /// ⏰ Estimated Arrival
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: width * 0.03,
+                              vertical: height * 0.01,
                             ),
-                          ],
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(20),
+                              border: Border.all(color: Appcolors.grey),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  'Estimated arrival: '.tr,
+                                  style: TextStyle(fontSize: width * 0.03),
+                                ),
+                                Text(
+                                  order.deliveryDate,
+                                  style: TextStyle(
+                                    fontSize: width * 0.03,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                         ),
+
                         SizedBox(height: height * 0.02),
+
+                        /// 🛍️ Product Info
                         Container(
                           width: width,
                           decoration: BoxDecoration(
@@ -224,18 +190,20 @@ class _PendingState extends State<Pending> {
                           child: Padding(
                             padding: EdgeInsets.all(width * 0.03),
                             child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
+                                /// 🖼 Product Image
                                 Container(
                                   width: width * 0.2,
                                   height: width * 0.2,
                                   decoration: BoxDecoration(
-                                    color: Appcolors.grey,
+                                    color: Appcolors.grey.withOpacity(0.2),
                                     borderRadius: BorderRadius.circular(16),
                                   ),
-                                  child: Uri.tryParse(order
-                                                  .productImages[0].imageUrl)
-                                              ?.isAbsolute ==
-                                          false
+                                  clipBehavior: Clip.hardEdge,
+                                  child: (order.productImages.isNotEmpty &&
+                                          order.productImages[0].imageUrl
+                                              .isNotEmpty)
                                       ? Image.network(
                                           '$SERVER_URL${order.productImages[0].imageUrl}',
                                           fit: BoxFit.cover,
@@ -244,59 +212,58 @@ class _PendingState extends State<Pending> {
                                                   Image.asset(
                                                       Assets.noImageAvailable),
                                         )
-                                      : Image.asset(
-                                          Assets.noImageAvailable,
-                                        ),
+                                      : Image.asset(Assets.noImageAvailable),
                                 ),
                                 SizedBox(width: width * 0.05),
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      order.name.length > 22
-                                          ? '${order.name.substring(0, 22)}...'
-                                          : order.name,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: width * 0.04,
+
+                                /// 📄 Product Details (Name, Price, Qty)
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        order.name,
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: width * 0.04,
+                                        ),
                                       ),
-                                    ),
-                                    SizedBox(height: height * 0.01),
-                                    Text(
-                                      order.price != null
-                                          ? "₹ ${order.price}"
-                                          : "₹ 0",
-                                      style: TextStyle(
-                                        fontSize: width * 0.04,
-                                        color: Appcolors.black,
-                                        fontWeight: FontWeight.bold,
+                                      SizedBox(height: height * 0.008),
+                                      Text(
+                                        "₹ ${order.price}",
+                                        style: TextStyle(
+                                          fontSize: width * 0.04,
+                                          color: Appcolors.black,
+                                          fontWeight: FontWeight.bold,
+                                        ),
                                       ),
-                                    ),
-                                    SizedBox(height: height * 0.01),
-                                    RichText(
-                                      text: TextSpan(
-                                        children: [
-                                          TextSpan(
-                                            text: 'Quantity: ',
-                                            style: TextStyle(
-                                              fontSize: width * 0.03,
-                                              color: Colors.grey,
+                                      SizedBox(height: height * 0.005),
+                                      Text.rich(
+                                        TextSpan(
+                                          children: [
+                                            TextSpan(
+                                              text: 'Quantity: '.tr,
+                                              style: TextStyle(
+                                                fontSize: width * 0.03,
+                                                color: Colors.grey,
+                                              ),
                                             ),
-                                          ),
-                                          TextSpan(
-                                            text: '${order.quantity}',
-                                            style: TextStyle(
-                                              color: Appcolors.black,
-                                              fontSize: width * 0.04,
-                                              fontWeight: FontWeight.bold,
+                                            TextSpan(
+                                              text: '${order.quantity}',
+                                              style: TextStyle(
+                                                color: Appcolors.black,
+                                                fontSize: width * 0.035,
+                                                fontWeight: FontWeight.bold,
+                                              ),
                                             ),
-                                          ),
-                                        ],
+                                          ],
+                                        ),
                                       ),
-                                    ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
                               ],
                             ),
@@ -313,6 +280,35 @@ class _PendingState extends State<Pending> {
             itemCount: orderController.pendingOrderList.length,
           );
         }),
+      ),
+    );
+  }
+
+  /// 📍 Reusable location box
+  Widget _buildLocationTag(
+      double width, double height, IconData icon, String text, int limit) {
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: width * 0.03,
+        vertical: height * 0.01,
+      ),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: Appcolors.grey),
+      ),
+      child: Row(
+        children: [
+          Icon(icon, size: width * 0.04),
+          SizedBox(width: width * 0.01),
+          Text(
+            text.length > limit ? '${text.substring(0, limit)}...' : text,
+            style: TextStyle(
+              fontSize: width * 0.03,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ],
       ),
     );
   }

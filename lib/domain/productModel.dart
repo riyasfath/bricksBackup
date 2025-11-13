@@ -19,6 +19,8 @@ class ProductModel {
   int deliveryTime;
   bool isWishlisted;
   bool isPurchased;
+  double cgst;
+  double sgst;
 
   ProductModel({
     required this.id,
@@ -41,6 +43,8 @@ class ProductModel {
     required this.deliveryTime,
     required this.isWishlisted,
     required this.isPurchased,
+    required this.cgst,
+    required this.sgst,
   });
 
   factory ProductModel.fromJson(Map<String, dynamic> json) {
@@ -52,7 +56,9 @@ class ProductModel {
       brand: json['brand'] ?? 0,
       name: json['name'],
       price: (json['price'] ?? 0).toDouble(),
-      offerPercent: json['offer_percent'] != null ? (json['offer_percent']).toDouble() : null,
+      offerPercent: json['offer_percent'] != null
+          ? (json['offer_percent']).toDouble()
+          : null,
       actualPrice: (json['actual_price'] ?? 0).toDouble(),
       description: json['description'],
       stock: json['stock'] ?? 0,
@@ -62,11 +68,15 @@ class ProductModel {
       productImages: (json['product_images'] as List)
           .map((imageJson) => ProductImage.fromJson(imageJson))
           .toList(),
-      productRating: json["product_rating"] != null ? (json["product_rating"]).toDouble() : null,
+      productRating: json["product_rating"] != null
+          ? (json["product_rating"]).toDouble()
+          : null,
       productReviewCount: json["product_review_count"] ?? 0,
       deliveryTime: json["delivery_time"] ?? 0,
       isWishlisted: json["wishlisted"],
       isPurchased: json['purchased'],
+      cgst: (json['cgst'] ?? 0).toDouble(),
+      sgst: (json['sgst'] ?? 0).toDouble(),
     );
   }
 
@@ -93,6 +103,8 @@ class ProductModel {
       "delivery_time": deliveryTime,
       "wishlisted": isWishlisted,
       'purchased': isPurchased,
+      'cgst': cgst,
+      'sgst': sgst,
     };
   }
 }

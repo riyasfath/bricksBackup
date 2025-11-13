@@ -1,6 +1,5 @@
 import 'package:bricksnmix/Controller/profile_controller/ProfileController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/LoginController.dart';
-import 'package:bricksnmix/Screens/Home.dart';
 import 'package:bricksnmix/Screens/auth/user_login/sign_in.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:flutter/material.dart';

@@ -10,6 +10,8 @@ class CartModel {
   double deliveryCharge;
   int minOrderQuantity;
   String createdAt;
+  double cgst;
+  double sgst;
 
   CartModel({
     required this.productId,
@@ -21,6 +23,8 @@ class CartModel {
     required this.deliveryCharge,
     required this.minOrderQuantity,
     required this.createdAt,
+    required this.cgst,
+    required this.sgst,
   });
 
   factory CartModel.fromRawJson(String str) =>
@@ -38,6 +42,8 @@ class CartModel {
         deliveryCharge: json["delivery_charge"]?.toDouble() ?? 0.0,
         minOrderQuantity: json["minimum_order_quantity"] ?? 0,
         createdAt: json["created_at"] ?? '',
+        cgst: (json['cgst'] ?? 0.0).toDouble(),
+        sgst: (json['sgst'] ?? 0.0).toDouble(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -50,5 +56,9 @@ class CartModel {
         "delivery_charge": deliveryCharge,
         "minimum_order_quantity": minOrderQuantity,
         "created_at": createdAt,
+        "cgst": cgst,
+        "sgst": sgst,
       };
+  double get computedTotal => quantity * pricePerItem;
+  double get totalTax => ((cgst + sgst) / 100) * totalPrice;
 }

@@ -20,110 +20,101 @@ class SelectAddress extends StatelessWidget {
     var screenSize = MediaQuery.of(context).size;
     var width = screenSize.width;
     var height = screenSize.height;
+
     return Scaffold(
-      appBar: AppBar(
-        title: const Text(
-          'Select Address',
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-        ),
-        centerTitle: true,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () {
-            Get.back();
-            // Get.to(
-            //   () => const OrderSummary(),
-            //   binding: OrderSummaryBinding(),
-            // );
-          },
-        ),
-      ),
-      body: Column(
-        children: [
-          SizedBox(
-            height: height * 0.01,
+        appBar: AppBar(
+          title: Text(
+            'Select Address'.tr,
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
           ),
-          InkWell(
-            onTap: () {
-              Get.to(() => const AddAddress());
+          centerTitle: true,
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () {
+              Get.back();
             },
-            child: Container(
-              height: height * 0.08,
-              width: width * width,
-              decoration: BoxDecoration(
-                color: Appcolors.pureWhite,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.grey.withOpacity(0.5),
-                    spreadRadius: 2,
-                    blurRadius: 7,
-                    offset: const Offset(0, 3),
-                  ),
-                ],
-              ),
-              child: Row(
-                children: [
-                  SizedBox(
-                    width: width * 0.04,
-                  ),
-                  const Icon(
-                    Icons.add,
-                    color: Appcolors.forestGreen,
-                  ),
-                  SizedBox(
-                    width: width * 0.02,
-                  ),
-                  const Text(
-                    "Add a new address",
-                    style: TextStyle(
-                      color: Appcolors.forestGreen,
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
+          ),
+        ),
+        body: Column(
+          children: [
+            SizedBox(height: height * 0.01),
+            InkWell(
+              onTap: () {
+                Get.to(() => const AddAddress());
+              },
+              child: Container(
+                height: height * 0.08,
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color: Appcolors.pureWhite,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.grey.withOpacity(0.5),
+                      spreadRadius: 2,
+                      blurRadius: 7,
+                      offset: const Offset(0, 3),
                     ),
-                  )
-                ],
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    SizedBox(width: width * 0.04),
+                    const Icon(
+                      Icons.add,
+                      color: Appcolors.forestGreen,
+                    ),
+                    SizedBox(width: width * 0.02),
+                    Text(
+                      "Add a new address".tr,
+                      style: TextStyle(
+                        color: Appcolors.forestGreen,
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-          SizedBox(
-            height: height * 0.01,
-          ),
-          GetBuilder(
-            init: Addresscontroller(),
-            builder: (controller) {
-              return Obx(
-                () {
+            SizedBox(height: height * 0.01),
+            GetBuilder(
+              init: Addresscontroller(),
+              builder: (controller) {
+                return Obx(() {
                   if (controller.getAddressLoading.isTrue) {
                     return const Expanded(
-                      child: Center(
-                        child: CircularProgressIndicator(),
-                      ),
+                      child: Center(child: CircularProgressIndicator()),
                     );
                   }
 
                   if (controller.addressList.isEmpty) {
-                    return const Expanded(
+                    return Expanded(
                       child: Center(
                         child: Text(
-                          "No Address Found",
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                          ),
+                          "No Address Found".tr,
+                          style: TextStyle(fontWeight: FontWeight.bold),
                         ),
                       ),
                     );
-                  } else {
-                    return Expanded(
-                      child: ListView.separated(
-                        separatorBuilder: (context, index) => const Divider(),
-                        itemCount: controller.addressList.length,
-                        itemBuilder: (context, index) => GestureDetector(
+                  }
+
+                  return Expanded(
+                    child: ListView.separated(
+                      separatorBuilder: (_, __) => const Divider(),
+                      itemCount: controller.addressList.length,
+                      itemBuilder: (context, index) {
+                        final address = controller.addressList[index];
+
+                        return GestureDetector(
                           onTap: () {
                             addresscontroller.selectAddress(index);
                           },
                           child: Obx(
                             () => Container(
-                              width: width * width,
+                              width: double.infinity,
+                              margin: const EdgeInsets.symmetric(
+                                  horizontal: 8, vertical: 6),
+                              padding: const EdgeInsets.all(10),
                               decoration: BoxDecoration(
                                 color: Appcolors.pureWhite,
                                 boxShadow: [
@@ -134,109 +125,68 @@ class SelectAddress extends StatelessWidget {
                                     offset: const Offset(0, 3),
                                   ),
                                 ],
+                                borderRadius: BorderRadius.circular(8),
                               ),
                               child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Radio<int>(
                                     value: index,
                                     groupValue: addresscontroller
                                         .selectedAddressIndex.value,
-                                    onChanged: (value) {
+                                    onChanged: (_) {
                                       addresscontroller.selectAddress(index);
                                     },
                                     activeColor: Appcolors.forestGreen,
                                   ),
-                                  Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      const SizedBox(
-                                        height: 10,
-                                      ),
-                                      Text(
-                                        controller.addressList[index].name,
-                                        style: const TextStyle(
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 14,
+                                  const SizedBox(width: 8),
+                                  Flexible(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          address.name,
+                                          style: const TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 14,
+                                          ),
                                         ),
-                                      ),
-                                      const SizedBox(
-                                        height: 10,
-                                      ),
-                                      Text(
-                                        "${controller.addressList[index].houseName},",
-                                        style: const TextStyle(
-                                          fontSize: 14,
+                                        const SizedBox(height: 5),
+                                        Text(
+                                          "${address.houseName}, ${address.city}, ${address.state}, ${address.country}, ${address.pincode}",
+                                          style: const TextStyle(fontSize: 14),
+                                          softWrap: true,
                                         ),
-                                      ),
-                                      Text(
-                                        "${controller.addressList[index].city},",
-                                        style: const TextStyle(
-                                          fontSize: 14,
+                                        const SizedBox(height: 5),
+                                        Text(
+                                          address.landmark,
+                                          style: const TextStyle(fontSize: 14),
+                                          softWrap: true,
                                         ),
-                                      ),
-                                      // Text(
-                                      //   "${controller.addressList[index].state},",
-                                      //   style: const TextStyle(
-                                      //     fontSize: 14,
-                                      //   ),
-                                      // ),
-                                      Text(
-                                        "${controller.addressList[index].state}, ${controller.addressList[index].country}, ${controller.addressList[index].pincode},",
-                                        style: const TextStyle(
-                                          fontSize: 14,
+                                        const SizedBox(height: 5),
+                                        Text(
+                                          address.mobile,
+                                          style: const TextStyle(fontSize: 14),
                                         ),
-                                      ),
-                                      Text(
-                                        "${controller.addressList[index].landmark},",
-                                        style: const TextStyle(
-                                          fontSize: 14,
-                                        ),
-                                      ),
-                                      const SizedBox(
-                                        height: 10,
-                                      ),
-                                      Text(
-                                        "${controller.addressList[index].mobile},",
-                                        style: const TextStyle(
-                                          fontSize: 14,
-                                        ),
-                                      ),
-                                      const SizedBox(
-                                        height: 10,
-                                      ),
-                                    ],
+                                      ],
+                                    ),
                                   ),
                                   PopupMenuButton(
-                                    child: ClipRRect(
-                                      borderRadius: BorderRadius.circular(100),
-                                      child: const Icon(
-                                        Icons.more_vert,
-                                      ),
-                                    ),
                                     onSelected: (value) async {
                                       if (value == "edit") {
-                                        editAddressController.getAddressById(
-                                            controller
-                                                .addressList[index].addressId);
+                                        editAddressController
+                                            .getAddressById(address.addressId);
                                         Get.to(() => EditAddress(
-                                              addressId: controller
-                                                  .addressList[index].addressId,
+                                              addressId: address.addressId,
                                             ));
-                                      } else if (value == "delete") {
+                                      } else if (value == "Delete") {
                                         showDeleteAddressDialog(
-                                          context,
-                                          controller
-                                              .addressList[index].addressId,
-                                        );
+                                            context, address.addressId);
                                       }
                                     },
-                                    itemBuilder: (BuildContext context) =>
-                                        <PopupMenuEntry>[
-                                      const PopupMenuItem(
+                                    itemBuilder: (_) => [
+                                      PopupMenuItem(
                                         value: "edit",
                                         child: Row(
                                           children: [
@@ -247,15 +197,13 @@ class SelectAddress extends StatelessWidget {
                                                 Icons.edit_note_outlined,
                                               ),
                                             ),
-                                            Text(
-                                              'Edit',
-                                              style: TextStyle(fontSize: 15),
-                                            ),
+                                            Text('Edit'.tr,
+                                                style: TextStyle(fontSize: 15)),
                                           ],
                                         ),
                                       ),
-                                      const PopupMenuItem(
-                                        value: "delete",
+                                      PopupMenuItem(
+                                        value: "Delete",
                                         child: Row(
                                           children: [
                                             Padding(
@@ -263,10 +211,8 @@ class SelectAddress extends StatelessWidget {
                                                   EdgeInsets.only(right: 8.0),
                                               child: Icon(Icons.delete),
                                             ),
-                                            Text(
-                                              'Delete',
-                                              style: TextStyle(fontSize: 15),
-                                            ),
+                                            Text('Delete'.tr,
+                                                style: TextStyle(fontSize: 15)),
                                           ],
                                         ),
                                       ),
@@ -276,58 +222,61 @@ class SelectAddress extends StatelessWidget {
                               ),
                             ),
                           ),
-                        ),
-                      ),
-                    );
-                  }
-                },
-              );
-            },
-          ),
-          SizedBox(
-            height: height * 0.01,
-          ),
-        ],
-      ),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Obx(
-          () => ElevatedButton(
-            onPressed: addresscontroller.selectDefaultAddressLoading.isTrue
-                ? null
-                : () {
-                    final selectedIndex =
-                        addresscontroller.selectedAddressIndex.value;
-                    if (selectedIndex >= 0 &&
-                        selectedIndex < addresscontroller.addressList.length) {
-                      final selectedAddressId = addresscontroller
-                          .addressList[selectedIndex].addressId;
-                      addresscontroller.selectDefaultAddress(selectedAddressId);
-                    } else {
-                      showFailureSnackbar(
-                          'Error', 'Please select an address first.');
-                    }
-                  },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Appcolors.forestGreen,
-              padding: const EdgeInsets.symmetric(vertical: 15),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
-            child: addresscontroller.selectDefaultAddressLoading.isTrue
-                ? const CircularProgressIndicator()
-                : const Text(
-                    'Delivery Here',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Appcolors.pureWhite,
+                        );
+                      },
                     ),
-                  ),
-          ),
+                  );
+                });
+              },
+            ),
+            SizedBox(height: height * 0.01),
+          ],
         ),
-      ),
-    );
+        bottomNavigationBar: Obx(() {
+          // Hide button if address list is empty
+          if (addresscontroller.addressList.isEmpty) {
+            return const SizedBox.shrink(); // Empty widget, button hidden
+          }
+
+          return Padding(
+            padding: const EdgeInsets.only(left: 16.0, right: 16.0, bottom: 60),
+            child: ElevatedButton(
+              onPressed: addresscontroller.selectDefaultAddressLoading.isTrue
+                  ? null
+                  : () {
+                      final selectedIndex =
+                          addresscontroller.selectedAddressIndex.value;
+                      if (selectedIndex >= 0 &&
+                          selectedIndex <
+                              addresscontroller.addressList.length) {
+                        final selectedAddressId = addresscontroller
+                            .addressList[selectedIndex].addressId;
+                        addresscontroller
+                            .selectDefaultAddress(selectedAddressId);
+                      } else {
+                        showFailureSnackbar(
+                            'Error'.tr, 'Please select an address first.'.tr);
+                      }
+                    },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Appcolors.forestGreen,
+                padding: const EdgeInsets.symmetric(vertical: 15),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+              child: addresscontroller.selectDefaultAddressLoading.isTrue
+                  ? const CircularProgressIndicator()
+                  : Text(
+                      'Delivery Here'.tr,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: Appcolors.pureWhite,
+                      ),
+                    ),
+            ),
+          );
+        }));
   }
 }

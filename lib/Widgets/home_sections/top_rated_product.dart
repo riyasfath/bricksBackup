@@ -60,7 +60,7 @@ class _TopRatedProductSectionState extends State<TopRatedProductSection> {
                   padding:
                       EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 8 : 12),
                   child: Text(
-                    "Top Rated Products",
+                    "Top Rated Products".tr,
                     maxLines: 1,
                     style: const TextStyle(
                       fontSize: 15,
@@ -296,9 +296,7 @@ class _TopRatedProductSectionState extends State<TopRatedProductSection> {
                                             MainAxisAlignment.spaceBetween,
                                         children: [
                                           Text(
-                                            product.price != null
-                                                ? "₹${double.parse(product.price.toStringAsFixed(1))}"
-                                                : "₹0",
+                                            "₹${double.parse(product.price.toStringAsFixed(1))}",
                                             maxLines: 2,
                                             style: const TextStyle(
                                               fontSize: 12,

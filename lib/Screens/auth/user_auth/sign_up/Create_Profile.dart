@@ -1,8 +1,10 @@
 import 'package:bricksnmix/Controller/CreateProfileController.dart';
 import 'package:bricksnmix/Custom_Widget/customButtons/back_button.dart';
 import 'package:bricksnmix/Custom_Widget/customButtons/colored_button.dart';
+import 'package:bricksnmix/Screens/auth/privacy_policy_page.dart';
 import 'package:bricksnmix/Screens/auth/user_auth/sign_up/Organization_Details.dart';
 import 'package:bricksnmix/generated/appColors.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -21,6 +23,7 @@ class _CreateProfileState extends State<CreateProfile> {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController mobileController = TextEditingController();
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  bool _isPolicyAccepted = false;
 
   @override
   void dispose() {
@@ -85,10 +88,6 @@ class _CreateProfileState extends State<CreateProfile> {
                     },
                   ),
 
-                  const SizedBox(
-                    height: 5,
-                  ),
-
                   // Last Name Field
                   _buildTextField(
                     label: "Last Name",
@@ -102,9 +101,6 @@ class _CreateProfileState extends State<CreateProfile> {
                     },
                   ),
 
-                  const SizedBox(
-                    height: 5,
-                  ),
                   // Email Field
                   _buildTextField(
                     label: "Email ID",
@@ -114,17 +110,15 @@ class _CreateProfileState extends State<CreateProfile> {
                       if (value == null || value.trim().isEmpty) {
                         return 'Please enter your email';
                       }
-                      if (!RegExp(r'^[a-zA-Z0-9_.+-]+@gmail\.com$')
+                      if (!RegExp(r'^[^@]+@[^@]+\.[^@]+$')
                           .hasMatch(value.trim())) {
                         return 'Please enter a valid email with @gmail.com';
                       }
                       return null;
                     },
                   ),
-                  const SizedBox(
-                    height: 5,
-                  ),
-                  // Email Field
+
+                  // Mobile Field
                   _buildTextField(
                     label: "Mobile Number",
                     controller: mobileController,
@@ -141,17 +135,76 @@ class _CreateProfileState extends State<CreateProfile> {
                     },
                   ),
 
-                  const SizedBox(height: 50),
+                  const SizedBox(height: 10),
+
+                  // ✅ Privacy Policy Checkbox
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Checkbox(
+                        value: _isPolicyAccepted,
+                        activeColor: Appcolors.yellowOrange,
+                        onChanged: (value) {
+                          setState(() {
+                            _isPolicyAccepted = value ?? false;
+                          });
+                        },
+                      ),
+                      Expanded(
+                        child: RichText(
+                          text: TextSpan(
+                            children: [
+                              const TextSpan(
+                                text: "I agree to the ",
+                                style: TextStyle(
+                                  color: Appcolors.pureWhite,
+                                  fontSize: 12,
+                                ),
+                              ),
+                              TextSpan(
+                                text: "Privacy Policy",
+                                style: const TextStyle(
+                                  color: Appcolors.yellowOrange,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 12,
+                                  decoration: TextDecoration.underline,
+                                ),
+                                recognizer: TapGestureRecognizer()
+                                  ..onTap = () {
+                                    Get.to(() => PrivacyPolicyPage());
+                                  },
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 30),
 
                   ColoredButton(
                     text: "Next",
                     onPressed: () {
-                      Get.to(() => OrganizationDetails(
+                      if (!_isPolicyAccepted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text(
+                                "Please accept the Privacy Policy to continue."),
+                          ),
+                        );
+                        return;
+                      }
+                      if (formKey.currentState!.validate()) {
+                        Get.to(
+                          () => OrganizationDetails(
                             firstnameController: firstnameController.text,
                             lastnameController: lastnameController.text,
                             emailIdController: emailController.text,
                             mobileController: mobileController.text,
-                          ));
+                          ),
+                        );
+                      }
                     },
                     loading: completesignupController.isLoading.isTrue,
                     formKey: formKey,

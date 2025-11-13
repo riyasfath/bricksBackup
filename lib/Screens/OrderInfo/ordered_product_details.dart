@@ -1,5 +1,6 @@
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class OrderedProductDetails extends StatelessWidget {
   const OrderedProductDetails({super.key});
@@ -31,8 +32,8 @@ class OrderedProductDetails extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Order ID',
+                  Text(
+                    'Order ID'.tr,
                     style: TextStyle(
                       fontSize: 14,
                       color: Appcolors.grey,
@@ -53,18 +54,18 @@ class OrderedProductDetails extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 16),
-                  const Row(
+                  Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text(
-                        'Assigned',
+                      Text(
+                        'Assigned'.tr,
                         style: TextStyle(
                           fontSize: 14,
                           color: Appcolors.grey,
                         ),
                       ),
-                      const Text(
-                        'Price',
+                      Text(
+                        'Price'.tr,
                         style: TextStyle(
                           fontSize: 14,
                           color: Appcolors.grey,
@@ -73,17 +74,17 @@ class OrderedProductDetails extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 5),
-                  const Row(
+                  Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text(
-                        'Seller Name',
+                      Text(
+                        'Seller Name'.tr,
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      const Text(
+                      Text(
                         '₹100/-',
                         style: TextStyle(
                           fontSize: 16,

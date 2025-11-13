@@ -31,7 +31,7 @@ class PaymentController extends GetxController {
     super.dispose();
   }
 
-  initiateRazorPay() {
+  void initiateRazorPay() {
     _razorpay.on(Razorpay.EVENT_PAYMENT_SUCCESS, _handlePaymentSuccess);
     _razorpay.on(Razorpay.EVENT_PAYMENT_ERROR, _handlePaymentError);
     _razorpay.on(Razorpay.EVENT_EXTERNAL_WALLET, _handleExternalWallet);

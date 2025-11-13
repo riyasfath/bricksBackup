@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Controller/HomeController.dart';
+import 'package:bricksnmix/Controller/home_controller/LocationController.dart';
 import 'package:bricksnmix/Controller/home_controller/SponsorController.dart';
 import 'package:bricksnmix/Controller/profile_controller/ProfileController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
@@ -14,10 +15,10 @@ import 'package:bricksnmix/Screens/banner/banner_screen.dart';
 import 'package:bricksnmix/Screens/banner/sponserd_screen.dart';
 import 'package:bricksnmix/Widgets/brands_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/app_bar_widget.dart';
-import 'package:bricksnmix/Widgets/home_sections/banner_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/category_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/fast_moving_items.dart';
 import 'package:bricksnmix/Widgets/home_sections/home_img_section/trust_poster.dart';
+import 'package:bricksnmix/Widgets/home_sections/nearest_suppliers.dart';
 import 'package:bricksnmix/Widgets/home_sections/search_bar_widget.dart';
 import 'package:bricksnmix/Widgets/home_sections/sponsored_section.dart';
 import 'package:bricksnmix/Widgets/home_sections/subCategory.dart';
@@ -26,6 +27,7 @@ import 'package:bricksnmix/Widgets/home_sections/top_rated_product.dart';
 import 'package:bricksnmix/Widgets/home_sections/trending_products_sections.dart';
 import 'package:bricksnmix/domain/connect_option_model.dart';
 import 'package:bricksnmix/utils/call_and_message/call_service.dart';
+import 'package:bricksnmix/utils/call_and_message/whatsapp_service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
@@ -50,13 +52,15 @@ class _DashboardState extends State<Dashboard> {
       Get.put(FastmovingItemsController());
   NearestSuppliersController nearestSuppliersController =
       Get.put(NearestSuppliersController());
+  LocationSupplierController locationSupplierController =
+      Get.put(LocationSupplierController());
   AccessController accessController = Get.put(AccessController());
   ProfileController profileController = Get.put(ProfileController());
 
   Future<List<String>> fetchPhoneNumbers() async {
     // Simulate an API call
     await Future.delayed(const Duration(seconds: 2));
-    return ['+918848032490', '+918848032490', '+918848032490', '+918848032490'];
+    return ['+918594005250', '+918594005250', '+918594005250', '+918594005250'];
     // return ['+919746070811', '+918113859613', '+918714340081', '+919846801315'];
   }
 
@@ -152,21 +156,63 @@ class _DashboardState extends State<Dashboard> {
 
                               // Nearest Supllier
 
-                              // Obx(() {
-                              //   return nearestSuppliersController
-                              //           .nearestSupplierLoading.isTrue
-                              //       ? const SizedBox(
-                              //           height: 130,
-                              //           width: double.infinity,
-                              //           child: Center(
-                              //             child: CircularProgressIndicator(
-                              //               color: Appcolors
-                              //                   .circularprogressindicator,
+                              // GetBuilder(
+                              //   init: Brandcontroller(),
+                              //   builder: (controller) {
+                              //     return Obx(
+                              //       () => controller.isBrandApiLoading.isTrue
+                              //           ? SizedBox(
+                              //               height: 200,
+                              //               child: Center(
+                              //                 child: LoadingAnimationWidget
+                              //                     .staggeredDotsWave(
+                              //                   color: Appcolors
+                              //                       .circularprogressindicator,
+                              //                   size: 35,
+                              //                 ),
+                              //               ),
+                              //             )
+                              //           : BrandSection(
+                              //               productList:
+                              //                   controller.brandsListList,
                               //             ),
-                              //           ),
-                              //         )
-                              //       : const NearestSuppliers();
-                              // }),
+                              //     );
+                              //   },
+                              // ),
+
+                              Obx(() {
+                                final controller = locationSupplierController;
+
+                                // Show loading spinner while initializing or fetching
+                                if (controller.isInitializing.isTrue ||
+                                    controller.nearestSupplierLoading.isTrue) {
+                                  return const SizedBox(
+                                    height: 130,
+                                    width: double.infinity,
+                                    child: Center(
+                                      child: CircularProgressIndicator(
+                                        color:
+                                            Appcolors.circularprogressindicator,
+                                      ),
+                                    ),
+                                  );
+                                }
+
+                                // Hide if user is not in selected country
+                                if (!controller.isInsideSelectedCountry.value) {
+                                  return const SizedBox
+                                      .shrink(); // Completely hidden
+                                }
+
+                                //  Hide if no suppliers available
+                                if (controller.nearestSuppliers.isEmpty) {
+                                  return const SizedBox
+                                      .shrink(); // Completely hidden
+                                }
+
+                                // Show suppliers when everything is good
+                                return const NearestSuppliers();
+                              }),
                               SizedBox(height: height * 0.01),
 
                               // should need to command when add to playstore
@@ -316,11 +362,11 @@ class _DashboardState extends State<Dashboard> {
                                         return GestureDetector(
                                           onTap: () {
                                             launchDialer(contact.phoneNumber);
-                                            // if (index != 3) {
-                                            //   launchDialer(contact.phoneNumber);
-                                            // } else {
-                                            //   whatsapp(contact.phoneNumber);
-                                            // }
+                                            if (index != 3) {
+                                              launchDialer(contact.phoneNumber);
+                                            } else {
+                                              whatsapp(contact.phoneNumber);
+                                            }
                                           },
                                           child: Container(
                                             padding: const EdgeInsets.all(8.0),

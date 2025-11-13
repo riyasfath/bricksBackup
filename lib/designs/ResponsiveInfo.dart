@@ -15,7 +15,8 @@ class ResponsiveInfo {
     return a;
   }
 
-  static showAlertDialog(BuildContext context, String title, String message) {
+  static void showAlertDialog(
+      BuildContext context, String title, String message) {
     // set up the button
     Widget okButton = TextButton(
       child: const Text("OK"),

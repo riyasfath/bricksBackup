@@ -56,6 +56,8 @@ class OrderSummaryServices {
         deliveryCharge: 0.0,
         actualPrices: 0.0,
         offerPrice: 0.0,
+        cgst: 0.0,
+        sgst: 0.0,
         totalPrice: 0.0,
       );
     }

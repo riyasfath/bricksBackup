@@ -2,8 +2,6 @@ import 'package:bricksnmix/Controller/profile_controller/ProfileController.dart'
 import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
 import 'package:bricksnmix/Controller/home_controller/ConnectOptionController.dart';
 import 'package:bricksnmix/Custom_Widget/popups/logout_popup.dart';
-import 'package:bricksnmix/Screens/auth/user_auth/login.dart';
-import 'package:bricksnmix/Screens/auth/user_login/Animated_Login.dart';
 import 'package:bricksnmix/Screens/auth/user_login/sign_in.dart';
 import 'package:bricksnmix/Screens/profile/settings/settings.dart';
 import 'package:bricksnmix/Widgets/home_sections/notification_screen.dart';
@@ -92,23 +90,23 @@ class _AppBarWidgetState extends State<AppBarWidget> {
                       Obx(() {
                         return accessController.selectedFlag.value.isNotEmpty
                             ? InkWell(
-                              onTap: () {
-                                showCountryDropdown();
-                              },
-                              child: Image.asset(
+                                onTap: () {
+                                  showCountryDropdown();
+                                },
+                                child: Image.asset(
                                   accessController.selectedFlag.value,
                                   height: 25,
                                   width: 40,
                                   fit: BoxFit.cover,
                                 ),
-                            )
+                              )
                             : const SizedBox(); // Hide if no flag selected
                       }),
                       const SizedBox(
                         width: 4,
                       ),
-                      const Text(
-                        "Welcome, ",
+                      Text(
+                        "Welcome ".tr,
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                         ),
@@ -153,13 +151,10 @@ class _AppBarWidgetState extends State<AppBarWidget> {
               InkWell(
                 onTap: () {
                   ContactModel contact = connectOptionController.connectDataList
-                      .firstWhere((element) => element.purpose == "whatsapp");
+                      .firstWhere(
+                          (element) => element.purpose == "whatsapp".tr);
 
-                  if (contact != null) {
-                    whatsapp(contact.phoneNumber);
-                  } else {
-                    print("No contact found for the given purpose.");
-                  }
+                  whatsapp(contact.phoneNumber);
                 },
                 child: Image.asset(
                   Assets.whatsappImg,

@@ -45,7 +45,7 @@ class _CategoryFastMovingState extends State<CategoryFastMoving> {
                 padding:
                     EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 8 : 12),
                 child: Text(
-                  "Fast Moving Items",
+                  "Fast Moving Items".tr,
                   maxLines: 1,
                   style: const TextStyle(
                     fontSize: 14,
@@ -315,9 +315,7 @@ class _CategoryFastMovingState extends State<CategoryFastMoving> {
                                                           .spaceBetween,
                                                   children: [
                                                     Text(
-                                                      product.price != null
-                                                          ? "₹${double.parse(product.price.toStringAsFixed(1))}"
-                                                          : "₹0",
+                                                      "₹${double.parse(product.price.toStringAsFixed(1))}",
                                                       maxLines: 2,
                                                       style: const TextStyle(
                                                         fontSize: 12,
@@ -378,9 +376,9 @@ class _CategoryFastMovingState extends State<CategoryFastMoving> {
                                                             2,
                                                           ),
                                                         ),
-                                                        child: const Center(
+                                                        child: Center(
                                                           child: Text(
-                                                            "Add",
+                                                            "Add".tr,
                                                             style: TextStyle(
                                                               color: Appcolors
                                                                   .pureWhite,

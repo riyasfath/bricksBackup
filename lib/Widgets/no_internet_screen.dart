@@ -1,5 +1,6 @@
 import 'package:bricksnmix/Screens/splash.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class ScreenNoInternet extends StatelessWidget {
   const ScreenNoInternet({super.key});
@@ -18,15 +19,15 @@ class ScreenNoInternet extends StatelessWidget {
               size: 90,
             ),
             const SizedBox(height: 30),
-            const Text(
-              'No internet connection!',
+            Text(
+              'No internet connection!'.tr,
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
             const SizedBox(
               height: 5,
             ),
-            const Text(
-              'Please check your network connection.',
+            Text(
+              'Please check your network connection.'.tr,
               style: TextStyle(color: Colors.grey),
             ),
             const SizedBox(
@@ -40,7 +41,7 @@ class ScreenNoInternet extends StatelessWidget {
                   border: Border.all(color: Colors.white),
                   borderRadius: BorderRadius.circular(2),
                 ),
-                child: const Row(
+                child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Padding(
@@ -52,7 +53,7 @@ class ScreenNoInternet extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'TRY AGAIN',
+                      'TRY AGAIN'.tr,
                       style:
                           TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                     ),

@@ -7,6 +7,8 @@ class OrderSummaryProductModel {
   double offerPercent;
   double actualPrice;
   double deliveryCharge;
+  double cgst;
+  double sgst;
 
   OrderSummaryProductModel({
     required this.productId,
@@ -17,18 +19,22 @@ class OrderSummaryProductModel {
     required this.offerPercent,
     required this.actualPrice,
     required this.deliveryCharge,
+    required this.cgst,
+    required this.sgst,
   });
 
   factory OrderSummaryProductModel.fromJson(Map<String, dynamic> json) =>
       OrderSummaryProductModel(
         productId: json["id"] ?? 0,
         productName: json["name"] ?? '',
-        offerPrice: json["price"] ?? 0.0,
+        offerPrice: _toDouble(json["price"]),
         productImages: json["product_images"] ?? '',
         quantity: json["quantity"] ?? 0,
-        offerPercent: json["offer_percent"] ?? 0.0,
-        actualPrice: json["actual_price"] ?? 0.0,
-        deliveryCharge: json["delivery_charge"] ?? 0.0,
+        offerPercent: _toDouble(json["offer_percent"]),
+        actualPrice: _toDouble(json["actual_price"]),
+        deliveryCharge: _toDouble(json["delivery_charge"]),
+        cgst: _toDouble(json["cgst"]),
+        sgst: _toDouble(json["sgst"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -40,48 +46,69 @@ class OrderSummaryProductModel {
         "offer_percent": offerPercent,
         "actual_price": actualPrice,
         "delivery_charge": deliveryCharge,
+        "cgst": cgst,
+        "sgst": sgst,
       };
+
+  static double _toDouble(dynamic value) {
+    if (value == null) return 0.0;
+    if (value is num) return value.toDouble();
+    return double.tryParse(value.toString()) ?? 0.0;
+  }
 }
 
 class OrderSummaryResponse {
-  List<OrderSummaryProductModel> products; // List of products
-  double deliveryCharge; // Total delivery charge
-  double actualPrices; // Total actual prices of products
-  double offerPrice; // Total offer price of products
-  double totalPrice; // Final total price
+  List<OrderSummaryProductModel> products;
+  double deliveryCharge;
+  double actualPrices;
+  double offerPrice;
+  double totalPrice;
+  double cgst;
+  double sgst;
 
-  // Constructor
   OrderSummaryResponse({
     required this.products,
     required this.deliveryCharge,
     required this.actualPrices,
     required this.offerPrice,
     required this.totalPrice,
+    required this.cgst,
+    required this.sgst,
   });
 
-  // Factory constructor to create an instance from JSON data
   factory OrderSummaryResponse.fromJson(Map<String, dynamic> json) {
-    // Extracting the products from JSON and converting them to List<OrderSummaryProductModel>
-    List<OrderSummaryProductModel> productList = (json["Data"] as List)
-        .map((item) => OrderSummaryProductModel.fromJson(item))
-        .toList();
+    List<OrderSummaryProductModel> productList = [];
 
-    // Returning an instance of OrderSummaryResponse with all fields populated
+    if (json["Data"] != null && json["Data"] is List) {
+      productList = (json["Data"] as List)
+          .map((item) => OrderSummaryProductModel.fromJson(item))
+          .toList();
+    }
+
     return OrderSummaryResponse(
       products: productList,
-      deliveryCharge: json["delivery_charge"] ?? 0.0,
-      actualPrices: json["actual_prices"] ?? 0.0,
-      offerPrice: json["offer_price"] ?? 0.0,
-      totalPrice: json["total_price"] ?? 0.0,
+      deliveryCharge: _toDouble(json["delivery_charge"]),
+      actualPrices: _toDouble(json["actual_prices"]),
+      offerPrice: _toDouble(json["offer_price"]),
+      totalPrice: _toDouble(json["total_price"]),
+      cgst: _toDouble(json["cgst"]),
+      sgst: _toDouble(json["sgst"]),
     );
   }
 
-  // Method to convert this instance back to JSON if needed
   Map<String, dynamic> toJson() => {
         "Data": products.map((product) => product.toJson()).toList(),
         "delivery_charge": deliveryCharge,
         "actual_prices": actualPrices,
         "offer_price": offerPrice,
         "total_price": totalPrice,
+        "cgst": cgst,
+        "sgst": sgst,
       };
+
+  static double _toDouble(dynamic value) {
+    if (value == null) return 0.0;
+    if (value is num) return value.toDouble();
+    return double.tryParse(value.toString()) ?? 0.0;
+  }
 }

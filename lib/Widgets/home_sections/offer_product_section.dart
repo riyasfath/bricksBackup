@@ -59,8 +59,8 @@ class _OfferProductSectionState extends State<OfferProductSection> {
                 Padding(
                   padding:
                       EdgeInsets.all(ResponsiveInfo.isMobile(context) ? 8 : 12),
-                  child: const Text(
-                    "Offer Products",
+                  child: Text(
+                    "Offer Products".tr,
                     maxLines: 1,
                     style: TextStyle(
                       fontSize: 15,
@@ -76,8 +76,8 @@ class _OfferProductSectionState extends State<OfferProductSection> {
                     onTap: () {
                       Get.to(() => const OfferBannerPage());
                     },
-                    child: const Text(
-                      "View all",
+                    child: Text(
+                      "View all".tr,
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         color: Appcolors.grey,
@@ -169,7 +169,7 @@ class _OfferProductSectionState extends State<OfferProductSection> {
                                               Radius.circular(5)),
                                         ),
                                         child: Text(
-                                          "-${product.specialDiscountPercentage?.toString() ?? '0'}%",
+                                          "-${product.specialDiscountPercentage.toString() ?? '0'}%",
                                           textAlign: TextAlign.center,
                                           style: TextStyle(
                                             fontSize:
@@ -289,9 +289,7 @@ class _OfferProductSectionState extends State<OfferProductSection> {
                                             MainAxisAlignment.spaceBetween,
                                         children: [
                                           Text(
-                                            product.price != null
-                                                ? "₹${double.parse(product.price.toStringAsFixed(1))}"
-                                                : "₹0",
+                                            "₹${double.parse(product.price.toStringAsFixed(1))}",
                                             maxLines: 2,
                                             style: TextStyle(
                                               fontSize: ResponsiveInfo.isMobile(

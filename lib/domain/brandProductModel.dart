@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 class BrandProductModel {
   int id;
   int vendor;

@@ -1,5 +1,5 @@
 import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
-import 'package:bricksnmix/domain/cartModel.dart';
+import 'package:bricksnmix/domain/cartmodel.dart';
 import 'package:bricksnmix/services/auth_storage.dart';
 import 'package:bricksnmix/utils/config.dart';
 import 'package:bricksnmix/utils/helpers.dart';
@@ -110,19 +110,15 @@ class CartServices {
             orElse: () => "no session id found",
           );
 
-          if (sessionId != null) {
-            final sessionIdValue = sessionId
-                .split(';')
-                .firstWhere(
-                  (part) => part.contains('sessionid'),
-                )
-                .split('=')
-                .last;
+          final sessionIdValue = sessionId
+              .split(';')
+              .firstWhere(
+                (part) => part.contains('sessionid'),
+              )
+              .split('=')
+              .last;
 
-            await storeSessionId(sessionIdValue);
-          } else {
-            print('Session ID not found in cookies.');
-          }
+          await storeSessionId(sessionIdValue);
         } else {
           print('No cookies in response headers.');
         }

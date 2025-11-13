@@ -1,10 +1,11 @@
 import 'package:bricksnmix/Screens/auth/splash_screen.dart';
-import 'package:bricksnmix/Screens/auth/user_login/sign_in.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class OnboardingScreen extends StatefulWidget {
+  const OnboardingScreen({super.key});
+
   @override
   _OnboardingScreenState createState() => _OnboardingScreenState();
 }
@@ -54,10 +55,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
-        children: [ 
-          InkWell(onTap: () {
-            Get.to(() => const SplashScreen());
-          }, child: Text(title, style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold))),
+        children: [
+          InkWell(
+              onTap: () {
+                Get.to(() => const SplashScreen());
+              },
+              child: Text(title,
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold))),
           SizedBox(height: 10),
           Text(description, textAlign: TextAlign.center),
         ],

@@ -1,6 +1,5 @@
 import 'package:bricksnmix/Controller/WishlistController.dart';
 import 'package:bricksnmix/Controller/auth_controllers/AccessController.dart';
-import 'package:bricksnmix/Screens/auth/user_auth/edit_profile.dart';
 import 'package:bricksnmix/Screens/profile/edit_profile/editProfile.dart';
 import 'package:bricksnmix/Screens/wishlist/empty_wishlist.dart';
 import 'package:bricksnmix/Screens/wishlist/wishlist_card.dart';
@@ -24,8 +23,8 @@ class Wishlist extends StatelessWidget {
         title: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text(
-              'Wishlist',
+            Text(
+              'Wishlist'.tr,
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 color: Appcolors.black,
@@ -49,9 +48,9 @@ class Wishlist extends StatelessWidget {
                             style: BorderStyle.solid,
                           ),
                         ),
-                        child: const Center(
+                        child: Center(
                           child: Text(
-                            "Complete Your Profile !",
+                            "Complete Your Profile !".tr,
                             style: TextStyle(
                               color: Appcolors.red,
                               fontSize: 12,
@@ -127,8 +126,8 @@ class Wishlist extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
-                      "Total : ",
+                    Text(
+                      "Total : ".tr,
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                       ),

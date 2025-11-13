@@ -15,8 +15,8 @@ class _CustomerOrderDetailsState extends State<CustomerOrderDetails> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Order Details',
+        title: Text(
+          'Order Details'.tr,
           style: TextStyle(fontWeight: FontWeight.normal, fontSize: 18),
         ),
         centerTitle: true,

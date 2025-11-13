@@ -21,8 +21,8 @@ class NearestSuppliers extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            "Nearest Suppliers",
+          Text(
+            "Nearest Suppliers".tr,
             maxLines: 1,
             style: TextStyle(
               color: Appcolors.black,
@@ -44,11 +44,12 @@ class NearestSuppliers extends StatelessWidget {
                 if (controller.isLoadingState) {
                   return const Center(child: CircularProgressIndicator());
                 } else if (controller.getErrorMessage.isNotEmpty) {
-                  return const Center(
+                  return Center(
                       // child: Text('Error: ${controller.getErrorMessage}'
                       // )
                       child: Text(
-                          'Location services are disabled. Please enable location.'));
+                          'Location services are disabled. Please enable location.'
+                              .tr));
                 } else if (controller.nearestSuppliers.isEmpty) {
                   if (!controller.isPopupShown.value) {
                     Future.delayed(Duration.zero, () {
@@ -89,7 +90,7 @@ class NearestSuppliers extends StatelessWidget {
                                 onPressed: () {
                                   Navigator.of(context).pop();
                                   controller.setPopupShown(true);
-                                  // controller.fetchNearestSuppliers();
+                                  controller.fetchNearestSuppliers();
                                 },
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: Appcolors.blueAccent,

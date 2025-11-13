@@ -311,14 +311,7 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                                                         .spaceBetween,
                                                 children: [
                                                   Text(
-                                                    fastmovingItemsController
-                                                                .productList[
-                                                                    index]
-                                                                .price !=
-                                                            null
-                                                        ? "\$ ${double.parse(fastmovingItemsController.productList[index].price.toStringAsFixed(1))}"
-                                                        // ? "\$ ${fastmovingItemsController.productList[index].price}"
-                                                        : "0",
+                                                    "\$ ${double.parse(fastmovingItemsController.productList[index].price.toStringAsFixed(1))}",
                                                     maxLines: 2,
                                                     style: TextStyle(
                                                       fontSize: ResponsiveInfo
@@ -374,9 +367,9 @@ class _FastMovingItemsSectionState extends State<FastMovingItemsSection> {
                                                             BorderRadius
                                                                 .circular(2),
                                                       ),
-                                                      child: const Center(
+                                                      child: Center(
                                                         child: Text(
-                                                          "Add",
+                                                          "Add".tr,
                                                           style: TextStyle(
                                                             color: Appcolors
                                                                 .pureWhite,

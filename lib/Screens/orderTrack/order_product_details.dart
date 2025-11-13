@@ -60,7 +60,7 @@ class OrderProductDetailsPage extends StatelessWidget {
             children: [
               RichText(
                 text: TextSpan(
-                  text: 'Order ID: ',
+                  text: 'Order ID: '.tr,
                   style: const TextStyle(
                     color: Appcolors.black,
                     fontWeight: FontWeight.bold,
@@ -79,7 +79,7 @@ class OrderProductDetailsPage extends StatelessWidget {
                 ),
               ),
               Text(
-                "Sub Total: ₹ ${order.price}",
+                "Sub Total: ₹ ${order.price}".tr,
                 style: const TextStyle(
                   color: Appcolors.black,
                   fontWeight: FontWeight.bold,
@@ -128,7 +128,7 @@ class OrderProductDetailsPage extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    "Quantity - ${order.quantity}",
+                    "Quantity - ${order.quantity}".tr,
                     style: const TextStyle(
                       fontWeight: FontWeight.bold,
                       color: Appcolors.textGrey,
@@ -148,8 +148,8 @@ class OrderProductDetailsPage extends StatelessWidget {
           const Divider(color: Appcolors.grey),
           Row(
             children: [
-              const Text(
-                "Expected Delivery: ",
+              Text(
+                "Expected Delivery: ".tr,
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
                 ),
@@ -218,7 +218,7 @@ class OrderProductDetailsPage extends StatelessWidget {
           ),
           const Divider(color: Appcolors.grey),
           Text(
-            "Mode of Payment: ${order.paymentMethod}",
+            "Mode of Payment: ${order.paymentMethod}".tr,
             style: const TextStyle(fontWeight: FontWeight.bold),
           ),
           const Divider(color: Appcolors.grey),
@@ -246,8 +246,8 @@ class OrderProductDetailsPage extends StatelessWidget {
                                 child: Column(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    const Text(
-                                      'Cancel Order Confirmation',
+                                    Text(
+                                      'Cancel Order Confirmation'.tr,
                                       style: TextStyle(
                                         fontWeight: FontWeight.w900,
                                         fontSize: 15,
@@ -266,8 +266,8 @@ class OrderProductDetailsPage extends StatelessWidget {
                                           onPressed: () {
                                             Get.back();
                                           },
-                                          child: const Text(
-                                            'Cancel',
+                                          child: Text(
+                                            'Cancel'.tr,
                                             style: TextStyle(
                                               color: Appcolors.black,
                                               fontWeight: FontWeight.bold,
@@ -282,8 +282,8 @@ class OrderProductDetailsPage extends StatelessWidget {
                                             );
                                             Get.back(result: false);
                                           },
-                                          child: const Text(
-                                            'Continue',
+                                          child: Text(
+                                            'Continue'.tr,
                                             style: TextStyle(
                                               color: Appcolors.forestGreen,
                                               fontWeight: FontWeight.bold,
@@ -312,8 +312,8 @@ class OrderProductDetailsPage extends StatelessWidget {
                             borderRadius: BorderRadius.circular(10),
                           ),
                         ),
-                        child: const Text(
-                          'Cancel',
+                        child: Text(
+                          'Cancel'.tr,
                           style: TextStyle(
                             color: Appcolors.pureWhite,
                             fontWeight: FontWeight.w600,
@@ -339,26 +339,26 @@ class OrderProductDetailsPage extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            "Price Details",
+          Text(
+            "Price Details".tr,
             style: TextStyle(fontWeight: FontWeight.bold),
           ),
           const Divider(color: Appcolors.grey),
           _buildPriceDetailRow(
-              "Original Price", "₹ ${order.actualPrice.toString()}", width),
+              "Original Price".tr, "₹ ${order.actualPrice.toString()}", width),
           _buildPriceDetailRow(
-              "Offer Price", "₹ ${order.price.toString()}", width),
-          _buildPriceDetailRow("Quantity", order.quantity.toString(), width),
+              "Offer Price".tr, "₹ ${order.price.toString()}", width),
+          _buildPriceDetailRow("Quantity".tr, order.quantity.toString(), width),
           _buildPriceDetailRow(
-            "Delivery Charge",
+            "Delivery Charge".tr,
             order.deliveryCharge == 0.0
-                ? 'Free'
+                ? 'Free'.tr
                 : "₹ ${order.deliveryCharge.toString()}",
             width,
           ),
           const Divider(color: Appcolors.grey),
           _buildPriceDetailRow(
-            "SUB TOTAL",
+            "SUB TOTAL".tr,
             "₹ ${order.subTotal}",
             width,
             isBold: true,

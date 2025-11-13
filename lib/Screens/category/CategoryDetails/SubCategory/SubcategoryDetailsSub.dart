@@ -1,5 +1,5 @@
 import 'package:bricksnmix/Controller/HomeCategoryController.dart';
-import 'package:bricksnmix/Screens/category/CategoryDetails/SubCategory/SubcategoryDetailsMain.dart';
+import 'package:bricksnmix/Screens/shopping_page/shopping_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -35,20 +35,15 @@ class SubcategoryDetailsSub extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
+              const Row(
                 children: [
-                  const SizedBox(
-                    width: 5,
-                  ),
+                  SizedBox(width: 5),
                   Text(
                     "Sub Categories",
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: Appcolors.black,
                       fontWeight: FontWeight.bold,
                       fontSize: 15,
-                    ),
-                    textScaler: TextScaler.linear(
-                      MediaQuery.of(context).textScaler.scale(1.0),
                     ),
                   ),
                 ],
@@ -68,11 +63,13 @@ class SubcategoryDetailsSub extends StatelessWidget {
 
                   return GestureDetector(
                     onTap: () {
-                      controller.fetchSubCategories();
-                      controller.selectedSubCatIndex(i);
-                      controller.getProductsUsingSubcategoryId(category.id);
-                      Get.to(() =>
-                          SubcategoryDetailsMain(subcategoryId: category.id));
+                      controller.getSingleSubCategory(category.id);
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const ShoppingPage(),
+                        ),
+                      );
                     },
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.start,
@@ -83,10 +80,11 @@ class SubcategoryDetailsSub extends StatelessWidget {
                           height: ResponsiveInfo.isMobile(context) ? 50 : 70,
                           decoration: BoxDecoration(
                             border: Border.all(
-                                color: controller.selectedSubCatIndex.value == i
-                                    ? Appcolors.forestGreen
-                                    : Appcolors.grey,
-                                width: 2),
+                              color: controller.selectedSubCatIndex.value == i
+                                  ? Appcolors.forestGreen
+                                  : Appcolors.grey,
+                              width: 2,
+                            ),
                             shape: BoxShape.circle,
                           ),
                           child: ClipOval(
@@ -137,9 +135,6 @@ class SubcategoryDetailsSub extends StatelessWidget {
                               fontWeight: FontWeight.bold,
                             ),
                             textAlign: TextAlign.center,
-                            textScaler: TextScaler.linear(
-                              MediaQuery.of(context).textScaler.scale(1.0),
-                            ),
                           ),
                         ),
                       ],

@@ -48,7 +48,7 @@ class _AllOrdersPageState extends State<AllOrdersPage> {
             );
           }
           if (orderController.allOrderList.isEmpty) {
-            return const Center(child: Text('No orders found'));
+            return Center(child: Text('No orders found'.tr));
           }
 
           return ListView.separated(
@@ -64,7 +64,7 @@ class _AllOrdersPageState extends State<AllOrdersPage> {
                           builder: (context) => OrderDetailScreen(
                             order: order,
                             isCancelRequired: true,
-                            orderStatus: "all_order",
+                            orderStatus: "all order".tr,
                           ),
                         ),
                       );
@@ -86,7 +86,7 @@ class _AllOrdersPageState extends State<AllOrdersPage> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      "Order ID",
+                                      "Order ID".tr,
                                       style: TextStyle(
                                         color: Appcolors.grey,
                                         fontSize: width * 0.03,
@@ -204,7 +204,7 @@ class _AllOrdersPageState extends State<AllOrdersPage> {
                                   child: Row(
                                     children: [
                                       Text(
-                                        'Estimated arrival: ',
+                                        'Estimated arrival: '.tr,
                                         style:
                                             TextStyle(fontSize: width * 0.03),
                                       ),
@@ -268,9 +268,7 @@ class _AllOrdersPageState extends State<AllOrdersPage> {
                                         ),
                                         SizedBox(height: height * 0.01),
                                         Text(
-                                          order.price != null
-                                              ? "\$ ${order.price}"
-                                              : "0",
+                                          "\$ ${order.price}",
                                           style: TextStyle(
                                             fontSize: width * 0.04,
                                             color: Appcolors.black,
@@ -282,7 +280,7 @@ class _AllOrdersPageState extends State<AllOrdersPage> {
                                           text: TextSpan(
                                             children: [
                                               TextSpan(
-                                                text: 'Quantity: ',
+                                                text: 'Quantity: '.tr,
                                                 style: TextStyle(
                                                   fontSize: width * 0.03,
                                                   color: Colors.grey,

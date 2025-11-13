@@ -270,7 +270,7 @@ class CategorySubcategory extends StatelessWidget {
                     width: 5,
                   ),
                   Text(
-                    "Sub Categories",
+                    "Sub Categories".tr,
                     style: const TextStyle(
                       color: Appcolors.black,
                       fontWeight: FontWeight.bold,
@@ -299,7 +299,7 @@ class CategorySubcategory extends StatelessWidget {
                     onTap: () {
                       controller.fetchCategories();
                       // controller.fetchSubCategories();
-                      
+
                       controller.selectedSubCatIndex(i);
                       controller.getProductsUsingSubcategoryId(category.id);
                       Get.to(() =>

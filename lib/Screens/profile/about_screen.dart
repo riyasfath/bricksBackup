@@ -1,5 +1,6 @@
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
@@ -14,8 +15,8 @@ class AboutScreen extends StatelessWidget {
             Navigator.pop(context);
           },
         ),
-        title: const Text(
-          "About",
+        title: Text(
+          "About".tr,
           style: TextStyle(color: Appcolors.black, fontWeight: FontWeight.bold),
         ),
       ),
@@ -40,35 +41,35 @@ class AboutScreen extends StatelessWidget {
             const SizedBox(height: 10),
 
             // Section: Client Reviews
-            const Text(
-              "Our Client Review",
-              style: TextStyle(
-                color: Appcolors.black,
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
+            // const Text(
+            //   "Our Client Review",
+            //   style: TextStyle(
+            //     color: Appcolors.black,
+            //     fontSize: 18,
+            //     fontWeight: FontWeight.bold,
+            //   ),
+            // ),
             const SizedBox(height: 5),
             // List of client reviews
-            Column(
-              children: [
-                clientReviewWidget(
-                  "Anu",
-                  4,
-                  "The quality of cement provided was excellent, and it helped in completing our construction with a solid foundation.",
-                ),
-                clientReviewWidget(
-                  "Achu",
-                  5,
-                  "The bricks were durable and of premium quality. They perfectly matched the construction requirements.",
-                ),
-                clientReviewWidget(
-                  "Ammu",
-                  3,
-                  "The cement was good, but the delivery was delayed by a day, which caused some inconvenience in scheduling.",
-                ),
-              ],
-            ),
+            // Column(
+            //   children: [
+            //     clientReviewWidget(
+            //       "Anu",
+            //       4,
+            //       "The quality of cement provided was excellent, and it helped in completing our construction with a solid foundation.",
+            //     ),
+            //     clientReviewWidget(
+            //       "Achu",
+            //       5,
+            //       "The bricks were durable and of premium quality. They perfectly matched the construction requirements.",
+            //     ),
+            //     clientReviewWidget(
+            //       "Ammu",
+            //       3,
+            //       "The cement was good, but the delivery was delayed by a day, which caused some inconvenience in scheduling.",
+            //     ),
+            //   ],
+            // ),
             const SizedBox(height: 10),
 
             // Section: Leadership
@@ -85,16 +86,12 @@ class AboutScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 leadershipWidget(
-                  "assets/about.png",
-                  "Arjun Das",
+                  "assets/images/placeholder.png",
+                  "BricksnMix",
                 ),
                 leadershipWidget(
-                  "assets/about.png",
-                  "Arjun Syam",
-                ),
-                leadershipWidget(
-                  "assets/about.png",
-                  "Sidh",
+                  "assets/images/images.jpeg",
+                  "Pokak",
                 ),
               ],
             ),

@@ -29,7 +29,7 @@ class TrendingBrandSection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "Trending Brands",
+              "Trending Brands".tr,
               maxLines: 1,
               style: TextStyle(
                 color: Appcolors.black,

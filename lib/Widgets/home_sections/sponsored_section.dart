@@ -58,7 +58,7 @@ class _SponsoredSectionPageState extends State<SponsoredSectionPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "Sponsored",
+              "Sponsored".tr,
               maxLines: 1,
               style: TextStyle(
                 color: Appcolors.black,

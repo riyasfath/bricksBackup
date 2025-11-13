@@ -12,13 +12,13 @@ class PasswordLoginForm extends StatefulWidget {
   final Function(String, String, BuildContext) onLogin;
 
   const PasswordLoginForm({
-    Key? key,
+    super.key,
     required this.emailController,
     required this.passwordController,
     required this.formKey,
     required this.loading,
     required this.onLogin,
-  }) : super(key: key);
+  });
 
   @override
   _PasswordLoginFormState createState() => _PasswordLoginFormState();

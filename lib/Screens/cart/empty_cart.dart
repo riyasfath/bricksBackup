@@ -48,7 +48,7 @@ class EmptyCart extends StatelessWidget {
                 backgroundColor: Appcolors.forestGreen,
               ),
               onPressed: () {
-                Get.to(() => const HomeScreen());
+                Get.offAll(() => HomeScreen());
               },
               child: const Text(
                 'Shop Now',

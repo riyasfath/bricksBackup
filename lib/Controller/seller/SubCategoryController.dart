@@ -7,7 +7,7 @@ class SubcategoriesController extends GetxController {
   var subcategoryList = <SubCategoryModel>[].obs; // Holds subcategories
   RxBool isLoading = false.obs;
 
-  get selectedSubcategory => null;
+  Null get selectedSubcategory => null;
 
   void fetchSubcategories(int categoryId) async {
     try {

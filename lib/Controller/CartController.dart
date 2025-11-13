@@ -4,7 +4,7 @@ import 'package:bricksnmix/Custom_Widget/snackbar/failure_snackbar.dart';
 import 'package:bricksnmix/Custom_Widget/snackbar/success_snackbar.dart';
 import 'package:bricksnmix/domain/Hive/cart_item.dart';
 import 'package:bricksnmix/domain/Hive/cartcount_items.dart';
-import 'package:bricksnmix/domain/cartModel.dart';
+import 'package:bricksnmix/domain/cartmodel.dart';
 import 'package:bricksnmix/services/cart_services.dart';
 import 'package:bricksnmix/services/hive_cart_services.dart';
 import 'package:get/get.dart';
@@ -29,7 +29,7 @@ class CartController extends GetxController {
 
   late Box<CartCountItems> cartBox;
 
-  get http => true;
+  bool get http => true;
 
   void addedToCartChange() {
     isAddedToCart(false);
@@ -283,5 +283,55 @@ class CartController extends GetxController {
     } catch (e) {
       showFailureSnackbar('Error', 'failed to Delete');
     }
+  }
+
+  double get totalCartAmount {
+    double total = 0.0;
+    for (var item in cartList) {
+      total += item.totalPrice;
+    }
+    return total;
+  }
+
+  /// Total quantity of all items in cart
+  int get totalCartQuantity {
+    int totalQty = 0;
+    for (var item in cartList) {
+      totalQty += item.quantity;
+    }
+    return totalQty;
+  }
+
+  /// Subtotal: sum of product price * quantity
+  double get subtotalAmount {
+    double subtotal = 0;
+    for (var item in cartList) {
+      subtotal += item.totalPrice; // ensure totalPrice = unitPrice * quantity
+    }
+    return subtotal;
+  }
+
+  double get totalTaxAmount {
+    double totalTax = 0.0;
+    for (var item in cartList) {
+      totalTax += item.totalTax;
+    }
+    return totalTax;
+  }
+
+  /// Total delivery charges (sum of charges for items that are below free shipping limit)
+  double get totalDeliveryCharges {
+    double totalCharge = 0;
+    for (var item in cartList) {
+      if (item.quantity < item.minOrderQuantity) {
+        totalCharge += item.deliveryCharge;
+      }
+    }
+    return totalCharge;
+  }
+
+  /// Total payable amount
+  double get totalPayable {
+    return subtotalAmount + totalDeliveryCharges;
   }
 }

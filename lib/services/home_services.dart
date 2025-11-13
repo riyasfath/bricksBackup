@@ -103,27 +103,23 @@ class HomeServices {
     }
   }
 
-  static Future<List<BrandProductModel>> getBrandProduct(
-    int brandId,
-  ) async {
+  static Future<List<BrandProductModel>> getBrandProduct(int sellerId) async {
     final dio = Dio();
-    final response = await dio.get(ApiConstants.brandProductEndpoint(brandId));
+    final response = await dio.get(ApiConstants.brandProductEndpoint(sellerId));
 
     if (response.statusCode == 200) {
       final jsonResponse = response.data;
 
-      if (jsonResponse["Status"] == "1") {
-        List<BrandProductModel> brandProductData =
-            (jsonResponse["data"] as List)
-                .map((json) => BrandProductModel.fromJson(json))
-                .toList();
-
-        return brandProductData;
+      if (jsonResponse["Status"] == "1" && jsonResponse["Data"] is List) {
+        final dataList = jsonResponse["Data"] as List;
+        return dataList
+            .map((json) => BrandProductModel.fromJson(json))
+            .toList();
       } else {
-        throw Exception('Error: ${jsonResponse["message"]}');
+        return [];
       }
     } else {
-      throw Exception('Failed to load products');
+      throw Exception('Failed to load products: ${response.statusCode}');
     }
   }
 

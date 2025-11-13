@@ -1,6 +1,7 @@
 import 'package:bricksnmix/Screens/OrderInfo/my_timeline_tile.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class OrderTrackingTimeline extends StatefulWidget {
   final bool isOrderPlaced;
@@ -39,8 +40,8 @@ class _OrderTrackingTimelineState extends State<OrderTrackingTimeline> {
             isFirst: false,
             isLast: false,
             isPast: widget.isOrderShipped,
-            eventCard: const Text(
-              "Order Shipped",
+            eventCard: Text(
+              "Order Shipped".tr,
               style: TextStyle(
                 color: Appcolors.white,
                 fontWeight: FontWeight.bold,
@@ -51,8 +52,8 @@ class _OrderTrackingTimelineState extends State<OrderTrackingTimeline> {
             isFirst: false,
             isLast: true,
             isPast: widget.isOrderDelivered,
-            eventCard: const Text(
-              "Order Delivered",
+            eventCard: Text(
+              "Order Delivered".tr,
               style: TextStyle(
                 color: Appcolors.white,
                 fontWeight: FontWeight.bold,

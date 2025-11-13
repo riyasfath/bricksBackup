@@ -34,12 +34,12 @@ class CategorySection extends StatelessWidget {
         width: double.infinity,
         // color: const Color.fromARGB(255, 239, 249, 255),
         child: Padding(
-          padding: const EdgeInsets.all(5.0),
+          padding: const EdgeInsets.all(6.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                " Categories",
+                "Categories".tr,
                 style: const TextStyle(
                   color: Appcolors.black,
                   fontWeight: FontWeight.bold,
@@ -64,7 +64,7 @@ class CategorySection extends StatelessWidget {
                           for (int row = 0; row < rows; row++)
                             SizedBox(
                               height:
-                                  ResponsiveInfo.isMobile(context) ? 115 : 150,
+                                  ResponsiveInfo.isMobile(context) ? 125 : 120,
                               width: MediaQuery.of(context).size.width,
                               child: GridView.builder(
                                 padding: EdgeInsets.zero,

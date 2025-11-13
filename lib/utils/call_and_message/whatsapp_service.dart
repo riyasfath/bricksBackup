@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:url_launcher/url_launcher.dart';
 
-whatsapp(phoneNumber) async {
+Future<void> whatsapp(phoneNumber) async {
   var contact = phoneNumber;
   var androidUrl = "whatsapp://send?phone=$contact&text=Hi, I need some help";
   var iosUrl =

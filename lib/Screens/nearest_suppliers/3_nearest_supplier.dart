@@ -47,7 +47,7 @@ class NearestSupplierLocation extends StatelessWidget {
                   children: [
                     Text(
                       "Sajidh",
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
                         color: Appcolors.black,
@@ -63,7 +63,7 @@ class NearestSupplierLocation extends StatelessWidget {
                         ),
                         Text(
                           "Palakkad",
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 14,
                             color: Appcolors.textGrey,
                           ),

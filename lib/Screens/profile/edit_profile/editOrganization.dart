@@ -11,28 +11,16 @@ class EditOrganisation extends StatefulWidget {
 }
 
 class _EditOrganisationState extends State<EditOrganisation> {
-  TextEditingController orgNameController = TextEditingController();
-  TextEditingController licenseNumberController = TextEditingController();
-  TextEditingController bankNameController = TextEditingController();
-  TextEditingController accountNumberController = TextEditingController();
-  TextEditingController ifscCodeController = TextEditingController();
-  TextEditingController taxNumberController = TextEditingController();
-  TextEditingController orgAddressController = TextEditingController();
-  TextEditingController orgLocationController = TextEditingController();
-  bool isOrganizationAvailable = false;
+  final _formKey = GlobalKey<FormState>();
 
-  @override
-  void initState() {
-    super.initState();
-    orgNameController = TextEditingController();
-    licenseNumberController = TextEditingController();
-    bankNameController = TextEditingController();
-    accountNumberController = TextEditingController();
-    ifscCodeController = TextEditingController();
-    taxNumberController = TextEditingController();
-    orgAddressController = TextEditingController();
-    orgLocationController = TextEditingController();
-  }
+  final TextEditingController orgNameController = TextEditingController();
+  final TextEditingController licenseNumberController = TextEditingController();
+  final TextEditingController bankNameController = TextEditingController();
+  final TextEditingController accountNumberController = TextEditingController();
+  final TextEditingController ifscCodeController = TextEditingController();
+  final TextEditingController taxNumberController = TextEditingController();
+  final TextEditingController orgAddressController = TextEditingController();
+  final TextEditingController orgLocationController = TextEditingController();
 
   @override
   void dispose() {
@@ -50,6 +38,7 @@ class _EditOrganisationState extends State<EditOrganisation> {
   @override
   Widget build(BuildContext context) {
     final ProfileController profileController = Get.find<ProfileController>();
+
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
@@ -67,43 +56,35 @@ class _EditOrganisationState extends State<EditOrganisation> {
         }),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Appcolors.black),
-          onPressed: () {
-            Get.back(); // Navigate back
-          },
+          onPressed: () => Get.back(),
         ),
       ),
       body: Padding(
-        padding: const EdgeInsets.only(
-          left: 16.0,
-          right: 16.0,
-          top: 16.0,
-        ),
-        child: Obx(
-          () {
-            if (profileController.isOrganizationLoading.isTrue) {
-              return SizedBox(
-                height: MediaQuery.of(context).size.height,
-                width: MediaQuery.of(context).size.width,
-                child: const Center(child: CircularProgressIndicator()),
-              );
-            } else {
-              if (profileController.organizationList.isNotEmpty) {
-                final orgList = profileController.organizationList[0];
-                orgNameController.text = orgList.orgName;
-                licenseNumberController.text = orgList.licenseNumber;
-                bankNameController.text = orgList.bankName;
-                accountNumberController.text = orgList.accountNumber;
-                ifscCodeController.text = orgList.ifscCode;
-                taxNumberController.text = orgList.taxNumber;
-                orgAddressController.text = orgList.orgAddress;
-                orgLocationController.text = orgList.orgLocation;
-              }
-            }
-            return SingleChildScrollView(
+        padding: const EdgeInsets.all(16.0),
+        child: Obx(() {
+          if (profileController.isOrganizationLoading.isTrue) {
+            return const Center(child: CircularProgressIndicator());
+          }
+
+          // Load existing organization data if available
+          if (profileController.organizationList.isNotEmpty) {
+            final org = profileController.organizationList[0];
+            orgNameController.text = org.orgName;
+            licenseNumberController.text = org.licenseNumber;
+            bankNameController.text = org.bankName;
+            accountNumberController.text = org.accountNumber;
+            ifscCodeController.text = org.ifscCode;
+            taxNumberController.text = org.taxNumber;
+            orgAddressController.text = org.orgAddress;
+            orgLocationController.text = org.orgLocation;
+          }
+
+          return SingleChildScrollView(
+            child: Form(
+              key: _formKey,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SizedBox(height: 10),
                   _buildLabel("Organization Name"),
                   _buildTextField(orgNameController, "Name"),
                   _buildLabel("License Number"),
@@ -112,13 +93,10 @@ class _EditOrganisationState extends State<EditOrganisation> {
                   _buildLabel("Bank Name"),
                   _buildTextField(bankNameController, "Bank Name"),
                   _buildLabel("Account Number"),
-                  _buildTextField(
-                    accountNumberController,
-                    "Account Number",
-                    keyboardType: TextInputType.number,
-                  ),
+                  _buildTextField(accountNumberController, "Account Number",
+                      keyboardType: TextInputType.number),
                   _buildLabel("IFSC Code"),
-                  _buildTextField(ifscCodeController, "IFSC Number"),
+                  _buildTextField(ifscCodeController, "IFSC Code"),
                   _buildLabel("Tax Number"),
                   _buildTextField(taxNumberController, "Tax Number"),
                   _buildLabel("Organization Address"),
@@ -127,25 +105,24 @@ class _EditOrganisationState extends State<EditOrganisation> {
                   _buildTextField(orgLocationController, "Location"),
                   const SizedBox(height: 20),
                   _buildConfirmButton(profileController),
-                  const SizedBox(height: 10),
                 ],
               ),
-            );
-          },
-        ),
+            ),
+          );
+        }),
       ),
     );
   }
 
-  Widget _buildLabel(String text, {bool isHeader = false}) {
+  Widget _buildLabel(String text) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5.0),
       child: Text(
         text,
-        style: TextStyle(
+        style: const TextStyle(
           fontSize: 14,
           fontWeight: FontWeight.bold,
-          color: isHeader ? Colors.green : Colors.black,
+          color: Colors.black,
         ),
       ),
     );
@@ -153,10 +130,16 @@ class _EditOrganisationState extends State<EditOrganisation> {
 
   Widget _buildTextField(TextEditingController controller, String hint,
       {TextInputType keyboardType = TextInputType.text, int maxLines = 1}) {
-    return TextField(
+    return TextFormField(
       controller: controller,
       keyboardType: keyboardType,
       maxLines: maxLines,
+      validator: (value) {
+        if (value == null || value.trim().isEmpty) {
+          return "This field is required";
+        }
+        return null;
+      },
       decoration: InputDecoration(
         hintText: hint,
         hintStyle: const TextStyle(color: Appcolors.textGrey),
@@ -192,21 +175,22 @@ class _EditOrganisationState extends State<EditOrganisation> {
           ),
           onPressed: profileController.editOrganizationLoading.isTrue
               ? null
-              : () async {
-                  profileController.editOrganization(
-                    orgNameController.text,
-                    licenseNumberController.text,
-                    bankNameController.text,
-                    accountNumberController.text,
-                    ifscCodeController.text,
-                    // "Dummy Bank",
-                    // "1234567890",
-                    // "DUMMY000123",
-                    taxNumberController.text,
-                    orgAddressController.text,
-                    orgLocationController.text,
-                    profileController.isOrganizationAvailable.value,
-                  );
+              : () {
+                  if (_formKey.currentState!.validate()) {
+                    profileController.editOrganization(
+                      orgNameController.text,
+                      licenseNumberController.text,
+                      bankNameController.text,
+                      accountNumberController.text,
+                      ifscCodeController.text,
+                      taxNumberController.text,
+                      orgAddressController.text,
+                      orgLocationController.text,
+                      profileController.isOrganizationAvailable.value,
+                    );
+                  } else {
+                    Get.snackbar("Error", "Please fill all required fields");
+                  }
                 },
           child: profileController.editOrganizationLoading.isTrue
               ? const CircularProgressIndicator()

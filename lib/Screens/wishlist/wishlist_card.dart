@@ -226,7 +226,7 @@ class _WishlistCardState extends State<WishlistCard> {
                           ),
                         ),
                         const SizedBox(
-                          width: 10,
+                          width: 8,
                         ),
                         Text(
                           "-${widget.offerPercent}%",
@@ -243,7 +243,7 @@ class _WishlistCardState extends State<WishlistCard> {
               ),
 
               SizedBox(
-                width: width * 0.16,
+                width: width * 0.18,
                 height: height * height,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
@@ -267,16 +267,16 @@ class _WishlistCardState extends State<WishlistCard> {
                       },
                       child: Container(
                         height: height * 0.022,
-                        width: width * 0.15,
+                        width: width * 0.22,
                         decoration: BoxDecoration(
                           border:
                               Border.all(color: Appcolors.buttonDisableColor),
                           color: Appcolors.forestGreen,
                           borderRadius: BorderRadius.circular(4),
                         ),
-                        child: const Center(
+                        child: Center(
                           child: Text(
-                            "Add to Cart",
+                            "Add to Cart".tr,
                             style: TextStyle(
                               fontSize: 8,
                               color: Appcolors.pureWhite,

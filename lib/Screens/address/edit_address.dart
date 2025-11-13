@@ -261,7 +261,7 @@ class _EditAddressState extends State<EditAddress> {
   }) {
     if (dropdownItems != null) {
       return DropdownButtonFormField<String>(
-        value: selectedValue,
+        initialValue: selectedValue,
         decoration: InputDecoration(
           hintText: hintText,
           border: OutlineInputBorder(

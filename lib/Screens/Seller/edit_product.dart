@@ -106,11 +106,9 @@ class _AddProductState extends State<EditProduct> {
 
   Future<void> pickImage() async {
     final List<XFile> selectedImages = await picker.pickMultiImage();
-    if (selectedImages != null) {
-      setState(() {
-        imageFileList.addAll(selectedImages);
-      });
-    }
+    setState(() {
+      imageFileList.addAll(selectedImages);
+    });
   }
 
   void removeImage(int index) {

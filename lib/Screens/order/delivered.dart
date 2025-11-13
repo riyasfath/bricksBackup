@@ -17,6 +17,7 @@ class Delivered extends StatefulWidget {
 
 class _DeliveredState extends State<Delivered> {
   final OrderController orderController = Get.put(OrderController());
+
   @override
   void initState() {
     super.initState();
@@ -51,8 +52,9 @@ class _DeliveredState extends State<Delivered> {
           }
 
           if (orderController.deliveredOrderList.isEmpty) {
-            return const Center(child: Text('No orders found'));
+            return Center(child: Text('No orders found'.tr));
           }
+
           return ListView.separated(
             itemBuilder: (context, index) {
               var order = orderController.deliveredOrderList[index];
@@ -72,7 +74,7 @@ class _DeliveredState extends State<Delivered> {
                             builder: (context) => OrderDetailScreen(
                               order: order,
                               isCancelRequired: false,
-                              orderStatus: "delivered",
+                              orderStatus: "delivered".tr,
                             ),
                           ),
                         );
@@ -87,6 +89,7 @@ class _DeliveredState extends State<Delivered> {
                           padding: EdgeInsets.all(width * 0.03),
                           child: Column(
                             children: [
+                              // Order ID and Status
                               Row(
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
@@ -96,7 +99,7 @@ class _DeliveredState extends State<Delivered> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        "Order ID",
+                                        "Order ID".tr,
                                         style: TextStyle(
                                           color: Appcolors.grey,
                                           fontSize: width * 0.03,
@@ -134,6 +137,8 @@ class _DeliveredState extends State<Delivered> {
                                 ],
                               ),
                               SizedBox(height: height * 0.01),
+
+                              // Delivery From/To
                               Row(
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
@@ -198,6 +203,8 @@ class _DeliveredState extends State<Delivered> {
                                 ],
                               ),
                               SizedBox(height: height * 0.01),
+
+                              // Estimated Arrival
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 children: [
@@ -214,7 +221,7 @@ class _DeliveredState extends State<Delivered> {
                                     child: Row(
                                       children: [
                                         Text(
-                                          'Estimated arrival: ',
+                                          'Estimated arrival: '.tr,
                                           style:
                                               TextStyle(fontSize: width * 0.03),
                                         ),
@@ -231,6 +238,8 @@ class _DeliveredState extends State<Delivered> {
                                 ],
                               ),
                               SizedBox(height: height * 0.02),
+
+                              // Product Details - FIXED SECTION
                               Container(
                                 width: width,
                                 decoration: BoxDecoration(
@@ -241,6 +250,7 @@ class _DeliveredState extends State<Delivered> {
                                   padding: EdgeInsets.all(width * 0.03),
                                   child: Row(
                                     children: [
+                                      // Product Image
                                       Container(
                                         width: width * 0.2,
                                         height: width * 0.2,
@@ -249,69 +259,82 @@ class _DeliveredState extends State<Delivered> {
                                           borderRadius:
                                               BorderRadius.circular(16),
                                         ),
-                                        child: Uri.tryParse(order
-                                                        .productImages[0]
-                                                        .imageUrl)
-                                                    ?.isAbsolute ==
-                                                false
-                                            ? Image.network(
-                                                '$SERVER_URL${order.productImages[0].imageUrl}',
-                                                fit: BoxFit.cover,
-                                                errorBuilder: (context, error,
-                                                        stackTrace) =>
-                                                    Image.asset(Assets
-                                                        .noImageAvailable),
-                                              )
-                                            : Image.asset(
-                                                Assets.noImageAvailable,
-                                              ),
+                                        child: ClipRRect(
+                                          borderRadius:
+                                              BorderRadius.circular(16),
+                                          child: Uri.tryParse(order
+                                                          .productImages[0]
+                                                          .imageUrl)
+                                                      ?.isAbsolute ==
+                                                  false
+                                              ? Image.network(
+                                                  '$SERVER_URL${order.productImages[0].imageUrl}',
+                                                  fit: BoxFit.cover,
+                                                  errorBuilder: (context, error,
+                                                          stackTrace) =>
+                                                      Image.asset(Assets
+                                                          .noImageAvailable),
+                                                )
+                                              : Image.asset(
+                                                  Assets.noImageAvailable),
+                                        ),
                                       ),
-                                      SizedBox(width: width * 0.05),
-                                      Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            order.name,
-                                            style: TextStyle(
-                                              fontSize: width * 0.04,
-                                              fontWeight: FontWeight.bold,
+                                      SizedBox(width: width * 0.03),
+
+                                      // Product Details - FIXED WITH Expanded
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            // Product Name
+                                            Text(
+                                              order.name,
+                                              maxLines: 2,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: TextStyle(
+                                                fontSize: width * 0.04,
+                                                fontWeight: FontWeight.bold,
+                                              ),
                                             ),
-                                          ),
-                                          SizedBox(height: height * 0.01),
-                                          Text(
-                                            order.price != null
-                                                ? "₹ ${order.price}"
-                                                : "₹ 0",
-                                            style: TextStyle(
-                                              fontSize: width * 0.04,
-                                              color: Appcolors.black,
-                                              fontWeight: FontWeight.bold,
+                                            SizedBox(height: height * 0.008),
+
+                                            // Price
+                                            Text(
+                                              "₹ ${order.price}",
+                                              style: TextStyle(
+                                                fontSize: width * 0.045,
+                                                color: Appcolors.black,
+                                                fontWeight: FontWeight.bold,
+                                              ),
                                             ),
-                                          ),
-                                          SizedBox(height: height * 0.01),
-                                          RichText(
-                                            text: TextSpan(
-                                              children: [
-                                                TextSpan(
-                                                  text: 'Quantity: ',
-                                                  style: TextStyle(
-                                                    fontSize: width * 0.03,
-                                                    color: Colors.grey,
+                                            SizedBox(height: height * 0.008),
+
+                                            // Quantity
+                                            RichText(
+                                              text: TextSpan(
+                                                children: [
+                                                  TextSpan(
+                                                    text: 'Quantity: '.tr,
+                                                    style: TextStyle(
+                                                      fontSize: width * 0.035,
+                                                      color: Colors.grey,
+                                                    ),
                                                   ),
-                                                ),
-                                                TextSpan(
-                                                  text: '${order.quantity}',
-                                                  style: TextStyle(
-                                                    color: Appcolors.black,
-                                                    fontSize: width * 0.04,
-                                                    fontWeight: FontWeight.bold,
+                                                  TextSpan(
+                                                    text: '${order.quantity}',
+                                                    style: TextStyle(
+                                                      color: Appcolors.black,
+                                                      fontSize: width * 0.035,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                    ),
                                                   ),
-                                                ),
-                                              ],
+                                                ],
+                                              ),
                                             ),
-                                          ),
-                                        ],
+                                          ],
+                                        ),
                                       ),
                                     ],
                                   ),
@@ -323,23 +346,45 @@ class _DeliveredState extends State<Delivered> {
                       ),
                     ),
                     SizedBox(height: height * 0.01),
+
+                    // Write a Review Button
                     InkWell(
                       onTap: () {
                         Get.to(() => AddReviewPage(
                               productId: order.id,
                             ));
-                        // Navigator.push(
-                        //   context,
-                        //   MaterialPageRoute(
-                        //     builder: (context) => const AddReviewPage(),
-                        //   ),
-                        // );
                       },
-                      child: const Text(
-                        "Write a Review",
-                        style: TextStyle(
-                          color: Appcolors.forestGreen,
-                          fontWeight: FontWeight.bold,
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: width * 0.04,
+                          vertical: height * 0.012,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Appcolors.forestGreen.withOpacity(0.1),
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(
+                            color: Appcolors.forestGreen,
+                            width: 1.5,
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.rate_review,
+                              color: Appcolors.forestGreen,
+                              size: width * 0.045,
+                            ),
+                            SizedBox(width: width * 0.02),
+                            Text(
+                              "Write a Review".tr,
+                              style: TextStyle(
+                                color: Appcolors.forestGreen,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),

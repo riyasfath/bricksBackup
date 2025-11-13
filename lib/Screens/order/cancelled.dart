@@ -50,7 +50,7 @@ class _CancelledOrderState extends State<CancelledOrder> {
           }
 
           if (orderController.cancelledOrderList.isEmpty) {
-            return const Center(child: Text('No orders found'));
+            return Center(child: Text('No orders found'.tr));
           }
           return ListView.separated(
             itemBuilder: (context, index) {
@@ -71,7 +71,7 @@ class _CancelledOrderState extends State<CancelledOrder> {
                             builder: (context) => OrderDetailScreen(
                               order: order,
                               isCancelRequired: false,
-                              orderStatus: "cancelled",
+                              orderStatus: "cancelled".tr,
                             ),
                           ),
                         );
@@ -95,7 +95,7 @@ class _CancelledOrderState extends State<CancelledOrder> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        "Order ID",
+                                        "Order ID".tr,
                                         style: TextStyle(
                                           color: Appcolors.grey,
                                           fontSize: width * 0.03,
@@ -213,7 +213,7 @@ class _CancelledOrderState extends State<CancelledOrder> {
                                     child: Row(
                                       children: [
                                         Text(
-                                          'Estimated arrival: ',
+                                          'Estimated arrival: '.tr,
                                           style:
                                               TextStyle(fontSize: width * 0.03),
                                         ),
@@ -295,7 +295,7 @@ class _CancelledOrderState extends State<CancelledOrder> {
                                             text: TextSpan(
                                               children: [
                                                 TextSpan(
-                                                  text: 'Quantity: ',
+                                                  text: 'Quantity: '.tr,
                                                   style: TextStyle(
                                                     fontSize: width * 0.03,
                                                     color: Colors.grey,

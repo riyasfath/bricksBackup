@@ -1,4 +1,5 @@
 import 'package:bricksnmix/Controller/HomeCategoryController.dart';
+import 'package:bricksnmix/Screens/shopping_page/shopping_page.dart';
 import 'package:bricksnmix/designs/ResponsiveInfo.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:bricksnmix/generated/assets.dart';
@@ -71,13 +72,13 @@ class CategoryDetailsSub extends StatelessWidget {
 
                   return GestureDetector(
                     onTap: () {
-                      // controller.getSingleSubCategory(category.id);
-                      // Navigator.push(
-                      //   context,
-                      //   MaterialPageRoute(
-                      //     builder: (context) => const ShoppingPage(),
-                      //   ),
-                      // );
+                      controller.getSingleSubCategory(category.id);
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const ShoppingPage(),
+                        ),
+                      );
                     },
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.start,

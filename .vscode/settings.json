@@ -19,5 +19,6 @@
     "titleBar.inactiveForeground": "#e7e7e799"
   },
   "peacock.color": "#6C4AAFFF",
-  "dart.flutterSdkPath": ".fvm/versions/3.24.1"
+  "dart.flutterSdkPath": "/home/ubuntu/flutter/",
+  "java.configuration.updateBuildConfiguration": "automatic"
 }

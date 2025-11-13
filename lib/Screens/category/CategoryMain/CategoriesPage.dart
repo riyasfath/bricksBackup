@@ -259,6 +259,7 @@ class CategorySectionItems extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Header with back button
           Row(
             children: [
               InkWell(
@@ -275,156 +276,139 @@ class CategorySectionItems extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(
-                width: 5,
-              ),
+              const SizedBox(width: 5),
               Text(
-                "Categories",
-                style: const TextStyle(
+                "Categories".tr,
+                style: TextStyle(
                   color: Appcolors.black,
                   fontWeight: FontWeight.bold,
                   fontSize: 15,
                 ),
-                textScaler: TextScaler.linear(
-                  MediaQuery.of(context).textScaler.scale(1.0),
-                ),
               ),
             ],
           ),
-          SizedBox(
-            height: (homeCategoryController.categories.length / 4).ceil() * 125,
-            child: GridView.builder(
-              padding: const EdgeInsets.all(5),
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 4,
-                childAspectRatio: 0.8,
-                mainAxisSpacing: 1,
-                crossAxisSpacing: 2,
-              ),
-              itemCount: homeCategoryController.categories.length,
-              itemBuilder: (context, index) {
-                var category = homeCategoryController.categories[index];
 
-                return InkWell(
-                  onTap: () {
-                    homeCategoryController.fetchCategories();
-                    homeCategoryController.selectedIndex(index);
+          const SizedBox(height: 10),
 
-                    homeCategoryController
-                        .fetchSubCategoriesWithCategory(category.id);
-
-                    homeCategoryController
-                        .getProductsUsingCategoryId(category.id);
-
-                    Get.to(() => CategoryDetailsMain(categoryId: category.id));
-                  },
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.all(4.0),
-                        child: Stack(
-                          alignment: Alignment.center,
-                          children: [
-                            // Outer Circle
-                            Container(
-                              width:
-                                  (ResponsiveInfo.isMobile(context) ? 70 : 70) +
-                                      10,
-                              height:
-                                  (ResponsiveInfo.isMobile(context) ? 70 : 70) +
-                                      10,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                border: Border.all(
-                                  color: Appcolors.forestGreen,
-                                  width: 2.5,
-                                ),
-                              ),
-                            ),
-
-                            // Inner Circle (Existing Code)
-                            Container(
-                              width: ResponsiveInfo.isMobile(context) ? 70 : 70,
-                              height:
-                                  ResponsiveInfo.isMobile(context) ? 70 : 70,
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: Appcolors.grey,
-                                  width: 1.5,
-                                ),
-                                shape: BoxShape.circle,
-                              ),
-                              child: Center(
-                                child: category.image != null &&
-                                        category.image!.isNotEmpty
-                                    ? ClipOval(
-                                        child: Image.network(
-                                          Uri.tryParse(category.image!)
-                                                      ?.isAbsolute ==
-                                                  true
-                                              ? category.image!
-                                              : Uri.parse(category.image!
-                                                      .replaceFirst(
-                                                          RegExp(r'^/+'), ""))
-                                                  .toString(),
-                                          fit: BoxFit.cover,
-                                          width: double.infinity,
-                                          height: double.infinity,
-                                          loadingBuilder: (context, child,
-                                              loadingProgress) {
-                                            if (loadingProgress == null) {
-                                              return child;
-                                            } else {
-                                              return const Center(
-                                                child:
-                                                    CircularProgressIndicator(),
-                                              );
-                                            }
-                                          },
-                                          errorBuilder:
-                                              (context, error, stackTrace) {
-                                            return Image.asset(
-                                              Assets.noImageAvailable,
-                                              fit: BoxFit.cover,
-                                            );
-                                          },
-                                        ),
-                                      )
-                                    : Image.asset(
-                                        Assets.noImageAvailable,
-                                        fit: BoxFit.cover,
-                                      ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 5),
-                      Expanded(
-                        child: Text(
-                          category.name,
-                          maxLines: 2,
-                          overflow: TextOverflow.visible,
-                          softWrap: true,
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
-                          ),
-                          textAlign: TextAlign.center,
-                          textScaler: TextScaler.linear(
-                            MediaQuery.of(context).textScaler.scale(1.0),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                );
-              },
+          // Grid of categories
+          GridView.builder(
+            padding: const EdgeInsets.all(8),
+            shrinkWrap: true, // important to wrap content vertically
+            physics: const NeverScrollableScrollPhysics(), // scroll only parent
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 4, // 4 items per row
+              childAspectRatio: 0.5,
+              mainAxisSpacing: 10,
+              crossAxisSpacing: 8,
             ),
+            itemCount: homeCategoryController.categories.length,
+            itemBuilder: (context, index) {
+              var category = homeCategoryController.categories[index];
+
+              return InkWell(
+                onTap: () {
+                  homeCategoryController.selectedIndex(index);
+                  homeCategoryController
+                      .fetchSubCategoriesWithCategory(category.id);
+                  homeCategoryController
+                      .getProductsUsingCategoryId(category.id);
+
+                  Get.to(() => CategoryDetailsMain(categoryId: category.id));
+                },
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    // Outer circle
+                    Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        Container(
+                          width:
+                              ResponsiveInfo.isMobile(context) ? 70 : 70 + 10,
+                          height:
+                              ResponsiveInfo.isMobile(context) ? 70 : 70 + 10,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: Appcolors.forestGreen,
+                              width: 2.5,
+                            ),
+                          ),
+                        ),
+
+                        // Inner circle with image
+                        Container(
+                          width: ResponsiveInfo.isMobile(context) ? 70 : 70,
+                          height: ResponsiveInfo.isMobile(context) ? 70 : 70,
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              color: Appcolors.grey,
+                              width: 1.5,
+                            ),
+                            shape: BoxShape.circle,
+                          ),
+                          child: Center(
+                            child: category.image != null &&
+                                    category.image!.isNotEmpty
+                                ? ClipOval(
+                                    child: Image.network(
+                                      Uri.tryParse(category.image!)
+                                                  ?.isAbsolute ==
+                                              true
+                                          ? category.image!
+                                          : Uri.parse(category.image!
+                                                  .replaceFirst(
+                                                      RegExp(r'^/+'), ""))
+                                              .toString(),
+                                      fit: BoxFit.cover,
+                                      width: double.infinity,
+                                      height: double.infinity,
+                                      loadingBuilder:
+                                          (context, child, loadingProgress) {
+                                        if (loadingProgress == null) {
+                                          return child;
+                                        } else {
+                                          return const Center(
+                                            child: CircularProgressIndicator(),
+                                          );
+                                        }
+                                      },
+                                      errorBuilder:
+                                          (context, error, stackTrace) {
+                                        return Image.asset(
+                                          Assets.noImageAvailable,
+                                          fit: BoxFit.cover,
+                                        );
+                                      },
+                                    ),
+                                  )
+                                : Image.asset(
+                                    Assets.noImageAvailable,
+                                    fit: BoxFit.cover,
+                                  ),
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 5),
+
+                    // Category name
+                    Text(
+                      category.name,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
           ),
         ],
       );

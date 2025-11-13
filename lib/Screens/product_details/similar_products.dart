@@ -323,9 +323,7 @@ class _SimilarProductSectionState extends State<SimilarProductSection> {
                                                       MainAxisAlignment.start,
                                                   children: [
                                                     Text(
-                                                      product.price != null
-                                                          ? " ₹${product.price}"
-                                                          : " ₹0",
+                                                      " ₹${product.price}",
                                                       maxLines: 2,
                                                       style: TextStyle(
                                                         fontSize: ResponsiveInfo

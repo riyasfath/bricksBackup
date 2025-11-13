@@ -43,8 +43,8 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
           child: TextField(
             onChanged: widget.onSearch,
             enabled: false,
-            decoration: const InputDecoration(
-              hintText: 'Search',
+            decoration: InputDecoration(
+              hintText: 'Search'.tr,
               hintStyle: TextStyle(
                   fontWeight: FontWeight.w400, color: Appcolors.searchColor),
               prefixIcon: Icon(Icons.search),
@@ -128,8 +128,8 @@ class _SearchScreenState extends State<SearchScreen> {
             onChanged: (query) {
               searchController.searchProducts(query);
             },
-            decoration: const InputDecoration(
-              hintText: 'Search',
+            decoration: InputDecoration(
+              hintText: 'Search'.tr,
               hintStyle: TextStyle(
                   fontWeight: FontWeight.w400, color: Appcolors.searchColor),
               prefixIcon: Icon(Icons.search),
@@ -145,7 +145,7 @@ class _SearchScreenState extends State<SearchScreen> {
           return const Center(child: CircularProgressIndicator());
         }
         if (searchController.products.isEmpty) {
-          return const Center(child: Text('No products found'));
+          return Center(child: Text('No products found'.tr));
         } else {
           return ListView.builder(
             itemCount: searchController.products.length,
@@ -178,7 +178,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   ),
                 ),
                 subtitle: Text(
-                  'Price: ${product.price.toString()}',
+                  'Price: ${product.price.toString()}'.tr,
                   style: TextStyle(
                     fontSize: width * 0.03,
                   ),

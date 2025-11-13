@@ -1,11 +1,8 @@
-import 'package:bricksnmix/Controller/home_controller/BrandController.dart';
 import 'package:bricksnmix/Controller/home_controller/NearestController.dart';
 import 'package:bricksnmix/Controller/home_controller/SponsorController.dart';
-import 'package:bricksnmix/Screens/nearest_suppliers/3_nearest_supplier.dart';
 import 'package:bricksnmix/Screens/nearest_suppliers/5_nearest_brand_section.dart';
 import 'package:bricksnmix/Screens/nearest_suppliers/6_nearest_our_offers.dart';
 import 'package:bricksnmix/Screens/nearest_suppliers/4_nearest_our_product.dart';
-import 'package:bricksnmix/Widgets/brands_section.dart';
 import 'package:bricksnmix/generated/appColors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

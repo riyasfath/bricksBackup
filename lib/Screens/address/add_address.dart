@@ -22,8 +22,8 @@ class _AddAddressState extends State<AddAddress> {
   TextEditingController? houseNameController;
   TextEditingController? pincodeController;
   TextEditingController? placeController;
-  // TextEditingController? stateController;
-  // TextEditingController? countryController;
+  TextEditingController? stateController;
+  TextEditingController? countryController;
   TextEditingController? landmarkController;
   final GlobalKey<FormState> anFormKey = GlobalKey<FormState>();
 
@@ -34,8 +34,8 @@ class _AddAddressState extends State<AddAddress> {
     houseNameController = TextEditingController();
     pincodeController = TextEditingController();
     placeController = TextEditingController();
-    // stateController = TextEditingController();
-    // countryController = TextEditingController();
+    stateController = TextEditingController();
+    countryController = TextEditingController();
     landmarkController = TextEditingController();
     super.initState();
   }
@@ -48,8 +48,8 @@ class _AddAddressState extends State<AddAddress> {
     houseNameController?.dispose();
     pincodeController?.dispose();
     placeController?.dispose();
-    // stateController?.dispose();
-    // countryController?.dispose();
+    stateController?.dispose();
+    countryController?.dispose();
     landmarkController?.dispose();
   }
 
@@ -60,8 +60,8 @@ class _AddAddressState extends State<AddAddress> {
     final anFormKey = GlobalKey<FormState>();
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Add Delivery Address',
+        title: Text(
+          'Add Delivery Address'.tr,
           style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
         ),
         centerTitle: true,
@@ -81,10 +81,10 @@ class _AddAddressState extends State<AddAddress> {
               children: [
                 AddressTextFormField(
                   controller: nameController!,
-                  hintText: 'Full Name(Required) *',
+                  hintText: 'Full Name(Required) *'.tr,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Full Name is required';
+                      return 'Full Name is required'.tr;
                     }
                     return null;
                   },
@@ -99,7 +99,7 @@ class _AddAddressState extends State<AddAddress> {
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Phone number is required';
+                      return 'Phone number is required'.tr;
                     }
                     if (value.length != 10 ||
                         !RegExp(r'^[0-9]+$').hasMatch(value)) {
@@ -113,10 +113,10 @@ class _AddAddressState extends State<AddAddress> {
                 ),
                 AddressTextFormField(
                   controller: houseNameController!,
-                  hintText: 'House No., Building Name(Required) *',
+                  hintText: 'House No., Building Name(Required) *'.tr,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'House Number is required';
+                      return 'House Number is required'.tr;
                     }
                     return null;
                   },
@@ -163,7 +163,7 @@ class _AddAddressState extends State<AddAddress> {
                   ],
                 ),
                 Obx(() => DropdownButtonFormField<String>(
-                      value: countryStateController
+                      initialValue: countryStateController
                               .selectedCountry.value.isNotEmpty
                           ? countryStateController.selectedCountry.value
                           : null, // Ensure it stays prefilled
@@ -208,7 +208,7 @@ class _AddAddressState extends State<AddAddress> {
                     )),
                 const SizedBox(height: 15),
                 Obx(() => DropdownButtonFormField<String>(
-                      value:
+                      initialValue:
                           countryStateController.selectedState.value.isNotEmpty
                               ? countryStateController.selectedState.value
                               : null, // Ensure it stays prefilled

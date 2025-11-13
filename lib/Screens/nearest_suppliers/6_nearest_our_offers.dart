@@ -325,9 +325,7 @@ class _NearestOurOffersState extends State<NearestOurOffers> {
                                                           .spaceBetween,
                                                   children: [
                                                     Text(
-                                                      product.price != null
-                                                          ? "\$ ${double.parse(product.price.toStringAsFixed(1))}"
-                                                          : "\$ 0",
+                                                      "\$ ${double.parse(product.price.toStringAsFixed(1))}",
                                                       maxLines: 2,
                                                       style: TextStyle(
                                                         fontSize: ResponsiveInfo
