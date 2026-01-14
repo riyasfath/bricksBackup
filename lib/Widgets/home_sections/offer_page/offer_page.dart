@@ -154,7 +154,7 @@ class _OfferProductPageState extends State<OfferProductPage> {
               Row(
                 children: [
                   Text(
-                    "\$ ${offerProductController.productList[widget.index].price}",
+                    "\₹ ${offerProductController.productList[widget.index].price}",
                     style: const TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 10,

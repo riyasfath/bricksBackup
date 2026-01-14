@@ -603,16 +603,35 @@ class UserService {
       return 'An unexpected error occurred';
     }
   }
+  // ❌ DELETE THESE 2 OLD METHODS:
+// static Future<String?> requestEmailLogin(String pEmailId)
+// static Future<String?> sendOtpForLogin(String pEmailId, String pOtp, ...)
 
-  static Future<String?> requestEmailLogin(String pEmailId) async {
+// ✅ ADD THESE 2 NEW METHODS (replace old ones):
+  // ✅ FIXED: Phone numbers converted to email format for backend
+  // ✅ METHOD 1: Send RAW identifier + type (Backend expects this)
+// ✅ REPLACE THESE 2 METHODS ONLY - Keep everything else same
+
+  static Future<String?> requestUnifiedOtpLogin(
+      String identifier, String type) async {
     final dio = Dio();
     try {
-      var data = {'email': pEmailId};
+      var data = {
+        'identifier': identifier, // "+919496697204" or "test@gmail.com"
+        'type': type, // "mobile" or "email"
+        'for': 'customer'
+      };
+
+      print("🔄 Requesting OTP for $type: $identifier");
+      print("📤 Payload: $data");
 
       final response = await dio.post(
         ApiConstants.requestEmailLoginEndpoint,
         data: data,
       );
+
+      print("📥 Response: ${response.statusCode}");
+      print("📥 Body: ${response.data}");
 
       if (response.statusCode == 200) {
         return null;
@@ -620,65 +639,168 @@ class UserService {
         return formatErrorMessages(response.data);
       }
     } on DioException catch (e) {
+      print("❌ API ERROR: ${e.response?.data}");
       return formatErrorMessages(e.response?.data);
     } catch (e) {
-      print(e);
-      return 'An unexpected error occurred';
+      return 'Network error occurred';
     }
   }
 
-  static Future<String?> sendOtpForLogin(
-    String pEmailId,
+  static Future<String?> verifyUnifiedOtpLogin(
+    String identifier,
+    String type,
     String pOtp,
     AccessController accessController,
     CartController cartController,
   ) async {
     final dio = Dio();
     try {
-      var data = {'email': pEmailId, 'otp': pOtp};
+      var data = {'identifier': identifier, 'type': type, 'otp': pOtp};
+
+      print("🔍 Verifying OTP: $data");
 
       final response = await dio.post(
         ApiConstants.otpVerifyEndpoint,
         data: data,
       );
 
+      print("📥 Verify Response: ${response.statusCode}");
+      print("📥 Verify Body: ${response.data}");
+
       if (response.statusCode == 200) {
-        final data = response.data['Data'];
+        // ✅ FIXED: Safe type checking for ALL response formats
+        Map<String, dynamic>? userData;
 
-        if (data != null) {
-          final String accessToken = data['access'] ?? '';
-          final String firstName = data['first_name'] ?? '';
-          final bool isProfileCompleted = data['is_profile_completed'] ?? false;
-          final int cartCount = data['total_items'] ?? 0;
+        dynamic responseData = response.data;
 
-          print("Access Token: $accessToken");
-          print("First Name: $firstName");
-          print("Is Profile Completed: $isProfileCompleted");
-          print("Cart Count: $cartCount");
+        // Handle String response (causing your crash)
+        if (responseData is String) {
+          print("⚠️  Response is String: $responseData");
+          return 'Invalid response format';
+        }
 
-          // Storing values securely
+        // Handle Map response
+        if (responseData is Map<String, dynamic>) {
+          userData = responseData['Data'] as Map<String, dynamic>? ??
+              responseData['data'] as Map<String, dynamic>? ??
+              responseData;
+        }
+
+        if (userData != null && userData.isNotEmpty) {
+          final String accessToken = userData['access'] ?? '';
+          final String firstName = userData['first_name'] ??
+              userData['user_name'] ??
+              userData['name'] ??
+              '';
+          final bool isProfileCompleted =
+              userData['is_profile_completed'] ?? false;
+          final int cartCount = userData['total_items'] ?? 0;
+
+          print("✅ LOGIN SUCCESS:");
+          print("   Token: ${accessToken.substring(0, 20)}...");
+          print("   Name: $firstName");
+
           await storeToken(accessToken);
           await storeProfileCompletedStatus(isProfileCompleted);
           await storeLoginStatus(true);
-
-          // Updating controller values
           await accessController.getProfileCompletionStatus();
           await accessController.isLogin();
           cartController.updateCartCount(cartCount);
 
-          return firstName.isNotEmpty == true ? firstName : null;
-        } else {
-          return 'Error: ';
+          return firstName.isNotEmpty ? firstName : null;
         }
+        return null;
       } else {
-        return "Error: ${formatErrorMessages(response.data)}";
+        return formatErrorMessages(response.data);
       }
     } on DioException catch (e) {
-      return "Error: ${formatErrorMessages(e.response?.data)}";
+      print("❌ Verify ERROR: ${e.response?.data}");
+      return formatErrorMessages(e.response?.data);
     } catch (e) {
-      return 'Error: An unexpected error occurred';
+      print("❌ Verify ERROR: $e");
+      return 'Verification failed';
     }
   }
+
+// ✅ METHOD 3: DELETE THIS ENTIRE METHOD - NOT NEEDED
+// static String _convertPhoneToEmail(String phone) { ... }
+// ❌ REMOVE COMPLETELY - Backend handles raw phone numbers!
+
+  // static Future<String?> requestEmailLogin(String pEmailId) async {
+  //   final dio = Dio();
+  //   try {
+  //     var data = {'email': pEmailId};
+
+  //     final response = await dio.post(
+  //       ApiConstants.requestEmailLoginEndpoint,
+  //       data: data,
+  //     );
+
+  //     if (response.statusCode == 200) {
+  //       return null;
+  //     } else {
+  //       return formatErrorMessages(response.data);
+  //     }
+  //   } on DioException catch (e) {
+  //     return formatErrorMessages(e.response?.data);
+  //   } catch (e) {
+  //     print(e);
+  //     return 'An unexpected error occurred';
+  //   }
+  // }
+
+  // static Future<String?> sendOtpForLogin(
+  //   String pEmailId,
+  //   String pOtp,
+  //   AccessController accessController,
+  //   CartController cartController,
+  // ) async {
+  //   final dio = Dio();
+  //   try {
+  //     var data = {'email': pEmailId, 'otp': pOtp};
+
+  //     final response = await dio.post(
+  //       ApiConstants.otpVerifyEndpoint,
+  //       data: data,
+  //     );
+
+  //     if (response.statusCode == 200) {
+  //       final data = response.data['Data'];
+
+  //       if (data != null) {
+  //         final String accessToken = data['access'] ?? '';
+  //         final String firstName = data['first_name'] ?? '';
+  //         final bool isProfileCompleted = data['is_profile_completed'] ?? false;
+  //         final int cartCount = data['total_items'] ?? 0;
+
+  //         print("Access Token: $accessToken");
+  //         print("First Name: $firstName");
+  //         print("Is Profile Completed: $isProfileCompleted");
+  //         print("Cart Count: $cartCount");
+
+  //         // Storing values securely
+  //         await storeToken(accessToken);
+  //         await storeProfileCompletedStatus(isProfileCompleted);
+  //         await storeLoginStatus(true);
+
+  //         // Updating controller values
+  //         await accessController.getProfileCompletionStatus();
+  //         await accessController.isLogin();
+  //         cartController.updateCartCount(cartCount);
+
+  //         return firstName.isNotEmpty == true ? firstName : null;
+  //       } else {
+  //         return 'Error: ';
+  //       }
+  //     } else {
+  //       return "Error: ${formatErrorMessages(response.data)}";
+  //     }
+  //   } on DioException catch (e) {
+  //     return "Error: ${formatErrorMessages(e.response?.data)}";
+  //   } catch (e) {
+  //     return 'Error: An unexpected error occurred';
+  //   }
+  // }
 
   static Future<String?> addNameForLogin(
     String emailId,
